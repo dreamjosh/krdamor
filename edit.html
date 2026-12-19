@@ -27,10 +27,12 @@ body{background:var(--bg);color:var(--text);padding-bottom:0;transition:backgrou
 /* ============ HEADER ============ */
 .dj-header{position:sticky;top:0;z-index:200;background:linear-gradient(135deg,var(--header-grad-1) 0%,var(--header-grad-2) 55%,var(--header-grad-3) 100%);color:#fff;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 4px 20px rgba(30,27,75,.25);}
 .dj-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;cursor:pointer;flex-shrink:0;}
-.logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#fde047,#ec4899);color:#1e1b4b;display:flex;align-items:center;justify-content:center;font-size:1.15rem;overflow:hidden;position:relative;box-shadow:0 4px 14px rgba(253,224,71,.4);border:2px solid rgba(255,255,255,.35);}
+.logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#fde047,#ec4899);color:#1e1b4b;display:flex;align-items:center;justify-content:center;font-size:1.15rem;overflow:hidden;position:relative;box-shadow:0 4px 14px rgba(253,224,71,.4);border:2px solid rgba(255,255,255,.35);flex-shrink:0;}
 .logo-icon img{width:100%;height:100%;object-fit:cover;display:block;}
-.brand-text{display:flex;align-items:center;gap:6px;white-space:nowrap;}
-.pro-badge{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1e1b4b;font-size:.58rem;font-weight:800;padding:2px 7px;border-radius:20px;letter-spacing:.3px;}
+.logo-icon .logo-emoji{font-size:1.35rem;line-height:1;display:flex;align-items:center;justify-content:center;}
+.brand-text{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;}
+#headerBrandName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pro-badge{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1e1b4b;font-size:.58rem;font-weight:800;padding:2px 7px;border-radius:20px;letter-spacing:.3px;flex-shrink:0;}
 
 .header-nav{display:flex;align-items:center;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:center;}
 .nav-link{background:transparent;border:none;color:rgba(255,255,255,.85);font-weight:600;font-size:.78rem;padding:7px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap;}
@@ -50,6 +52,7 @@ body{background:var(--bg);color:var(--text);padding-bottom:0;transition:backgrou
 }
 @media(max-width:720px){
   .header-nav{display:none;}
+  .brand-text{max-width:140px;font-size:.92rem;}
 }
 
 /* ============ MAIN ============ */
@@ -218,6 +221,10 @@ body{background:var(--bg);color:var(--text);padding-bottom:0;transition:backgrou
 .admin-field input[type="text"]::placeholder,.admin-field textarea::placeholder,.admin-field input[type="url"]::placeholder{color:rgba(255,255,255,.45);}
 .admin-field select option{color:#1e1b4b;}
 
+.emoji-quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.emoji-quick button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;}
+.emoji-quick button:hover{background:rgba(255,255,255,.25);transform:scale(1.08);}
+
 .color-row{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center;margin-bottom:10px;}
 .color-row label{font-size:.74rem;font-weight:700;color:rgba(255,255,255,.82);}
 .color-row input[type="color"]{width:100%;height:36px;border:none;border-radius:9px;cursor:pointer;background:none;padding:0;}
@@ -232,6 +239,7 @@ body{background:var(--bg);color:var(--text);padding-bottom:0;transition:backgrou
 .admin-logo-preview{width:80px;height:80px;border-radius:16px;background:rgba(255,255,255,.1);border:2px solid rgba(251,191,36,.4);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;}
 .admin-logo-preview img{width:100%;height:100%;object-fit:cover;}
 .admin-logo-preview i{font-size:1.8rem;color:#fde047;}
+.admin-logo-preview .logo-emoji{font-size:2.2rem;line-height:1;}
 
 .tpl-admin-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
 .tpl-admin-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px;}
@@ -612,6 +620,34 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
             </div>
             <button class="admin-btn primary" onclick="adminSaveBrand()"><i class="fas fa-check"></i> Save Brand Name</button>
           </div>
+
+          <!-- NEW: LOGO EMOJI CARD -->
+          <div class="admin-card">
+            <h3><i class="fas fa-smile"></i> Logo Emoji</h3>
+            <div class="admin-field">
+              <label>Logo Emoji (default: 👑)</label>
+              <input type="text" id="adminEmojiInput" placeholder="👑" maxlength="4" style="font-size:1.4rem;text-align:center;">
+            </div>
+            <div class="emoji-quick">
+              <button type="button" onclick="setLogoEmoji('👑')">👑</button>
+              <button type="button" onclick="setLogoEmoji('🔥')">🔥</button>
+              <button type="button" onclick="setLogoEmoji('⭐')">⭐</button>
+              <button type="button" onclick="setLogoEmoji('🚀')">🚀</button>
+              <button type="button" onclick="setLogoEmoji('💎')">💎</button>
+              <button type="button" onclick="setLogoEmoji('🎯')">🎯</button>
+              <button type="button" onclick="setLogoEmoji('✨')">✨</button>
+              <button type="button" onclick="setLogoEmoji('🏆')">🏆</button>
+              <button type="button" onclick="setLogoEmoji('🎨')">🎨</button>
+              <button type="button" onclick="setLogoEmoji('📸')">📸</button>
+              <button type="button" onclick="setLogoEmoji('💜')">💜</button>
+              <button type="button" onclick="setLogoEmoji('🌟')">🌟</button>
+            </div>
+            <button class="admin-btn primary" onclick="adminSaveEmoji()"><i class="fas fa-check"></i> Save Emoji</button>
+            <button class="admin-btn ghost" onclick="adminResetEmoji()" style="margin-left:6px;"><i class="fas fa-rotate-left"></i> Reset to 👑</button>
+            <p style="font-size:.7rem;opacity:.65;margin-top:10px;">
+              ये emoji header logo में दिखेगा (जब तक custom logo image upload न हो)। Custom logo image होने पर image को priority मिलेगी।
+            </p>
+          </div>
         </div>
 
         <!-- PAGES TAB -->
@@ -963,6 +999,8 @@ const LOGO_KEY='dj-custom-logo';
 const FAVICON_KEY='dj-custom-favicon';
 const BRAND_KEY='dj-brand-name';
 const DEFAULT_BRAND='Dream Josh';
+const EMOJI_KEY='dj-logo-emoji';
+const DEFAULT_EMOJI='👑';
 const SITE_MODE_KEY='dj-site-mode';
 const ADMIN_PASS_KEY='dj-admin-pass';
 const DEFAULT_PASS='admin123';
@@ -981,7 +1019,7 @@ function showPage(name){
     l.classList.toggle('active', l.dataset.page===name);
   });
   window.scrollTo({top:0,behavior:'smooth'});
-  if(name==='admin'){ renderAdminTemplates(); renderAdminLinks(); renderSiteStatus(); loadColors(); loadPageTextInputs(); }
+  if(name==='admin'){ renderAdminTemplates(); renderAdminLinks(); renderSiteStatus(); loadColors(); loadPageTextInputs(); loadBrand(); }
   if(name==='links') renderLinksPage();
   if(name==='home') renderQuickLinks();
   if(name==='templates') renderTemplates();
@@ -994,17 +1032,23 @@ function toggleDark(){
 }
 if(localStorage.getItem('dj-dark')==='true') document.body.classList.add('dark');
 
-/* ================= LOGO + FAVICON + BRAND ================= */
+/* ================= LOGO + FAVICON + BRAND + EMOJI ================= */
+function getLogoEmoji(){
+  return localStorage.getItem(EMOJI_KEY) || DEFAULT_EMOJI;
+}
+
 function loadLogo(){
   const data=localStorage.getItem(LOGO_KEY);
+  const emoji=getLogoEmoji();
   const box=document.getElementById('headerLogo');
   const prev=document.getElementById('adminLogoPreview');
+
   if(data){
     box.innerHTML=`<img src="${data}" alt="logo">`;
     if(prev) prev.innerHTML=`<img src="${data}" alt="logo">`;
   }else{
-    box.innerHTML='<i class="fas fa-crown"></i>';
-    if(prev) prev.innerHTML='<i class="fas fa-crown"></i>';
+    box.innerHTML=`<span class="logo-emoji">${emoji}</span>`;
+    if(prev) prev.innerHTML=`<span class="logo-emoji">${emoji}</span>`;
   }
 
   const fav=localStorage.getItem(FAVICON_KEY);
@@ -1016,15 +1060,16 @@ function loadLogo(){
     setFavicon(data);
     if(favPrev) favPrev.innerHTML = data
       ? `<img src="${data}" alt="favicon">`
-      : '<i class="fas fa-crown"></i>';
+      : `<span class="logo-emoji">${emoji}</span>`;
   }
 }
 
 function setFavicon(dataUrl){
   const old=document.getElementById('faviconLink');
+  const emoji=getLogoEmoji();
   const base = dataUrl
     ? dataUrl
-    : "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23fde047'>👑</text></svg>";
+    : `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23fde047'>${emoji}</text></svg>`;
   const fresh=document.createElement('link');
   fresh.rel='icon';
   fresh.id='faviconLink';
@@ -1036,12 +1081,42 @@ function setFavicon(dataUrl){
 
 function loadBrand(){
   const name=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
-  document.getElementById('headerBrandName').textContent=name;
+  const nameEl=document.getElementById('headerBrandName');
+  if(nameEl) nameEl.textContent=name;
   document.title = name + ' Pro – FREE 4K Photo Studio';
   const inp=document.getElementById('adminBrandInput');
   if(inp) inp.value=name;
   const fb=document.getElementById('footerBrand');
   if(fb) fb.textContent=name+' Pro';
+
+  const emojiInp=document.getElementById('adminEmojiInput');
+  if(emojiInp) emojiInp.value=getLogoEmoji();
+}
+
+/* ================= NEW: EMOJI ADMIN FUNCTIONS ================= */
+function setLogoEmoji(e){
+  const inp=document.getElementById('adminEmojiInput');
+  if(inp) inp.value=e;
+}
+function adminSaveEmoji(){
+  const inp=document.getElementById('adminEmojiInput');
+  if(!inp) return;
+  const val=inp.value.trim();
+  if(val){
+    localStorage.setItem(EMOJI_KEY, val);
+  }else{
+    localStorage.removeItem(EMOJI_KEY);
+  }
+  loadLogo();
+  loadBrand();
+  alert('✅ Logo emoji saved!');
+}
+function adminResetEmoji(){
+  localStorage.removeItem(EMOJI_KEY);
+  const inp=document.getElementById('adminEmojiInput');
+  if(inp) inp.value=DEFAULT_EMOJI;
+  loadLogo();
+  alert('✅ Emoji reset to default 👑');
 }
 
 /* ================= PAGE TEXT EDIT ================= */
@@ -1097,7 +1172,6 @@ function savePageText(which){
 function loadPageTextInputs(){
   const p=getPagesText();
   const set=(id,val)=>{ const el=document.getElementById(id); if(el) el.value=val; };
-  // strip HTML tags for inputs
   const strip=s=>s.replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ');
   set('pageHeroTitle', strip(p.home.title));
   set('pageHeroDesc', p.home.desc);
@@ -1268,6 +1342,7 @@ function openAdminPanel(){
   renderSiteStatus();
   loadColors();
   loadPageTextInputs();
+  loadBrand();
 }
 if(sessionStorage.getItem(ADMIN_SESSION_KEY)==='1'){
   document.addEventListener('DOMContentLoaded', ()=>{ openAdminPanel(); });
@@ -1870,7 +1945,7 @@ document.addEventListener('keydown', e=>{
   if(e.ctrlKey && e.key.toLowerCase()==='d'){ e.preventDefault(); dupObject(); }
 });
 
-/* ================= ABOUT CARDS (static with brand) ================= */
+/* ================= ABOUT CARDS ================= */
 function renderAboutCards(){
   const wrap=document.getElementById('aboutCards');
   if(!wrap) return;
@@ -1892,7 +1967,7 @@ function renderAboutCards(){
         <li><i class="fas fa-check"></i> 4K PNG export</li>
         <li><i class="fas fa-check"></i> Text, stickers, shapes, images</li>
         <li><i class="fas fa-check"></i> Dark mode</li>
-        <li><i class="fas fa-check"></i> Admin-controlled logo & favicon</li>
+        <li><i class="fas fa-check"></i> Admin-controlled logo & favicon & emoji</li>
         <li><i class="fas fa-check"></i> Editable page text & colors</li>
         <li><i class="fas fa-check"></i> Custom links manager</li>
         <li><i class="fas fa-check"></i> Public / Private website mode</li>
@@ -1918,6 +1993,9 @@ renderQuickLinks();
 renderSiteStatus();
 applySiteMode();
 document.getElementById('footerYear').textContent=new Date().getFullYear();
+
+/* Ensure brand name is visible even if header re-rendered */
+setTimeout(()=>{ loadBrand(); loadLogo(); }, 100);
 </script>
 </body>
 </html>
