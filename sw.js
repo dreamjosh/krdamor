@@ -8,7 +8,7 @@ const PRECACHE_URLS = [
     '/',
     '/index.html',
     '/manifest.json',
-    '/logo.png'
+    '/icon.png'
     // अपनी अन्य मुख्य CSS/JS फ़ाइलें यहाँ जोड़ें, जैसे:
     // '/css/style.css',
     // '/js/main.js'
