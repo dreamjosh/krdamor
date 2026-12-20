@@ -182,7 +182,7 @@ body{background:var(--bg);color:var(--text);transition:background .3s;}
 .ratio-poster{aspect-ratio:3/4;min-height:340px;}
 
 .poster-thumb.has-bg{background-size:cover;background-position:center;color:#fff;text-align:center;align-items:center;}
-.poster-thumb.has-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.75));z-index:1;}
+.poster-thumb.has-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.78));z-index:1;}
 .poster-thumb.has-bg>*{position:relative;z-index:2;}
 .poster-thumb.plain{background:linear-gradient(135deg,#1e1b4b,#4c1d95,#831843);color:#fff;text-align:center;align-items:center;}
 .poster-thumb .ph-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.25rem;line-height:1.12;text-shadow:0 3px 12px rgba(0,0,0,.55);}
@@ -273,7 +273,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
       </div>
       <div class="vip-stats">
         <div class="vip-stat"><div class="num">4K</div><div class="lbl">Export</div></div>
-        <div class="vip-stat"><div class="num">40+</div><div class="lbl">Templates</div></div>
+        <div class="vip-stat"><div class="num">35+</div><div class="lbl">Templates</div></div>
         <div class="vip-stat"><div class="num">0₹</div><div class="lbl">Forever</div></div>
         <div class="vip-stat"><div class="num">∞</div><div class="lbl">Edits</div></div>
       </div>
@@ -635,7 +635,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
 
 <script>
 /* KEYS */
-const LOGO_KEY='dj-custom-logo', FAVICON_KEY='dj-custom-favicon', BRAND_KEY='dj-brand-name', DEFAULT_BRAND='Dream Josh', EMOJI_KEY='dj-logo-emoji', DEFAULT_EMOJI='👑', SITE_MODE_KEY='dj-site-mode', ADMIN_PASS_KEY='dj-admin-pass', DEFAULT_PASS='admin123', TEMPLATES_KEY='dj-templates-v5', LINKS_KEY='dj-links', COLORS_KEY='dj-colors', PAGES_KEY='dj-pages-text', ADMIN_SESSION_KEY='dj-admin-session';
+const LOGO_KEY='dj-custom-logo', FAVICON_KEY='dj-custom-favicon', BRAND_KEY='dj-brand-name', DEFAULT_BRAND='Dream Josh', EMOJI_KEY='dj-logo-emoji', DEFAULT_EMOJI='👑', SITE_MODE_KEY='dj-site-mode', ADMIN_PASS_KEY='dj-admin-pass', DEFAULT_PASS='admin123', TEMPLATES_KEY='dj-templates-v6', LINKS_KEY='dj-links', COLORS_KEY='dj-colors', PAGES_KEY='dj-pages-text', ADMIN_SESSION_KEY='dj-admin-session';
 
 /* NAV */
 function showPage(name){
@@ -785,109 +785,111 @@ function adminEditFavicon(){ document.getElementById('adminFaviconInput').click(
 function adminRemoveFavicon(){ if(!confirm('Remove favicon?')) return; localStorage.removeItem(FAVICON_KEY); loadLogo(); }
 function adminSaveBrand(){ const val=document.getElementById('adminBrandInput').value.trim(); if(val) localStorage.setItem(BRAND_KEY, val); else localStorage.removeItem(BRAND_KEY); loadBrand(); alert('✅ Brand saved!'); }
 
-/* TEMPLATES — Canva-style rich templates */
+/* TEMPLATES — Motivational / Reels जैसे exact templates + पहले वाले सारे */
 const U='https://images.unsplash.com/';
 const B = {
-  waterfall: U+'photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=900&q=80',
   man: U+'photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80',
   gym: U+'photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80',
   mountain: U+'photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
-  study: U+'photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80',
-  woman: U+'photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80',
-  fashion: U+'photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80',
-  luxury: U+'photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
+  sunset: U+'photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80',
+  sea: U+'photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+  forest: U+'photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80',
+  city: U+'photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80',
+  eagle: U+'photo-1444464666168-49d633b86797?auto=format&fit=crop&w=900&q=80',
+  lion: U+'photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=900&q=80',
+  dream: U+'photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80',
+  black: U+'photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80',
+  tech: U+'photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+  crowd: U+'photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80',
+  flag: U+'photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=900&q=80',
+  colors: U+'photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80',
+  sale: U+'photo-1607083206869-4c7672e72a8a?auto=format&fit=crop&w=900&q=80',
+  party: U+'photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80',
+  diwali: U+'photo-1604608672516-f1b9b1a0aed7?auto=format&fit=crop&w=900&q=80',
+  flowers: U+'photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80',
   wedding: U+'photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
   birthday: U+'photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=80',
   baby: U+'photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=80',
   business: U+'photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80',
   money: U+'photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=900&q=80',
   coffee: U+'photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80',
-  sunset: U+'photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80',
-  forest: U+'photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80',
-  sea: U+'photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
-  city: U+'photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80',
-  flowers: U+'photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80',
-  celebration: U+'photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80',
-  diwali: U+'photo-1604608672516-f1b9b1a0aed7?auto=format&fit=crop&w=900&q=80',
-  podcast: U+'photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=900&q=80',
   career: U+'photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80',
   vlog: U+'photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80',
-  babyfeet: U+'photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=80',
-  couple: U+'photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+  waterfall: U+'photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=900&q=80',
+  study: U+'photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80',
+  woman: U+'photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80',
+  fashion: U+'photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80',
+  luxury: U+'photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
+  podcast: U+'photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=900&q=80',
   gymman: U+'photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80',
-  eagle: U+'photo-1444464666168-49d633b86797?auto=format&fit=crop&w=900&q=80',
-  lion: U+'photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=900&q=80',
-  tech: U+'photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
-  crowd: U+'photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80',
-  flag: U+'photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=900&q=80'
+  couple: U+'photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80'
 };
 
 const DEFAULT_TEMPLATES=[
-  // Vlog / YouTube
+  // ==== MOTIVATIONAL / REELS (आपके दिए screenshot जैसे) ====
+  {id:'m1', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.gymman, title:'मुझे और बुरे हालात चाहिए ,', sub:'मुझे देखना है कौन बाकी है जो अभी तक बे नकाब नहीं हुआ।', author:'', footer:'Dream Josh', photoSlot:true, goldTitle:true, hindiTitle:true},
+  {id:'m2', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.gym, title:'रुकना मत, थकना मत...', sub:'जब तक तुम्हारी मेहनत तुम्हारी पहचान न बन जाए!', author:'', footer:'Dream Josh', photoSlot:true, goldTitle:true, hindiTitle:true},
+  {id:'m3', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.sunset, title:'सपने तब तक काम नहीं करते', sub:'जब तक आप काम नहीं करते', author:'— जॉन सी. मैक्सवेल', footer:'Dream Josh', photoSlot:true, hindiTitle:true},
+  {id:'m4', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.sea, title:'मंज़िल पाने की उम्मीद कभी मत छोड़िए', sub:'सूरज हर दिन नई उम्मीद लाता है', author:'हिंदी मोटिवेशन', footer:'Dream Josh', photoSlot:true, goldTitle:true, hindiTitle:true},
+  {id:'m5', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.mountain, title:'THINK BIG. TRUST YOURSELF AND MAKE IT HAPPEN', sub:'Believe in your journey', author:'Daily Motivation', footer:'Dream Josh', photoSlot:true},
+  {id:'m6', cat:'motivation', ratio:'ratio-square', platform:'IG', bg:B.forest, title:'STOP STRESSING. EVERYTHING WILL BE OKAY. JUST LET IT GO.', sub:'Peace is power', author:'Mindful Living', footer:'Dream Josh', photoSlot:true},
+  {id:'m7', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.eagle, title:'AN EAGLE IS SILENT', sub:'The strongest are quiet', author:'Discipline', footer:'Dream Josh', photoSlot:true},
+  {id:'m8', cat:'motivation', ratio:'ratio-poster', platform:'FB', bg:B.lion, title:'DISCIPLINE WILL TAKE YOU PLACES', sub:'Motivation won\'t', author:'Success Mindset', footer:'Dream Josh', photoSlot:true},
+  {id:'m9', cat:'motivation', ratio:'ratio-square', platform:'IG', bg:B.dream, title:'GOOD THINGS TAKE TIME', sub:'Be patient, trust process', author:'Life Lessons', footer:'Dream Josh', photoSlot:true},
+  {id:'m10', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.black, title:'Believe in yourself & you will be Unstoppable', sub:'Keep going', author:'Daily Quotes', footer:'Dream Josh', photoSlot:true},
+  {id:'m11', cat:'motivation', ratio:'ratio-yt', platform:'YT', bg:B.podcast, title:'5 SIGNS OF MENTAL STRENGTH', sub:'echo podcast', author:'Mindset', footer:'Dream Josh', photoSlot:true},
+  {id:'m12', cat:'motivation', ratio:'ratio-yt', platform:'YT', bg:B.study, title:'Study with me', sub:'finals week', author:'Study Motivation', footer:'Dream Josh', photoSlot:true},
+  {id:'m13', cat:'motivation', ratio:'ratio-square', platform:'IG', bg:B.coffee, title:'Good Morning', sub:'Enjoy the morning with a cup of coffee', author:'Daily Motivation', footer:'Dream Josh', photoSlot:true},
+  {id:'m14', cat:'motivation', ratio:'ratio-yt', platform:'YT', bg:B.woman, title:'THIS changed MY LIFE', sub:'insecure → confident', author:'Podcast', footer:'Dream Josh', photoSlot:true},
+
+  // ==== VLOG / YOUTUBE ====
   {id:'v1', cat:'vlog', ratio:'ratio-yt', platform:'YT', bg:B.waterfall, title:'WATERFALL', sub:'THE HEARTBEAT OF NATURE', author:'CINEMATIC VLOG', footer:'WATCH NOW', photoSlot:true, ribbon:'WATCH NOW'},
   {id:'v2', cat:'vlog', ratio:'ratio-yt', platform:'YT', bg:B.tech, title:'TOP 10 BEST AI TOOLS', sub:'Boost your productivity', author:'Tech Review', footer:'Subscribe', photoSlot:true},
   {id:'v3', cat:'vlog', ratio:'ratio-yt', platform:'YT', bg:B.city, title:'DAY IN MY LIFE', sub:'self-employed • productive', author:'Vlog', footer:'Dream Josh', photoSlot:true},
   {id:'v4', cat:'vlog', ratio:'ratio-square', platform:'IG', bg:B.business, title:'PASSIVE INCOME', sub:'10 IDEAS MUST TRY IN 2026', author:'Business', footer:'Dream Josh', photoSlot:true},
   {id:'v5', cat:'vlog', ratio:'ratio-story', platform:'Story', bg:B.money, title:'THANK YOU FOR WATCHING', sub:'LIKE • COMMENT • SHARE • SUBSCRIBE', author:'', footer:'Dream Josh', photoSlot:true},
 
-  // Business / Career
+  // ==== BUSINESS ====
   {id:'b1', cat:'business', ratio:'ratio-square', platform:'IG', bg:B.career, title:'Your Personal Career Coach', sub:'Transform lifestyle with expert guidance', author:'Online Consultation', footer:'BOOK YOUR SESSION', photoSlot:true},
   {id:'b2', cat:'business', ratio:'ratio-story', platform:'Story', bg:B.flowers, title:'DIGITAL MARKETING Agency', sub:'The Best Solution For Growing Your Business', author:'Digital Marketing • Creative Design • Social Media', footer:'REGISTER NOW', photoSlot:true},
-  {id:'b3', cat:'business', ratio:'ratio-square', platform:'IG', bg:B.coffee, title:'Good Morning', sub:'Enjoy the morning with a cup of coffee', author:'Daily Motivation', footer:'Dream Josh', photoSlot:true},
-  {id:'b4', cat:'business', ratio:'ratio-yt', platform:'YT', bg:B.woman, title:'THIS changed MY LIFE', sub:'insecure → confident', author:'Podcast', footer:'Subscribe', photoSlot:true},
-  {id:'b5', cat:'business', ratio:'ratio-story', platform:'IG', bg:B.business, title:'Passive Income', sub:'10 ideas must try in 2026', author:'Business', footer:'Dream Josh', photoSlot:true},
+  {id:'b3', cat:'business', ratio:'ratio-story', platform:'Story', bg:B.flowers, title:'DIGITAL MARKETING', sub:'The Best Solution For Growing Your Business', author:'Online Consultation', footer:'REGISTER NOW', photoSlot:true},
 
-  // Study
-  {id:'st1', cat:'motivation', ratio:'ratio-yt', platform:'YT', bg:B.study, title:'Study with me', sub:'finals week', author:'Study Motivation', footer:'Dream Josh', photoSlot:true},
-  {id:'st2', cat:'motivation', ratio:'ratio-square', platform:'IG', bg:B.mountain, title:'Focus on good things', sub:'Study motivation', author:'Keep going', footer:'Dream Josh', photoSlot:true},
-
-  // Podcast / Mindset
-  {id:'p1', cat:'motivation', ratio:'ratio-yt', platform:'YT', bg:B.podcast, title:'5 SIGNS OF MENTAL STRENGTH', sub:'echo podcast', author:'Mindset', footer:'Dream Josh', photoSlot:true},
-  {id:'p2', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.gymman, title:'मुझे और बुरे हालात चाहिए ,', sub:'मुझे देखना है कौन बाकी है जो अभी तक बे नकाब नहीं हुआ।', author:'', footer:'Dream Josh', photoSlot:true, goldTitle:true, hindiTitle:true},
-  {id:'p3', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.gym, title:'रुकना मत, थकना मत...', sub:'जब तक तुम्हारी मेहनत तुम्हारी पहचान न बन जाए!', author:'', footer:'Dream Josh', photoSlot:true, goldTitle:true, hindiTitle:true},
-  {id:'p4', cat:'motivation', ratio:'ratio-square', platform:'IG', bg:B.sunset, title:'सपने तब तक काम नहीं करते', sub:'जब तक आप काम नहीं करते', author:'— जॉन सी. मैक्सवेल', footer:'Dream Josh', photoSlot:true, hindiTitle:true},
-  {id:'p5', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.sea, title:'मंज़िल पाने की उम्मीद कभी मत छोड़िए', sub:'सूरज हर दिन नई उम्मीद लाता है', author:'हिंदी मोटिवेशन', footer:'Dream Josh', photoSlot:true, goldTitle:true, hindiTitle:true},
-  {id:'p6', cat:'motivation', ratio:'ratio-poster', platform:'IG', bg:B.eagle, title:'AN EAGLE IS SILENT', sub:'The strongest are quiet', author:'Discipline', footer:'Dream Josh', photoSlot:true},
-  {id:'p7', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.lion, title:'DISCIPLINE WILL TAKE YOU PLACES', sub:'Motivation won\'t', author:'Success Mindset', footer:'Dream Josh', photoSlot:true},
-
-  // Birthday
+  // ==== BIRTHDAY / WEDDING ====
   {id:'bd1', cat:'birthday', ratio:'ratio-square', platform:'IG', bg:B.birthday, title:'HAPPY BIRTHDAY', sub:'Wishing You Joy & Success', author:'Special Day', footer:'Dream Josh', photoSlot:true},
-  {id:'bd2', cat:'birthday', ratio:'ratio-story', platform:'Story', bg:B.celebration, title:'Happy Birthday TO YOU', sub:'Have a wonderful day', author:'', footer:'Dream Josh', photoSlot:true, ribbon:'PARTY'},
+  {id:'bd2', cat:'birthday', ratio:'ratio-story', platform:'Story', bg:B.party, title:'Happy Birthday TO YOU', sub:'Have a wonderful day', author:'', footer:'Dream Josh', photoSlot:true, ribbon:'PARTY'},
   {id:'bd3', cat:'birthday', ratio:'ratio-poster', platform:'IG', bg:B.flowers, title:'HAPPY BIRTHDAY', sub:'Wishing you a day filled with love & joy', author:'Nadia Thomas', footer:'Dream Josh', photoSlot:true},
   {id:'bd4', cat:'birthday', ratio:'ratio-square', platform:'IG', bg:B.baby, title:'A baby is a miracle', sub:'Welcome little one', author:'', footer:'Dream Josh', photoSlot:true},
-
-  // Wedding
   {id:'w1', cat:'wedding', ratio:'ratio-story', platform:'IG', bg:B.wedding, title:'My Wedding Vlog', sub:'15 OCTOBER 2026', author:'Daily Vlog', footer:'Dream Josh', photoSlot:true},
   {id:'w2', cat:'wedding', ratio:'ratio-poster', platform:'IG', bg:B.couple, title:'Happy Anniversary', sub:'Wishing you a lifetime of happiness', author:'Fitzgerald & Mariana', footer:'Dream Josh', photoSlot:true},
   {id:'w3', cat:'wedding', ratio:'ratio-story', platform:'Story', bg:B.flowers, title:'Disha & Harsh\'s Wedding Ceremony', sub:'Welcome to our special day', author:'', footer:'Dream Josh', photoSlot:true, hindiTitle:true},
   {id:'w4', cat:'wedding', ratio:'ratio-poster', platform:'FB', bg:B.couple, title:'OLIVIA & RICHARD', sub:'Wedding Invitation', author:'05 • 30', footer:'Dream Josh', photoSlot:true},
 
-  // Sale
+  // ==== SALE ====
   {id:'s1', cat:'sale', ratio:'ratio-story', platform:'Story', bg:B.fashion, title:'MEGA SALE', sub:'UP TO 70% OFF', author:'Limited Time Only', footer:'Dream Josh', photoSlot:true, ribbon:'SALE'},
   {id:'s2', cat:'sale', ratio:'ratio-square', platform:'IG', bg:B.fashion, title:'SPECIAL OFFER', sub:'Buy 1 Get 1 Free', author:'Shop Now', footer:'Dream Josh', photoSlot:true},
   {id:'s3', cat:'sale', ratio:'ratio-poster', platform:'FB', bg:B.luxury, title:'ESCAPE TO LUXURY', sub:'Luxury Travel', author:'Visit Now', footer:'Dream Josh', photoSlot:true},
   {id:'s4', cat:'sale', ratio:'ratio-square', platform:'IG', bg:B.city, title:'NEW ARRIVAL', sub:'Latest Collection', author:'Fashion Store', footer:'Dream Josh', photoSlot:true},
 
-  // Festival
+  // ==== FESTIVAL ====
   {id:'f1', cat:'festival', ratio:'ratio-story', platform:'Story', bg:B.diwali, title:'दीपावली की शुभकामनाएं', sub:'रोशनी और खुशियों का त्योहार', author:'शुभ दीपावली', footer:'Dream Josh', photoSlot:true, hindiTitle:true},
   {id:'f2', cat:'festival', ratio:'ratio-square', platform:'IG', bg:B.diwali, title:'HAPPY DIWALI', sub:'Festival of Lights', author:'Shubh Deepavali', footer:'Dream Josh', photoSlot:true},
-  {id:'f3', cat:'festival', ratio:'ratio-poster', platform:'FB', bg:B.celebration, title:'नवरात्रि की शुभकामनाएं', sub:'मां दुर्गा का आशीर्वाद', author:'Navratri Special', footer:'Dream Josh', photoSlot:true, hindiTitle:true},
+  {id:'f3', cat:'festival', ratio:'ratio-poster', platform:'FB', bg:B.party, title:'नवरात्रि की शुभकामनाएं', sub:'मां दुर्गा का आशीर्वाद', author:'Navratri Special', footer:'Dream Josh', photoSlot:true, hindiTitle:true},
 
-  // Political
+  // ==== POLITICAL ====
   {id:'pol1', cat:'political', ratio:'ratio-poster', platform:'FB', bg:B.crowd, title:'वोट करें', sub:'आपका वोट आपकी आवाज़ है', author:'ग्रामीण विकास', footer:'Dream Josh', photoSlot:true, ribbon:'VOTE', hindiTitle:true},
   {id:'pol2', cat:'political', ratio:'ratio-square', platform:'IG', bg:B.flag, title:'विकास की नई उड़ान', sub:'अटल विश्वास • सशक्त भविष्य', author:'जन सेवा', footer:'Dream Josh', photoSlot:true, hindiTitle:true},
   {id:'pol3', cat:'political', ratio:'ratio-poster', platform:'FB', bg:B.city, title:'किसान दिवस', sub:'किसान ही देश की रीढ़ है', author:'किसान सम्मान', footer:'Dream Josh', photoSlot:true, hindiTitle:true},
   {id:'pol4', cat:'political', ratio:'ratio-poster', platform:'IG', bg:B.flag, title:'VOTE FOR CHANGE', sub:'Your Vote • Your Voice', author:'Election 2026', footer:'Dream Josh', photoSlot:true, ribbon:'VOTE'},
 
-  // Gaming
+  // ==== GAMING ====
   {id:'g1', cat:'gaming', ratio:'ratio-yt', platform:'YT', bg:B.tech, title:'EPIC GAMEPLAY', sub:'New Video Out Now', author:'Subscribe', footer:'Dream Josh Gaming', photoSlot:true},
   {id:'g2', cat:'gaming', ratio:'ratio-yt', platform:'YT', bg:B.tech, title:'LIVE STREAM', sub:'Join The Battle', author:'Dream Josh Gaming', footer:'Subscribe', photoSlot:true, ribbon:'LIVE'},
 
-  // Congrats
-  {id:'c1', cat:'congrats', ratio:'ratio-square', platform:'IG', bg:B.celebration, title:'CONGRATULATIONS!', sub:'You Did It! 🎉', author:'Proud Moment', footer:'Dream Josh', photoSlot:true},
-  {id:'c2', cat:'congrats', ratio:'ratio-story', platform:'Story', bg:B.celebration, title:'HAPPY BIRTHDAY', sub:'Wishing You Joy & Success', author:'Special Day', footer:'Dream Josh', photoSlot:true},
+  // ==== CONGRATS ====
+  {id:'c1', cat:'congrats', ratio:'ratio-square', platform:'IG', bg:B.party, title:'CONGRATULATIONS!', sub:'You Did It! 🎉', author:'Proud Moment', footer:'Dream Josh', photoSlot:true},
+  {id:'c2', cat:'congrats', ratio:'ratio-story', platform:'Story', bg:B.party, title:'HAPPY BIRTHDAY', sub:'Wishing You Joy & Success', author:'Special Day', footer:'Dream Josh', photoSlot:true},
 
-  // Instagram
+  // ==== INSTAGRAM ====
   {id:'i1', cat:'instagram', ratio:'ratio-square', platform:'IG', bg:B.sunset, title:'YOUR QUOTE HERE', sub:'Add your own text', author:'Instagram Post', footer:'Dream Josh', photoSlot:true},
   {id:'i2', cat:'instagram', ratio:'ratio-story', platform:'Story', bg:B.sea, title:'STORY TIME', sub:'Share your moment', author:'Instagram Story', footer:'Dream Josh', photoSlot:true},
   {id:'i3', cat:'instagram', ratio:'ratio-yt', platform:'YT', bg:B.mountain, title:'YOUTUBE THUMBNAIL', sub:'Click to watch', author:'YouTube', footer:'Dream Josh', photoSlot:true}
@@ -905,7 +907,7 @@ function renderTemplates(filter='all'){
   const brand=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
   grid.innerHTML = list.map(t=>{
     const savedPhoto=localStorage.getItem('dj-tpl-photo-'+t.id);
-    const bgStyle = t.bg ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.75)),url('${t.bg}')"` : '';
+    const bgStyle = t.bg ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.78)),url('${t.bg}')"` : '';
     const hasBg = t.bg ? 'has-bg' : 'plain';
     const titleClass = 'ph-title' + (t.hindiTitle?' hi':'') + (t.goldTitle?' gold':'');
     return `
@@ -963,8 +965,8 @@ function adminAddTemplate(){
   const footer=document.getElementById('tplFooter').value.trim() || (localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND);
   const cat=document.getElementById('tplCat').value, platform=document.getElementById('tplPlatform').value, visibility=document.getElementById('tplVisibility').value;
   if(!title){ alert('Title ज़रूरी है!'); return; }
-  const ratioMap={motivation:'ratio-square', political:'ratio-poster', congrats:'ratio-square', sale:'ratio-story', gaming:'ratio-yt', festival:'ratio-story', business:'ratio-square', wedding:'ratio-poster', birthday:'ratio-story', vlog:'ratio-yt', instagram:'ratio-square'};
-  const bgMap={motivation:B.man, political:B.crowd, congrats:B.celebration, sale:B.fashion, gaming:B.tech, festival:B.diwali, business:B.business, wedding:B.wedding, birthday:B.birthday, vlog:B.waterfall, instagram:B.sunset};
+  const ratioMap={motivation:'ratio-story', political:'ratio-poster', congrats:'ratio-square', sale:'ratio-story', gaming:'ratio-yt', festival:'ratio-story', business:'ratio-square', wedding:'ratio-poster', birthday:'ratio-story', vlog:'ratio-yt', instagram:'ratio-square'};
+  const bgMap={motivation:B.gymman, political:B.crowd, congrats:B.party, sale:B.fashion, gaming:B.tech, festival:B.diwali, business:B.business, wedding:B.wedding, birthday:B.birthday, vlog:B.waterfall, instagram:B.sunset};
   const list=getTemplates();
   list.push({ id:'t'+Date.now(), cat, ratio:ratioMap[cat]||'ratio-square', platform, bg:bgMap[cat]||B.mountain, title, sub, author:'Dream Josh', footer, visibility, photoSlot:true });
   saveTemplates(list);
@@ -1270,7 +1272,7 @@ function renderAboutCards(){
     <div class="info-card"><h3><i class="fas fa-check-circle"></i> Features</h3>
       <ul>
         <li><i class="fas fa-check"></i> Canva-style photo editor with filters, crop, flip, rotate</li>
-        <li><i class="fas fa-check"></i> 40+ ready templates with photo replace</li>
+        <li><i class="fas fa-check"></i> 35+ ready templates with photo replace</li>
         <li><i class="fas fa-check"></i> 4K PNG export</li>
         <li><i class="fas fa-check"></i> Text, stickers, shapes, images</li>
         <li><i class="fas fa-check"></i> Dark mode</li>
