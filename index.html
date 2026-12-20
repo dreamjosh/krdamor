@@ -187,7 +187,7 @@
         }
         .home-original .notice:hover ul { animation-play-state: paused; }
 
-        /* ============ IMPORTANT FORMS (existing style) ============ */
+        /* ============ IMPORTANT FORMS ============ */
         .home-original .imp-links a {
             display: block; padding: 6px 14px;
             border-bottom: 1px solid var(--border-color);
@@ -200,9 +200,7 @@
             font-style: italic;
         }
 
-        /* ============================================================
-           ✅ OTHER PAGES – compact slider, same look as Important Forms
-           ============================================================ */
+        /* ============ OTHER PAGES SLIDER ============ */
         .other-pages-box { position: relative; overflow: hidden; }
         .other-pages-box .ops-viewport { overflow: hidden; padding: 0 22px; }
         .other-pages-box .ops-track {
@@ -552,7 +550,6 @@
                                     </div>
                                 </div>
 
-                                <!-- ✅ DYNAMIC Important Forms (Admin → Settings → 📋 Important Forms) -->
                                 <div class="sidebar-box">
                                     <h3>📋 Important Forms</h3>
                                     <div class="imp-links" id="impFormsContainer">
@@ -560,7 +557,6 @@
                                     </div>
                                 </div>
 
-                                <!-- ✅ DYNAMIC Other Pages slider (Admin → Settings → 🔗 Sidebar Links) -->
                                 <div class="sidebar-box other-pages-box" id="otherPagesBox">
                                     <h3>🔗 Other Pages</h3>
                                     <button class="ops-arrow prev" id="opsPrev" aria-label="Previous"><i class="fas fa-chevron-up"></i></button>
@@ -808,7 +804,7 @@
         }
 
         // ============================================================
-        // ✅ IMPORTANT FORMS (admin-managed)
+        // IMPORTANT FORMS
         // ============================================================
         function normalizeLinks(links) {
             return (Array.isArray(links) ? links : [])
@@ -871,24 +867,21 @@
         }
 
         async function initSettingsDrivenBoxes() {
-            // Instant from localStorage (or defaults)
             const local = loadSettingsFromLocal();
             renderImportantForms((local && local.importantForms) || DEFAULT_IMPORTANT_FORMS);
             renderOps((local && local.sidebarLinks) || DEFAULT_SIDEBAR_LINKS);
 
-            // Authoritative from Firestore
             const remote = await fetchSettingsFromFirestore();
             if (remote) {
                 if (Array.isArray(remote.importantForms)) renderImportantForms(remote.importantForms);
                 if (Array.isArray(remote.sidebarLinks)) renderOps(remote.sidebarLinks);
             }
 
-            // Live updates
             subscribeSettingsRealtime();
         }
 
         // ============================================================
-        // ✅ OTHER PAGES – compact vertical slider (same look as Important Forms)
+        // OTHER PAGES SLIDER
         // ============================================================
         const ops = {
             track: null, box: null, prevBtn: null, nextBtn: null,
@@ -941,7 +934,6 @@
             if (!first) return;
             ops.rowHeight = first.getBoundingClientRect().height || 26;
             const boxH = ops.box ? ops.box.clientHeight : 0;
-            // visible rows = floor of box height minus header (~28px) / rowHeight
             const bodyH = Math.max(0, boxH - 30);
             ops.perPage = Math.max(1, Math.floor(bodyH / ops.rowHeight));
             ops.pages = Math.max(1, Math.ceil(ops.items.length / ops.perPage));
@@ -1097,7 +1089,7 @@
         }
 
         // ============================================================
-        // MAIN SLIDES CAROUSEL (existing)
+        // MAIN SLIDES CAROUSEL
         // ============================================================
         let slideIndex = 0;
         let slideInterval = null;
@@ -1261,6 +1253,38 @@
         }
 
         // ============================================================
+        // SERVICE WORKER REGISTRATION
+        // ============================================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js', { scope: '/' })
+                    .then(registration => {
+                        console.log('✅ Service Worker registered:', registration.scope);
+
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    showToast('नया अपडेट उपलब्ध है, पेज रिफ्रेश करें', 'info');
+                                }
+                            });
+                        });
+                    })
+                    .catch(err => {
+                        console.error('❌ Service Worker registration failed:', err);
+                    });
+
+                let refreshing = false;
+                navigator.serviceWorker.addEventListener('controllerchange', () => {
+                    if (!refreshing) {
+                        refreshing = true;
+                        window.location.reload();
+                    }
+                });
+            });
+        }
+
+        // ============================================================
         // INIT
         // ============================================================
         document.addEventListener('DOMContentLoaded', async () => {
@@ -1269,14 +1293,10 @@
             renderSlidesCarousel();
             getOpsEls();
             bindOpsDrag();
-            await initSettingsDrivenBoxes();   // Important Forms + Other Pages
+            await initSettingsDrivenBoxes();
             await loadJobsFromFirebase();
             console.log('✅ Home page ready');
         });
-
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/sw.js').catch(() => {});
-        }
 
         window.toggleDropdownMobile = toggleDropdownMobile;
         window.changeSlide = changeSlide;
