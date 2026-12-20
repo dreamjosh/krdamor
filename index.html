@@ -6,8 +6,8 @@
     <title>Home – Dream Josh</title>
     <meta name="description" content="Dream Josh – Govt Jobs, Study Notes, Career Guidance" />
     <meta name="theme-color" content="#123c9b" />
-    <link rel="manifest" href="manifest.json" />
-    <link rel="apple-touch-icon" href="https://dreamjosh.com/logo.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <!-- Firebase SDK -->
@@ -49,6 +49,15 @@
             padding-top: 70px; padding-bottom: 55px;
         }
 
+        /* ============ OFFLINE BANNER ============ */
+        .offline-banner {
+            position: fixed; top: 60px; left: 0; right: 0; z-index: 1001;
+            background: #d62839; color: #fff; text-align: center;
+            padding: 6px 12px; font-size: 12px; font-weight: 600;
+            display: none; align-items: center; justify-content: center; gap: 6px;
+        }
+        .offline-banner.show { display: flex; }
+
         /* ============ HEADER ============ */
         .app-header {
             background: var(--header-bg); padding: 10px 16px;
@@ -78,14 +87,19 @@
         }
         .app-header .header-controls .nav-btn:hover { background: var(--gold); color: #0a0e1a; }
         .app-header .header-controls .nav-btn.active { background: var(--gold); color: #0a0e1a; }
-
         .app-header .header-controls .nav-btn.admin-btn {
             background: rgba(214, 40, 57, 0.85);
             border-color: rgba(214, 40, 57, 1);
         }
-        .app-header .header-controls .nav-btn.admin-btn:hover {
-            background: #d62839; color: #fff;
+        .app-header .header-controls .nav-btn.admin-btn:hover { background: #d62839; color: #fff; }
+
+        .net-status {
+            display: inline-flex; align-items: center; gap: 4px;
+            font-size: 10px; padding: 3px 8px; border-radius: 10px;
+            background: rgba(255,255,255,0.15); color: #fff;
         }
+        .net-status.online { background: rgba(22, 163, 74, 0.85); }
+        .net-status.offline { background: rgba(214, 40, 57, 0.85); }
 
         /* ============ DROPDOWN ============ */
         .dropdown-wrapper { position: relative; display: inline-block; }
@@ -115,8 +129,7 @@
             display: block; width: 100%; padding: 10px 20px;
             background: transparent; border: none; text-align: left;
             font-size: 13px; font-weight: 600; color: var(--text-color);
-            cursor: pointer; transition: 0.2s;
-            text-decoration: none;
+            cursor: pointer; transition: 0.2s; text-decoration: none;
         }
         .dropdown-wrapper .dropdown-content a:hover { background: var(--card-hover); }
         .dropdown-wrapper .dropdown-content .dropdown-label {
@@ -169,9 +182,7 @@
             margin: 0; padding: 8px 14px;
             background: var(--secondary-blue); color: #fff; font-size: 13px;
         }
-        .home-original .notice {
-            height: 140px; overflow: hidden; position: relative;
-        }
+        .home-original .notice { height: 140px; overflow: hidden; position: relative; }
         .home-original .notice ul {
             padding: 8px 16px; list-style: none;
             animation: scrollUp 12s linear infinite;
@@ -182,7 +193,7 @@
         }
         .home-original .notice ul li:last-child { border-bottom: none; }
         @keyframes scrollUp {
-            0%   { transform: translateY(0); }
+            0% { transform: translateY(0); }
             100% { transform: translateY(-50%); }
         }
         .home-original .notice:hover ul { animation-play-state: paused; }
@@ -204,63 +215,38 @@
         .other-pages-box { position: relative; overflow: hidden; }
         .other-pages-box .ops-viewport { overflow: hidden; padding: 0 22px; }
         .other-pages-box .ops-track {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
+            display: flex; flex-direction: column; gap: 0;
             transition: transform 0.4s cubic-bezier(.22,.61,.36,1);
-            will-change: transform;
-            touch-action: pan-y;
-            cursor: grab;
+            will-change: transform; touch-action: pan-y; cursor: grab;
         }
         .other-pages-box .ops-track.dragging {
-            cursor: grabbing;
-            transition: none;
-            user-select: none;
+            cursor: grabbing; transition: none; user-select: none;
         }
         .other-pages-box .ops-link {
-            display: block;
-            width: 100%;
-            padding: 6px 14px;
+            display: block; width: 100%; padding: 6px 14px;
             border-bottom: 1px solid var(--border-color);
-            color: var(--primary-blue);
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 500;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            color: var(--primary-blue); text-decoration: none;
+            font-size: 12px; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             box-sizing: border-box;
         }
         .other-pages-box .ops-link:last-child { border-bottom: none; }
         .other-pages-box .ops-link:hover { background: var(--card-hover); }
-
         .other-pages-box .ops-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 18px; height: 18px;
-            border-radius: 50%;
-            border: none;
-            background: var(--secondary-blue);
-            color: #fff;
-            cursor: pointer;
-            font-size: 8px;
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 18px; height: 18px; border-radius: 50%;
+            border: none; background: var(--secondary-blue); color: #fff;
+            cursor: pointer; font-size: 8px;
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-            z-index: 3;
-            padding: 0;
-            opacity: 0.9;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2); z-index: 3; padding: 0; opacity: 0.9;
         }
         .other-pages-box .ops-arrow:hover { background: var(--primary-blue); opacity: 1; }
         .other-pages-box .ops-arrow:disabled { opacity: 0.25; cursor: not-allowed; }
         .other-pages-box .ops-arrow.prev { left: 2px; }
         .other-pages-box .ops-arrow.next { right: 2px; }
-
         .other-pages-box .ops-empty {
-            padding: 8px 14px;
-            font-size: 11px;
-            color: var(--text-light);
-            font-style: italic;
+            padding: 8px 14px; font-size: 11px;
+            color: var(--text-light); font-style: italic;
         }
 
         .home-original .card {
@@ -289,8 +275,7 @@
             display: flex; justify-content: space-between;
             align-items: center; flex-wrap: wrap;
             gap: 10px; margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px; border-bottom: 2px solid var(--border-color);
         }
         .section-block .section-header h2 {
             font-size: 20px; display: flex; align-items: center; gap: 10px;
@@ -306,8 +291,7 @@
             background: var(--bg-color); border-radius: 12px;
             padding: 18px; text-align: center;
             border: 1px solid var(--border-color);
-            transition: 0.3s; text-decoration: none; color: inherit;
-            display: block;
+            transition: 0.3s; text-decoration: none; color: inherit; display: block;
         }
         .contact-card:hover {
             transform: translateY(-5px);
@@ -447,8 +431,7 @@
         .modal-box .modal-header {
             display: flex; justify-content: space-between;
             align-items: center; padding-bottom: 12px;
-            margin-bottom: 16px;
-            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 16px; border-bottom: 2px solid var(--border-color);
         }
         .modal-box .modal-header h3 { font-size: 20px; color: var(--primary-blue); }
         .modal-box .modal-close {
@@ -496,6 +479,11 @@
     </style>
 </head>
 <body>
+
+    <!-- OFFLINE BANNER -->
+    <div class="offline-banner" id="offlineBanner">
+        <i class="fas fa-wifi"></i> आप ऑफ़लाइन हैं — कैश किया गया डेटा दिख रहा है
+    </div>
 
     <!-- HEADER -->
     <header class="app-header">
@@ -745,6 +733,42 @@
         ];
 
         // ============================================================
+        // NETWORK STATUS (ONLINE/OFFLINE)
+        // ============================================================
+        function updateOnlineStatus() {
+            const banner = document.getElementById('offlineBanner');
+            const nav = document.getElementById('dynamicNav');
+            const isOnline = navigator.onLine;
+
+            if (banner) {
+                if (!isOnline) banner.classList.add('show');
+                else banner.classList.remove('show');
+            }
+
+            // हेडर में स्थिति संकेतक जोड़ें
+            const existing = document.getElementById('netStatusIndicator');
+            if (existing) existing.remove();
+
+            const statusEl = document.createElement('span');
+            statusEl.id = 'netStatusIndicator';
+            statusEl.className = 'net-status ' + (isOnline ? 'online' : 'offline');
+            statusEl.innerHTML = isOnline
+                ? '<i class="fas fa-wifi"></i> ऑनलाइन'
+                : '<i class="fas fa-wifi-slash"></i> ऑफ़लाइन';
+
+            if (nav) nav.insertBefore(statusEl, nav.firstChild);
+        }
+
+        window.addEventListener('online', () => {
+            updateOnlineStatus();
+            showToast('✅ इंटरनेट वापस आ गया', 'success');
+        });
+        window.addEventListener('offline', () => {
+            updateOnlineStatus();
+            showToast('⚠️ इंटरनेट बंद — ऑफ़लाइन मोड', 'info');
+        });
+
+        // ============================================================
         // HEADER NAV
         // ============================================================
         function renderNav() {
@@ -772,6 +796,7 @@
             html += `<a href="admin.html" class="nav-btn admin-btn">🔐 Admin</a>`;
 
             nav.innerHTML = html;
+            updateOnlineStatus();
         }
 
         function toggleDropdownMobile(name, event) {
@@ -847,7 +872,7 @@
                     return data;
                 }
             } catch (err) {
-                console.warn('Settings fetch failed:', err);
+                console.warn('Settings fetch failed (offline?):', err);
             }
             return null;
         }
@@ -862,7 +887,7 @@
                         try { localStorage.setItem('dreamjosh_settings', JSON.stringify(data)); } catch (e) {}
                         if (Array.isArray(data.importantForms)) renderImportantForms(data.importantForms);
                         if (Array.isArray(data.sidebarLinks)) renderOps(data.sidebarLinks);
-                    }, err => console.warn('Settings realtime:', err));
+                    }, err => console.warn('Settings realtime (offline?):', err));
             } catch (e) {}
         }
 
@@ -871,13 +896,17 @@
             renderImportantForms((local && local.importantForms) || DEFAULT_IMPORTANT_FORMS);
             renderOps((local && local.sidebarLinks) || DEFAULT_SIDEBAR_LINKS);
 
-            const remote = await fetchSettingsFromFirestore();
-            if (remote) {
-                if (Array.isArray(remote.importantForms)) renderImportantForms(remote.importantForms);
-                if (Array.isArray(remote.sidebarLinks)) renderOps(remote.sidebarLinks);
+            // नेटवर्क उपलब्ध होने पर ही Firestore से लाएं
+            if (navigator.onLine) {
+                const remote = await fetchSettingsFromFirestore();
+                if (remote) {
+                    if (Array.isArray(remote.importantForms)) renderImportantForms(remote.importantForms);
+                    if (Array.isArray(remote.sidebarLinks)) renderOps(remote.sidebarLinks);
+                }
+                subscribeSettingsRealtime();
+            } else {
+                console.log('📴 ऑफ़लाइन मोड: localStorage से सेटिंग्स लोड हुईं');
             }
-
-            subscribeSettingsRealtime();
         }
 
         // ============================================================
@@ -1232,23 +1261,37 @@
         }
 
         // ============================================================
-        // FIREBASE JOBS
+        // FIREBASE JOBS (ऑफ़लाइन फ़ॉलबैक सहित)
         // ============================================================
         async function loadJobsFromFirebase() {
-            if (!firebaseDB) return;
+            const tj = document.getElementById('totalJobsSidebar');
+
+            // पहले localStorage से लोड करें (ऑफ़लाइन के लिए)
+            try {
+                const cached = localStorage.getItem('dreamjosh_jobs_cache');
+                if (cached) {
+                    jobsData = JSON.parse(cached);
+                    if (tj) tj.textContent = jobsData.filter(j => j.visibility !== 'private').length + '+';
+                }
+            } catch (e) {}
+
+            if (!firebaseDB || !navigator.onLine) {
+                if (!jobsData.length && tj) tj.textContent = '150+';
+                return;
+            }
+
             try {
                 const doc = await firebaseDB.collection('dreamjosh').doc('jobsData').get();
                 if (doc.exists && doc.data().jobs) {
                     jobsData = doc.data().jobs;
-                    const tj = document.getElementById('totalJobsSidebar');
+                    try { localStorage.setItem('dreamjosh_jobs_cache', JSON.stringify(jobsData)); } catch (e) {}
                     if (tj) tj.textContent = jobsData.filter(j => j.visibility !== 'private').length + '+';
                 } else {
-                    const tj = document.getElementById('totalJobsSidebar');
                     if (tj) tj.textContent = '150+';
                 }
             } catch (err) {
-                const tj = document.getElementById('totalJobsSidebar');
-                if (tj) tj.textContent = '150+';
+                console.warn('Jobs fetch failed (offline?):', err);
+                if (tj && !jobsData.length) tj.textContent = '150+';
             }
         }
 
@@ -1288,6 +1331,7 @@
         // INIT
         // ============================================================
         document.addEventListener('DOMContentLoaded', async () => {
+            updateOnlineStatus();
             initLatestUpdates();
             renderNav();
             renderSlidesCarousel();
@@ -1295,7 +1339,7 @@
             bindOpsDrag();
             await initSettingsDrivenBoxes();
             await loadJobsFromFirebase();
-            console.log('✅ Home page ready');
+            console.log('✅ Home page ready (offline-capable)');
         });
 
         window.toggleDropdownMobile = toggleDropdownMobile;
