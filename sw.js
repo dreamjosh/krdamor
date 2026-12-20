@@ -1,24 +1,24 @@
 // ============================================================
-// Dream Josh – Service Worker
+// Dream Josh – Service Worker (Offline-Ready)
 // ============================================================
-const CACHE_NAME = 'dreamjosh-v1';
+const CACHE_NAME = 'dreamjosh-v2';
 
-// प्री-कैश की जाने वाली मुख्य फ़ाइलें
 const PRECACHE_URLS = [
     '/',
     '/index.html',
     '/manifest.json',
-    '/icon.png'
-    // अपनी अन्य मुख्य CSS/JS फ़ाइलें यहाँ जोड़ें, जैसे:
-    // '/css/style.css',
-    // '/js/main.js'
+    '/logo.png',
+    '/icons/icon-192.png',
+    '/icons/icon-512.png'
 ];
 
 // ---------- INSTALL ----------
 self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(PRECACHE_URLS))
+            .then(cache => cache.addAll(PRECACHE_URLS).catch(err => {
+                console.warn('Precache partially failed:', err);
+            }))
             .then(() => self.skipWaiting())
     );
 });
@@ -38,7 +38,6 @@ self.addEventListener('activate', event => {
 // ---------- FETCH ----------
 self.addEventListener('fetch', event => {
     const req = event.request;
-
     if (req.method !== 'GET') return;
 
     const url = new URL(req.url);
@@ -47,7 +46,7 @@ self.addEventListener('fetch', event => {
                        url.hostname.includes('googleapis');
     const isCDN = url.hostname.includes('cdnjs');
 
-    // Firebase / CDN के लिए नेटवर्क-फर्स्ट
+    // Firebase / CDN: नेटवर्क-फर्स्ट, फेल होने पर कैश
     if (isFirebase || isCDN) {
         event.respondWith(
             fetch(req)
@@ -61,7 +60,7 @@ self.addEventListener('fetch', event => {
         return;
     }
 
-    // स्थानीय स्टैटिक फ़ाइलों के लिए कैश-फर्स्ट
+    // स्थानीय स्टैटिक: कैश-फर्स्ट
     event.respondWith(
         caches.match(req).then(cached => {
             if (cached) return cached;
@@ -72,6 +71,7 @@ self.addEventListener('fetch', event => {
                 }
                 return res;
             }).catch(() => {
+                // नेविगेशन विफल होने पर index.html दिखाएं
                 if (req.mode === 'navigate') {
                     return caches.match('/index.html');
                 }
