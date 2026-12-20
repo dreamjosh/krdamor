@@ -7,14 +7,14 @@
 <link rel="manifest" href='data:application/manifest+json,{"name":"Dream Josh Pro","short_name":"DreamJosh","start_url":".","display":"standalone","background_color":"#1e1b4b","theme_color":"#6d28d9"}'>
 <link rel="icon" id="faviconLink" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23fde047'>👑</text></svg>">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;900&family=Poppins:wght@300;400;600;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;900&family=Poppins:wght@300;400;600;800&family=Tiro+Devanagari+Hindi&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
 
 <style>
 :root{
   --bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--border:#e2e8f0;
   --primary:#6d28d9;--primary-2:#ec4899;--text:#1e293b;--muted:#64748b;
-  --success:#10b981;--danger:#ef4444;--warning:#f59e0b;--radius:14px;
+  --success:#10b981;--danger:#ef4444;--warning:#f59e0b;
   --gold:#fbbf24;--gold-2:#f59e0b;
   --header-grad-1:#1e1b4b;--header-grad-2:#4c1d95;--header-grad-3:#831843;
   --hero-grad-1:#0b0a1f;--hero-grad-2:#1e1b4b;--hero-grad-3:#4c1d95;--hero-grad-4:#831843;
@@ -22,225 +22,135 @@
 }
 body.dark{--bg:#0f172a;--surface:#1e293b;--surface-2:#0b1220;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins','Inter','Tiro Devanagari Hindi',sans-serif;}
-body{background:var(--bg);color:var(--text);padding-bottom:0;transition:background .3s;}
+body{background:var(--bg);color:var(--text);transition:background .3s;}
 
-/* ============ HEADER ============ */
+/* HEADER */
 .dj-header{position:sticky;top:0;z-index:200;background:linear-gradient(135deg,var(--header-grad-1) 0%,var(--header-grad-2) 55%,var(--header-grad-3) 100%);color:#fff;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 4px 20px rgba(30,27,75,.25);}
 .dj-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;cursor:pointer;flex-shrink:0;}
 .logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#fde047,#ec4899);color:#1e1b4b;display:flex;align-items:center;justify-content:center;font-size:1.15rem;overflow:hidden;position:relative;box-shadow:0 4px 14px rgba(253,224,71,.4);border:2px solid rgba(255,255,255,.35);flex-shrink:0;}
 .logo-icon img{width:100%;height:100%;object-fit:cover;display:block;}
 .logo-icon .logo-emoji{font-size:1.35rem;line-height:1;display:flex;align-items:center;justify-content:center;}
-.brand-text{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;}
+.brand-text{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;max-width:190px;}
 #headerBrandName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.pro-badge{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1e1b4b;font-size:.58rem;font-weight:800;padding:2px 7px;border-radius:20px;letter-spacing:.3px;flex-shrink:0;}
+.pro-badge{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1e1b4b;font-size:.58rem;font-weight:800;padding:2px 7px;border-radius:20px;flex-shrink:0;}
 
-.header-nav{display:flex;align-items:center;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:center;}
-.nav-link{background:transparent;border:none;color:rgba(255,255,255,.85);font-weight:600;font-size:.78rem;padding:7px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap;}
-.nav-link:hover{background:rgba(255,255,255,.15);color:#fff;}
-.nav-link.active{background:rgba(255,255,255,.22);color:#fff;}
+.header-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;}
+.nav-link{background:transparent;border:none;color:rgba(255,255,255,.85);font-weight:600;font-size:.78rem;padding:7px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.18);color:#fff;}
 .nav-link.nav-admin{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1e1b4b;font-weight:800;margin-left:4px;}
-.nav-link.nav-admin:hover{opacity:.9;}
 
 .header-actions{display:flex;gap:6px;align-items:center;flex-shrink:0;}
-.icon-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:.92rem;display:flex;align-items:center;justify-content:center;transition:.15s;}
+.icon-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:.92rem;display:flex;align-items:center;justify-content:center;}
 .icon-btn:hover{background:rgba(255,255,255,.3);}
+@media(max-width:1100px){.nav-link span{display:none;}.nav-link{padding:7px 9px;}}
+@media(max-width:720px){.header-nav{display:none;}.brand-text{max-width:140px;font-size:.92rem;}}
 
-@media(max-width:1100px){
-  .nav-link span{display:none;}
-  .nav-link{padding:7px 9px;}
-  .nav-link i{font-size:1rem;}
-}
-@media(max-width:720px){
-  .header-nav{display:none;}
-  .brand-text{max-width:140px;font-size:.92rem;}
-}
-
-/* ============ MAIN ============ */
+/* MAIN */
 .main-container{max-width:1500px;margin:14px auto;padding:0 14px;min-height:60vh;}
 .page-view{display:none;}
 .page-view.active{display:block;}
 
-/* ============ HERO / HOME ============ */
-.vip-hero{
-  position:relative;overflow:hidden;border-radius:26px;
-  background:linear-gradient(135deg,var(--hero-grad-1) 0%,var(--hero-grad-2) 35%,var(--hero-grad-3) 70%,var(--hero-grad-4) 100%);
-  color:#fff;padding:56px 28px 46px;text-align:center;margin-bottom:22px;
-  box-shadow:0 24px 70px rgba(30,27,75,.45),inset 0 0 0 1px rgba(251,191,36,.22);
-}
-.vip-hero::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(circle at 15% 20%,rgba(251,191,36,.22),transparent 42%),
-    radial-gradient(circle at 85% 15%,rgba(236,72,153,.25),transparent 45%),
-    radial-gradient(circle at 50% 110%,rgba(14,165,233,.22),transparent 55%);
-}
-.vip-hero::after{
-  content:'';position:absolute;inset:-2px;border-radius:26px;pointer-events:none;
-  background:linear-gradient(135deg,rgba(251,191,36,.55),transparent 30%,transparent 70%,rgba(236,72,153,.55));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;padding:2px;
-}
+/* HOME HERO */
+.vip-hero{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,var(--hero-grad-1),var(--hero-grad-2) 35%,var(--hero-grad-3) 70%,var(--hero-grad-4));color:#fff;padding:56px 28px 46px;text-align:center;margin-bottom:22px;box-shadow:0 24px 70px rgba(30,27,75,.45);}
+.vip-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(251,191,36,.22),transparent 42%),radial-gradient(circle at 85% 15%,rgba(236,72,153,.25),transparent 45%),radial-gradient(circle at 50% 110%,rgba(14,165,233,.22),transparent 55%);}
 .vip-hero>*{position:relative;z-index:2;}
-.vip-crown{
-  display:inline-flex;align-items:center;gap:8px;
-  background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(236,72,153,.18));
-  border:1px solid rgba(251,191,36,.45);color:#fde047;
-  font-size:.7rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
-  padding:7px 16px;border-radius:40px;margin-bottom:18px;
-  box-shadow:0 6px 24px rgba(251,191,36,.25);backdrop-filter:blur(6px);
-}
-.vip-crown i{font-size:.85rem;}
-.vip-hero h1{
-  font-family:'Montserrat',sans-serif;font-weight:900;
-  font-size:2.6rem;line-height:1.08;letter-spacing:-1px;margin-bottom:14px;
-}
+.vip-crown{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(236,72,153,.18));border:1px solid rgba(251,191,36,.45);color:#fde047;font-size:.7rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:7px 16px;border-radius:40px;margin-bottom:18px;}
+.vip-hero h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:2.6rem;line-height:1.08;letter-spacing:-1px;margin-bottom:14px;}
 @media(max-width:600px){.vip-hero h1{font-size:1.75rem;}}
-.vip-hero h1 .gold{
-  background:linear-gradient(135deg,#fde047 0%,var(--gold) 40%,var(--primary-2) 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 4px 18px rgba(251,191,36,.4));
-}
+.vip-hero h1 .gold{background:linear-gradient(135deg,#fde047,var(--gold),var(--primary-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
 .vip-hero p{font-size:.95rem;opacity:.92;max-width:660px;margin:0 auto 26px;line-height:1.65;}
 .vip-hero .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
-.hero-btn{padding:13px 26px;border-radius:40px;border:none;font-weight:700;font-size:.86rem;cursor:pointer;display:flex;align-items:center;gap:9px;transition:.22s;}
+.hero-btn{padding:13px 26px;border-radius:40px;border:none;font-weight:700;font-size:.86rem;cursor:pointer;display:flex;align-items:center;gap:9px;}
 .hero-btn.primary{background:linear-gradient(135deg,var(--gold),var(--primary-2));color:#1e1b4b;box-shadow:0 8px 28px rgba(236,72,153,.45);}
-.hero-btn.primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(236,72,153,.55);}
-.hero-btn.secondary{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);}
-.hero-btn.secondary:hover{background:rgba(255,255,255,.2);}
-
+.hero-btn.primary:hover{transform:translateY(-3px);}
+.hero-btn.secondary{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);}
 .vip-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
-.vip-stat{
-  background:rgba(255,255,255,.07);border:1px solid rgba(251,191,36,.25);
-  border-radius:14px;padding:12px 20px;min-width:110px;backdrop-filter:blur(8px);
-}
+.vip-stat{background:rgba(255,255,255,.07);border:1px solid rgba(251,191,36,.25);border-radius:14px;padding:12px 20px;min-width:110px;}
 .vip-stat .num{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.25rem;color:#fde047;line-height:1;}
 .vip-stat .lbl{font-size:.64rem;letter-spacing:.6px;text-transform:uppercase;opacity:.75;margin-top:4px;}
 
-.vip-shape{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;pointer-events:none;}
-.vip-shape.s1{width:120px;height:120px;top:-30px;right:8%;background:radial-gradient(circle,#fbbf24,transparent 70%);}
-.vip-shape.s2{width:180px;height:180px;bottom:-60px;left:5%;background:radial-gradient(circle,#ec4899,transparent 70%);}
-.vip-shape.s3{width:80px;height:80px;top:40%;left:12%;background:radial-gradient(circle,#38bdf8,transparent 70%);}
+.vip-strip{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:linear-gradient(90deg,var(--header-grad-1),var(--header-grad-2),var(--header-grad-3),var(--header-grad-2),var(--header-grad-1));color:#fff;border-radius:18px;padding:16px 22px;margin-bottom:26px;}
+.vip-strip span{font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:8px;}
+.vip-strip i{color:#fde047;}
 
 .home-section{margin-bottom:26px;}
-.home-section h2{font-size:1.18rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--text);}
+.home-section h2{font-size:1.18rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
 .home-section h2 i{color:var(--primary);}
-
 .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
-.feature-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:18px;
-  padding:20px;box-shadow:var(--shadow);transition:.22s;cursor:pointer;position:relative;overflow:hidden;
-}
-.feature-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--gold),var(--primary-2),var(--primary));opacity:0;transition:.22s;
-}
-.feature-card:hover{transform:translateY(-5px);border-color:var(--primary);box-shadow:0 14px 34px rgba(30,27,75,.16);}
-.feature-card:hover::before{opacity:1;}
-.feature-card .fc-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.18);}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow);cursor:pointer;transition:.2s;}
+.feature-card:hover{transform:translateY(-5px);border-color:var(--primary);}
+.feature-card .fc-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;margin-bottom:12px;}
 .feature-card .fc-icon.purple{background:linear-gradient(135deg,var(--primary),var(--primary-2));}
-.feature-card .fc-icon.red{background:linear-gradient(135deg,#ef4444,#f59e0b);}
+.feature-card .fc-icon.gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));}
 .feature-card .fc-icon.blue{background:linear-gradient(135deg,#0ea5e9,#0369a1);}
 .feature-card .fc-icon.green{background:linear-gradient(135deg,#10b981,#059669);}
-.feature-card .fc-icon.gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));}
 .feature-card h3{font-size:.96rem;font-weight:700;margin-bottom:6px;}
 .feature-card p{font-size:.78rem;color:var(--muted);line-height:1.55;}
 
 .quick-links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
-.quick-link-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:15px;
-  padding:14px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;
-  cursor:pointer;transition:.2s;position:relative;overflow:hidden;
-}
-.quick-link-card::after{
-  content:'';position:absolute;right:-30px;top:-30px;width:70px;height:70px;border-radius:50%;
-  background:linear-gradient(135deg,rgba(251,191,36,.16),rgba(236,72,153,.16));transition:.2s;
-}
+.quick-link-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:14px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;cursor:pointer;transition:.2s;}
 .quick-link-card:hover{transform:translateY(-3px);border-color:var(--primary);}
-.quick-link-card:hover::after{transform:scale(1.35);}
-.quick-link-card .ql-icon{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#0369a1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0;box-shadow:0 5px 14px rgba(14,165,233,.3);}
+.quick-link-card .ql-icon{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#0369a1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0;}
 .quick-link-card .ql-info h4{font-size:.85rem;font-weight:700;margin-bottom:2px;}
 .quick-link-card .ql-info p{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
-.vip-strip{
-  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
-  background:linear-gradient(90deg,var(--header-grad-1),var(--header-grad-2),var(--header-grad-3),var(--header-grad-2),var(--header-grad-1));
-  color:#fff;border-radius:18px;padding:16px 22px;margin-bottom:26px;
-  box-shadow:0 10px 30px rgba(30,27,75,.3);position:relative;overflow:hidden;
-}
-.vip-strip::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent,rgba(251,191,36,.18),transparent);
-  animation:sweep 3.5s linear infinite;
-}
-@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.vip-strip span{position:relative;z-index:2;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:8px;}
-.vip-strip i{color:#fde047;}
-
-/* ============ GENERIC PAGE ============ */
-.page-hero{background:linear-gradient(135deg,#0f172a,#1e3a8a,#0ea5e9);color:#fff;border-radius:20px;padding:36px 28px;text-align:center;margin-bottom:20px;box-shadow:0 10px 40px rgba(14,165,233,.25);}
+.page-hero{background:linear-gradient(135deg,#0f172a,#1e3a8a,#0ea5e9);color:#fff;border-radius:20px;padding:36px 28px;text-align:center;margin-bottom:20px;}
 .page-hero h1{font-size:1.8rem;font-weight:900;margin-bottom:10px;}
 .page-hero p{font-size:.9rem;opacity:.92;max-width:680px;margin:0 auto;line-height:1.6;}
 .info-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;}
 .info-card h3{font-size:1rem;font-weight:800;color:var(--primary);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
-.info-card p{font-size:.82rem;line-height:1.7;color:var(--text);margin-bottom:8px;}
+.info-card p{font-size:.82rem;line-height:1.7;margin-bottom:8px;}
 .info-card ul{list-style:none;padding:0;}
-.info-card ul li{font-size:.82rem;padding:6px 0;display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
-.info-card ul li i{color:var(--success);margin-top:3px;flex-shrink:0;}
+.info-card ul li{font-size:.82rem;padding:6px 0;display:flex;align-items:flex-start;gap:8px;}
+.info-card ul li i{color:var(--success);margin-top:3px;}
 .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
 
-/* ============ ADMIN PAGE ============ */
-.admin-wrap{background:linear-gradient(135deg,#0f172a,#1e1b4b,#4c1d95);border-radius:22px;padding:26px;color:#fff;margin-bottom:20px;box-shadow:0 16px 50px rgba(30,27,75,.35);}
+/* PHOTO HUB */
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.hub-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:.2s;}
+.hub-card:hover{transform:translateY(-4px);border-color:var(--primary);}
+.hub-card .hc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;}
+.hub-card h3{font-size:1rem;font-weight:800;}
+.hub-card p{font-size:.78rem;color:var(--muted);line-height:1.55;}
+.hub-card button{margin-top:auto;}
+
+/* ADMIN */
+.admin-wrap{background:linear-gradient(135deg,#0f172a,#1e1b4b,#4c1d95);border-radius:22px;padding:26px;color:#fff;margin-bottom:20px;}
 .admin-wrap h1{font-size:1.5rem;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
 .admin-wrap h1 i{color:#fde047;}
 .admin-wrap p{font-size:.82rem;opacity:.85;margin-bottom:18px;}
-
 .admin-login{max-width:380px;margin:0 auto;text-align:center;}
 .admin-login .lock-icon{font-size:2.6rem;color:#fde047;margin-bottom:12px;}
 .admin-login input{width:100%;padding:11px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:.88rem;outline:none;margin-bottom:10px;text-align:center;letter-spacing:2px;}
-.admin-login input::placeholder{color:rgba(255,255,255,.5);letter-spacing:0;}
 .admin-login button{width:100%;padding:11px;border:none;border-radius:11px;background:linear-gradient(135deg,#fbbf24,#ec4899);color:#1e1b4b;font-weight:800;font-size:.85rem;cursor:pointer;}
-.admin-login button:hover{opacity:.93;}
 .login-error{color:#fca5a5;font-size:.76rem;margin-top:8px;min-height:18px;}
-
 .admin-panel{display:none;}
 .admin-panel.open{display:block;}
-
 .admin-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
 .admin-tab{padding:9px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:.78rem;cursor:pointer;display:flex;align-items:center;gap:7px;}
-.admin-tab.active{background:linear-gradient(135deg,#fbbf24,#ec4899);color:#1e1b4b;border-color:transparent;}
-
+.admin-tab.active{background:linear-gradient(135deg,#fbbf24,#ec4899);color:#1e1b4b;}
 .admin-pane{display:none;}
 .admin-pane.active{display:block;}
-
-.admin-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px;margin-bottom:14px;backdrop-filter:blur(8px);}
+.admin-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px;margin-bottom:14px;}
 .admin-card h3{font-size:.9rem;font-weight:800;color:#fde047;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
-
 .admin-field{margin-bottom:12px;}
-.admin-field label{display:block;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.75);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
-.admin-field input[type="text"],.admin-field input[type="file"],.admin-field select,.admin-field textarea,.admin-field input[type="url"]{width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-size:.82rem;outline:none;}
-.admin-field input[type="text"]::placeholder,.admin-field textarea::placeholder,.admin-field input[type="url"]::placeholder{color:rgba(255,255,255,.45);}
+.admin-field label{display:block;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.75);margin-bottom:5px;text-transform:uppercase;}
+.admin-field input,.admin-field select,.admin-field textarea{width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-size:.82rem;outline:none;}
 .admin-field select option{color:#1e1b4b;}
-
 .emoji-quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
-.emoji-quick button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;}
-.emoji-quick button:hover{background:rgba(255,255,255,.25);transform:scale(1.08);}
-
+.emoji-quick button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);font-size:1.1rem;cursor:pointer;}
+.emoji-quick button:hover{background:rgba(255,255,255,.25);}
 .color-row{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center;margin-bottom:10px;}
 .color-row label{font-size:.74rem;font-weight:700;color:rgba(255,255,255,.82);}
 .color-row input[type="color"]{width:100%;height:36px;border:none;border-radius:9px;cursor:pointer;background:none;padding:0;}
-
-.admin-btn{padding:9px 16px;border-radius:10px;border:none;font-weight:700;font-size:.78rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s;}
+.admin-btn{padding:9px 16px;border-radius:10px;border:none;font-weight:700;font-size:.78rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
 .admin-btn.primary{background:linear-gradient(135deg,#10b981,#059669);color:#fff;}
 .admin-btn.gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1e1b4b;}
 .admin-btn.danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;}
 .admin-btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);}
-.admin-btn:hover{opacity:.9;transform:translateY(-1px);}
-
 .admin-logo-preview{width:80px;height:80px;border-radius:16px;background:rgba(255,255,255,.1);border:2px solid rgba(251,191,36,.4);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;}
 .admin-logo-preview img{width:100%;height:100%;object-fit:cover;}
-.admin-logo-preview i{font-size:1.8rem;color:#fde047;}
-.admin-logo-preview .logo-emoji{font-size:2.2rem;line-height:1;}
-
+.admin-logo-preview .logo-emoji{font-size:2.2rem;}
 .tpl-admin-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
 .tpl-admin-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px;}
 .tpl-admin-item .ta-title{font-weight:700;font-size:.84rem;margin-bottom:4px;}
@@ -250,21 +160,42 @@ body{background:var(--bg);color:var(--text);padding-bottom:0;transition:backgrou
 .ta-edit{background:rgba(14,165,233,.25);color:#7dd3fc;}
 .ta-del{background:rgba(239,68,68,.25);color:#fca5a5;}
 .ta-priv{background:rgba(251,191,36,.25);color:#fde047;}
-
 .site-status-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:20px;font-size:.74rem;font-weight:800;}
 .site-status-badge.public{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.4);}
 .site-status-badge.private{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.4);}
 
-/* ============ PHOTO HUB ============ */
-.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
-.hub-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:.2s;}
-.hub-card:hover{transform:translateY(-4px);border-color:var(--primary);}
-.hub-card .hc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;box-shadow:0 6px 18px rgba(0,0,0,.18);}
-.hub-card h3{font-size:1rem;font-weight:800;}
-.hub-card p{font-size:.78rem;color:var(--muted);line-height:1.55;}
-.hub-card button{margin-top:auto;}
+/* TEMPLATE CARDS */
+.category-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;}
+.cat-btn{padding:7px 13px;border-radius:30px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:.74rem;cursor:pointer;white-space:nowrap;}
+.cat-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.masonry-grid{columns:2 260px;column-gap:16px;}
+.poster-card{break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;box-shadow:0 8px 26px rgba(30,27,75,.12);transition:.25s;background:var(--surface);border:1px solid var(--border);}
+.poster-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(30,27,75,.22);}
+.poster-card .edit-badge{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,27,75,.25),rgba(30,27,75,.75));display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s;color:#fff;font-weight:700;font-size:.86rem;gap:8px;z-index:6;}
+.poster-card:hover .edit-badge{opacity:1;}
+.platform-tag{position:absolute;top:10px;left:10px;background:rgba(30,27,75,.85);color:#fde047;font-size:.6rem;font-weight:700;padding:4px 9px;border-radius:20px;z-index:5;}
+.poster-thumb{width:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:18px;}
+.ratio-yt{aspect-ratio:16/9;min-height:190px;padding:10px;}
+.ratio-square{aspect-ratio:1/1;min-height:260px;}
+.ratio-story{aspect-ratio:9/16;min-height:400px;}
+.ratio-fb{aspect-ratio:4/3;min-height:240px;}
+.ratio-poster{aspect-ratio:3/4;min-height:340px;}
 
-/* ============ EDITOR PANEL ============ */
+/* Poster visual styles */
+.poster-thumb.has-bg{background-size:cover;background-position:center;color:#fff;text-align:center;align-items:center;}
+.poster-thumb.has-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.65));z-index:1;}
+.poster-thumb.has-bg>*{position:relative;z-index:2;}
+.poster-thumb.plain{background:linear-gradient(135deg,#1e1b4b,#4c1d95,#831843);color:#fff;text-align:center;align-items:center;}
+.poster-thumb .ph-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.35rem;line-height:1.12;text-shadow:0 3px 12px rgba(0,0,0,.5);}
+.poster-thumb .ph-sub{font-size:.82rem;font-weight:600;opacity:.96;text-shadow:0 2px 8px rgba(0,0,0,.5);}
+.poster-thumb .ph-author{font-size:.68rem;opacity:.85;letter-spacing:1px;text-transform:uppercase;}
+.poster-thumb .ph-footer{font-size:.62rem;opacity:.9;letter-spacing:.6px;text-transform:uppercase;}
+.poster-thumb .ph-photo-slot{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:.56rem;font-weight:700;padding:3px 8px;border-radius:20px;z-index:4;}
+.poster-thumb .ph-dj-mark{position:absolute;bottom:8px;left:10px;background:rgba(30,27,75,.65);color:#fff;font-size:.54rem;font-weight:800;padding:3px 8px;border-radius:20px;z-index:4;text-transform:uppercase;letter-spacing:.4px;}
+.poster-thumb .ph-dj-mark i{color:#fde047;margin-right:3px;}
+.poster-thumb .ph-ribbon{position:absolute;top:14px;right:-28px;background:linear-gradient(135deg,#ef4444,#f59e0b);color:#fff;font-size:.56rem;font-weight:800;padding:4px 32px;transform:rotate(35deg);z-index:3;letter-spacing:.5px;}
+
+/* EDITOR */
 .editor-overlay{position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:550;display:none;}
 .editor-overlay.open{display:block;}
 .editor-panel{position:fixed;top:0;right:-620px;width:600px;max-width:96vw;height:100vh;background:var(--surface);z-index:600;padding:14px;box-shadow:-8px 0 30px rgba(30,27,75,.25);border-left:1px solid var(--border);overflow-y:auto;transition:right .35s cubic-bezier(.4,0,.2,1);}
@@ -272,114 +203,34 @@ body{background:var(--bg);color:var(--text);padding-bottom:0;transition:backgrou
 .editor-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--border);}
 .editor-header h2{font-size:1rem;color:var(--primary);display:flex;gap:6px;align-items:center;}
 .editor-close{border:none;background:var(--surface-2);color:var(--text);width:32px;height:32px;border-radius:9px;cursor:pointer;}
-
 #fabricCanvasWrap{width:100%;display:flex;justify-content:center;margin-bottom:10px;background:#0f172a;border-radius:12px;padding:8px;overflow:auto;min-height:320px;align-items:center;}
 #fabricCanvas{border-radius:8px;max-width:100%;box-shadow:0 8px 24px rgba(0,0,0,.35);}
-
 .tool-tabs{display:flex;gap:4px;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:6px;overflow-x:auto;}
 .tool-tab{padding:6px 10px;border-radius:8px;border:none;background:var(--surface-2);color:var(--text);font-weight:600;font-size:.68rem;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px;}
 .tool-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;}
 .tool-pane{display:none;}
 .tool-pane.active{display:block;}
-
 .tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;}
-.tool-btn{padding:8px 4px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.6rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:.15s;}
-.tool-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.tool-btn{padding:8px 4px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.6rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.tool-btn:hover{background:var(--primary);color:#fff;}
 .tool-btn i{font-size:.95rem;}
-
 .form-group{margin-bottom:8px;}
 .form-group label{display:block;font-size:.7rem;font-weight:600;color:var(--muted);margin-bottom:3px;}
 .form-group input[type="text"],.form-group input[type="file"],.form-group select,.form-group textarea,.form-group input[type="number"]{width:100%;padding:6px 9px;border:1px solid var(--border);border-radius:8px;font-size:.78rem;outline:none;background:var(--surface);color:var(--text);}
 input[type="color"]{width:100%;height:30px;border:none;border-radius:8px;cursor:pointer;background:none;}
 input[type="range"]{width:100%;accent-color:var(--primary);}
-
 .btn-download{background:linear-gradient(135deg,#10b981,#059669);color:#fff;width:100%;margin-top:6px;padding:10px;border:none;border-radius:10px;font-weight:600;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
 .btn-secondary{background:var(--surface-2);color:var(--primary);border:1px solid var(--border);width:100%;margin-top:6px;padding:8px;border-radius:10px;font-weight:600;font-size:.78rem;cursor:pointer;}
 .export-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;}
 .export-btn{padding:8px 6px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:700;font-size:.74rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;}
-
 .emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-height:140px;overflow-y:auto;padding:4px;border:1px solid var(--border);border-radius:8px;}
 .emoji-grid button{font-size:1.2rem;background:none;border:none;cursor:pointer;padding:4px;border-radius:6px;}
 .emoji-grid button:hover{background:var(--surface-2);}
-
 .shape-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
-.shape-item{aspect-ratio:1;border-radius:8px;cursor:pointer;border:2px solid var(--border);background:var(--surface-2);transition:.15s;}
+.shape-item{aspect-ratio:1;border-radius:8px;cursor:pointer;border:2px solid var(--border);background:var(--surface-2);}
 .shape-item:hover{border-color:var(--primary);}
 
-/* ============ TEMPLATE CARDS (Canva-style, no trending) ============ */
-.category-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;}
-.cat-btn{padding:7px 13px;border-radius:30px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:.74rem;cursor:pointer;white-space:nowrap;}
-.cat-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
-
-.masonry-grid{columns:2 260px;column-gap:16px;}
-.poster-card{break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;box-shadow:0 8px 26px rgba(30,27,75,.12);transition:.25s;background:var(--surface);border:1px solid var(--border);}
-.poster-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(30,27,75,.22);}
-.poster-card .edit-badge{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,27,75,.25),rgba(30,27,75,.75));display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s;color:#fff;font-weight:700;font-size:.86rem;gap:8px;z-index:6;}
-.poster-card:hover .edit-badge{opacity:1;}
-.poster-card .edit-badge i{font-size:1.1rem;}
-.platform-tag{position:absolute;top:10px;left:10px;background:rgba(30,27,75,.85);color:#fde047;font-size:.6rem;font-weight:700;padding:4px 9px;border-radius:20px;z-index:5;letter-spacing:.4px;}
-
-.template-canvas{width:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:18px;min-height:340px;}
-.ratio-yt{aspect-ratio:16/9;min-height:190px;padding:10px;}
-.ratio-square{aspect-ratio:1/1;min-height:260px;}
-.ratio-story{aspect-ratio:9/16;min-height:400px;}
-.ratio-fb{aspect-ratio:4/3;min-height:240px;}
-.ratio-poster{aspect-ratio:3/4;min-height:340px;}
-
-/* Rich backgrounds — no plain */
-.tpl-political{background:radial-gradient(circle at 50% 30%,#b45309,#7c2d12 55%,#1c1917 100%);color:#fff;text-align:center;align-items:center;justify-content:space-between;position:relative;}
-.tpl-political::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55));z-index:1;}
-.tpl-political>*{position:relative;z-index:2;}
-.tpl-political.saffron{background:radial-gradient(circle at 50% 30%,#f97316,#c2410c 60%,#431407 100%);}
-.tpl-political.green{background:radial-gradient(circle at 50% 30%,#16a34a,#166534 60%,#052e16 100%);}
-.tpl-political.blue{background:radial-gradient(circle at 50% 30%,#2563eb,#1e3a8a 60%,#0b1120 100%);}
-
-.tpl-congrats{background:radial-gradient(circle at 50% 25%,#fde68a,#d97706 45%,#7c2d12 100%);color:#fff;text-align:center;align-items:center;justify-content:space-between;}
-.tpl-congrats.birthday{background:radial-gradient(circle at 50% 30%,#ec4899,#7e22ce 60%,#1e1b4b 100%);}
-
-.tpl-motivation{background:radial-gradient(circle at 50% 20%,#38bdf8,#1e3a8a 55%,#020617 100%);color:#fff;text-align:center;align-items:center;justify-content:space-between;}
-.tpl-motivation.sunset{background:radial-gradient(circle at 50% 20%,#fb7185,#be123c 55%,#1f0a12 100%);}
-.tpl-motivation.forest{background:radial-gradient(circle at 50% 20%,#4ade80,#166534 55%,#052e16 100%);}
-
-.tpl-yt-gaming{background:linear-gradient(135deg,#0f172a,#581c87,#be123c);color:#fff;text-align:center;justify-content:center;align-items:center;}
-.tpl-ig-fashion{background:linear-gradient(135deg,#fdf2f8,#fbcfe8);color:#831843;}
-.tpl-story-sale{background:radial-gradient(circle at 50% 30%,#facc15,#dc2626 65%,#450a0a);color:#fff;text-align:center;align-items:center;}
-.tpl-fb-offer{background:linear-gradient(135deg,#1e3a8a,#0ea5e9,#1e1b4b);color:#fff;text-align:center;align-items:center;justify-content:center;gap:8px;}
-
-.demo-deco{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
-.demo-deco .sun{position:absolute;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,#fde047,#f59e0b);top:12%;left:50%;transform:translateX(-50%);opacity:.9;filter:blur(1px);}
-.demo-deco .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.25);}
-.demo-deco .ring.r1{width:200px;height:200px;top:-50px;left:-50px;}
-.demo-deco .ring.r2{width:140px;height:140px;bottom:-40px;right:-40px;border-color:rgba(253,224,71,.35);}
-.demo-deco .flag{position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#ff9933 0 33%,#ffffff 33% 66%,#138808 66% 100%);}
-.demo-deco .confetti{position:absolute;width:10px;height:10px;border-radius:2px;opacity:.85;}
-.demo-deco .confetti.c1{top:15%;left:12%;background:#fde047;transform:rotate(20deg);}
-.demo-deco .confetti.c2{top:22%;right:14%;background:#ec4899;transform:rotate(-30deg);}
-.demo-deco .confetti.c3{bottom:18%;left:18%;background:#38bdf8;transform:rotate(45deg);}
-.demo-deco .confetti.c4{bottom:28%;right:20%;background:#10b981;transform:rotate(-15deg);}
-.demo-deco .badge-emoji{position:absolute;font-size:32px;opacity:.95;}
-.demo-deco .badge-emoji.e1{top:14%;left:10%;}
-.demo-deco .badge-emoji.e2{top:18%;right:12%;}
-.demo-deco .badge-emoji.e3{bottom:20%;left:14%;font-size:26px;}
-.demo-deco .badge-emoji.e4{bottom:24%;right:16%;font-size:26px;}
-.demo-deco .card-ribbon{position:absolute;top:16px;right:-34px;background:linear-gradient(135deg,#ef4444,#f59e0b);color:#fff;font-size:.6rem;font-weight:800;padding:5px 40px;transform:rotate(35deg);z-index:3;letter-spacing:.6px;box-shadow:0 4px 12px rgba(0,0,0,.3);}
-.demo-deco .stripe{position:absolute;left:0;right:0;height:7px;background:linear-gradient(90deg,#fde047,#ec4899,#6d28d9);}
-.demo-deco .stripe.s1{top:0;}
-.demo-deco .stripe.s2{bottom:0;}
-.demo-deco .halftone{position:absolute;bottom:0;right:0;width:150px;height:150px;background-image:radial-gradient(#fff 1.5px,transparent 1.6px);background-size:9px 9px;opacity:.18;}
-.demo-deco .grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:30px 30px;}
-
-.photo-slot{position:relative;width:100%;flex:1;display:flex;align-items:center;justify-content:center;margin:8px 0;border-radius:12px;overflow:hidden;z-index:2;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.35);min-height:90px;}
-.photo-slot::after{content:'📷 Add Photo';position:absolute;bottom:8px;right:10px;font-size:.6rem;font-weight:700;color:rgba(255,255,255,.75);background:rgba(0,0,0,.4);padding:2px 7px;border-radius:10px;}
-.photo-slot img{width:100%;height:100%;object-fit:cover;display:block;}
-
-.editable-title{font-family:'Montserrat','Poppins',sans-serif;font-weight:900;font-size:1.35rem;line-height:1.12;text-shadow:0 3px 12px rgba(0,0,0,.45);letter-spacing:-.4px;position:relative;z-index:2;}
-.editable-subtitle{font-size:.82rem;font-weight:600;opacity:.96;text-shadow:0 2px 8px rgba(0,0,0,.45);position:relative;z-index:2;}
-.editable-footer{font-size:.62rem;opacity:.9;letter-spacing:.6px;text-transform:uppercase;text-shadow:0 1px 5px rgba(0,0,0,.4);position:relative;z-index:2;}
-.dj-footer-mark{position:absolute;bottom:8px;right:10px;font-size:.56rem;font-weight:800;letter-spacing:.5px;color:rgba(255,255,255,.9);background:rgba(30,27,75,.6);padding:2px 8px;border-radius:20px;z-index:4;text-transform:uppercase;backdrop-filter:blur(4px);}
-.dj-footer-mark i{color:#fde047;margin-right:3px;}
-
-/* ============ FOOTER ============ */
+/* FOOTER */
 .dj-footer{background:linear-gradient(135deg,var(--header-grad-1),var(--header-grad-2),var(--header-grad-3));color:#fff;margin-top:30px;padding:28px 18px 16px;}
 .footer-inner{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
 .footer-col h4{font-size:.9rem;font-weight:800;margin-bottom:10px;color:#fde047;display:flex;align-items:center;gap:7px;}
@@ -391,16 +242,12 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
+<!-- HEADER -->
 <header class="dj-header">
   <div class="dj-brand" onclick="showPage('home')">
     <div class="logo-icon" id="headerLogo"><i class="fas fa-crown"></i></div>
-    <div class="brand-text">
-      <span id="headerBrandName">Dream Josh</span>
-      <span class="pro-badge">PRO</span>
-    </div>
+    <div class="brand-text"><span id="headerBrandName">Dream Josh</span><span class="pro-badge">PRO</span></div>
   </div>
-
   <nav class="header-nav">
     <button class="nav-link active" data-page="home" onclick="showPage('home')"><i class="fas fa-house"></i><span>Home</span></button>
     <button class="nav-link" data-page="photo" onclick="showPage('photo')"><i class="fas fa-wand-magic-sparkles"></i><span>Photo Hub</span></button>
@@ -409,134 +256,86 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
     <button class="nav-link" data-page="links" onclick="showPage('links')"><i class="fas fa-link"></i><span>Links</span></button>
     <button class="nav-link nav-admin" data-page="admin" onclick="showPage('admin')"><i class="fas fa-user-shield"></i><span>Admin</span></button>
   </nav>
-
   <div class="header-actions">
     <button class="icon-btn" onclick="toggleDark()" title="Dark Mode"><i class="fas fa-moon"></i></button>
   </div>
 </header>
 
-<!-- ============ MAIN CONTAINER ============ -->
 <main class="main-container">
 
-  <!-- HOME PAGE -->
+  <!-- HOME -->
   <div id="page-home" class="page-view active">
     <div class="vip-hero">
-      <div class="vip-shape s1"></div>
-      <div class="vip-shape s2"></div>
-      <div class="vip-shape s3"></div>
-
       <div class="vip-crown"><i class="fas fa-crown"></i> VIP Photo Studio</div>
-
       <h1 id="heroTitle">Edit Photos <span class="gold">Like a Pro</span><br>In Seconds</h1>
       <p id="heroDesc">Free, instant, watermark-free. Crop, filter, add text, stickers and frames to any photo — right in your browser.</p>
-
       <div class="hero-actions">
         <button class="hero-btn primary" onclick="showPage('photo')"><i class="fas fa-wand-magic-sparkles"></i> Open Photo Hub</button>
         <button class="hero-btn secondary" onclick="showPage('templates')"><i class="fas fa-layer-group"></i> Browse Templates</button>
       </div>
-
       <div class="vip-stats">
         <div class="vip-stat"><div class="num">4K</div><div class="lbl">Export</div></div>
-        <div class="vip-stat"><div class="num">50+</div><div class="lbl">Templates</div></div>
+        <div class="vip-stat"><div class="num">30+</div><div class="lbl">Templates</div></div>
         <div class="vip-stat"><div class="num">0₹</div><div class="lbl">Forever</div></div>
         <div class="vip-stat"><div class="num">∞</div><div class="lbl">Edits</div></div>
       </div>
     </div>
-
     <div class="vip-strip">
       <span><i class="fas fa-bolt"></i> Instant Edit</span>
       <span><i class="fas fa-crown"></i> No Watermark</span>
       <span><i class="fas fa-image"></i> Custom Logo</span>
       <span><i class="fas fa-rocket"></i> 4K Quality</span>
     </div>
-
     <div class="home-section">
       <h2><i class="fas fa-star"></i> Why Dream Josh?</h2>
       <div class="feature-grid">
-        <div class="feature-card" onclick="showPage('photo')">
-          <div class="fc-icon purple"><i class="fas fa-wand-magic-sparkles"></i></div>
-          <h3>Photo Editor</h3>
-          <p>Filters, brightness, contrast, saturation, flip, rotate, crop — all in one panel.</p>
-        </div>
-        <div class="feature-card" onclick="showPage('templates')">
-          <div class="fc-icon gold"><i class="fas fa-layer-group"></i></div>
-          <h3>Ready Templates</h3>
-          <p>Political, birthday, motivation, sale posters — just click, edit, download.</p>
-        </div>
-        <div class="feature-card" onclick="showPage('photo')">
-          <div class="fc-icon blue"><i class="fas fa-font"></i></div>
-          <h3>Text & Stickers</h3>
-          <p>Add headlines, subtitles, emojis, shapes and images on any photo.</p>
-        </div>
-        <div class="feature-card" onclick="showPage('admin')">
-          <div class="fc-icon green"><i class="fas fa-user-shield"></i></div>
-          <h3>Admin Control</h3>
-          <p>Edit every page, logo, favicon, colors, links and site mode from one place.</p>
-        </div>
+        <div class="feature-card" onclick="showPage('photo')"><div class="fc-icon purple"><i class="fas fa-wand-magic-sparkles"></i></div><h3>Photo Editor</h3><p>Filters, brightness, contrast, saturation, flip, rotate, crop — all in one panel.</p></div>
+        <div class="feature-card" onclick="showPage('templates')"><div class="fc-icon gold"><i class="fas fa-layer-group"></i></div><h3>Ready Templates</h3><p>Political, birthday, motivation, sale posters — just click, edit, download.</p></div>
+        <div class="feature-card" onclick="showPage('photo')"><div class="fc-icon blue"><i class="fas fa-font"></i></div><h3>Text & Stickers</h3><p>Add headlines, subtitles, emojis, shapes and images on any photo.</p></div>
+        <div class="feature-card" onclick="showPage('admin')"><div class="fc-icon green"><i class="fas fa-user-shield"></i></div><h3>Admin Control</h3><p>Edit every page, logo, favicon, colors, links and site mode from one place.</p></div>
       </div>
     </div>
-
     <div class="home-section">
       <h2><i class="fas fa-bolt"></i> Quick Links</h2>
       <div class="quick-links-grid" id="quickLinksGrid"></div>
     </div>
   </div>
 
-  <!-- PHOTO HUB PAGE -->
+  <!-- PHOTO HUB -->
   <div id="page-photo" class="page-view">
     <div class="page-hero" style="background:linear-gradient(135deg,#1e1b4b,#6d28d9,#ec4899);">
       <h1 id="photoHubTitle"><i class="fas fa-wand-magic-sparkles"></i> Photo Editing Hub</h1>
       <p id="photoHubDesc">अपनी फ़ोटो अपलोड करें और फ़िल्टर, क्रॉप, टेक्स्ट, स्टिकर सब कुछ एक जगह से करें।</p>
     </div>
-
     <div class="hub-grid">
-      <div class="hub-card">
-        <div class="hc-icon" style="background:linear-gradient(135deg,#6d28d9,#ec4899);"><i class="fas fa-image"></i></div>
-        <h3>Edit Your Photo</h3>
-        <p>अपनी फ़ोटो चुनें और तुरंत एडिट करना शुरू करें — फ़िल्टर, ब्राइटनेस, कंट्रास्ट, रोटेट, फ्लिप, क्रॉप।</p>
-        <button class="hero-btn primary" onclick="startPhotoEdit()"><i class="fas fa-upload"></i> Upload Photo</button>
-      </div>
-
-      <div class="hub-card">
-        <div class="hc-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444);"><i class="fas fa-layer-group"></i></div>
-        <h3>Use a Template</h3>
-        <p>तैयार टेम्पलेट्स में से कोई भी चुनें और अपना टेक्स्ट/फ़ोटो जोड़कर डाउनलोड करें।</p>
-        <button class="hero-btn primary" onclick="showPage('templates')"><i class="fas fa-arrow-right"></i> Browse Templates</button>
-      </div>
-
-      <div class="hub-card">
-        <div class="hc-icon" style="background:linear-gradient(135deg,#0ea5e9,#0369a1);"><i class="fas fa-crop"></i></div>
-        <h3>Quick Crop Presets</h3>
-        <p>Instagram 1:1, Story 9:16, YouTube 16:9, Facebook 4:3 — एक क्लिक में सही साइज़।</p>
-        <button class="hero-btn primary" onclick="startPhotoEdit(true)"><i class="fas fa-crop"></i> Crop & Edit</button>
-      </div>
+      <div class="hub-card"><div class="hc-icon" style="background:linear-gradient(135deg,#6d28d9,#ec4899);"><i class="fas fa-image"></i></div><h3>Edit Your Photo</h3><p>अपनी फ़ोटो चुनें और तुरंत एडिट करना शुरू करें — फ़िल्टर, ब्राइटनेस, कंट्रास्ट, रोटेट, फ्लिप, क्रॉप।</p><button class="hero-btn primary" onclick="startPhotoEdit()"><i class="fas fa-upload"></i> Upload Photo</button></div>
+      <div class="hub-card"><div class="hc-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444);"><i class="fas fa-layer-group"></i></div><h3>Use a Template</h3><p>तैयार टेम्पलेट्स में से कोई भी चुनें और अपना टेक्स्ट/फ़ोटो जोड़कर डाउनलोड करें।</p><button class="hero-btn primary" onclick="showPage('templates')"><i class="fas fa-arrow-right"></i> Browse Templates</button></div>
+      <div class="hub-card"><div class="hc-icon" style="background:linear-gradient(135deg,#0ea5e9,#0369a1);"><i class="fas fa-crop"></i></div><h3>Quick Crop Presets</h3><p>Instagram 1:1, Story 9:16, YouTube 16:9, Facebook 4:3 — एक क्लिक में सही साइज़।</p><button class="hero-btn primary" onclick="startPhotoEdit(true)"><i class="fas fa-crop"></i> Crop & Edit</button></div>
     </div>
   </div>
 
-  <!-- TEMPLATES PAGE -->
+  <!-- TEMPLATES -->
   <div id="page-templates" class="page-view">
     <div class="category-bar">
       <button class="cat-btn active" onclick="filterTemplates('all', this)">All</button>
+      <button class="cat-btn" onclick="filterTemplates('motivation', this)">Motivation</button>
       <button class="cat-btn" onclick="filterTemplates('political', this)">Political</button>
       <button class="cat-btn" onclick="filterTemplates('congrats', this)">Congrats</button>
-      <button class="cat-btn" onclick="filterTemplates('motivation', this)">Motivation</button>
-      <button class="cat-btn" onclick="filterTemplates('gaming', this)">Gaming</button>
       <button class="cat-btn" onclick="filterTemplates('sale', this)">Sale</button>
+      <button class="cat-btn" onclick="filterTemplates('gaming', this)">Gaming</button>
+      <button class="cat-btn" onclick="filterTemplates('festival', this)">Festival</button>
+      <button class="cat-btn" onclick="filterTemplates('instagram', this)">Instagram</button>
     </div>
     <div class="masonry-grid" id="templateGrid"></div>
   </div>
 
-  <!-- ABOUT PAGE -->
+  <!-- ABOUT -->
   <div id="page-about" class="page-view">
-    <div class="page-hero">
-      <h1 id="aboutTitle">Dream Josh Pro</h1>
-      <p id="aboutDesc">Your free 4K photo studio for social media graphics. Built for creators, by creators.</p>
-    </div>
-
+    <div class="page-hero"><h1 id="aboutTitle">Dream Josh Pro</h1><p id="aboutDesc">Your free 4K photo studio for social media graphics. Built for creators, by creators.</p></div>
     <div class="info-grid" id="aboutCards"></div>
   </div>
 
-  <!-- LINKS PAGE -->
+  <!-- LINKS -->
   <div id="page-links" class="page-view">
     <div class="page-hero" style="background:linear-gradient(135deg,#1e1b4b,#6d28d9,#ec4899);">
       <h1 id="linksTitle"><i class="fas fa-link"></i> Important Links</h1>
@@ -545,12 +344,11 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
     <div class="quick-links-grid" id="linksGrid"></div>
   </div>
 
-  <!-- ============ ADMIN PAGE ============ -->
+  <!-- ADMIN -->
   <div id="page-admin" class="page-view">
     <div class="admin-wrap">
       <h1><i class="fas fa-user-shield"></i> Admin Panel</h1>
       <p>पूरी website को update / edit / delete करने की power सिर्फ़ Admin के पास है — Logo, Favicon, Brand, Colors, Pages, Templates, Links, Public/Private mode.</p>
-
       <div class="admin-login" id="adminLogin">
         <div class="lock-icon"><i class="fas fa-lock"></i></div>
         <input type="password" id="adminPasswordInput" placeholder="Enter Admin Password" onkeydown="if(event.key==='Enter')adminLogin()">
@@ -558,7 +356,6 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
         <div class="login-error" id="loginError"></div>
         <p style="font-size:.7rem;opacity:.6;margin-top:10px;">Default password: <b>admin123</b> (Security tab से बदलें)</p>
       </div>
-
       <div class="admin-panel" id="adminPanel">
         <div class="admin-tabs">
           <button class="admin-tab active" onclick="adminTab('brand', this)"><i class="fas fa-palette"></i> Brand</button>
@@ -570,62 +367,31 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
           <button class="admin-tab" onclick="adminTab('security', this)"><i class="fas fa-key"></i> Security</button>
         </div>
 
-        <!-- BRAND TAB -->
+        <!-- BRAND -->
         <div class="admin-pane active" id="pane-brand">
           <div class="admin-card">
             <h3><i class="fas fa-image"></i> Website Logo & Favicon</h3>
-
             <div class="admin-logo-preview" id="adminLogoPreview"><i class="fas fa-crown"></i></div>
-
-            <label class="admin-btn gold" for="adminLogoInput" style="display:inline-flex;">
-              <i class="fas fa-upload"></i> Upload Logo
-            </label>
+            <label class="admin-btn gold" for="adminLogoInput" style="display:inline-flex;"><i class="fas fa-upload"></i> Upload Logo</label>
             <input type="file" id="adminLogoInput" accept="image/*" style="display:none" onchange="adminLogoUpload(event)">
-            <button class="admin-btn ghost" onclick="adminEditLogo()" style="margin-left:6px;">
-              <i class="fas fa-pen"></i> Edit Logo
-            </button>
-            <button class="admin-btn danger" onclick="adminRemoveLogo()" style="margin-left:6px;">
-              <i class="fas fa-trash"></i> Remove
-            </button>
-
+            <button class="admin-btn ghost" onclick="adminEditLogo()" style="margin-left:6px;"><i class="fas fa-pen"></i> Edit</button>
+            <button class="admin-btn danger" onclick="adminRemoveLogo()" style="margin-left:6px;"><i class="fas fa-trash"></i> Remove</button>
             <hr style="border-color:rgba(255,255,255,.15);margin:14px 0;">
-
             <h3><i class="fas fa-star"></i> Browser Favicon</h3>
-            <div class="admin-logo-preview" id="adminFaviconPreview" style="width:48px;height:48px;">
-              <i class="fas fa-crown"></i>
-            </div>
-            <label class="admin-btn gold" for="adminFaviconInput" style="display:inline-flex;">
-              <i class="fas fa-upload"></i> Upload Favicon
-            </label>
+            <div class="admin-logo-preview" id="adminFaviconPreview" style="width:48px;height:48px;"><i class="fas fa-crown"></i></div>
+            <label class="admin-btn gold" for="adminFaviconInput" style="display:inline-flex;"><i class="fas fa-upload"></i> Upload Favicon</label>
             <input type="file" id="adminFaviconInput" accept="image/*" style="display:none" onchange="adminFaviconUpload(event)">
-            <button class="admin-btn ghost" onclick="adminEditFavicon()" style="margin-left:6px;">
-              <i class="fas fa-pen"></i> Edit Favicon
-            </button>
-            <button class="admin-btn danger" onclick="adminRemoveFavicon()" style="margin-left:6px;">
-              <i class="fas fa-trash"></i> Remove
-            </button>
-
-            <p style="font-size:.7rem;opacity:.65;margin-top:10px;">
-              Logo header में दिखेगा, Favicon browser tab में। अपलोड करते ही तुरंत लागू हो जाएगा।
-            </p>
+            <button class="admin-btn ghost" onclick="adminEditFavicon()" style="margin-left:6px;"><i class="fas fa-pen"></i> Edit</button>
+            <button class="admin-btn danger" onclick="adminRemoveFavicon()" style="margin-left:6px;"><i class="fas fa-trash"></i> Remove</button>
           </div>
-
           <div class="admin-card">
             <h3><i class="fas fa-font"></i> Brand Name</h3>
-            <div class="admin-field">
-              <label>Header Brand Name</label>
-              <input type="text" id="adminBrandInput" placeholder="Dream Josh" maxlength="24">
-            </div>
+            <div class="admin-field"><label>Header Brand Name</label><input type="text" id="adminBrandInput" placeholder="Dream Josh" maxlength="24"></div>
             <button class="admin-btn primary" onclick="adminSaveBrand()"><i class="fas fa-check"></i> Save Brand Name</button>
           </div>
-
-          <!-- LOGO EMOJI CARD -->
           <div class="admin-card">
             <h3><i class="fas fa-smile"></i> Logo Emoji</h3>
-            <div class="admin-field">
-              <label>Logo Emoji (default: 👑)</label>
-              <input type="text" id="adminEmojiInput" placeholder="👑" maxlength="4" style="font-size:1.4rem;text-align:center;">
-            </div>
+            <div class="admin-field"><label>Logo Emoji (default: 👑)</label><input type="text" id="adminEmojiInput" placeholder="👑" maxlength="4" style="font-size:1.4rem;text-align:center;"></div>
             <div class="emoji-quick">
               <button type="button" onclick="setLogoEmoji('👑')">👑</button>
               <button type="button" onclick="setLogoEmoji('🔥')">🔥</button>
@@ -641,81 +407,48 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
               <button type="button" onclick="setLogoEmoji('🌟')">🌟</button>
             </div>
             <button class="admin-btn primary" onclick="adminSaveEmoji()"><i class="fas fa-check"></i> Save Emoji</button>
-            <button class="admin-btn ghost" onclick="adminResetEmoji()" style="margin-left:6px;"><i class="fas fa-rotate-left"></i> Reset to 👑</button>
-            <p style="font-size:.7rem;opacity:.65;margin-top:10px;">
-              ये emoji header logo में दिखेगा (जब तक custom logo image upload न हो)। Custom logo image होने पर image को priority मिलेगी।
-            </p>
+            <button class="admin-btn ghost" onclick="adminResetEmoji()" style="margin-left:6px;"><i class="fas fa-rotate-left"></i> Reset</button>
           </div>
         </div>
 
-        <!-- PAGES TAB -->
+        <!-- PAGES -->
         <div class="admin-pane" id="pane-pages">
-          <div class="admin-card">
-            <h3><i class="fas fa-house"></i> Home Page Text</h3>
-            <div class="admin-field"><label>Hero Title</label><input type="text" id="pageHeroTitle"></div>
-            <div class="admin-field"><label>Hero Description</label><textarea id="pageHeroDesc" rows="2"></textarea></div>
-            <button class="admin-btn primary" onclick="savePageText('home')"><i class="fas fa-check"></i> Save Home Text</button>
-          </div>
-
-          <div class="admin-card">
-            <h3><i class="fas fa-wand-magic-sparkles"></i> Photo Hub Page</h3>
-            <div class="admin-field"><label>Hub Title</label><input type="text" id="photoHubTitleInput"></div>
-            <div class="admin-field"><label>Hub Description</label><textarea id="photoHubDescInput" rows="2"></textarea></div>
-            <button class="admin-btn primary" onclick="savePageText('photo')"><i class="fas fa-check"></i> Save Photo Hub Text</button>
-          </div>
-
-          <div class="admin-card">
-            <h3><i class="fas fa-circle-info"></i> About Page</h3>
-            <div class="admin-field"><label>About Title</label><input type="text" id="aboutTitleInput"></div>
-            <div class="admin-field"><label>About Description</label><textarea id="aboutDescInput" rows="2"></textarea></div>
-            <button class="admin-btn primary" onclick="savePageText('about')"><i class="fas fa-check"></i> Save About Text</button>
-          </div>
-
-          <div class="admin-card">
-            <h3><i class="fas fa-link"></i> Links Page</h3>
-            <div class="admin-field"><label>Links Title</label><input type="text" id="linksTitleInput"></div>
-            <div class="admin-field"><label>Links Description</label><textarea id="linksDescInput" rows="2"></textarea></div>
-            <button class="admin-btn primary" onclick="savePageText('links')"><i class="fas fa-check"></i> Save Links Text</button>
-          </div>
+          <div class="admin-card"><h3><i class="fas fa-house"></i> Home Page Text</h3><div class="admin-field"><label>Hero Title</label><input type="text" id="pageHeroTitle"></div><div class="admin-field"><label>Hero Description</label><textarea id="pageHeroDesc" rows="2"></textarea></div><button class="admin-btn primary" onclick="savePageText('home')"><i class="fas fa-check"></i> Save</button></div>
+          <div class="admin-card"><h3><i class="fas fa-wand-magic-sparkles"></i> Photo Hub Page</h3><div class="admin-field"><label>Hub Title</label><input type="text" id="photoHubTitleInput"></div><div class="admin-field"><label>Hub Description</label><textarea id="photoHubDescInput" rows="2"></textarea></div><button class="admin-btn primary" onclick="savePageText('photo')"><i class="fas fa-check"></i> Save</button></div>
+          <div class="admin-card"><h3><i class="fas fa-circle-info"></i> About Page</h3><div class="admin-field"><label>About Title</label><input type="text" id="aboutTitleInput"></div><div class="admin-field"><label>About Description</label><textarea id="aboutDescInput" rows="2"></textarea></div><button class="admin-btn primary" onclick="savePageText('about')"><i class="fas fa-check"></i> Save</button></div>
+          <div class="admin-card"><h3><i class="fas fa-link"></i> Links Page</h3><div class="admin-field"><label>Links Title</label><input type="text" id="linksTitleInput"></div><div class="admin-field"><label>Links Description</label><textarea id="linksDescInput" rows="2"></textarea></div><button class="admin-btn primary" onclick="savePageText('links')"><i class="fas fa-check"></i> Save</button></div>
         </div>
 
-        <!-- COLORS TAB -->
+        <!-- COLORS -->
         <div class="admin-pane" id="pane-colors">
           <div class="admin-card">
             <h3><i class="fas fa-droplet"></i> Website Color Theme</h3>
-            <p style="font-size:.78rem;opacity:.8;margin-bottom:12px;">हर कलर बदलें — बदलते ही पूरी website पर लागू होगा।</p>
-
             <div class="color-row"><label>Primary Color</label><input type="color" id="col-primary" oninput="applyColorsLive()"></div>
-            <div class="color-row"><label>Secondary (Pink) Color</label><input type="color" id="col-primary2" oninput="applyColorsLive()"></div>
-            <div class="color-row"><label>Gold / Accent Color</label><input type="color" id="col-gold" oninput="applyColorsLive()"></div>
-            <div class="color-row"><label>Gold-2 Color</label><input type="color" id="col-gold2" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Secondary Color</label><input type="color" id="col-primary2" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Gold Color</label><input type="color" id="col-gold" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Gold-2</label><input type="color" id="col-gold2" oninput="applyColorsLive()"></div>
             <div class="color-row"><label>Page Background</label><input type="color" id="col-bg" oninput="applyColorsLive()"></div>
             <div class="color-row"><label>Surface (Cards)</label><input type="color" id="col-surface" oninput="applyColorsLive()"></div>
             <div class="color-row"><label>Text Color</label><input type="color" id="col-text" oninput="applyColorsLive()"></div>
             <div class="color-row"><label>Muted Text</label><input type="color" id="col-muted" oninput="applyColorsLive()"></div>
             <div class="color-row"><label>Border Color</label><input type="color" id="col-border" oninput="applyColorsLive()"></div>
-
             <hr style="border-color:rgba(255,255,255,.15);margin:14px 0;">
-            <p style="font-size:.78rem;opacity:.8;margin-bottom:10px;"><b>Header Gradient</b> (3 colors)</p>
-            <div class="color-row"><label>Header 1 (dark)</label><input type="color" id="col-header1" oninput="applyColorsLive()"></div>
-            <div class="color-row"><label>Header 2 (middle)</label><input type="color" id="col-header2" oninput="applyColorsLive()"></div>
-            <div class="color-row"><label>Header 3 (right)</label><input type="color" id="col-header3" oninput="applyColorsLive()"></div>
-
+            <div class="color-row"><label>Header 1</label><input type="color" id="col-header1" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Header 2</label><input type="color" id="col-header2" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Header 3</label><input type="color" id="col-header3" oninput="applyColorsLive()"></div>
             <hr style="border-color:rgba(255,255,255,.15);margin:14px 0;">
-            <p style="font-size:.78rem;opacity:.8;margin-bottom:10px;"><b>Hero Gradient</b> (4 colors)</p>
             <div class="color-row"><label>Hero 1</label><input type="color" id="col-hero1" oninput="applyColorsLive()"></div>
             <div class="color-row"><label>Hero 2</label><input type="color" id="col-hero2" oninput="applyColorsLive()"></div>
             <div class="color-row"><label>Hero 3</label><input type="color" id="col-hero3" oninput="applyColorsLive()"></div>
             <div class="color-row"><label>Hero 4</label><input type="color" id="col-hero4" oninput="applyColorsLive()"></div>
-
             <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <button class="admin-btn primary" onclick="saveColors()"><i class="fas fa-check"></i> Save Colors</button>
-              <button class="admin-btn ghost" onclick="resetColors()"><i class="fas fa-rotate-left"></i> Reset to Default</button>
+              <button class="admin-btn ghost" onclick="resetColors()"><i class="fas fa-rotate-left"></i> Reset</button>
             </div>
           </div>
         </div>
 
-        <!-- TEMPLATES TAB -->
+        <!-- TEMPLATES -->
         <div class="admin-pane" id="pane-templates">
           <div class="admin-card">
             <h3><i class="fas fa-plus-circle"></i> Add New Template</h3>
@@ -723,39 +456,16 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
             <div class="admin-field"><label>Subtitle</label><input type="text" id="tplSub" placeholder="e.g. 50% OFF"></div>
             <div class="admin-field"><label>Footer</label><input type="text" id="tplFooter" placeholder="e.g. Dream Josh"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div class="admin-field"><label>Category</label>
-                <select id="tplCat">
-                  <option value="political">Political</option>
-                  <option value="congrats">Congrats</option>
-                  <option value="motivation">Motivation</option>
-                  <option value="gaming">Gaming</option>
-                  <option value="sale">Sale</option>
-                </select>
-              </div>
-              <div class="admin-field"><label>Platform</label>
-                <select id="tplPlatform">
-                  <option value="IG">IG</option>
-                  <option value="FB">FB</option>
-                  <option value="YT">YT</option>
-                </select>
-              </div>
+              <div class="admin-field"><label>Category</label><select id="tplCat"><option value="motivation">Motivation</option><option value="political">Political</option><option value="congrats">Congrats</option><option value="sale">Sale</option><option value="gaming">Gaming</option><option value="festival">Festival</option><option value="instagram">Instagram</option></select></div>
+              <div class="admin-field"><label>Platform</label><select id="tplPlatform"><option value="IG">IG</option><option value="FB">FB</option><option value="YT">YT</option><option value="Story">Story</option></select></div>
             </div>
-            <div class="admin-field"><label>Visibility</label>
-              <select id="tplVisibility">
-                <option value="public">Public</option>
-                <option value="private">Private (Admin only)</option>
-              </select>
-            </div>
+            <div class="admin-field"><label>Visibility</label><select id="tplVisibility"><option value="public">Public</option><option value="private">Private (Admin only)</option></select></div>
             <button class="admin-btn primary" onclick="adminAddTemplate()"><i class="fas fa-plus"></i> Add Template</button>
           </div>
-
-          <div class="admin-card">
-            <h3><i class="fas fa-list"></i> Manage Templates</h3>
-            <div class="tpl-admin-list" id="adminTplList"></div>
-          </div>
+          <div class="admin-card"><h3><i class="fas fa-list"></i> Manage Templates</h3><div class="tpl-admin-list" id="adminTplList"></div></div>
         </div>
 
-        <!-- LINKS TAB -->
+        <!-- LINKS -->
         <div class="admin-pane" id="pane-links">
           <div class="admin-card">
             <h3><i class="fas fa-plus-circle"></i> Add New Link</h3>
@@ -765,14 +475,10 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
             <div class="admin-field"><label>Icon (Font Awesome class)</label><input type="text" id="linkIcon" placeholder="fa-brands fa-youtube" value="fa-solid fa-globe"></div>
             <button class="admin-btn primary" onclick="adminAddLink()"><i class="fas fa-plus"></i> Add Link</button>
           </div>
-
-          <div class="admin-card">
-            <h3><i class="fas fa-list"></i> Manage Links</h3>
-            <div class="tpl-admin-list" id="adminLinksList"></div>
-          </div>
+          <div class="admin-card"><h3><i class="fas fa-list"></i> Manage Links</h3><div class="tpl-admin-list" id="adminLinksList"></div></div>
         </div>
 
-        <!-- SITE MODE TAB -->
+        <!-- SITE MODE -->
         <div class="admin-pane" id="pane-site">
           <div class="admin-card">
             <h3><i class="fas fa-globe"></i> Website Mode</h3>
@@ -783,7 +489,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
           </div>
         </div>
 
-        <!-- SECURITY TAB -->
+        <!-- SECURITY -->
         <div class="admin-pane" id="pane-security">
           <div class="admin-card">
             <h3><i class="fas fa-key"></i> Change Admin Password</h3>
@@ -792,58 +498,32 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
             <button class="admin-btn primary" onclick="changePassword()"><i class="fas fa-check"></i> Update Password</button>
             <p id="passMsg" style="font-size:.76rem;margin-top:10px;"></p>
           </div>
-          <div class="admin-card">
-            <h3><i class="fas fa-sign-out-alt"></i> Session</h3>
-            <button class="admin-btn ghost" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
-          </div>
+          <div class="admin-card"><h3><i class="fas fa-sign-out-alt"></i> Session</h3><button class="admin-btn ghost" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
         </div>
       </div>
     </div>
   </div>
 </main>
 
-<!-- ============ FOOTER ============ -->
+<!-- FOOTER -->
 <footer class="dj-footer">
   <div class="footer-inner">
-    <div class="footer-col">
-      <h4><i class="fas fa-crown"></i> <span id="footerBrand">Dream Josh Pro</span></h4>
-      <p id="footerDesc">Free 4K photo studio for creators. Edit, filter, crop and design — directly in your browser.</p>
-    </div>
-    <div class="footer-col">
-      <h4><i class="fas fa-compass"></i> Pages</h4>
-      <a onclick="showPage('home')">Home</a>
-      <a onclick="showPage('photo')">Photo Hub</a>
-      <a onclick="showPage('templates')">Templates</a>
-      <a onclick="showPage('about')">About</a>
-      <a onclick="showPage('links')">Links</a>
-      <a onclick="showPage('admin')">Admin</a>
-    </div>
-    <div class="footer-col">
-      <h4><i class="fas fa-bolt"></i> Tools</h4>
-      <a onclick="startPhotoEdit()">Upload & Edit Photo</a>
-      <a onclick="startPhotoEdit(true)">Crop Presets</a>
-      <a onclick="showPage('templates')">Poster Templates</a>
-    </div>
-    <div class="footer-col">
-      <h4><i class="fas fa-shield-alt"></i> Privacy</h4>
-      <p>Everything runs locally in your browser. Your photos never leave your device.</p>
-    </div>
+    <div class="footer-col"><h4><i class="fas fa-crown"></i> <span id="footerBrand">Dream Josh Pro</span></h4><p id="footerDesc">Free 4K photo studio for creators. Edit, filter, crop and design — directly in your browser.</p></div>
+    <div class="footer-col"><h4><i class="fas fa-compass"></i> Pages</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('photo')">Photo Hub</a><a onclick="showPage('templates')">Templates</a><a onclick="showPage('about')">About</a><a onclick="showPage('links')">Links</a><a onclick="showPage('admin')">Admin</a></div>
+    <div class="footer-col"><h4><i class="fas fa-bolt"></i> Tools</h4><a onclick="startPhotoEdit()">Upload & Edit Photo</a><a onclick="startPhotoEdit(true)">Crop Presets</a><a onclick="showPage('templates')">Poster Templates</a></div>
+    <div class="footer-col"><h4><i class="fas fa-shield-alt"></i> Privacy</h4><p>Everything runs locally in your browser. Your photos never leave your device.</p></div>
   </div>
   <div class="footer-bottom" id="footerBottom">© <span id="footerYear"></span> Dream Josh Pro — All rights reserved.</div>
 </footer>
 
-<!-- ============ EDITOR PANEL ============ -->
+<!-- EDITOR PANEL -->
 <div class="editor-overlay" id="editorOverlay" onclick="closeEditor()"></div>
 <div class="editor-panel" id="editorPanel">
   <div class="editor-header">
     <h2><i class="fas fa-pen"></i> Photo Editor <span id="editorMode" style="font-size:.7rem;font-weight:600;color:var(--muted);margin-left:6px;"></span></h2>
     <button class="editor-close" onclick="closeEditor()"><i class="fas fa-times"></i></button>
   </div>
-
-  <div id="fabricCanvasWrap">
-    <canvas id="fabricCanvas" width="600" height="600"></canvas>
-  </div>
-
+  <div id="fabricCanvasWrap"><canvas id="fabricCanvas" width="600" height="600"></canvas></div>
   <div class="tool-tabs">
     <button class="tool-tab active" onclick="switchTab('text', this)"><i class="fas fa-font"></i> Text</button>
     <button class="tool-tab" onclick="switchTab('shape', this)"><i class="fas fa-shapes"></i> Shape</button>
@@ -860,25 +540,20 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
       <button class="tool-btn" onclick="addText('sub')"><i class="fas fa-text-width"></i> Subtitle</button>
       <button class="tool-btn" onclick="addText('body')"><i class="fas fa-align-left"></i> Body</button>
     </div>
-    <div class="form-group">
-      <label>Text Color</label>
-      <input type="color" value="#ffffff" onchange="applyTextColor(this.value)">
-    </div>
-    <div class="form-group">
-      <label>Font Size</label>
-      <input type="range" min="12" max="160" value="48" oninput="applyFontSize(this.value)">
-    </div>
-    <div class="form-group">
-      <label>Font Family</label>
+    <div class="form-group"><label>Text Color</label><input type="color" value="#ffffff" onchange="applyTextColor(this.value)"></div>
+    <div class="form-group"><label>Font Size</label><input type="range" min="12" max="160" value="48" oninput="applyFontSize(this.value)"></div>
+    <div class="form-group"><label>Font Family</label>
       <select onchange="applyFontFamily(this.value)">
         <option value="Montserrat">Montserrat</option>
         <option value="Poppins">Poppins</option>
         <option value="Inter">Inter</option>
+        <option value="Playfair Display">Playfair Display</option>
+        <option value="Dancing Script">Dancing Script</option>
+        <option value="Oswald">Oswald</option>
         <option value="Tiro Devanagari Hindi">Tiro Devanagari</option>
       </select>
     </div>
-    <div class="form-group">
-      <label>Text Alignment</label>
+    <div class="form-group"><label>Text Alignment</label>
       <select onchange="applyTextAlign(this.value)">
         <option value="center">Center</option>
         <option value="left">Left</option>
@@ -904,34 +579,16 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
 
   <div class="tool-pane" id="pane-emoji">
     <div class="emoji-grid">
-      <button onclick="addEmoji('🔥')">🔥</button>
-      <button onclick="addEmoji('❤️')">❤️</button>
-      <button onclick="addEmoji('😍')">😍</button>
-      <button onclick="addEmoji('🎉')">🎉</button>
-      <button onclick="addEmoji('👑')">👑</button>
-      <button onclick="addEmoji('⭐')">⭐</button>
-      <button onclick="addEmoji('💯')">💯</button>
-      <button onclick="addEmoji('🚀')">🚀</button>
-      <button onclick="addEmoji('🎁')">🎁</button>
-      <button onclick="addEmoji('🏆')">🏆</button>
-      <button onclick="addEmoji('✨')">✨</button>
-      <button onclick="addEmoji('💎')">💎</button>
-      <button onclick="addEmoji('🇮🇳')">🇮🇳</button>
-      <button onclick="addEmoji('⚡')">⚡</button>
-      <button onclick="addEmoji('🌟')">🌟</button>
-      <button onclick="addEmoji('🎯')">🎯</button>
+      <button onclick="addEmoji('🔥')">🔥</button><button onclick="addEmoji('❤️')">❤️</button><button onclick="addEmoji('😍')">😍</button><button onclick="addEmoji('🎉')">🎉</button>
+      <button onclick="addEmoji('👑')">👑</button><button onclick="addEmoji('⭐')">⭐</button><button onclick="addEmoji('💯')">💯</button><button onclick="addEmoji('🚀')">🚀</button>
+      <button onclick="addEmoji('🎁')">🎁</button><button onclick="addEmoji('🏆')">🏆</button><button onclick="addEmoji('✨')">✨</button><button onclick="addEmoji('💎')">💎</button>
+      <button onclick="addEmoji('🇮🇳')">🇮🇳</button><button onclick="addEmoji('⚡')">⚡</button><button onclick="addEmoji('🌟')">🌟</button><button onclick="addEmoji('🎯')">🎯</button>
     </div>
   </div>
 
   <div class="tool-pane" id="pane-image">
-    <div class="form-group">
-      <label>Add / Replace Photo</label>
-      <input type="file" id="photoInput" accept="image/*" onchange="addImage(event)">
-    </div>
-    <div class="form-group">
-      <label>Canvas Background Color</label>
-      <input type="color" value="#0f172a" onchange="setCanvasBg(this.value)">
-    </div>
+    <div class="form-group"><label>Add / Replace Photo</label><input type="file" id="photoInput" accept="image/*" onchange="addImage(event)"></div>
+    <div class="form-group"><label>Canvas Background Color</label><input type="color" value="#0f172a" onchange="setCanvasBg(this.value)"></div>
     <button class="btn-secondary" onclick="addImageAsBackground()"><i class="fas fa-image"></i> Set as Background</button>
   </div>
 
@@ -943,18 +600,9 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
       <button class="tool-btn" onclick="applyFilter('blur')"><i class="fas fa-water"></i> Blur</button>
       <button class="tool-btn" onclick="clearFilters()"><i class="fas fa-rotate-left"></i> Reset</button>
     </div>
-    <div class="form-group">
-      <label>Brightness <span id="brVal">0</span></label>
-      <input type="range" min="-100" max="100" value="0" oninput="setFilterVal('brightness', this.value)">
-    </div>
-    <div class="form-group">
-      <label>Contrast <span id="ctVal">0</span></label>
-      <input type="range" min="-100" max="100" value="0" oninput="setFilterVal('contrast', this.value)">
-    </div>
-    <div class="form-group">
-      <label>Saturation <span id="stVal">0</span></label>
-      <input type="range" min="-100" max="100" value="0" oninput="setFilterVal('saturation', this.value)">
-    </div>
+    <div class="form-group"><label>Brightness <span id="brVal">0</span></label><input type="range" min="-100" max="100" value="0" oninput="setFilterVal('brightness', this.value)"></div>
+    <div class="form-group"><label>Contrast <span id="ctVal">0</span></label><input type="range" min="-100" max="100" value="0" oninput="setFilterVal('contrast', this.value)"></div>
+    <div class="form-group"><label>Saturation <span id="stVal">0</span></label><input type="range" min="-100" max="100" value="0" oninput="setFilterVal('saturation', this.value)"></div>
   </div>
 
   <div class="tool-pane" id="pane-adjust">
@@ -968,16 +616,9 @@ input[type="range"]{width:100%;accent-color:var(--primary);}
       <button class="tool-btn" onclick="undo()"><i class="fas fa-rotate-left"></i> Undo</button>
       <button class="tool-btn" onclick="redo()"><i class="fas fa-rotate-right"></i> Redo</button>
     </div>
-    <div class="form-group">
-      <label>Opacity <span id="opVal">100</span>%</label>
-      <input type="range" min="0" max="100" value="100" oninput="setOpacity(this.value)">
-    </div>
-    <div class="form-group">
-      <label>Rotate <span id="rotVal">0</span>°</label>
-      <input type="range" min="-180" max="180" value="0" oninput="setRotation(this.value)">
-    </div>
-    <div class="form-group">
-      <label>Crop Preset</label>
+    <div class="form-group"><label>Opacity <span id="opVal">100</span>%</label><input type="range" min="0" max="100" value="100" oninput="setOpacity(this.value)"></div>
+    <div class="form-group"><label>Rotate <span id="rotVal">0</span>°</label><input type="range" min="-180" max="180" value="0" oninput="setRotation(this.value)"></div>
+    <div class="form-group"><label>Crop Preset</label>
       <select onchange="cropPreset(this.value)">
         <option value="">-- None --</option>
         <option value="1:1">Square 1:1</option>
@@ -1010,20 +651,18 @@ const DEFAULT_EMOJI='👑';
 const SITE_MODE_KEY='dj-site-mode';
 const ADMIN_PASS_KEY='dj-admin-pass';
 const DEFAULT_PASS='admin123';
-const TEMPLATES_KEY='dj-templates';
+const TEMPLATES_KEY='dj-templates-v3';
 const LINKS_KEY='dj-links';
 const COLORS_KEY='dj-colors';
 const PAGES_KEY='dj-pages-text';
 const ADMIN_SESSION_KEY='dj-admin-session';
 
-/* ================= PAGE NAV ================= */
+/* ================= NAV ================= */
 function showPage(name){
   document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
   const el=document.getElementById('page-'+name);
   if(el) el.classList.add('active');
-  document.querySelectorAll('.nav-link').forEach(l=>{
-    l.classList.toggle('active', l.dataset.page===name);
-  });
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.toggle('active', l.dataset.page===name));
   window.scrollTo({top:0,behavior:'smooth'});
   if(name==='admin'){ renderAdminTemplates(); renderAdminLinks(); renderSiteStatus(); loadColors(); loadPageTextInputs(); loadBrand(); }
   if(name==='links') renderLinksPage();
@@ -1031,1049 +670,567 @@ function showPage(name){
   if(name==='templates') renderTemplates();
 }
 
-/* ================= DARK MODE ================= */
-function toggleDark(){
-  document.body.classList.toggle('dark');
-  localStorage.setItem('dj-dark', document.body.classList.contains('dark'));
-}
+/* ================= DARK ================= */
+function toggleDark(){ document.body.classList.toggle('dark'); localStorage.setItem('dj-dark', document.body.classList.contains('dark')); }
 if(localStorage.getItem('dj-dark')==='true') document.body.classList.add('dark');
 
-/* ================= LOGO + FAVICON + BRAND + EMOJI ================= */
+/* ================= LOGO / BRAND / EMOJI ================= */
 function getLogoEmoji(){ return localStorage.getItem(EMOJI_KEY) || DEFAULT_EMOJI; }
-
 function loadLogo(){
-  const data=localStorage.getItem(LOGO_KEY);
-  const emoji=getLogoEmoji();
-  const box=document.getElementById('headerLogo');
-  const prev=document.getElementById('adminLogoPreview');
-
-  if(data){
-    box.innerHTML=`<img src="${data}" alt="logo">`;
-    if(prev) prev.innerHTML=`<img src="${data}" alt="logo">`;
-  }else{
-    box.innerHTML=`<span class="logo-emoji">${emoji}</span>`;
-    if(prev) prev.innerHTML=`<span class="logo-emoji">${emoji}</span>`;
-  }
-
-  const fav=localStorage.getItem(FAVICON_KEY);
-  const favPrev=document.getElementById('adminFaviconPreview');
-  if(fav){
-    setFavicon(fav);
-    if(favPrev) favPrev.innerHTML=`<img src="${fav}" alt="favicon">`;
-  }else{
-    setFavicon(data);
-    if(favPrev) favPrev.innerHTML = data
-      ? `<img src="${data}" alt="favicon">`
-      : `<span class="logo-emoji">${emoji}</span>`;
-  }
+  const data=localStorage.getItem(LOGO_KEY), emoji=getLogoEmoji();
+  const box=document.getElementById('headerLogo'), prev=document.getElementById('adminLogoPreview');
+  if(data){ box.innerHTML=`<img src="${data}" alt="logo">`; if(prev) prev.innerHTML=`<img src="${data}" alt="logo">`; }
+  else{ box.innerHTML=`<span class="logo-emoji">${emoji}</span>`; if(prev) prev.innerHTML=`<span class="logo-emoji">${emoji}</span>`; }
+  const fav=localStorage.getItem(FAVICON_KEY), favPrev=document.getElementById('adminFaviconPreview');
+  if(fav){ setFavicon(fav); if(favPrev) favPrev.innerHTML=`<img src="${fav}" alt="favicon">`; }
+  else{ setFavicon(data); if(favPrev) favPrev.innerHTML = data?`<img src="${data}" alt="favicon">`:`<span class="logo-emoji">${emoji}</span>`; }
 }
-
 function setFavicon(dataUrl){
-  const old=document.getElementById('faviconLink');
-  const emoji=getLogoEmoji();
-  const base = dataUrl
-    ? dataUrl
-    : `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23fde047'>${emoji}</text></svg>`;
-  const fresh=document.createElement('link');
-  fresh.rel='icon';
-  fresh.id='faviconLink';
-  fresh.type=dataUrl?'image/png':'image/svg+xml';
-  fresh.href=base;
-  if(old && old.parentNode) old.parentNode.replaceChild(fresh, old);
-  else document.head.appendChild(fresh);
+  const old=document.getElementById('faviconLink'), emoji=getLogoEmoji();
+  const base = dataUrl || `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23fde047'>${emoji}</text></svg>`;
+  const fresh=document.createElement('link'); fresh.rel='icon'; fresh.id='faviconLink'; fresh.type=dataUrl?'image/png':'image/svg+xml'; fresh.href=base;
+  if(old && old.parentNode) old.parentNode.replaceChild(fresh, old); else document.head.appendChild(fresh);
 }
-
 function loadBrand(){
   const name=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
-  const nameEl=document.getElementById('headerBrandName');
-  if(nameEl) nameEl.textContent=name;
+  const nameEl=document.getElementById('headerBrandName'); if(nameEl) nameEl.textContent=name;
   document.title = name + ' Pro – FREE 4K Photo Studio';
-  const inp=document.getElementById('adminBrandInput');
-  if(inp) inp.value=name;
-  const fb=document.getElementById('footerBrand');
-  if(fb) fb.textContent=name+' Pro';
-  const emojiInp=document.getElementById('adminEmojiInput');
-  if(emojiInp) emojiInp.value=getLogoEmoji();
+  const inp=document.getElementById('adminBrandInput'); if(inp) inp.value=name;
+  const fb=document.getElementById('footerBrand'); if(fb) fb.textContent=name+' Pro';
+  const emojiInp=document.getElementById('adminEmojiInput'); if(emojiInp) emojiInp.value=getLogoEmoji();
 }
-
-/* ================= EMOJI ADMIN ================= */
-function setLogoEmoji(e){
-  const inp=document.getElementById('adminEmojiInput');
-  if(inp) inp.value=e;
-}
+function setLogoEmoji(e){ const inp=document.getElementById('adminEmojiInput'); if(inp) inp.value=e; }
 function adminSaveEmoji(){
-  const inp=document.getElementById('adminEmojiInput');
-  if(!inp) return;
+  const inp=document.getElementById('adminEmojiInput'); if(!inp) return;
   const val=inp.value.trim();
-  if(val) localStorage.setItem(EMOJI_KEY, val);
-  else localStorage.removeItem(EMOJI_KEY);
-  loadLogo(); loadBrand();
-  alert('✅ Logo emoji saved!');
+  if(val) localStorage.setItem(EMOJI_KEY, val); else localStorage.removeItem(EMOJI_KEY);
+  loadLogo(); loadBrand(); alert('✅ Logo emoji saved!');
 }
-function adminResetEmoji(){
-  localStorage.removeItem(EMOJI_KEY);
-  const inp=document.getElementById('adminEmojiInput');
-  if(inp) inp.value=DEFAULT_EMOJI;
-  loadLogo();
-  alert('✅ Emoji reset to default 👑');
-}
+function adminResetEmoji(){ localStorage.removeItem(EMOJI_KEY); const inp=document.getElementById('adminEmojiInput'); if(inp) inp.value=DEFAULT_EMOJI; loadLogo(); alert('✅ Emoji reset 👑'); }
 
-/* ================= PAGE TEXT EDIT ================= */
+/* ================= PAGES TEXT ================= */
 const DEFAULT_PAGES={
   home:{title:'Edit Photos <span class="gold">Like a Pro</span><br>In Seconds', desc:'Free, instant, watermark-free. Crop, filter, add text, stickers and frames to any photo — right in your browser.'},
   photo:{title:'<i class="fas fa-wand-magic-sparkles"></i> Photo Editing Hub', desc:'अपनी फ़ोटो अपलोड करें और फ़िल्टर, क्रॉप, टेक्स्ट, स्टिकर सब कुछ एक जगह से करें।'},
   about:{title:'Dream Josh Pro', desc:'Your free 4K photo studio for social media graphics. Built for creators, by creators.'},
   links:{title:'<i class="fas fa-link"></i> Important Links', desc:'Admin द्वारा जोड़े गए सभी important links यहाँ दिखेंगे।'}
 };
-function getPagesText(){
-  try{
-    const raw=localStorage.getItem(PAGES_KEY);
-    if(raw) return Object.assign({}, DEFAULT_PAGES, JSON.parse(raw));
-  }catch(e){}
-  return Object.assign({}, DEFAULT_PAGES);
-}
+function getPagesText(){ try{ const raw=localStorage.getItem(PAGES_KEY); if(raw) return Object.assign({}, DEFAULT_PAGES, JSON.parse(raw)); }catch(e){} return Object.assign({}, DEFAULT_PAGES); }
 function savePagesText(obj){ localStorage.setItem(PAGES_KEY, JSON.stringify(obj)); }
-
 function applyPageText(){
   const p=getPagesText();
   const set=(id,val)=>{ const el=document.getElementById(id); if(el) el.innerHTML=val; };
-  set('heroTitle', p.home.title);
-  set('heroDesc', p.home.desc);
-  set('photoHubTitle', p.photo.title);
-  set('photoHubDesc', p.photo.desc);
-  set('aboutTitle', p.about.title);
-  set('aboutDesc', p.about.desc);
-  set('linksTitle', p.links.title);
-  set('linksDesc', p.links.desc);
+  set('heroTitle', p.home.title); set('heroDesc', p.home.desc);
+  set('photoHubTitle', p.photo.title); set('photoHubDesc', p.photo.desc);
+  set('aboutTitle', p.about.title); set('aboutDesc', p.about.desc);
+  set('linksTitle', p.links.title); set('linksDesc', p.links.desc);
 }
 function savePageText(which){
   const p=getPagesText();
-  if(which==='home'){
-    p.home.title=document.getElementById('pageHeroTitle').value || DEFAULT_PAGES.home.title;
-    p.home.desc=document.getElementById('pageHeroDesc').value || DEFAULT_PAGES.home.desc;
-  }
-  if(which==='photo'){
-    p.photo.title=document.getElementById('photoHubTitleInput').value || DEFAULT_PAGES.photo.title;
-    p.photo.desc=document.getElementById('photoHubDescInput').value || DEFAULT_PAGES.photo.desc;
-  }
-  if(which==='about'){
-    p.about.title=document.getElementById('aboutTitleInput').value || DEFAULT_PAGES.about.title;
-    p.about.desc=document.getElementById('aboutDescInput').value || DEFAULT_PAGES.about.desc;
-  }
-  if(which==='links'){
-    p.links.title=document.getElementById('linksTitleInput').value || DEFAULT_PAGES.links.title;
-    p.links.desc=document.getElementById('linksDescInput').value || DEFAULT_PAGES.links.desc;
-  }
-  savePagesText(p);
-  applyPageText();
-  alert('✅ Page text saved!');
+  if(which==='home'){ p.home.title=document.getElementById('pageHeroTitle').value||DEFAULT_PAGES.home.title; p.home.desc=document.getElementById('pageHeroDesc').value||DEFAULT_PAGES.home.desc; }
+  if(which==='photo'){ p.photo.title=document.getElementById('photoHubTitleInput').value||DEFAULT_PAGES.photo.title; p.photo.desc=document.getElementById('photoHubDescInput').value||DEFAULT_PAGES.photo.desc; }
+  if(which==='about'){ p.about.title=document.getElementById('aboutTitleInput').value||DEFAULT_PAGES.about.title; p.about.desc=document.getElementById('aboutDescInput').value||DEFAULT_PAGES.about.desc; }
+  if(which==='links'){ p.links.title=document.getElementById('linksTitleInput').value||DEFAULT_PAGES.links.title; p.links.desc=document.getElementById('linksDescInput').value||DEFAULT_PAGES.links.desc; }
+  savePagesText(p); applyPageText(); alert('✅ Page text saved!');
 }
 function loadPageTextInputs(){
   const p=getPagesText();
   const set=(id,val)=>{ const el=document.getElementById(id); if(el) el.value=val; };
   const strip=s=>s.replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ');
-  set('pageHeroTitle', strip(p.home.title));
-  set('pageHeroDesc', p.home.desc);
-  set('photoHubTitleInput', strip(p.photo.title));
-  set('photoHubDescInput', p.photo.desc);
-  set('aboutTitleInput', p.about.title);
-  set('aboutDescInput', p.about.desc);
-  set('linksTitleInput', strip(p.links.title));
-  set('linksDescInput', p.links.desc);
+  set('pageHeroTitle', strip(p.home.title)); set('pageHeroDesc', p.home.desc);
+  set('photoHubTitleInput', strip(p.photo.title)); set('photoHubDescInput', p.photo.desc);
+  set('aboutTitleInput', p.about.title); set('aboutDescInput', p.about.desc);
+  set('linksTitleInput', strip(p.links.title)); set('linksDescInput', p.links.desc);
 }
 
-/* ================= COLORS SYSTEM ================= */
-const DEFAULT_COLORS={
-  primary:'#6d28d9', primary2:'#ec4899', gold:'#fbbf24', gold2:'#f59e0b',
-  bg:'#f4f6fb', surface:'#ffffff', text:'#1e293b', muted:'#64748b', border:'#e2e8f0',
-  header1:'#1e1b4b', header2:'#4c1d95', header3:'#831843',
-  hero1:'#0b0a1f', hero2:'#1e1b4b', hero3:'#4c1d95', hero4:'#831843'
-};
-function getColors(){
-  try{
-    const raw=localStorage.getItem(COLORS_KEY);
-    if(raw) return Object.assign({}, DEFAULT_COLORS, JSON.parse(raw));
-  }catch(e){}
-  return Object.assign({}, DEFAULT_COLORS);
-}
+/* ================= COLORS ================= */
+const DEFAULT_COLORS={ primary:'#6d28d9', primary2:'#ec4899', gold:'#fbbf24', gold2:'#f59e0b', bg:'#f4f6fb', surface:'#ffffff', text:'#1e293b', muted:'#64748b', border:'#e2e8f0', header1:'#1e1b4b', header2:'#4c1d95', header3:'#831843', hero1:'#0b0a1f', hero2:'#1e1b4b', hero3:'#4c1d95', hero4:'#831843' };
+function getColors(){ try{ const raw=localStorage.getItem(COLORS_KEY); if(raw) return Object.assign({}, DEFAULT_COLORS, JSON.parse(raw)); }catch(e){} return Object.assign({}, DEFAULT_COLORS); }
 function applyColors(c){
   const r=document.documentElement.style;
-  r.setProperty('--primary', c.primary);
-  r.setProperty('--primary-2', c.primary2);
-  r.setProperty('--gold', c.gold);
-  r.setProperty('--gold-2', c.gold2);
-  r.setProperty('--bg', c.bg);
-  r.setProperty('--surface', c.surface);
-  r.setProperty('--text', c.text);
-  r.setProperty('--muted', c.muted);
-  r.setProperty('--border', c.border);
-  r.setProperty('--header-grad-1', c.header1);
-  r.setProperty('--header-grad-2', c.header2);
-  r.setProperty('--header-grad-3', c.header3);
-  r.setProperty('--hero-grad-1', c.hero1);
-  r.setProperty('--hero-grad-2', c.hero2);
-  r.setProperty('--hero-grad-3', c.hero3);
-  r.setProperty('--hero-grad-4', c.hero4);
+  r.setProperty('--primary', c.primary); r.setProperty('--primary-2', c.primary2);
+  r.setProperty('--gold', c.gold); r.setProperty('--gold-2', c.gold2);
+  r.setProperty('--bg', c.bg); r.setProperty('--surface', c.surface);
+  r.setProperty('--text', c.text); r.setProperty('--muted', c.muted); r.setProperty('--border', c.border);
+  r.setProperty('--header-grad-1', c.header1); r.setProperty('--header-grad-2', c.header2); r.setProperty('--header-grad-3', c.header3);
+  r.setProperty('--hero-grad-1', c.hero1); r.setProperty('--hero-grad-2', c.hero2); r.setProperty('--hero-grad-3', c.hero3); r.setProperty('--hero-grad-4', c.hero4);
 }
 function loadColors(){
-  const c=getColors();
-  applyColors(c);
-  const map={
-    'col-primary':c.primary, 'col-primary2':c.primary2, 'col-gold':c.gold, 'col-gold2':c.gold2,
-    'col-bg':c.bg, 'col-surface':c.surface, 'col-text':c.text, 'col-muted':c.muted, 'col-border':c.border,
-    'col-header1':c.header1, 'col-header2':c.header2, 'col-header3':c.header3,
-    'col-hero1':c.hero1, 'col-hero2':c.hero2, 'col-hero3':c.hero3, 'col-hero4':c.hero4
-  };
-  Object.keys(map).forEach(id=>{
-    const el=document.getElementById(id);
-    if(el) el.value=map[id];
-  });
+  const c=getColors(); applyColors(c);
+  const map={'col-primary':c.primary,'col-primary2':c.primary2,'col-gold':c.gold,'col-gold2':c.gold2,'col-bg':c.bg,'col-surface':c.surface,'col-text':c.text,'col-muted':c.muted,'col-border':c.border,'col-header1':c.header1,'col-header2':c.header2,'col-header3':c.header3,'col-hero1':c.hero1,'col-hero2':c.hero2,'col-hero3':c.hero3,'col-hero4':c.hero4};
+  Object.keys(map).forEach(id=>{ const el=document.getElementById(id); if(el) el.value=map[id]; });
 }
 function applyColorsLive(){
-  const c={
-    primary:document.getElementById('col-primary').value,
-    primary2:document.getElementById('col-primary2').value,
-    gold:document.getElementById('col-gold').value,
-    gold2:document.getElementById('col-gold2').value,
-    bg:document.getElementById('col-bg').value,
-    surface:document.getElementById('col-surface').value,
-    text:document.getElementById('col-text').value,
-    muted:document.getElementById('col-muted').value,
-    border:document.getElementById('col-border').value,
-    header1:document.getElementById('col-header1').value,
-    header2:document.getElementById('col-header2').value,
-    header3:document.getElementById('col-header3').value,
-    hero1:document.getElementById('col-hero1').value,
-    hero2:document.getElementById('col-hero2').value,
-    hero3:document.getElementById('col-hero3').value,
-    hero4:document.getElementById('col-hero4').value
-  };
+  const c={ primary:document.getElementById('col-primary').value, primary2:document.getElementById('col-primary2').value, gold:document.getElementById('col-gold').value, gold2:document.getElementById('col-gold2').value, bg:document.getElementById('col-bg').value, surface:document.getElementById('col-surface').value, text:document.getElementById('col-text').value, muted:document.getElementById('col-muted').value, border:document.getElementById('col-border').value, header1:document.getElementById('col-header1').value, header2:document.getElementById('col-header2').value, header3:document.getElementById('col-header3').value, hero1:document.getElementById('col-hero1').value, hero2:document.getElementById('col-hero2').value, hero3:document.getElementById('col-hero3').value, hero4:document.getElementById('col-hero4').value };
   applyColors(c);
 }
-function saveColors(){
-  applyColorsLive();
-  const c={
-    primary:document.getElementById('col-primary').value,
-    primary2:document.getElementById('col-primary2').value,
-    gold:document.getElementById('col-gold').value,
-    gold2:document.getElementById('col-gold2').value,
-    bg:document.getElementById('col-bg').value,
-    surface:document.getElementById('col-surface').value,
-    text:document.getElementById('col-text').value,
-    muted:document.getElementById('col-muted').value,
-    border:document.getElementById('col-border').value,
-    header1:document.getElementById('col-header1').value,
-    header2:document.getElementById('col-header2').value,
-    header3:document.getElementById('col-header3').value,
-    hero1:document.getElementById('col-hero1').value,
-    hero2:document.getElementById('col-hero2').value,
-    hero3:document.getElementById('col-hero3').value,
-    hero4:document.getElementById('col-hero4').value
-  };
-  localStorage.setItem(COLORS_KEY, JSON.stringify(c));
-  alert('✅ Colors saved!');
-}
-function resetColors(){
-  localStorage.removeItem(COLORS_KEY);
-  loadColors();
-  applyColors(getColors());
-  alert('✅ Colors reset to default!');
-}
+function saveColors(){ applyColorsLive(); localStorage.setItem(COLORS_KEY, JSON.stringify(getColors())); alert('✅ Colors saved!'); }
+function resetColors(){ localStorage.removeItem(COLORS_KEY); loadColors(); applyColors(getColors()); alert('✅ Colors reset!'); }
 
 /* ================= SITE MODE ================= */
 function getSiteMode(){ return localStorage.getItem(SITE_MODE_KEY) || 'public'; }
-function setSiteMode(mode){
-  localStorage.setItem(SITE_MODE_KEY, mode);
-  renderSiteStatus();
-  applySiteMode();
-}
+function setSiteMode(mode){ localStorage.setItem(SITE_MODE_KEY, mode); renderSiteStatus(); applySiteMode(); }
 function renderSiteStatus(){
-  const wrap=document.getElementById('siteStatusWrap');
-  if(!wrap) return;
+  const wrap=document.getElementById('siteStatusWrap'); if(!wrap) return;
   const mode=getSiteMode();
-  wrap.innerHTML = mode==='public'
-    ? `<span class="site-status-badge public"><i class="fas fa-eye"></i> Website is PUBLIC — सब देख सकते हैं</span>`
-    : `<span class="site-status-badge private"><i class="fas fa-eye-slash"></i> Website is PRIVATE — सिर्फ़ Admin</span>`;
+  wrap.innerHTML = mode==='public' ? `<span class="site-status-badge public"><i class="fas fa-eye"></i> Website is PUBLIC</span>` : `<span class="site-status-badge private"><i class="fas fa-eye-slash"></i> Website is PRIVATE</span>`;
 }
 function applySiteMode(){
-  const mode=getSiteMode();
-  const isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY)==='1';
-  const photoNav = document.querySelector('.nav-link[data-page="photo"]');
-  const tplNav = document.querySelector('.nav-link[data-page="templates"]');
+  const mode=getSiteMode(), isAdmin=sessionStorage.getItem(ADMIN_SESSION_KEY)==='1';
+  const photoNav=document.querySelector('.nav-link[data-page="photo"]'), tplNav=document.querySelector('.nav-link[data-page="templates"]');
   if(mode==='private' && !isAdmin){
-    if(photoNav) photoNav.style.display='none';
-    if(tplNav) tplNav.style.display='none';
+    if(photoNav) photoNav.style.display='none'; if(tplNav) tplNav.style.display='none';
     if(document.getElementById('page-photo').classList.contains('active')) showPage('home');
     if(document.getElementById('page-templates').classList.contains('active')) showPage('home');
   }else{
-    if(photoNav) photoNav.style.display='';
-    if(tplNav) tplNav.style.display='';
+    if(photoNav) photoNav.style.display=''; if(tplNav) tplNav.style.display='';
   }
 }
 
-/* ================= ADMIN LOGIN ================= */
+/* ================= ADMIN ================= */
 function getAdminPass(){ return localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_PASS; }
 function adminLogin(){
-  const inp=document.getElementById('adminPasswordInput');
-  const err=document.getElementById('loginError');
-  const val=inp.value;
-  if(val===getAdminPass()){
-    sessionStorage.setItem(ADMIN_SESSION_KEY,'1');
-    err.textContent='';
-    inp.value='';
-    openAdminPanel();
-    applySiteMode();
-  }else{
-    err.textContent='❌ गलत पासवर्ड! फिर कोशिश करें।';
-  }
+  const inp=document.getElementById('adminPasswordInput'), err=document.getElementById('loginError'), val=inp.value;
+  if(val===getAdminPass()){ sessionStorage.setItem(ADMIN_SESSION_KEY,'1'); err.textContent=''; inp.value=''; openAdminPanel(); applySiteMode(); }
+  else err.textContent='❌ गलत पासवर्ड!';
 }
-function adminLogout(){
-  sessionStorage.removeItem(ADMIN_SESSION_KEY);
-  document.getElementById('adminPanel').classList.remove('open');
-  document.getElementById('adminLogin').style.display='block';
-  applySiteMode();
-}
-function openAdminPanel(){
-  document.getElementById('adminLogin').style.display='none';
-  document.getElementById('adminPanel').classList.add('open');
-  renderAdminTemplates();
-  renderAdminLinks();
-  renderSiteStatus();
-  loadColors();
-  loadPageTextInputs();
-  loadBrand();
-}
-if(sessionStorage.getItem(ADMIN_SESSION_KEY)==='1'){
-  document.addEventListener('DOMContentLoaded', ()=>{ openAdminPanel(); });
-}
-
-/* ================= ADMIN TABS ================= */
-function adminTab(name, btn){
-  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.admin-pane').forEach(p=>p.classList.remove('active'));
-  const pane=document.getElementById('pane-'+name);
-  if(pane) pane.classList.add('active');
-}
-
-/* ================= ADMIN: LOGO ================= */
-function adminLogoUpload(e){
-  const file=e.target.files[0];
-  if(!file) return;
-  const reader=new FileReader();
-  reader.onload=function(ev){
-    localStorage.setItem(LOGO_KEY, ev.target.result);
-    loadLogo();
-    alert('✅ Logo अपलोड हो गया और तुरंत लागू हो गया!');
-  };
-  reader.readAsDataURL(file);
-  e.target.value='';
-}
+function adminLogout(){ sessionStorage.removeItem(ADMIN_SESSION_KEY); document.getElementById('adminPanel').classList.remove('open'); document.getElementById('adminLogin').style.display='block'; applySiteMode(); }
+function openAdminPanel(){ document.getElementById('adminLogin').style.display='none'; document.getElementById('adminPanel').classList.add('open'); renderAdminTemplates(); renderAdminLinks(); renderSiteStatus(); loadColors(); loadPageTextInputs(); loadBrand(); }
+if(sessionStorage.getItem(ADMIN_SESSION_KEY)==='1'){ document.addEventListener('DOMContentLoaded', ()=>{ openAdminPanel(); }); }
+function adminTab(name, btn){ document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.admin-pane').forEach(p=>p.classList.remove('active')); const pane=document.getElementById('pane-'+name); if(pane) pane.classList.add('active'); }
+function adminLogoUpload(e){ const file=e.target.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=ev=>{ localStorage.setItem(LOGO_KEY, ev.target.result); loadLogo(); alert('✅ Logo uploaded!'); }; reader.readAsDataURL(file); e.target.value=''; }
 function adminEditLogo(){ document.getElementById('adminLogoInput').click(); }
-function adminRemoveLogo(){
-  if(!confirm('Logo हटाना है?')) return;
-  localStorage.removeItem(LOGO_KEY);
-  loadLogo();
-}
-
-/* ================= ADMIN: FAVICON ================= */
-function adminFaviconUpload(e){
-  const file=e.target.files[0];
-  if(!file) return;
-  const reader=new FileReader();
-  reader.onload=function(ev){
-    localStorage.setItem(FAVICON_KEY, ev.target.result);
-    loadLogo();
-    alert('✅ Favicon अपलोड हो गया और तुरंत लागू हो गया!');
-  };
-  reader.readAsDataURL(file);
-  e.target.value='';
-}
+function adminRemoveLogo(){ if(!confirm('Remove logo?')) return; localStorage.removeItem(LOGO_KEY); loadLogo(); }
+function adminFaviconUpload(e){ const file=e.target.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=ev=>{ localStorage.setItem(FAVICON_KEY, ev.target.result); loadLogo(); alert('✅ Favicon uploaded!'); }; reader.readAsDataURL(file); e.target.value=''; }
 function adminEditFavicon(){ document.getElementById('adminFaviconInput').click(); }
-function adminRemoveFavicon(){
-  if(!confirm('Favicon हटाना है?')) return;
-  localStorage.removeItem(FAVICON_KEY);
-  loadLogo();
-}
+function adminRemoveFavicon(){ if(!confirm('Remove favicon?')) return; localStorage.removeItem(FAVICON_KEY); loadLogo(); }
+function adminSaveBrand(){ const val=document.getElementById('adminBrandInput').value.trim(); if(val) localStorage.setItem(BRAND_KEY, val); else localStorage.removeItem(BRAND_KEY); loadBrand(); alert('✅ Brand saved!'); }
 
-/* ================= ADMIN: BRAND ================= */
-function adminSaveBrand(){
-  const val=document.getElementById('adminBrandInput').value.trim();
-  if(val) localStorage.setItem(BRAND_KEY, val);
-  else localStorage.removeItem(BRAND_KEY);
-  loadBrand();
-  alert('✅ Brand name saved!');
-}
+/* ================= TEMPLATES (RICH) ================= */
+const U='https://images.unsplash.com/';
+const B = {
+  dream: U+'photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80',
+  sunset: U+'photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80',
+  forest: U+'photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80',
+  sea: U+'photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+  mount: U+'photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+  black: U+'photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80',
+  tech: U+'photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+  crowd: U+'photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80',
+  flag: U+'photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=900&q=80',
+  colors: U+'photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80',
+  sale: U+'photo-1607083206869-4c7672e72a8a?auto=format&fit=crop&w=900&q=80',
+  party: U+'photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80',
+  city: U+'photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80',
+  eagle: U+'photo-1444464666168-49d633b86797?auto=format&fit=crop&w=900&q=80',
+  lion: U+'photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=900&q=80',
+  diwali: U+'photo-1604608672516-f1b9b1a0aed7?auto=format&fit=crop&w=900&q=80'
+};
 
-/* ================= TEMPLATES ================= */
 const DEFAULT_TEMPLATES=[
-  {id:'t1', cat:'political', cls:'tpl-political', ratio:'ratio-poster', platform:'FB', title:'VOTE FOR CHANGE', sub:'Your Vote • Your Voice', footer:'Dream Josh Pro', deco:'flag', visibility:'public', photoSlot:true},
-  {id:'t2', cat:'political', cls:'tpl-political saffron', ratio:'ratio-square', platform:'IG', title:'SAMAJ SEVA', sub:'Together We Rise', footer:'Join The Movement', deco:'sun', visibility:'public', photoSlot:true},
-  {id:'t3', cat:'political', cls:'tpl-political green', ratio:'ratio-poster', platform:'IG', title:'GREEN INDIA', sub:'Clean • Green • Future', footer:'Dream Josh', deco:'ring', visibility:'public', photoSlot:true},
-  {id:'t4', cat:'congrats', cls:'tpl-congrats', ratio:'ratio-square', platform:'IG', title:'CONGRATULATIONS!', sub:'You Did It! 🎉', footer:'Proud Moment', deco:'confetti', visibility:'public', photoSlot:true},
-  {id:'t5', cat:'congrats', cls:'tpl-congrats birthday', ratio:'ratio-story', platform:'IG', title:'HAPPY BIRTHDAY', sub:'Wishing You Joy & Success', footer:'Dream Josh Pro', deco:'badge', visibility:'public', photoSlot:true},
-  {id:'t6', cat:'motivation', cls:'tpl-motivation', ratio:'ratio-square', platform:'IG', title:'DREAM BIG', sub:'Work Hard • Stay Humble', footer:'Daily Motivation', deco:'sun', visibility:'public', photoSlot:true},
-  {id:'t7', cat:'motivation', cls:'tpl-motivation sunset', ratio:'ratio-poster', platform:'FB', title:'NEVER GIVE UP', sub:'Your Time Will Come', footer:'Dream Josh', deco:'ring', visibility:'public', photoSlot:true},
-  {id:'t8', cat:'motivation', cls:'tpl-motivation forest', ratio:'ratio-square', platform:'IG', title:'GROW EVERYDAY', sub:'1% Better Than Yesterday', footer:'Keep Going', deco:'badge', visibility:'public', photoSlot:true},
-  {id:'t9', cat:'gaming', cls:'tpl-yt-gaming ratio-yt', ratio:'ratio-yt', platform:'YT', title:'EPIC GAMEPLAY', sub:'New Video Out Now', footer:'Subscribe', deco:'stripe', visibility:'public', photoSlot:true},
-  {id:'t10', cat:'sale', cls:'tpl-story-sale', ratio:'ratio-story', platform:'IG', title:'MEGA SALE', sub:'UP TO 70% OFF', footer:'Limited Time Only', deco:'ribbon', visibility:'public', photoSlot:true},
-  {id:'t11', cat:'sale', cls:'tpl-fb-offer ratio-fb', ratio:'ratio-fb', platform:'FB', title:'SPECIAL OFFER', sub:'Buy 1 Get 1 Free', footer:'Shop Now', deco:'halftone', visibility:'public', photoSlot:true},
-  {id:'t12', cat:'gaming', cls:'tpl-yt-gaming ratio-yt', ratio:'ratio-yt', platform:'YT', title:'LIVE STREAM', sub:'Join The Battle', footer:'Dream Josh Gaming', deco:'stripe', visibility:'public', photoSlot:true}
+  // MOTIVATION
+  {id:'m1', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.mount, title:'THINK BIG. TRUST YOURSELF AND MAKE IT HAPPEN', sub:'Believe in your journey', author:'Daily Motivation', footer:'Dream Josh', photoSlot:true},
+  {id:'m2', cat:'motivation', ratio:'ratio-square', platform:'IG', bg:B.forest, title:'STOP STRESSING. EVERYTHING WILL BE OKAY. JUST LET IT GO.', sub:'Peace is power', author:'Mindful Living', footer:'Dream Josh', photoSlot:true},
+  {id:'m3', cat:'motivation', ratio:'ratio-story', platform:'IG', bg:B.sunset, title:'NEVER GIVE UP', sub:'Your time will come', author:'Dream Josh', footer:'Motivation', photoSlot:true},
+  {id:'m4', cat:'motivation', ratio:'ratio-poster', platform:'FB', bg:B.eagle, title:'AN EAGLE IS SILENT', sub:'The strongest are quiet', author:'Discipline', footer:'Dream Josh', photoSlot:true},
+  {id:'m5', cat:'motivation', ratio:'ratio-square', platform:'IG', bg:B.dream, title:'GOOD THINGS TAKE TIME', sub:'Be patient, trust process', author:'Life Lessons', footer:'Dream Josh', photoSlot:true},
+  {id:'m6', cat:'motivation', ratio:'ratio-story', platform:'Story', bg:B.sea, title:'मंज़िल पाने की उम्मीद कभी मत छोड़िए', sub:'सूरज हर दिन नई उम्मीद लाता है', author:'हिंदी मोटिवेशन', footer:'Dream Josh', photoSlot:true},
+  {id:'m7', cat:'motivation', ratio:'ratio-poster', platform:'IG', bg:B.lion, title:'DISCIPLINE WILL TAKE YOU PLACES', sub:'Motivation won\'t', author:'Success Mindset', footer:'Dream Josh', photoSlot:true},
+  {id:'m8', cat:'motivation', ratio:'ratio-square', platform:'IG', bg:B.black, title:'Believe in yourself & you will be Unstoppable', sub:'Keep going', author:'Daily Quotes', footer:'Dream Josh', photoSlot:true},
+  {id:'m9', cat:'motivation', ratio:'ratio-story', platform:'Story', bg:B.city, title:'रुकना मत, थकना मत...', sub:'जब तक सफलता न मिले', author:'हिंदी सुविचार', footer:'Dream Josh', photoSlot:true},
+  {id:'m10', cat:'motivation', ratio:'ratio-poster', platform:'IG', bg:B.tech, title:'SUCCESS IS NOT JUST REACHING THE TOP', sub:'It\'s about enjoying the climb', author:'Success Quotes', footer:'Dream Josh', photoSlot:true},
+
+  // POLITICAL
+  {id:'p1', cat:'political', ratio:'ratio-poster', platform:'FB', bg:B.crowd, title:'वोट करें', sub:'आपका वोट आपकी आवाज़ है', author:'ग्रामीण विकास', footer:'Dream Josh', photoSlot:true, ribbon:'VOTE'},
+  {id:'p2', cat:'political', ratio:'ratio-square', platform:'IG', bg:B.flag, title:'विकास की नई उड़ान', sub:'अटल विश्वास • सशक्त भविष्य', author:'जन सेवा', footer:'Dream Josh', photoSlot:true},
+  {id:'p3', cat:'political', ratio:'ratio-poster', platform:'FB', bg:B.crowd, title:'किसान दिवस', sub:'किसान ही देश की रीढ़ है', author:'किसान सम्मान', footer:'Dream Josh', photoSlot:true},
+  {id:'p4', cat:'political', ratio:'ratio-poster', platform:'IG', bg:B.flag, title:'VOTE FOR CHANGE', sub:'Your Vote • Your Voice', author:'Election 2024', footer:'Dream Josh', photoSlot:true, ribbon:'VOTE'},
+  {id:'p5', cat:'political', ratio:'ratio-square', platform:'IG', bg:B.crowd, title:'शिक्षा सबका अधिकार', sub:'बेटी बचाओ • बेटी पढ़ाओ', author:'समाज सेवा', footer:'Dream Josh', photoSlot:true},
+  {id:'p6', cat:'political', ratio:'ratio-poster', platform:'FB', bg:B.city, title:'सशक्त राष्ट्र', sub:'मजबूत नेतृत्व • उज्ज्वल भविष्य', author:'राष्ट्र निर्माण', footer:'Dream Josh', photoSlot:true},
+
+  // CONGRATS
+  {id:'c1', cat:'congrats', ratio:'ratio-square', platform:'IG', bg:B.party, title:'CONGRATULATIONS!', sub:'You Did It! 🎉', author:'Proud Moment', footer:'Dream Josh', photoSlot:true},
+  {id:'c2', cat:'congrats', ratio:'ratio-story', platform:'Story', bg:B.colors, title:'HAPPY BIRTHDAY', sub:'Wishing You Joy & Success', author:'Special Day', footer:'Dream Josh', photoSlot:true},
+  {id:'c3', cat:'congrats', ratio:'ratio-poster', platform:'IG', bg:B.party, title:'बधाई हो!', sub:'आपकी मेहनत रंग लाई', author:'शुभकामनाएं', footer:'Dream Josh', photoSlot:true},
+  {id:'c4', cat:'congrats', ratio:'ratio-square', platform:'FB', bg:B.colors, title:'शुभ विवाह', sub:'हार्दिक शुभकामनाएं', author:'Wedding Day', footer:'Dream Josh', photoSlot:true},
+
+  // SALE
+  {id:'s1', cat:'sale', ratio:'ratio-story', platform:'Story', bg:B.sale, title:'MEGA SALE', sub:'UP TO 70% OFF', author:'Limited Time Only', footer:'Dream Josh', photoSlot:true, ribbon:'SALE'},
+  {id:'s2', cat:'sale', ratio:'ratio-square', platform:'IG', bg:B.sale, title:'SPECIAL OFFER', sub:'Buy 1 Get 1 Free', author:'Shop Now', footer:'Dream Josh', photoSlot:true},
+  {id:'s3', cat:'sale', ratio:'ratio-poster', platform:'FB', bg:B.colors, title:'FLAT 50% OFF', sub:'सिर्फ आज के लिए', author:'आज का ऑफर', footer:'Dream Josh', photoSlot:true, ribbon:'50%'},
+  {id:'s4', cat:'sale', ratio:'ratio-square', platform:'IG', bg:B.sale, title:'NEW ARRIVAL', sub:'Latest Collection', author:'Fashion Store', footer:'Dream Josh', photoSlot:true},
+
+  // GAMING
+  {id:'g1', cat:'gaming', ratio:'ratio-yt', platform:'YT', bg:B.tech, title:'EPIC GAMEPLAY', sub:'New Video Out Now', author:'Subscribe', footer:'Dream Josh Gaming', photoSlot:true},
+  {id:'g2', cat:'gaming', ratio:'ratio-yt', platform:'YT', bg:B.black, title:'LIVE STREAM', sub:'Join The Battle', author:'Dream Josh Gaming', footer:'Subscribe', photoSlot:true, ribbon:'LIVE'},
+  {id:'g3', cat:'gaming', ratio:'ratio-square', platform:'IG', bg:B.tech, title:'GAME ON', sub:'Level Up Your Skills', author:'Pro Gamer', footer:'Dream Josh', photoSlot:true},
+
+  // FESTIVAL
+  {id:'f1', cat:'festival', ratio:'ratio-story', platform:'Story', bg:B.diwali, title:'दीपावली की शुभकामनाएं', sub:'रोशनी और खुशियों का त्योहार', author:'शुभ दीपावली', footer:'Dream Josh', photoSlot:true},
+  {id:'f2', cat:'festival', ratio:'ratio-square', platform:'IG', bg:B.colors, title:'HAPPY DIWALI', sub:'Festival of Lights', author:'Shubh Deepavali', footer:'Dream Josh', photoSlot:true},
+  {id:'f3', cat:'festival', ratio:'ratio-poster', platform:'FB', bg:B.diwali, title:'नवरात्रि की शुभकामनाएं', sub:'मां दुर्गा का आशीर्वाद', author:'Navratri Special', footer:'Dream Josh', photoSlot:true},
+
+  // INSTAGRAM
+  {id:'i1', cat:'instagram', ratio:'ratio-square', platform:'IG', bg:B.sunset, title:'YOUR QUOTE HERE', sub:'Add your own text', author:'Instagram Post', footer:'Dream Josh', photoSlot:true},
+  {id:'i2', cat:'instagram', ratio:'ratio-story', platform:'Story', bg:B.sea, title:'STORY TIME', sub:'Share your moment', author:'Instagram Story', footer:'Dream Josh', photoSlot:true},
+  {id:'i3', cat:'instagram', ratio:'ratio-yt', platform:'YT', bg:B.mount, title:'YOUTUBE THUMBNAIL', sub:'Click to watch', author:'YouTube', footer:'Dream Josh', photoSlot:true}
 ];
-function getTemplates(){
-  try{
-    const raw=localStorage.getItem(TEMPLATES_KEY);
-    if(raw) return JSON.parse(raw);
-  }catch(e){}
-  return DEFAULT_TEMPLATES.slice();
-}
+
+function getTemplates(){ try{ const raw=localStorage.getItem(TEMPLATES_KEY); if(raw) return JSON.parse(raw); }catch(e){} return DEFAULT_TEMPLATES.slice(); }
 function saveTemplates(list){ localStorage.setItem(TEMPLATES_KEY, JSON.stringify(list)); }
 
-function decoHTML(type){
-  if(type==='flag') return `<div class="demo-deco"><div class="flag"></div><div class="ring r1"></div><div class="ring r2"></div><div class="halftone"></div></div>`;
-  if(type==='sun') return `<div class="demo-deco"><div class="sun"></div><div class="ring r1"></div><div class="halftone"></div></div>`;
-  if(type==='ring') return `<div class="demo-deco"><div class="ring r1"></div><div class="ring r2"></div><div class="halftone"></div></div>`;
-  if(type==='confetti') return `<div class="demo-deco"><div class="confetti c1"></div><div class="confetti c2"></div><div class="confetti c3"></div><div class="confetti c4"></div><div class="ring r1"></div></div>`;
-  if(type==='badge') return `<div class="demo-deco"><div class="badge-emoji e1">⭐</div><div class="badge-emoji e2">✨</div><div class="badge-emoji e3">💎</div><div class="badge-emoji e4">🎯</div><div class="ring r2"></div></div>`;
-  if(type==='stripe') return `<div class="demo-deco"><div class="stripe s1"></div><div class="stripe s2"></div><div class="halftone"></div></div>`;
-  if(type==='ribbon') return `<div class="demo-deco"><div class="card-ribbon">SALE</div><div class="confetti c1"></div><div class="confetti c2"></div><div class="ring r1"></div></div>`;
-  if(type==='halftone') return `<div class="demo-deco"><div class="halftone"></div><div class="ring r2"></div></div>`;
-  return '';
-}
-
 function renderTemplates(filter='all'){
-  const grid=document.getElementById('templateGrid');
-  if(!grid) return;
-  const all=getTemplates();
-  const mode=getSiteMode();
-  const isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY)==='1';
-  let list = all.filter(t=>{
-    if(mode==='private' && !isAdmin) return false;
-    if(t.visibility==='private' && !isAdmin) return false;
-    return true;
-  });
+  const grid=document.getElementById('templateGrid'); if(!grid) return;
+  const all=getTemplates(), mode=getSiteMode(), isAdmin=sessionStorage.getItem(ADMIN_SESSION_KEY)==='1';
+  let list=all.filter(t=>{ if(mode==='private' && !isAdmin) return false; if(t.visibility==='private' && !isAdmin) return false; return true; });
   if(filter!=='all') list=list.filter(t=>t.cat===filter);
-
-  if(list.length===0){
-    grid.innerHTML=`<div style="padding:40px;text-align:center;color:var(--muted);font-size:.85rem;"><i class="fas fa-lock" style="font-size:1.5rem;display:block;margin-bottom:8px;"></i> कोई template उपलब्ध नहीं।</div>`;
-    return;
-  }
-
+  if(list.length===0){ grid.innerHTML=`<div style="padding:40px;text-align:center;color:var(--muted);font-size:.85rem;"><i class="fas fa-lock" style="font-size:1.5rem;display:block;margin-bottom:8px;"></i> कोई template उपलब्ध नहीं।</div>`; return; }
   const brand=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
-  const photoKey='dj-photo-'+'';
   grid.innerHTML = list.map(t=>{
-    const savedPhoto = localStorage.getItem('dj-tpl-photo-'+t.id);
+    const savedPhoto=localStorage.getItem('dj-tpl-photo-'+t.id);
+    const bgStyle = t.bg ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.7)),url('${t.bg}')"` : '';
+    const hasBg = t.bg ? 'has-bg' : 'plain';
     return `
     <div class="poster-card" onclick="openEditor('${t.id}')">
       <span class="platform-tag">${t.platform}</span>
-      <div class="template-canvas ${t.cls} ${t.ratio}">
-        ${decoHTML(t.deco)}
-        <div class="editable-title">${t.title}</div>
-        ${t.photoSlot?`<div class="photo-slot" data-photo="${t.id}">${savedPhoto?`<img src="${savedPhoto}" alt="photo">`:''}</div>`:''}
-        <div class="editable-subtitle">${t.sub}</div>
-        <div class="editable-footer">${t.footer}</div>
-        <div class="dj-footer-mark"><i class="fas fa-crown"></i>${brand}</div>
+      <div class="poster-thumb ${hasBg} ${t.ratio}" ${bgStyle}>
+        ${t.ribbon?`<div class="ph-ribbon">${t.ribbon}</div>`:''}
+        ${savedPhoto?`<div style="position:absolute;inset:0;background-image:url('${savedPhoto}');background-size:cover;background-position:center;z-index:1;"></div>`:''}
+        <div class="ph-title" style="position:relative;z-index:2;">${t.title}</div>
+        ${t.photoSlot && !savedPhoto?`<div class="ph-photo-slot" data-photo="${t.id}">📷 Add Photo</div>`:''}
+        <div class="ph-sub" style="position:relative;z-index:2;">${t.sub}</div>
+        ${t.author?`<div class="ph-author" style="position:relative;z-index:2;">— ${t.author}</div>`:''}
+        <div class="ph-footer" style="position:relative;z-index:2;">${t.footer}</div>
+        <div class="ph-dj-mark"><i class="fas fa-crown"></i>${brand}</div>
       </div>
       <div class="edit-badge"><i class="fas fa-pen"></i> Edit Poster</div>
     </div>`;
   }).join('');
-
-  // attach photo replace handler
-  grid.querySelectorAll('.photo-slot').forEach(slot=>{
-    slot.addEventListener('click', function(ev){
-      ev.stopPropagation();
-      const id=this.dataset.photo;
-      openPhotoReplace(id);
-    });
+  grid.querySelectorAll('.ph-photo-slot').forEach(slot=>{
+    slot.addEventListener('click', function(ev){ ev.stopPropagation(); openPhotoReplace(this.dataset.photo); });
   });
 }
 
 function openPhotoReplace(tplId){
-  const inp=document.createElement('input');
-  inp.type='file'; inp.accept='image/*';
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
   inp.onchange=function(e){
-    const file=e.target.files[0];
-    if(!file) return;
+    const file=e.target.files[0]; if(!file) return;
     const reader=new FileReader();
-    reader.onload=function(ev){
-      localStorage.setItem('dj-tpl-photo-'+tplId, ev.target.result);
-      renderTemplates();
-    };
+    reader.onload=ev=>{ localStorage.setItem('dj-tpl-photo-'+tplId, ev.target.result); renderTemplates(); };
     reader.readAsDataURL(file);
   };
   inp.click();
 }
+function filterTemplates(cat, el){ renderTemplates(cat); document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active')); if(el && el.classList.contains('cat-btn')) el.classList.add('active'); }
 
-function filterTemplates(cat, el){
-  renderTemplates(cat);
-  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
-  if(el && el.classList.contains('cat-btn')) el.classList.add('active');
-}
-
-/* ================= ADMIN: TEMPLATES ================= */
+/* ADMIN TEMPLATES */
 function renderAdminTemplates(){
-  const listEl=document.getElementById('adminTplList');
-  if(!listEl) return;
+  const listEl=document.getElementById('adminTplList'); if(!listEl) return;
   const list=getTemplates();
   if(list.length===0){ listEl.innerHTML='<p style="opacity:.6;font-size:.8rem;">कोई template नहीं है।</p>'; return; }
   listEl.innerHTML = list.map(t=>`
     <div class="tpl-admin-item">
       <div class="ta-title">${t.title}</div>
-      <div class="ta-meta">${t.cat} • ${t.platform} • ${t.visibility}</div>
+      <div class="ta-meta">${t.cat} • ${t.platform} • ${t.visibility||'public'}</div>
       <div class="ta-actions">
         <button class="ta-edit" onclick="adminEditTemplate('${t.id}')"><i class="fas fa-pen"></i> Edit</button>
-        <button class="ta-priv" onclick="adminToggleVisibility('${t.id}')"><i class="fas fa-eye"></i> ${t.visibility==='public'?'Make Private':'Make Public'}</button>
+        <button class="ta-priv" onclick="adminToggleVisibility('${t.id}')"><i class="fas fa-eye"></i> ${(t.visibility||'public')==='public'?'Make Private':'Make Public'}</button>
         <button class="ta-del" onclick="adminDeleteTemplate('${t.id}')"><i class="fas fa-trash"></i> Delete</button>
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 function adminAddTemplate(){
   const title=document.getElementById('tplTitle').value.trim();
   const sub=document.getElementById('tplSub').value.trim();
   const footer=document.getElementById('tplFooter').value.trim() || (localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND);
-  const cat=document.getElementById('tplCat').value;
-  const platform=document.getElementById('tplPlatform').value;
-  const visibility=document.getElementById('tplVisibility').value;
+  const cat=document.getElementById('tplCat').value, platform=document.getElementById('tplPlatform').value, visibility=document.getElementById('tplVisibility').value;
   if(!title){ alert('Title ज़रूरी है!'); return; }
-  const clsMap={political:'tpl-political', congrats:'tpl-congrats', motivation:'tpl-motivation', gaming:'tpl-yt-gaming', sale:'tpl-story-sale'};
-  const ratioMap={political:'ratio-poster', congrats:'ratio-square', motivation:'ratio-square', gaming:'ratio-yt', sale:'ratio-story'};
+  const ratioMap={motivation:'ratio-square', political:'ratio-poster', congrats:'ratio-square', sale:'ratio-story', gaming:'ratio-yt', festival:'ratio-story', instagram:'ratio-square'};
+  const bgMap={motivation:B.mount, political:B.crowd, congrats:B.party, sale:B.sale, gaming:B.tech, festival:B.diwali, instagram:B.sunset};
   const list=getTemplates();
-  list.push({ id:'t'+Date.now(), cat, cls:clsMap[cat]||'tpl-political', ratio:ratioMap[cat]||'ratio-square', platform, title, sub, footer, visibility, deco:'ring', photoSlot:true });
+  list.push({ id:'t'+Date.now(), cat, ratio:ratioMap[cat]||'ratio-square', platform, bg:bgMap[cat]||B.dream, title, sub, author:'Dream Josh', footer, visibility, photoSlot:true });
   saveTemplates(list);
-  document.getElementById('tplTitle').value='';
-  document.getElementById('tplSub').value='';
-  document.getElementById('tplFooter').value='';
-  renderAdminTemplates();
-  renderTemplates();
-  alert('✅ Template added!');
+  document.getElementById('tplTitle').value=''; document.getElementById('tplSub').value=''; document.getElementById('tplFooter').value='';
+  renderAdminTemplates(); renderTemplates(); alert('✅ Template added!');
 }
-function adminDeleteTemplate(id){
-  if(!confirm('क्या आप इस template को delete करना चाहते हैं?')) return;
-  let list=getTemplates();
-  list=list.filter(t=>t.id!==id);
-  saveTemplates(list);
-  localStorage.removeItem('dj-tpl-photo-'+id);
-  renderAdminTemplates();
-  renderTemplates();
-}
-function adminToggleVisibility(id){
-  let list=getTemplates();
-  list=list.map(t=>{
-    if(t.id===id) t.visibility = t.visibility==='public' ? 'private' : 'public';
-    return t;
-  });
-  saveTemplates(list);
-  renderAdminTemplates();
-  renderTemplates();
-}
+function adminDeleteTemplate(id){ if(!confirm('Delete this template?')) return; let list=getTemplates(); list=list.filter(t=>t.id!==id); saveTemplates(list); localStorage.removeItem('dj-tpl-photo-'+id); renderAdminTemplates(); renderTemplates(); }
+function adminToggleVisibility(id){ let list=getTemplates(); list=list.map(t=>{ if(t.id===id) t.visibility=(t.visibility||'public')==='public'?'private':'public'; return t; }); saveTemplates(list); renderAdminTemplates(); renderTemplates(); }
 function adminEditTemplate(id){
-  const list=getTemplates();
-  const t=list.find(x=>x.id===id);
-  if(!t) return;
-  const newTitle=prompt('New title:', t.title);
-  if(newTitle===null) return;
-  const newSub=prompt('New subtitle:', t.sub);
-  if(newSub===null) return;
-  t.title=newTitle.trim()||t.title;
-  t.sub=newSub.trim()||t.sub;
-  saveTemplates(list);
-  renderAdminTemplates();
-  renderTemplates();
+  const list=getTemplates(), t=list.find(x=>x.id===id); if(!t) return;
+  const newTitle=prompt('New title:', t.title); if(newTitle===null) return;
+  const newSub=prompt('New subtitle:', t.sub); if(newSub===null) return;
+  t.title=newTitle.trim()||t.title; t.sub=newSub.trim()||t.sub;
+  saveTemplates(list); renderAdminTemplates(); renderTemplates();
 }
 
-/* ================= LINKS SYSTEM ================= */
+/* ================= LINKS ================= */
 const DEFAULT_LINKS=[
   {id:'l1', title:'YouTube Channel', url:'https://youtube.com', desc:'Subscribe for more videos', icon:'fa-brands fa-youtube'},
   {id:'l2', title:'Instagram', url:'https://instagram.com', desc:'Follow for daily posts', icon:'fa-brands fa-instagram'},
   {id:'l3', title:'Telegram', url:'https://telegram.org', desc:'Join our community', icon:'fa-brands fa-telegram'},
   {id:'l4', title:'WhatsApp', url:'https://whatsapp.com', desc:'Chat with us', icon:'fa-brands fa-whatsapp'}
 ];
-function getLinks(){
-  try{
-    const raw=localStorage.getItem(LINKS_KEY);
-    if(raw) return JSON.parse(raw);
-  }catch(e){}
-  return DEFAULT_LINKS.slice();
-}
+function getLinks(){ try{ const raw=localStorage.getItem(LINKS_KEY); if(raw) return JSON.parse(raw); }catch(e){} return DEFAULT_LINKS.slice(); }
 function saveLinks(list){ localStorage.setItem(LINKS_KEY, JSON.stringify(list)); }
-
 function renderLinksPage(){
-  const grid=document.getElementById('linksGrid');
-  if(!grid) return;
+  const grid=document.getElementById('linksGrid'); if(!grid) return;
   const list=getLinks();
-  if(list.length===0){
-    grid.innerHTML=`<div style="padding:40px;text-align:center;color:var(--muted);font-size:.85rem;"><i class="fas fa-link" style="font-size:1.5rem;display:block;margin-bottom:8px;"></i> कोई link नहीं जोड़ा गया।</div>`;
-    return;
-  }
+  if(list.length===0){ grid.innerHTML=`<div style="padding:40px;text-align:center;color:var(--muted);font-size:.85rem;"><i class="fas fa-link" style="font-size:1.5rem;display:block;margin-bottom:8px;"></i> कोई link नहीं।</div>`; return; }
   grid.innerHTML = list.map(l=>`
     <a class="link-card" href="${l.url}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;">
       <div class="lc-icon" style="width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0;"><i class="${l.icon||'fa-solid fa-globe'}"></i></div>
-      <div class="lc-info">
-        <h4 style="font-size:.88rem;font-weight:700;margin-bottom:2px;">${l.title}</h4>
-        <p style="font-size:.72rem;color:var(--muted);word-break:break-all;">${l.desc||l.url}</p>
-      </div>
-    </a>
-  `).join('');
+      <div class="lc-info"><h4 style="font-size:.88rem;font-weight:700;margin-bottom:2px;">${l.title}</h4><p style="font-size:.72rem;color:var(--muted);word-break:break-all;">${l.desc||l.url}</p></div>
+    </a>`).join('');
 }
-
 function renderQuickLinks(){
-  const grid=document.getElementById('quickLinksGrid');
-  if(!grid) return;
+  const grid=document.getElementById('quickLinksGrid'); if(!grid) return;
   const list=getLinks().slice(0,5);
-  if(list.length===0){
-    grid.innerHTML=`<p style="color:var(--muted);font-size:.8rem;">Admin से links जोड़ें।</p>`;
-    return;
-  }
-  grid.innerHTML = list.map(l=>`
-    <div class="quick-link-card" onclick="window.open('${l.url}','_blank')">
-      <div class="ql-icon"><i class="${l.icon||'fa-solid fa-globe'}"></i></div>
-      <div class="ql-info"><h4>${l.title}</h4><p>${l.desc||l.url}</p></div>
-    </div>
-  `).join('');
+  if(list.length===0){ grid.innerHTML=`<p style="color:var(--muted);font-size:.8rem;">Admin से links जोड़ें।</p>`; return; }
+  grid.innerHTML = list.map(l=>`<div class="quick-link-card" onclick="window.open('${l.url}','_blank')"><div class="ql-icon"><i class="${l.icon||'fa-solid fa-globe'}"></i></div><div class="ql-info"><h4>${l.title}</h4><p>${l.desc||l.url}</p></div></div>`).join('');
 }
-
-/* ADMIN: LINKS */
 function renderAdminLinks(){
-  const listEl=document.getElementById('adminLinksList');
-  if(!listEl) return;
+  const listEl=document.getElementById('adminLinksList'); if(!listEl) return;
   const list=getLinks();
-  if(list.length===0){ listEl.innerHTML='<p style="opacity:.6;font-size:.8rem;">कोई link नहीं है।</p>'; return; }
-  listEl.innerHTML = list.map(l=>`
-    <div class="tpl-admin-item">
-      <div class="ta-title">${l.title}</div>
-      <div class="ta-meta">${l.url}</div>
-      <div class="ta-actions">
-        <button class="ta-edit" onclick="adminEditLink('${l.id}')"><i class="fas fa-pen"></i> Edit</button>
-        <button class="ta-del" onclick="adminDeleteLink('${l.id}')"><i class="fas fa-trash"></i> Delete</button>
-      </div>
-    </div>
-  `).join('');
+  if(list.length===0){ listEl.innerHTML='<p style="opacity:.6;font-size:.8rem;">कोई link नहीं।</p>'; return; }
+  listEl.innerHTML = list.map(l=>`<div class="tpl-admin-item"><div class="ta-title">${l.title}</div><div class="ta-meta">${l.url}</div><div class="ta-actions"><button class="ta-edit" onclick="adminEditLink('${l.id}')"><i class="fas fa-pen"></i> Edit</button><button class="ta-del" onclick="adminDeleteLink('${l.id}')"><i class="fas fa-trash"></i> Delete</button></div></div>`).join('');
 }
 function adminAddLink(){
-  const title=document.getElementById('linkTitle').value.trim();
-  const url=document.getElementById('linkUrl').value.trim();
-  const desc=document.getElementById('linkDesc').value.trim();
-  const icon=document.getElementById('linkIcon').value.trim() || 'fa-solid fa-globe';
+  const title=document.getElementById('linkTitle').value.trim(), url=document.getElementById('linkUrl').value.trim(), desc=document.getElementById('linkDesc').value.trim(), icon=document.getElementById('linkIcon').value.trim()||'fa-solid fa-globe';
   if(!title || !url){ alert('Title और URL ज़रूरी हैं!'); return; }
-  const list=getLinks();
-  list.push({ id:'l'+Date.now(), title, url, desc, icon });
-  saveLinks(list);
-  document.getElementById('linkTitle').value='';
-  document.getElementById('linkUrl').value='';
-  document.getElementById('linkDesc').value='';
-  document.getElementById('linkIcon').value='fa-solid fa-globe';
-  renderAdminLinks();
-  renderLinksPage();
-  renderQuickLinks();
-  alert('✅ Link added!');
+  const list=getLinks(); list.push({ id:'l'+Date.now(), title, url, desc, icon }); saveLinks(list);
+  document.getElementById('linkTitle').value=''; document.getElementById('linkUrl').value=''; document.getElementById('linkDesc').value=''; document.getElementById('linkIcon').value='fa-solid fa-globe';
+  renderAdminLinks(); renderLinksPage(); renderQuickLinks(); alert('✅ Link added!');
 }
-function adminDeleteLink(id){
-  if(!confirm('क्या आप इस link को delete करना चाहते हैं?')) return;
-  let list=getLinks();
-  list=list.filter(l=>l.id!==id);
-  saveLinks(list);
-  renderAdminLinks();
-  renderLinksPage();
-  renderQuickLinks();
-}
+function adminDeleteLink(id){ if(!confirm('Delete this link?')) return; let list=getLinks(); list=list.filter(l=>l.id!==id); saveLinks(list); renderAdminLinks(); renderLinksPage(); renderQuickLinks(); }
 function adminEditLink(id){
-  const list=getLinks();
-  const l=list.find(x=>x.id===id);
-  if(!l) return;
-  const newTitle=prompt('New title:', l.title);
-  if(newTitle===null) return;
-  const newUrl=prompt('New URL:', l.url);
-  if(newUrl===null) return;
-  l.title=newTitle.trim()||l.title;
-  l.url=newUrl.trim()||l.url;
-  saveLinks(list);
-  renderAdminLinks();
-  renderLinksPage();
-  renderQuickLinks();
+  const list=getLinks(), l=list.find(x=>x.id===id); if(!l) return;
+  const newTitle=prompt('New title:', l.title); if(newTitle===null) return;
+  const newUrl=prompt('New URL:', l.url); if(newUrl===null) return;
+  l.title=newTitle.trim()||l.title; l.url=newUrl.trim()||l.url; saveLinks(list); renderAdminLinks(); renderLinksPage(); renderQuickLinks();
 }
 
 /* ================= SECURITY ================= */
 function changePassword(){
-  const cur=document.getElementById('curPass').value;
-  const nw=document.getElementById('newPass').value;
-  const msg=document.getElementById('passMsg');
-  if(cur!==getAdminPass()){
-    msg.style.color='#fca5a5'; msg.textContent='❌ Current password गलत है।'; return;
-  }
-  if(nw.length<4){
-    msg.style.color='#fca5a5'; msg.textContent='❌ New password कम से कम 4 अक्षर का होना चाहिए।'; return;
-  }
-  localStorage.setItem(ADMIN_PASS_KEY, nw);
-  msg.style.color='#6ee7b7'; msg.textContent='✅ Password updated!';
-  document.getElementById('curPass').value='';
-  document.getElementById('newPass').value='';
+  const cur=document.getElementById('curPass').value, nw=document.getElementById('newPass').value, msg=document.getElementById('passMsg');
+  if(cur!==getAdminPass()){ msg.style.color='#fca5a5'; msg.textContent='❌ Current password गलत है।'; return; }
+  if(nw.length<4){ msg.style.color='#fca5a5'; msg.textContent='❌ New password कम से कम 4 अक्षर।'; return; }
+  localStorage.setItem(ADMIN_PASS_KEY, nw); msg.style.color='#6ee7b7'; msg.textContent='✅ Password updated!';
+  document.getElementById('curPass').value=''; document.getElementById('newPass').value='';
 }
 
-/* ================= PHOTO EDITOR (FABRIC) ================= */
-let canvas;
-let history=[], histIndex=-1;
-let currentEditingTplId=null;
+/* ================= EDITOR ================= */
+let canvas, history=[], histIndex=-1, currentEditingTplId=null;
 
 function initCanvas(){
   if(canvas) return;
   canvas = new fabric.Canvas('fabricCanvas', { backgroundColor:'#0f172a', preserveObjectStacking:true });
   canvas.setWidth(600); canvas.setHeight(600);
 }
-
 function saveHistory(){
   if(!canvas) return;
   const state=JSON.stringify(canvas.toJSON());
-  history=history.slice(0, histIndex+1);
-  history.push(state);
-  histIndex=history.length-1;
+  history=history.slice(0, histIndex+1); history.push(state); histIndex=history.length-1;
   if(history.length>30){ history.shift(); histIndex--; }
 }
-function undo(){
-  if(histIndex<=0) return;
-  histIndex--;
-  canvas.loadFromJSON(history[histIndex], ()=>{ canvas.renderAll(); });
-}
-function redo(){
-  if(histIndex>=history.length-1) return;
-  histIndex++;
-  canvas.loadFromJSON(history[histIndex], ()=>{ canvas.renderAll(); });
-}
+function undo(){ if(histIndex<=0) return; histIndex--; canvas.loadFromJSON(history[histIndex], ()=>canvas.renderAll()); }
+function redo(){ if(histIndex>=history.length-1) return; histIndex++; canvas.loadFromJSON(history[histIndex], ()=>canvas.renderAll()); }
 
-/* Open editor for a template — CANVA STYLE */
+/* Canva-style template editor */
 function openEditor(id){
-  const t=getTemplates().find(x=>x.id===id);
-  if(!t) return;
+  const t=getTemplates().find(x=>x.id===id); if(!t) return;
   currentEditingTplId=id;
   initCanvas();
   canvas.clear();
   canvas.setBackgroundColor('#0f172a', canvas.renderAll.bind(canvas));
 
-  // set canvas size based on ratio
-  const ratioSizes = {
-    'ratio-yt': {w:640, h:360},
-    'ratio-square': {w:500, h:500},
-    'ratio-story': {w:360, h:640},
-    'ratio-fb': {w:520, h:390},
-    'ratio-poster': {w:450, h:600}
-  };
-  const size = ratioSizes[t.ratio] || {w:500, h:500};
+  const ratioSizes = { 'ratio-yt':{w:640,h:360}, 'ratio-square':{w:500,h:500}, 'ratio-story':{w:360,h:640}, 'ratio-fb':{w:520,h:390}, 'ratio-poster':{w:450,h:600} };
+  const size = ratioSizes[t.ratio] || {w:500,h:500};
   canvas.setWidth(size.w); canvas.setHeight(size.h);
+  const cx=size.w/2, cy=size.h/2;
 
-  const cx = size.w/2;
-  const cy = size.h/2;
-
-  // Title
-  const title = new fabric.Text(t.title, {
-    left: cx, top: 80, originX:'center', originY:'center',
-    fontFamily:'Montserrat', fontWeight:'900', fontSize: Math.round(size.w*0.08), fill:'#ffffff',
-    textAlign:'center', shadow: new fabric.Shadow({color:'rgba(0,0,0,.5)', blur:10})
-  });
-  // Subtitle
-  const sub = new fabric.Text(t.sub, {
-    left: cx, top: size.h-120, originX:'center', originY:'center',
-    fontFamily:'Poppins', fontWeight:'600', fontSize: Math.round(size.w*0.04), fill:'#fde047',
-    textAlign:'center'
-  });
-  // Footer brand
-  const brand=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
-  const footer = new fabric.Text(brand.toUpperCase(), {
-    left: size.w-20, top: size.h-30, originX:'right', originY:'center',
-    fontFamily:'Poppins', fontWeight:'800', fontSize: Math.round(size.w*0.025), fill:'#ffffff',
-    opacity:0.85, charSpacing:60
-  });
-
-  canvas.add(title, sub, footer);
-
-  // Add photo if saved
+  // 1. Background image (or dark fallback)
   const savedPhoto = localStorage.getItem('dj-tpl-photo-'+t.id);
-  if(savedPhoto){
-    fabric.Image.fromURL(savedPhoto, function(img){
-      const maxW = size.w*0.65;
-      const maxH = size.h*0.45;
-      const scale = Math.min(maxW/img.width, maxH/img.height);
-      img.set({
-        left: cx, top: cy+10, originX:'center', originY:'center',
-        scaleX: scale, scaleY: scale
-      });
-      img.setControlsVisibility({ mt:true, mb:true, ml:true, mr:true, mtr:true, tl:true, tr:true, bl:true, br:true });
-      canvas.add(img);
-      canvas.renderAll();
+  const bgUrl = savedPhoto || t.bg;
+  if(bgUrl){
+    fabric.Image.fromURL(bgUrl, function(bgImg){
+      const scale = Math.max(size.w/bgImg.width, size.h/bgImg.height);
+      bgImg.set({ left:cx, top:cy, originX:'center', originY:'center', scaleX:scale, scaleY:scale });
+      canvas.setBackgroundImage(bgImg, canvas.renderAll.bind(canvas));
+      // overlay for readability
+      const overlay = new fabric.Rect({ left:0, top:0, width:size.w, height:size.h, fill:'rgba(0,0,0,0.4)' });
+      overlay.set('selectable', false); overlay.set('evented', false);
+      canvas.add(overlay); canvas.sendToBack(overlay);
+      addTemplateObjects(t, size, cx, cy);
     });
-  }else{
-    // add empty photo placeholder
-    const placeholder = new fabric.Rect({
-      left: cx, top: cy+10, originX:'center', originY:'center',
-      width: size.w*0.6, height: size.h*0.4,
-      fill:'rgba(255,255,255,0.08)', stroke:'rgba(255,255,255,0.35)',
-      strokeWidth:2, strokeDashArray:[8,6], rx:12, ry:12
-    });
-    canvas.add(placeholder);
-    const phText = new fabric.Text('📷 Replace Photo', {
-      left: cx, top: cy+10, originX:'center', originY:'center',
-      fontFamily:'Poppins', fontWeight:'700', fontSize: Math.round(size.w*0.035),
-      fill:'rgba(255,255,255,0.7)'
-    });
-    canvas.add(phText);
+  } else {
+    addTemplateObjects(t, size, cx, cy);
   }
-
-  canvas.renderAll();
-  saveHistory();
-
   document.getElementById('editorMode').textContent = '— Editing Template';
   document.getElementById('editorPanel').classList.add('open');
   document.getElementById('editorOverlay').classList.add('open');
 }
 
-function startPhotoEdit(presets){
-  initCanvas();
-  currentEditingTplId=null;
-  if(presets){
-    canvas.clear();
-    canvas.setBackgroundColor('#0f172a', canvas.renderAll.bind(canvas));
-    saveHistory();
+function addTemplateObjects(t, size, cx, cy){
+  // Title
+  const title = new fabric.Text(t.title, {
+    left: cx, top: size.h*0.28, originX:'center', originY:'center',
+    fontFamily:'Montserrat', fontWeight:'900', fontSize: Math.round(size.w*0.075), fill:'#ffffff',
+    textAlign:'center', shadow:new fabric.Shadow({color:'rgba(0,0,0,.6)', blur:12})
+  });
+  // Subtitle
+  const sub = new fabric.Text(t.sub, {
+    left: cx, top: size.h*0.5, originX:'center', originY:'center',
+    fontFamily:'Poppins', fontWeight:'600', fontSize: Math.round(size.w*0.042), fill:'#fde047',
+    textAlign:'center', shadow:new fabric.Shadow({color:'rgba(0,0,0,.5)', blur:8})
+  });
+  // Author
+  const author = new fabric.Text('— ' + (t.author||'Dream Josh'), {
+    left: cx, top: size.h*0.62, originX:'center', originY:'center',
+    fontFamily:'Poppins', fontWeight:'500', fontSize: Math.round(size.w*0.03), fill:'#ffffff',
+    opacity:0.9, textAlign:'center'
+  });
+  // Footer brand
+  const brand=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
+  const footer = new fabric.Text('👑 ' + brand.toUpperCase(), {
+    left: size.w-20, top: size.h-25, originX:'right', originY:'center',
+    fontFamily:'Poppins', fontWeight:'800', fontSize: Math.round(size.w*0.028), fill:'#ffffff',
+    opacity:0.9, charSpacing:40
+  });
+  canvas.add(title, sub, author, footer);
+  // Ribbon if exists
+  if(t.ribbon){
+    const rb = new fabric.Text(t.ribbon, {
+      left: size.w-30, top: 30, originX:'right', originY:'center',
+      fontFamily:'Oswald', fontWeight:'700', fontSize: Math.round(size.w*0.06), fill:'#fbbf24',
+      angle: 0
+    });
+    canvas.add(rb);
   }
+  canvas.renderAll(); saveHistory();
+}
+
+function startPhotoEdit(presets){
+  initCanvas(); currentEditingTplId=null;
+  if(presets){ canvas.clear(); canvas.setBackgroundColor('#0f172a', canvas.renderAll.bind(canvas)); saveHistory(); }
   document.getElementById('editorMode').textContent = '— Free Edit';
   document.getElementById('editorPanel').classList.add('open');
   document.getElementById('editorOverlay').classList.add('open');
   setTimeout(()=>{ document.getElementById('photoInput').click(); }, 350);
 }
+function closeEditor(){ document.getElementById('editorPanel').classList.remove('open'); document.getElementById('editorOverlay').classList.remove('open'); currentEditingTplId=null; }
+function switchTab(name, btn){ document.querySelectorAll('.tool-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.tool-pane').forEach(p=>p.classList.remove('active')); document.getElementById('pane-'+name).classList.add('active'); }
 
-function closeEditor(){
-  document.getElementById('editorPanel').classList.remove('open');
-  document.getElementById('editorOverlay').classList.remove('open');
-  currentEditingTplId=null;
-}
-function switchTab(name, btn){
-  document.querySelectorAll('.tool-tab').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.tool-pane').forEach(p=>p.classList.remove('active'));
-  document.getElementById('pane-'+name).classList.add('active');
-}
 function addText(kind){
-  initCanvas();
-  const w=canvas.getWidth();
+  initCanvas(); const w=canvas.getWidth();
   const sizes={headline:Math.round(w*0.09), sub:Math.round(w*0.05), body:Math.round(w*0.035)};
   const weights={headline:'900', sub:'700', body:'400'};
-  const t=new fabric.Text(kind==='headline'?'HEADLINE':kind==='sub'?'Subtitle':'Body text',{
-    left:w/2, top:canvas.getHeight()/2, originX:'center', originY:'center',
-    fontFamily:'Poppins', fontWeight:weights[kind], fontSize:sizes[kind],
-    fill:'#ffffff', textAlign:'center'
-  });
+  const t=new fabric.Text(kind==='headline'?'HEADLINE':kind==='sub'?'Subtitle':'Body text',{ left:w/2, top:canvas.getHeight()/2, originX:'center', originY:'center', fontFamily:'Poppins', fontWeight:weights[kind], fontSize:sizes[kind], fill:'#ffffff', textAlign:'center' });
   canvas.add(t); canvas.setActiveObject(t); canvas.renderAll(); saveHistory();
 }
-function applyTextColor(color){
-  if(!canvas) return;
-  const obj=canvas.getActiveObject();
-  if(obj && obj.text!==undefined){ obj.set('fill', color); canvas.renderAll(); }
-}
-function applyFontSize(val){
-  if(!canvas) return;
-  const obj=canvas.getActiveObject();
-  if(obj && obj.text!==undefined){ obj.set('fontSize', parseInt(val)); canvas.renderAll(); }
-}
-function applyFontFamily(val){
-  if(!canvas) return;
-  const obj=canvas.getActiveObject();
-  if(obj && obj.text!==undefined){ obj.set('fontFamily', val); canvas.renderAll(); }
-}
-function applyTextAlign(val){
-  if(!canvas) return;
-  const obj=canvas.getActiveObject();
-  if(obj && obj.text!==undefined){ obj.set('textAlign', val); canvas.renderAll(); }
-}
+function applyTextColor(color){ const obj=canvas&&canvas.getActiveObject(); if(obj&&obj.text!==undefined){ obj.set('fill',color); canvas.renderAll(); } }
+function applyFontSize(val){ const obj=canvas&&canvas.getActiveObject(); if(obj&&obj.text!==undefined){ obj.set('fontSize',parseInt(val)); canvas.renderAll(); } }
+function applyFontFamily(val){ const obj=canvas&&canvas.getActiveObject(); if(obj&&obj.text!==undefined){ obj.set('fontFamily',val); canvas.renderAll(); } }
+function applyTextAlign(val){ const obj=canvas&&canvas.getActiveObject(); if(obj&&obj.text!==undefined){ obj.set('textAlign',val); canvas.renderAll(); } }
 function addShape(type,color){
-  initCanvas();
-  const w=canvas.getWidth(), h=canvas.getHeight();
-  let shape;
-  if(type==='rect'){
-    shape=new fabric.Rect({ left:w/2, top:h/2, width:Math.round(w*0.3), height:Math.round(h*0.2), fill:color, originX:'center', originY:'center', rx:12, ry:12 });
-  }else{
-    shape=new fabric.Circle({ left:w/2, top:h/2, radius:Math.round(w*0.15), fill:color, originX:'center', originY:'center' });
-  }
+  initCanvas(); const w=canvas.getWidth(), h=canvas.getHeight(); let shape;
+  if(type==='rect') shape=new fabric.Rect({ left:w/2, top:h/2, width:Math.round(w*0.3), height:Math.round(h*0.2), fill:color, originX:'center', originY:'center', rx:12, ry:12 });
+  else shape=new fabric.Circle({ left:w/2, top:h/2, radius:Math.round(w*0.15), fill:color, originX:'center', originY:'center' });
   canvas.add(shape); canvas.setActiveObject(shape); canvas.renderAll(); saveHistory();
 }
-function addEmoji(emoji){
-  initCanvas();
-  const w=canvas.getWidth();
-  const t=new fabric.Text(emoji,{ left:w/2, top:canvas.getHeight()/2, originX:'center', originY:'center', fontSize:Math.round(w*0.15) });
-  canvas.add(t); canvas.setActiveObject(t); canvas.renderAll(); saveHistory();
-}
+function addEmoji(emoji){ initCanvas(); const w=canvas.getWidth(); const t=new fabric.Text(emoji,{ left:w/2, top:canvas.getHeight()/2, originX:'center', originY:'center', fontSize:Math.round(w*0.15) }); canvas.add(t); canvas.setActiveObject(t); canvas.renderAll(); saveHistory(); }
 function addImage(e){
-  const file=e.target.files[0];
-  if(!file) return;
+  const file=e.target.files[0]; if(!file) return;
   const reader=new FileReader();
   reader.onload=function(ev){
     initCanvas();
     fabric.Image.fromURL(ev.target.result, function(img){
       const w=canvas.getWidth(), h=canvas.getHeight();
       const scale=Math.min((w*0.7)/img.width, (h*0.5)/img.height);
-      img.set({
-        left:w/2, top:h/2, originX:'center', originY:'center',
-        scaleX:scale, scaleY:scale
-      });
+      img.set({ left:w/2, top:h/2, originX:'center', originY:'center', scaleX:scale, scaleY:scale });
       canvas.add(img); canvas.setActiveObject(img); canvas.renderAll(); saveHistory();
     });
   };
-  reader.readAsDataURL(file);
-  e.target.value='';
+  reader.readAsDataURL(file); e.target.value='';
 }
 function addImageAsBackground(){
   const inp=document.getElementById('photoInput');
   if(!inp.files[0]){ inp.click(); return; }
-  const file=inp.files[0];
-  const reader=new FileReader();
+  const file=inp.files[0]; const reader=new FileReader();
   reader.onload=function(ev){
     initCanvas();
     fabric.Image.fromURL(ev.target.result, function(img){
       const w=canvas.getWidth(), h=canvas.getHeight();
       const scale=Math.max(w/img.width, h/img.height);
-      img.set({
-        left:w/2, top:h/2, originX:'center', originY:'center',
-        scaleX:scale, scaleY:scale
-      });
-      canvas.setBackgroundImage(img, canvas.renderAll.bind(canvas));
-      saveHistory();
+      img.set({ left:w/2, top:h/2, originX:'center', originY:'center', scaleX:scale, scaleY:scale });
+      canvas.setBackgroundImage(img, canvas.renderAll.bind(canvas)); saveHistory();
     });
   };
   reader.readAsDataURL(file);
 }
-function setCanvasBg(color){
-  if(!canvas) return;
-  canvas.setBackgroundColor(color, canvas.renderAll.bind(canvas));
-  saveHistory();
-}
-function clearCanvas(){
-  if(canvas){ canvas.clear(); canvas.setBackgroundColor('#0f172a', canvas.renderAll.bind(canvas)); saveHistory(); }
-}
+function setCanvasBg(color){ if(!canvas) return; canvas.setBackgroundColor(color, canvas.renderAll.bind(canvas)); saveHistory(); }
+function clearCanvas(){ if(canvas){ canvas.clear(); canvas.setBackgroundColor('#0f172a', canvas.renderAll.bind(canvas)); saveHistory(); } }
 function exportPNG(scale=1){
   if(!canvas) return;
-  const dataURL=canvas.toDataURL({ format:'png', multiplier:scale || 1 });
-  const a=document.createElement('a');
-  a.href=dataURL;
-  a.download='dreamjosh-'+Date.now()+'.png';
-  a.click();
+  const dataURL=canvas.toDataURL({ format:'png', multiplier:scale||1 });
+  const a=document.createElement('a'); a.href=dataURL; a.download='dreamjosh-'+Date.now()+'.png'; a.click();
 }
 
-/* ===== FILTERS ===== */
-function getActiveImage(){
-  if(!canvas) return null;
-  const obj=canvas.getActiveObject();
-  if(obj && obj.type==='image') return obj;
-  const imgs=canvas.getObjects('image');
-  return imgs.length?imgs[imgs.length-1]:null;
-}
+/* FILTERS */
+function getActiveImage(){ if(!canvas) return null; const obj=canvas.getActiveObject(); if(obj&&obj.type==='image') return obj; const imgs=canvas.getObjects('image'); return imgs.length?imgs[imgs.length-1]:null; }
 function applyFilter(type){
-  const img=getActiveImage();
-  if(!img){ alert('पहले कोई फ़ोटो select करें (या जोड़ें)।'); return; }
+  const img=getActiveImage(); if(!img){ alert('पहले कोई फ़ोटो select करें (या जोड़ें)।'); return; }
   img.filters=img.filters||[];
   if(type==='grayscale') img.filters.push(new fabric.Image.filters.Grayscale());
   if(type==='sepia') img.filters.push(new fabric.Image.filters.Sepia());
   if(type==='invert') img.filters.push(new fabric.Image.filters.Invert());
   if(type==='blur') img.filters.push(new fabric.Image.filters.Blur({blur:0.3}));
-  img.applyFilters();
-  canvas.renderAll(); saveHistory();
+  img.applyFilters(); canvas.renderAll(); saveHistory();
 }
-function clearFilters(){
-  const img=getActiveImage();
-  if(!img) return;
-  img.filters=[];
-  img.applyFilters();
-  canvas.renderAll(); saveHistory();
-}
+function clearFilters(){ const img=getActiveImage(); if(!img) return; img.filters=[]; img.applyFilters(); canvas.renderAll(); saveHistory(); }
 function setFilterVal(kind, val){
-  const img=getActiveImage();
-  if(!img) return;
-  const v=parseInt(val)/100;
-  img.filters=img.filters||[];
-  const FilterMap={
-    brightness:fabric.Image.filters.Brightness,
-    contrast:fabric.Image.filters.Contrast,
-    saturation:fabric.Image.filters.Saturation
-  };
-  const F=FilterMap[kind];
-  img.filters=img.filters.filter(f=>!(f instanceof F));
-  img.filters.push(new F({[kind]:v}));
-  img.applyFilters();
-  canvas.renderAll();
+  const img=getActiveImage(); if(!img) return;
+  const v=parseInt(val)/100; img.filters=img.filters||[];
+  const FilterMap={ brightness:fabric.Image.filters.Brightness, contrast:fabric.Image.filters.Contrast, saturation:fabric.Image.filters.Saturation };
+  const F=FilterMap[kind]; img.filters=img.filters.filter(f=>!(f instanceof F)); img.filters.push(new F({[kind]:v}));
+  img.applyFilters(); canvas.renderAll();
   document.getElementById(kind==='brightness'?'brVal':kind==='contrast'?'ctVal':'stVal').textContent=val;
 }
 
-/* ===== ADJUST ===== */
-function flipObject(axis){
-  const obj=canvas && canvas.getActiveObject();
-  if(!obj) return;
-  if(axis==='x') obj.set('flipX', !obj.flipX);
-  else obj.set('flipY', !obj.flipY);
-  canvas.renderAll(); saveHistory();
-}
-function dupObject(){
-  const obj=canvas && canvas.getActiveObject();
-  if(!obj) return;
-  obj.clone(function(c){
-    c.set({left:obj.left+30, top:obj.top+30});
-    canvas.add(c); canvas.setActiveObject(c); canvas.renderAll(); saveHistory();
-  });
-}
-function delObject(){
-  const obj=canvas && canvas.getActiveObject();
-  if(!obj) return;
-  canvas.remove(obj); canvas.renderAll(); saveHistory();
-}
-function bringFront(){ const o=canvas&&canvas.getActiveObject(); if(o){o.bringToFront();canvas.renderAll();saveHistory();} }
-function sendBack(){ const o=canvas&&canvas.getActiveObject(); if(o){o.sendToBack();canvas.renderAll();saveHistory();} }
-function setOpacity(v){
-  const o=canvas&&canvas.getActiveObject();
-  if(o){ o.set('opacity', parseInt(v)/100); canvas.renderAll(); }
-  document.getElementById('opVal').textContent=v;
-}
-function setRotation(v){
-  const o=canvas&&canvas.getActiveObject();
-  if(o){ o.set('angle', parseInt(v)); canvas.renderAll(); }
-  document.getElementById('rotVal').textContent=v;
-}
+/* ADJUST */
+function flipObject(axis){ const obj=canvas&&canvas.getActiveObject(); if(!obj) return; if(axis==='x') obj.set('flipX', !obj.flipX); else obj.set('flipY', !obj.flipY); canvas.renderAll(); saveHistory(); }
+function dupObject(){ const obj=canvas&&canvas.getActiveObject(); if(!obj) return; obj.clone(c=>{ c.set({left:obj.left+30, top:obj.top+30}); canvas.add(c); canvas.setActiveObject(c); canvas.renderAll(); saveHistory(); }); }
+function delObject(){ const obj=canvas&&canvas.getActiveObject(); if(!obj) return; canvas.remove(obj); canvas.renderAll(); saveHistory(); }
+function bringFront(){ const o=canvas&&canvas.getActiveObject(); if(o){ o.bringToFront(); canvas.renderAll(); saveHistory(); } }
+function sendBack(){ const o=canvas&&canvas.getActiveObject(); if(o){ o.sendToBack(); canvas.renderAll(); saveHistory(); } }
+function setOpacity(v){ const o=canvas&&canvas.getActiveObject(); if(o){ o.set('opacity', parseInt(v)/100); canvas.renderAll(); } document.getElementById('opVal').textContent=v; }
+function setRotation(v){ const o=canvas&&canvas.getActiveObject(); if(o){ o.set('angle', parseInt(v)); canvas.renderAll(); } document.getElementById('rotVal').textContent=v; }
 function cropPreset(ratio){
   if(!canvas || !ratio) return;
-  const [w,h]=ratio.split(':').map(Number);
-  const base=600;
-  let cw,ch;
-  if(w>=h){ cw=base; ch=Math.round(base*h/w); }
-  else{ ch=base; cw=Math.round(base*w/h); }
-  canvas.setWidth(cw); canvas.setHeight(ch);
-  canvas.renderAll();
-  saveHistory();
+  const [w,h]=ratio.split(':').map(Number); const base=600; let cw,ch;
+  if(w>=h){ cw=base; ch=Math.round(base*h/w); } else { ch=base; cw=Math.round(base*w/h); }
+  canvas.setWidth(cw); canvas.setHeight(ch); canvas.renderAll(); saveHistory();
 }
 
-/* ===== KEYBOARD SHORTCUTS ===== */
 document.addEventListener('keydown', e=>{
   if(!document.getElementById('editorPanel').classList.contains('open')) return;
-  const tag=(e.target.tagName||'').toLowerCase();
-  if(tag==='input'||tag==='textarea'||tag==='select') return;
+  const tag=(e.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='textarea'||tag==='select') return;
   if(e.key==='Delete' || e.key==='Backspace'){ e.preventDefault(); delObject(); }
   if(e.ctrlKey && e.key.toLowerCase()==='z'){ e.preventDefault(); undo(); }
   if(e.ctrlKey && e.key.toLowerCase()==='y'){ e.preventDefault(); redo(); }
   if(e.ctrlKey && e.key.toLowerCase()==='d'){ e.preventDefault(); dupObject(); }
 });
 
-/* ================= ABOUT CARDS ================= */
+/* ABOUT */
 function renderAboutCards(){
-  const wrap=document.getElementById('aboutCards');
-  if(!wrap) return;
+  const wrap=document.getElementById('aboutCards'); if(!wrap) return;
   const brand=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
   wrap.innerHTML = `
-    <div class="info-card">
-      <h3><i class="fas fa-rocket"></i> What is ${brand}?</h3>
-      <p>${brand} Pro is a browser-based photo studio that helps you edit photos, create posters, stories, and thumbnails in seconds. No sign-up, no watermark, no cost.</p>
-    </div>
-    <div class="info-card">
-      <h3><i class="fas fa-user-shield"></i> Admin Panel</h3>
-      <p>All website settings — logo, favicon, brand name, colors, page text, templates, links, and public/private mode — are controlled from the Admin page. Only the admin can edit or delete content.</p>
-    </div>
-    <div class="info-card">
-      <h3><i class="fas fa-check-circle"></i> Features</h3>
+    <div class="info-card"><h3><i class="fas fa-rocket"></i> What is ${brand}?</h3><p>${brand} Pro is a browser-based photo studio that helps you edit photos, create posters, stories, and thumbnails in seconds. No sign-up, no watermark, no cost.</p></div>
+    <div class="info-card"><h3><i class="fas fa-user-shield"></i> Admin Panel</h3><p>All website settings — logo, favicon, brand name, colors, page text, templates, links, and public/private mode — are controlled from the Admin page.</p></div>
+    <div class="info-card"><h3><i class="fas fa-check-circle"></i> Features</h3>
       <ul>
         <li><i class="fas fa-check"></i> Canva-style photo editor with filters, crop, flip, rotate</li>
-        <li><i class="fas fa-check"></i> 12+ ready templates with photo replace</li>
+        <li><i class="fas fa-check"></i> 30+ ready templates with photo replace</li>
         <li><i class="fas fa-check"></i> 4K PNG export</li>
         <li><i class="fas fa-check"></i> Text, stickers, shapes, images</li>
         <li><i class="fas fa-check"></i> Dark mode</li>
@@ -2083,25 +1240,12 @@ function renderAboutCards(){
         <li><i class="fas fa-check"></i> Public / Private website mode</li>
       </ul>
     </div>
-    <div class="info-card">
-      <h3><i class="fas fa-shield-alt"></i> Privacy</h3>
-      <p>Everything runs in your browser. Your photos, logo, brand name, colors, and designs are stored locally and never uploaded to any server.</p>
-    </div>
-  `;
+    <div class="info-card"><h3><i class="fas fa-shield-alt"></i> Privacy</h3><p>Everything runs in your browser. Your photos, logo, brand name, colors, and designs are stored locally and never uploaded to any server.</p></div>`;
 }
 
 /* ================= INIT ================= */
-loadLogo();
-loadBrand();
-loadColors();
-applyColors(getColors());
-applyPageText();
-renderAboutCards();
-renderTemplates();
-renderLinksPage();
-renderQuickLinks();
-renderSiteStatus();
-applySiteMode();
+loadLogo(); loadBrand(); loadColors(); applyColors(getColors()); applyPageText();
+renderAboutCards(); renderTemplates(); renderLinksPage(); renderQuickLinks(); renderSiteStatus(); applySiteMode();
 document.getElementById('footerYear').textContent=new Date().getFullYear();
 setTimeout(()=>{ loadBrand(); loadLogo(); }, 100);
 </script>
