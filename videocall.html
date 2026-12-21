@@ -1,431 +1,323 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dream Josh - Live Video Call & SMS Chat</title>
+<title>Dream Josh - Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-  body { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); min-height: 100vh; color: #fff; }
-  .header { display: flex; align-items: center; justify-content: space-between; padding: 15px 25px; background: rgba(0,0,0,0.4); border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; }
-  .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: bold; }
-  .logo span { color: #e94560; }
-  .logo .dot { width: 12px; height: 12px; background: #00ff88; border-radius: 50%; animation: pulse 1.5s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(1.3);} }
-  .nav-tabs { display: flex; gap: 10px; }
-  .nav-tabs button { padding: 10px 22px; border: none; border-radius: 25px; cursor: pointer; background: rgba(255,255,255,0.1); color: #fff; font-size: 15px; transition: 0.3s; }
-  .nav-tabs button.active { background: #e94560; box-shadow: 0 0 15px rgba(233,69,96,0.6); }
-  .nav-tabs button:hover { background: #e94560; }
-  .container { display: none; padding: 20px; max-width: 1200px; margin: auto; }
-  .container.active { display: block; }
-  .grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
-  @media(max-width: 900px){ .grid { grid-template-columns: 1fr; } }
-  .video-box { background: #000; border-radius: 16px; overflow: hidden; position: relative; aspect-ratio: 16/9; border: 2px solid rgba(233,69,96,0.4); box-shadow: 0 0 30px rgba(233,69,96,0.3); }
-  .video-box video { width: 100%; height: 100%; object-fit: cover; }
-  .video-box .remote-video { background: #111; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-  .placeholder { text-align: center; color: #888; }
-  .placeholder .icon { font-size: 60px; margin-bottom: 10px; }
-  .self-video { position: absolute; bottom: 15px; right: 15px; width: 140px; height: 100px; border-radius: 10px; border: 2px solid #e94560; overflow: hidden; background: #000; display: none; }
-  .self-video video { width: 100%; height: 100%; object-fit: cover; }
-  .call-status { position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.6); padding: 6px 14px; border-radius: 20px; font-size: 13px; display: none; align-items: center; gap: 8px; }
-  .call-status .rec { width: 8px; height: 8px; background: #ff4444; border-radius: 50%; animation: blink 1s infinite; }
-  @keyframes blink { 50%{opacity:0.3;} }
-  .call-controls { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
-  .call-controls button { width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer; font-size: 22px; color: #fff; background: rgba(255,255,255,0.15); transition: 0.3s; display: flex; align-items: center; justify-content: center; }
-  .call-controls button:hover { transform: scale(1.1); }
-  .call-controls .end { background: #ff4444; }
-  .call-controls .start { background: #00b894; }
-  .call-controls button.off { background: #555; }
-  .settings-panel { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,0.1); height: fit-content; }
-  .settings-panel h3 { font-size: 17px; margin-bottom: 15px; color: #e94560; display: flex; align-items: center; gap: 8px; }
-  .setting-item { margin-bottom: 15px; }
-  .setting-item label { display: block; font-size: 13px; color: #aaa; margin-bottom: 6px; }
-  .setting-item select, .setting-item input[type=text] { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: #fff; font-size: 14px; outline: none; }
-  .setting-item input[type=range] { width: 100%; accent-color: #e94560; }
-  .toggle { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
-  .toggle span { font-size: 14px; }
-  .switch { position: relative; width: 46px; height: 24px; background: #444; border-radius: 12px; cursor: pointer; transition: 0.3s; }
-  .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: #fff; border-radius: 50%; transition: 0.3s; }
-  .switch.on { background: #e94560; }
-  .switch.on::after { left: 25px; }
-  .chat-wrapper { display: grid; grid-template-columns: 320px 1fr; gap: 20px; }
-  @media(max-width: 900px){ .chat-wrapper { grid-template-columns: 1fr; } }
-  .contact-list { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 15px; border: 1px solid rgba(255,255,255,0.1); max-height: 550px; overflow-y: auto; }
-  .contact-list h3 { font-size: 16px; margin-bottom: 12px; color: #e94560; }
-  .contact { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; cursor: pointer; transition: 0.2s; margin-bottom: 5px; }
-  .contact:hover, .contact.active { background: rgba(233,69,96,0.2); }
-  .avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #e94560, #0f3460); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; flex-shrink: 0; }
-  .contact-info { flex: 1; min-width: 0; }
-  .contact-info .name { font-size: 15px; font-weight: 500; }
-  .contact-info .last { font-size: 12px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .online-dot { width: 10px; height: 10px; background: #00ff88; border-radius: 50%; }
-  .chat-box { background: rgba(255,255,255,0.05); border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; height: 550px; }
-  .chat-header { padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 12px; }
-  .chat-header .name { font-weight: 600; }
-  .chat-header .status { font-size: 12px; color: #00ff88; }
-  .chat-header .actions { margin-left: auto; display: flex; gap: 10px; }
-  .chat-header .actions button { width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(255,255,255,0.1); color: #fff; cursor: pointer; font-size: 16px; transition: 0.2s; }
-  .chat-header .actions button:hover { background: #e94560; }
-  .messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-  .msg { max-width: 70%; padding: 10px 15px; border-radius: 15px; font-size: 14px; line-height: 1.4; position: relative; animation: slideIn 0.3s ease; }
-  @keyframes slideIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
-  .msg.sent { align-self: flex-end; background: #e94560; border-bottom-right-radius: 4px; }
-  .msg.received { align-self: flex-start; background: rgba(255,255,255,0.12); border-bottom-left-radius: 4px; }
-  .msg .time { font-size: 10px; opacity: 0.7; margin-top: 4px; display: block; text-align: right; }
-  .chat-input { display: flex; gap: 10px; padding: 15px; border-top: 1px solid rgba(255,255,255,0.1); }
-  .chat-input input { flex: 1; padding: 12px 18px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: #fff; font-size: 14px; outline: none; }
-  .chat-input input:focus { border-color: #e94560; }
-  .chat-input button { width: 48px; height: 48px; border-radius: 50%; border: none; background: #e94560; color: #fff; font-size: 18px; cursor: pointer; transition: 0.2s; }
-  .chat-input button:hover { transform: scale(1.1); box-shadow: 0 0 15px rgba(233,69,96,0.6); }
-  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #e94560; color: #fff; padding: 12px 25px; border-radius: 25px; font-size: 14px; opacity: 0; transition: 0.4s; z-index: 999; }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#f8f9fc;display:flex;justify-content:center;min-height:100vh;overflow-x:hidden;}
+.app-container{width:100%;max-width:430px;min-height:100vh;background:#fff;position:relative;overflow:hidden;}
 
-  /* Room join bar */
-  .room-bar { display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,0.05); padding: 12px 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 15px; flex-wrap: wrap; }
-  .room-bar input { flex: 1; min-width: 180px; padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: #fff; font-size: 14px; outline: none; }
-  .room-bar input:focus { border-color: #e94560; }
-  .room-bar button { padding: 10px 22px; border: none; border-radius: 8px; background: #00b894; color: #fff; font-size: 14px; cursor: pointer; transition: 0.2s; }
-  .room-bar button:hover { background: #00a383; }
-  .room-bar button.leave { background: #ff4444; }
-  .room-bar .tip { font-size: 12px; color: #888; width: 100%; }
+/* ===== LANDING / LOGIN SCREEN ===== */
+#landingScreen{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
+.bg-grid{position:absolute;top:0;left:0;width:100%;height:62%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;background:#e0e0e0;z-index:1;}
+.bg-grid img{width:100%;height:100%;object-fit:cover;}
+.fade-overlay{position:absolute;top:0;left:0;width:100%;height:72%;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.15) 35%,rgba(255,255,255,.85) 68%,#fff);z-index:2;pointer-events:none;}
+.content{position:relative;z-index:3;padding:20px 24px 32px;margin-top:auto;background:linear-gradient(to bottom,rgba(255,255,255,.9),#fff 18%);border-radius:24px 24px 0 0;}
+.brand-logo{text-align:center;margin:-15px 0 10px;}
+.brand-title{font-family:'Fredoka';font-size:44px;font-weight:700;background:linear-gradient(90deg,#ff9a00,#ffd000,#ff5e94,#b44cff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.15));}
+.brand-sub{font-family:'Fredoka';font-size:22px;font-weight:700;line-height:1.35;color:#1e2a5a;margin-bottom:18px;}
+.blue{color:#2b9df4}.pink{color:#ff4f8b}.orange{color:#ff9f1c}
+.login-hint{font-size:14px;color:#4a5a7a;margin-bottom:16px;font-weight:500;}
+.continue-btn{width:100%;padding:16px;font-size:19px;font-family:'Fredoka';font-weight:700;color:#1e2a5a;background:#ffc933;border:none;border-radius:16px;cursor:pointer;box-shadow:0 6px 16px rgba(255,190,30,.55);margin-bottom:16px;transition:.2s;}
+.continue-btn:hover{transform:translateY(-1px);}
+.terms-row{display:flex;align-items:center;gap:10px;font-size:13px;color:#1e2a5a;font-weight:500;}
+.terms-row a{color:#1d6ce0;font-weight:600;}
+
+/* ===== DASHBOARD ===== */
+#dashboardScreen{display:none;min-height:100vh;width:100%;background:linear-gradient(135deg,#f4f7ff,#fff6e5);flex-direction:column;}
+.dash-header{background:linear-gradient(90deg,#ff9a00,#ff5e94,#b44cff);padding:22px 20px 30px;color:#fff;border-radius:0 0 28px 28px;}
+.dash-header h1{font-family:'Fredoka';font-size:28px;}
+.dash-header p{font-size:14px;opacity:.95;}
+.dash-body{padding:22px 20px;flex:1;}
+.welcome-card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 6px 20px rgba(30,42,90,.08);margin-bottom:18px;text-align:center;}
+.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ffd000,#ff5e94);display:flex;justify-content:center;align-items:center;font-size:32px;margin:0 auto 12px;color:#fff;font-family:'Fredoka';}
+.welcome-card h2{font-family:'Fredoka';color:#1e2a5a;font-size:22px;}
+.welcome-card p{font-size:13.5px;color:#5b6b8c;}
+.section-title{font-family:'Fredoka';font-size:18px;color:#1e2a5a;margin-bottom:12px;}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:18px;}
+.feature-card{background:#fff;border-radius:18px;padding:18px 14px;text-align:center;box-shadow:0 4px 14px rgba(30,42,90,.07);cursor:pointer;transition:.2s;}
+.feature-card:hover{transform:translateY(-3px);}
+.feature-icon{font-size:30px;margin-bottom:8px;display:block;}
+.feature-card h3{font-family:'Fredoka';font-size:16px;color:#1e2a5a;}
+.feature-card p{font-size:12px;color:#6b7a99;}
+
+/* ===== AI CHAT ===== */
+#aiScreen{display:none;min-height:100vh;width:100%;background:#f4f7ff;flex-direction:column;}
+.ai-header{background:linear-gradient(90deg,#2b9df4,#b44cff);padding:16px 20px;color:#fff;display:flex;align-items:center;gap:12px;}
+.ai-header button{background:rgba(255,255,255,.25);border:none;color:#fff;font-size:20px;width:36px;height:36px;border-radius:50%;cursor:pointer;}
+.ai-header h2{font-family:'Fredoka';font-size:20px;}
+.chat-box{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+.msg{max-width:82%;padding:12px 15px;border-radius:16px;font-size:14px;line-height:1.5;}
+.msg.user{align-self:flex-end;background:#2b9df4;color:#fff;border-bottom-right-radius:4px;}
+.msg.ai{align-self:flex-start;background:#fff;color:#1e2a5a;box-shadow:0 3px 10px rgba(30,42,90,.08);border-bottom-left-radius:4px;}
+.chat-input-row{display:flex;padding:12px;background:#fff;gap:8px;border-top:1px solid #e5e9f2;}
+.chat-input-row input{flex:1;padding:12px 14px;border:2px solid #cbd5e8;border-radius:24px;font-family:'Poppins';font-size:14px;outline:none;}
+.chat-input-row button{padding:12px 18px;background:#ffc933;border:none;border-radius:24px;font-weight:700;font-family:'Fredoka';cursor:pointer;}
+
+/* ===== CONTENT LIST ===== */
+.content-item{background:#fff;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 4px 14px rgba(30,42,90,.07);display:flex;gap:12px;align-items:center;}
+.content-item iframe,.content-item video,.content-item img{width:120px;height:75px;border-radius:10px;border:none;object-fit:cover;}
+.content-item .info h4{font-family:'Fredoka';font-size:15px;color:#1e2a5a;}
+.content-item .info p{font-size:12px;color:#6b7a99;}
+
+/* ===== ADMIN ===== */
+#adminScreen{display:none;min-height:100vh;width:100%;background:#1e2a5a;padding:20px;color:#fff;}
+#adminScreen h1{font-family:'Fredoka';font-size:26px;margin-bottom:16px;}
+.admin-box{background:#fff;color:#1e2a5a;border-radius:16px;padding:16px;margin-bottom:16px;}
+.admin-box input,.admin-box select,.admin-box textarea{width:100%;padding:10px;border:1.5px solid #cbd5e8;border-radius:10px;margin-bottom:10px;font-family:'Poppins';}
+.admin-box button{width:100%;padding:12px;background:#ffc933;border:none;border-radius:10px;font-weight:700;font-family:'Fredoka';font-size:16px;cursor:pointer;margin-bottom:8px;}
+.admin-list-item{display:flex;justify-content:space-between;align-items:center;background:#f4f7fc;border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px;}
+.admin-list-item button{background:#ff5e94;color:#fff;border:none;border-radius:8px;padding:6px 10px;cursor:pointer;width:auto;margin:0;font-size:12px;}
+
+.logout-btn{width:100%;padding:14px;border-radius:14px;border:2px solid #ff5e94;background:#fff;color:#ff5e94;font-weight:700;font-size:15px;cursor:pointer;margin-top:10px;}
+.logout-btn:hover{background:#ff5e94;color:#fff;}
+
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:#1e2a5a;color:#fff;padding:12px 22px;border-radius:30px;font-size:14px;opacity:0;transition:.35s;z-index:99;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
 </style>
 </head>
 <body>
+<div class="app-container">
 
-<div class="header">
-  <div class="logo"><span class="dot"></span> Dream <span>Josh</span></div>
-  <div class="nav-tabs">
-    <button class="active" onclick="switchTab('video', this)">📹 Live Video Call</button>
-    <button onclick="switchTab('chat', this)">💬 SMS Chat</button>
+  <!-- ===== LANDING / LOGIN ===== -->
+  <div id="landingScreen">
+    <div class="bg-grid">
+      <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1602052793312-b99c2a9ee797?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1571210862729-78a52d3779a2?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1595454223333-6b2c2b2b0e2c?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1526634332515-d56c5fd16991?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1576495199011-eb94736d05d6?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300&q=60">
+    </div>
+    <div class="fade-overlay"></div>
+    <div class="content">
+      <div class="brand-logo"><span class="brand-title">Dream Josh</span></div>
+      <div class="brand-sub">A world where dreams<br><span class="blue">Talk</span>, <span class="pink">Learn</span> &amp; <span class="orange">Play</span><br>with you.</div>
+      <p class="login-hint">No mobile number required. Tap below to enter instantly.</p>
+      <button class="continue-btn" id="loginBtn">Continue &rarr;</button>
+      <div class="terms-row"><input type="checkbox" id="termsCheck"><label for="termsCheck">I agree to the <a href="#" onclick="alert('Dream Josh Terms & Conditions')">Terms &amp; Conditions</a></label></div>
+    </div>
   </div>
+
+  <!-- ===== DASHBOARD ===== -->
+  <div id="dashboardScreen">
+    <div class="dash-header"><h1>Dream Josh</h1><p>Welcome back! Let's learn and play.</p></div>
+    <div class="dash-body">
+      <div class="welcome-card">
+        <div class="avatar">D</div>
+        <h2>Dream Explorer</h2>
+        <p>Your AI learning buddy is ready!</p>
+      </div>
+
+      <h3 class="section-title">Learn with AI 🤖</h3>
+      <div class="feature-grid">
+        <div class="feature-card" onclick="openAI('story')">
+          <span class="feature-icon">📖</span><h3>Story</h3><p>AI tells a story</p>
+        </div>
+        <div class="feature-card" onclick="openAI('math')">
+          <span class="feature-icon">🔢</span><h3>Math</h3><p>Fun math help</p>
+        </div>
+        <div class="feature-card" onclick="openAI('gk')">
+          <span class="feature-icon">🌍</span><h3>GK</h3><p>General knowledge</p>
+        </div>
+        <div class="feature-card" onclick="openAI('ask')">
+          <span class="feature-icon">💬</span><h3>Ask Anything</h3><p>Talk to AI buddy</p>
+        </div>
+      </div>
+
+      <h3 class="section-title">Latest Videos &amp; Content 🎬</h3>
+      <div id="userContentList"></div>
+
+      <button class="logout-btn" id="openAdminBtn" style="border-color:#1e2a5a;color:#1e2a5a;">Admin Panel</button>
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <!-- ===== AI SCREEN ===== -->
+  <div id="aiScreen">
+    <div class="ai-header">
+      <button onclick="closeAI()">←</button>
+      <h2 id="aiTitle">AI Buddy</h2>
+    </div>
+    <div class="chat-box" id="chatBox">
+      <div class="msg ai">Hi! I am your AI learning buddy. Ask me anything! 😊</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Type your question...">
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN ===== -->
+  <div id="adminScreen">
+    <h1>Admin Panel</h1>
+    <div class="admin-box">
+      <input type="password" id="adminPass" placeholder="Enter admin password (default: admin123)">
+      <button id="adminLoginBtn">Login as Admin</button>
+    </div>
+    <div id="adminPanel" style="display:none;">
+      <div class="admin-box">
+        <input type="text" id="contentTitle" placeholder="Title (e.g., Fun Story)">
+        <input type="text" id="contentUrl" placeholder="YouTube/Video/Image URL">
+        <select id="contentType">
+          <option value="youtube">YouTube Video</option>
+          <option value="video">Direct Video URL</option>
+          <option value="image">Image URL</option>
+          <option value="text">Text Only</option>
+        </select>
+        <textarea id="contentDesc" placeholder="Short description (optional)"></textarea>
+        <button id="addContentBtn">➕ Add Content</button>
+      </div>
+      <div class="admin-box">
+        <h3 style="margin-bottom:10px;">Existing Content</h3>
+        <div id="adminContentList"></div>
+      </div>
+      <button class="logout-btn" id="backToUserBtn" style="border-color:#fff;color:#fff;background:transparent;">← Back to User</button>
+    </div>
+  </div>
+
 </div>
-
-<!-- ============ VIDEO CALL PAGE ============ -->
-<div class="container active" id="video">
-
-  <div class="room-bar">
-    <input id="roomInput" placeholder="Room code daalein (jaise: myroom123)">
-    <button onclick="joinRoom()">Join Room</button>
-    <button id="leaveBtn" class="leave" onclick="leaveRoom()" style="display:none;">Leave</button>
-    <div class="tip">💡 Doosra party ko wahi room code batayein — dono isi page par aakar connect honge</div>
-  </div>
-
-  <div class="grid">
-    <div>
-      <div class="video-box">
-        <div class="remote-video" id="remoteVideo">
-          <video id="remoteVideoEl" autoplay playsinline style="display:none;width:100%;height:100%;object-fit:cover;"></video>
-          <div class="placeholder" id="remotePlaceholder">
-            <div class="icon">📹</div>
-            <p>Room code daal kar Join karein</p>
-          </div>
-        </div>
-        <div class="call-status" id="callStatus">
-          <span class="rec"></span> <span id="statusText">Connected</span>
-        </div>
-        <div class="self-video" id="selfVideo">
-          <video id="localVideo" autoplay muted playsinline></video>
-        </div>
-      </div>
-
-      <div class="call-controls">
-        <button id="micBtn" onclick="toggleMic(this)" title="Mic">🎤</button>
-        <button id="camBtn" onclick="toggleCam(this)" title="Camera">📷</button>
-        <button id="speakerBtn" onclick="toggleSpeaker(this)" title="Speaker">🔊</button>
-        <button id="endBtn" class="end" onclick="leaveRoom()" title="End Call" disabled>📵</button>
-      </div>
-    </div>
-
-    <div class="settings-panel">
-      <h3>⚙️ Video Call Settings</h3>
-      <div class="setting-item">
-        <label>Camera</label>
-        <select id="cameraSelect"><option>Front Camera</option><option>Back Camera</option></select>
-      </div>
-      <div class="setting-item">
-        <label>Video Quality</label>
-        <select id="qualitySelect"><option>HD (720p)</option><option>Full HD (1080p)</option><option>SD (480p)</option></select>
-      </div>
-      <div class="setting-item">
-        <label>Microphone</label>
-        <select id="micSelect"><option>Default Microphone</option><option>External Mic</option></select>
-      </div>
-      <div class="setting-item">
-        <label>Speaker Volume</label>
-        <input type="range" id="volume" min="0" max="100" value="80" oninput="setVolume(this.value)">
-      </div>
-      <h3 style="margin-top:20px;">🔔 Call Options</h3>
-      <div class="toggle"><span>Video Call Recording</span><div class="switch" onclick="toggleSwitch(this)"></div></div>
-      <div class="toggle"><span>Auto Answer</span><div class="switch" onclick="toggleSwitch(this)"></div></div>
-      <div class="toggle"><span>Noise Cancellation</span><div class="switch on" onclick="toggleSwitch(this)"></div></div>
-      <div class="toggle"><span>Blur Background</span><div class="switch" onclick="toggleSwitch(this)"></div></div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ SMS CHAT PAGE ============ -->
-<div class="container" id="chat">
-  <div class="chat-wrapper">
-    <div class="contact-list">
-      <h3>💬 Contacts</h3>
-      <div class="contact active" onclick="openChat('Rahul', this)"><div class="avatar">R</div><div class="contact-info"><div class="name">Rahul Sharma</div><div class="last">Kal milte hain 👍</div></div><div class="online-dot"></div></div>
-      <div class="contact" onclick="openChat('Priya', this)"><div class="avatar">P</div><div class="contact-info"><div class="name">Priya Verma</div><div class="last">Okay, thanks!</div></div><div class="online-dot"></div></div>
-      <div class="contact" onclick="openChat('Amit', this)"><div class="avatar">A</div><div class="contact-info"><div class="name">Amit Kumar</div><div class="last">Call kar lena</div></div></div>
-      <div class="contact" onclick="openChat('Sneha', this)"><div class="avatar">S</div><div class="contact-info"><div class="name">Sneha Patel</div><div class="last">Good night 🌙</div></div></div>
-    </div>
-
-    <div class="chat-box">
-      <div class="chat-header">
-        <div class="avatar" id="chatAvatar">R</div>
-        <div>
-          <div class="name" id="chatName">Rahul Sharma</div>
-          <div class="status">● Online</div>
-        </div>
-        <div class="actions">
-          <button onclick="switchTab('video', document.querySelector('.nav-tabs button'))" title="Video Call">📹</button>
-          <button onclick="showToast('Settings opened')" title="Settings">⚙️</button>
-        </div>
-      </div>
-      <div class="messages" id="messages"></div>
-      <div class="chat-input">
-        <input type="text" id="msgInput" placeholder="Message likhein..." onkeypress="if(event.key==='Enter') sendMessage()">
-        <button onclick="sendMessage()">➤</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
-<script src="/socket.io/socket.io.js"></script>
 <script>
-/* ---------- BASIC UI ---------- */
-function switchTab(tab, btn){
-  document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
-  document.getElementById(tab).classList.add('active');
-  document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+const landingScreen=document.getElementById('landingScreen');
+const dashboardScreen=document.getElementById('dashboardScreen');
+const aiScreen=document.getElementById('aiScreen');
+const adminScreen=document.getElementById('adminScreen');
+const toast=document.getElementById('toast');
+const chatBox=document.getElementById('chatBox');
+const chatInput=document.getElementById('chatInput');
+
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2500);}
+
+/* ===== LOGIN ===== */
+document.getElementById('loginBtn').addEventListener('click',()=>{
+  if(!document.getElementById('termsCheck').checked){showToast('Please agree to Terms');return;}
+  localStorage.setItem('dreamJoshLoggedIn','yes');
+  showDashboard();showToast('Logged in!');
+});
+
+function showDashboard(){
+  landingScreen.style.display='none';aiScreen.style.display='none';adminScreen.style.display='none';
+  dashboardScreen.style.display='flex';renderUserContent();
 }
-function showToast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
-}
-function toggleSwitch(el){ el.classList.toggle('on'); }
 
-/* ---------- WEBRTC CALL ---------- */
-const socket = io();
+document.getElementById('logoutBtn').addEventListener('click',()=>{
+  localStorage.removeItem('dreamJoshLoggedIn');
+  dashboardScreen.style.display='none';landingScreen.style.display='flex';showToast('Logged out');
+});
 
-let pc = null;
-let localStream = null;
-let currentRoom = null;
-let peerId = null;
-let callTimer = null;
-let callSeconds = 0;
-
-const iceConfig = {
-  iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+/* ===== AI ===== */
+let currentMode='ask';
+const prompts={
+  story:'You are a friendly storyteller for kids. Tell a short, fun, moral story in simple Hindi-English (Hinglish) in 4-5 lines.',
+  math:'You are a fun math teacher for kids. Explain the answer in simple Hinglish with a small example.',
+  gk:'You are a kids general knowledge teacher. Give a short, interesting answer in simple Hinglish.',
+  ask:'You are a friendly AI learning buddy for kids. Answer in simple Hinglish, short and fun.'
 };
 
-/* Join room */
-async function joinRoom(){
-  const room = document.getElementById('roomInput').value.trim();
-  if(!room) return showToast('Room code daalein');
+function openAI(mode){
+  currentMode=mode;
+  const titles={story:'📖 Story Buddy',math:'🔢 Math Buddy',gk:'🌍 GK Buddy',ask:'💬 Ask Anything'};
+  document.getElementById('aiTitle').textContent=titles[mode];
+  dashboardScreen.style.display='none';aiScreen.style.display='flex';
+  chatBox.innerHTML='<div class="msg ai">Hi! I am your '+titles[mode]+'. Ask me anything! 😊</div>';
+  chatInput.value='';
+}
+function closeAI(){aiScreen.style.display='none';showDashboard();}
 
-  try {
-    localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-  } catch(e){
-    return showToast('Camera/Mic permission denied');
+async function askAI(question){
+  chatBox.innerHTML+=`<div class="msg user">${question}</div>`;
+  chatBox.scrollTop=chatBox.scrollHeight;
+  chatBox.innerHTML+=`<div class="msg ai" id="loadingMsg">Soch raha hoon... 🤔</div>`;
+  chatBox.scrollTop=chatBox.scrollHeight;
+
+  try{
+    const prompt=prompts[currentMode]+'\n\nUser: '+question;
+    const res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt));
+    const reply=await res.text();
+    document.getElementById('loadingMsg').remove();
+    chatBox.innerHTML+=`<div class="msg ai">${reply}</div>`;
+    chatBox.scrollTop=chatBox.scrollHeight;
+  }catch(e){
+    document.getElementById('loadingMsg').remove();
+    chatBox.innerHTML+=`<div class="msg ai">Sorry, abhi answer nahi mil raha. Thodi der baad try karein.</div>`;
   }
-
-  currentRoom = room;
-  document.getElementById('localVideo').srcObject = localStream;
-  document.getElementById('selfVideo').style.display = 'block';
-  document.getElementById('endBtn').disabled = false;
-  document.getElementById('leaveBtn').style.display = 'inline-block';
-  document.getElementById('callStatus').style.display = 'flex';
-  document.getElementById('statusText').textContent = 'Waiting for peer...';
-
-  socket.emit('join-room', room);
-  showToast('Room joined: ' + room);
 }
 
-/* Leave room */
-function leaveRoom(){
-  if(pc){ pc.close(); pc = null; }
-  if(localStream){ localStream.getTracks().forEach(t => t.stop()); localStream = null; }
-  clearInterval(callTimer); callTimer = null; callSeconds = 0;
-  peerId = null;
-  if(currentRoom){ socket.emit('leave-room', currentRoom); currentRoom = null; }
-
-  document.getElementById('selfVideo').style.display = 'none';
-  document.getElementById('callStatus').style.display = 'none';
-  document.getElementById('remoteVideoEl').style.display = 'none';
-  document.getElementById('remoteVideoEl').srcObject = null;
-  document.getElementById('remotePlaceholder').style.display = 'block';
-  document.getElementById('endBtn').disabled = true;
-  document.getElementById('leaveBtn').style.display = 'none';
-  document.getElementById('roomInput').value = '';
-  showToast('Call ended');
-}
-
-/* Create peer connection (common) */
-function createPeer(targetId){
-  const pc = new RTCPeerConnection(iceConfig);
-
-  localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
-
-  pc.onicecandidate = (e) => {
-    if(e.candidate) socket.emit('ice-candidate', { target: targetId, candidate: e.candidate });
-  };
-
-  pc.ontrack = (e) => {
-    const remoteEl = document.getElementById('remoteVideoEl');
-    remoteEl.srcObject = e.streams[0];
-    remoteEl.style.display = 'block';
-    document.getElementById('remotePlaceholder').style.display = 'none';
-    document.getElementById('statusText').textContent = 'Connected';
-    startTimer();
-  };
-
-  pc.onconnectionstatechange = () => {
-    if(pc.connectionState === 'disconnected' || pc.connectionState === 'failed'){
-      showToast('Connection lost');
-    }
-  };
-
-  return pc;
-}
-
-/* Socket events */
-socket.on('existing-peers', async (peers) => {
-  if(peers.length === 0) return; // first joiner, wait
-  peerId = peers[0];
-  pc = createPeer(peerId);
-  const offer = await pc.createOffer();
-  await pc.setLocalDescription(offer);
-  socket.emit('offer', { target: peerId, offer });
+document.getElementById('sendBtn').addEventListener('click',()=>{
+  const q=chatInput.value.trim();if(!q)return;chatInput.value='';askAI(q);
 });
+chatInput.addEventListener('keypress',e=>{if(e.key==='Enter'){const q=chatInput.value.trim();if(!q)return;chatInput.value='';askAI(q);}});
 
-socket.on('peer-joined', (id) => {
-  peerId = id;
-  document.getElementById('statusText').textContent = 'Peer joined, connecting...';
-});
+/* ===== CONTENT MANAGEMENT ===== */
+function getContent(){return JSON.parse(localStorage.getItem('dreamJoshContent')||'[]');}
+function saveContent(list){localStorage.setItem('dreamJoshContent',JSON.stringify(list));}
 
-socket.on('offer', async ({ from, offer }) => {
-  peerId = from;
-  pc = createPeer(from);
-  await pc.setRemoteDescription(offer);
-  const answer = await pc.createAnswer();
-  await pc.setLocalDescription(answer);
-  socket.emit('answer', { target: from, answer });
-});
-
-socket.on('answer', async ({ answer }) => {
-  if(pc) await pc.setRemoteDescription(answer);
-});
-
-socket.on('ice-candidate', async ({ candidate }) => {
-  if(pc) {
-    try { await pc.addIceCandidate(candidate); } catch(e){ console.warn(e); }
-  }
-});
-
-socket.on('peer-left', () => {
-  showToast('Peer left the call');
-  document.getElementById('remoteVideoEl').style.display = 'none';
-  document.getElementById('remoteVideoEl').srcObject = null;
-  document.getElementById('remotePlaceholder').style.display = 'block';
-  clearInterval(callTimer); callTimer = null;
-  document.getElementById('statusText').textContent = 'Waiting for peer...';
-});
-
-/* Timer */
-function startTimer(){
-  clearInterval(callTimer);
-  callSeconds = 0;
-  callTimer = setInterval(() => {
-    callSeconds++;
-    const m = String(Math.floor(callSeconds/60)).padStart(2,'0');
-    const s = String(callSeconds%60).padStart(2,'0');
-    document.getElementById('statusText').textContent = `Connected • ${m}:${s}`;
-  }, 1000);
-}
-
-/* Media controls */
-function toggleMic(btn){
-  if(!localStream) return showToast('Pehle join karein');
-  const track = localStream.getAudioTracks()[0];
-  track.enabled = !track.enabled;
-  btn.classList.toggle('off', !track.enabled);
-  showToast(track.enabled ? 'Mic on' : 'Mic muted');
-}
-function toggleCam(btn){
-  if(!localStream) return showToast('Pehle join karein');
-  const track = localStream.getVideoTracks()[0];
-  track.enabled = !track.enabled;
-  btn.classList.toggle('off', !track.enabled);
-  showToast(track.enabled ? 'Camera on' : 'Camera off');
-}
-function toggleSpeaker(btn){
-  btn.classList.toggle('off');
-  showToast(btn.classList.contains('off') ? 'Speaker muted' : 'Speaker on');
-}
-function setVolume(val){
-  document.getElementById('remoteVideoEl').volume = val / 100;
-}
-
-/* ---------- SMS CHAT ---------- */
-let currentChat = 'Rahul';
-const chatData = {
-  'Rahul': [
-    {type:'received', text:'Hey! Kya haal hai?', time:'10:30 AM'},
-    {type:'sent', text:'Sab badhiya! Tu bata?', time:'10:31 AM'},
-    {type:'received', text:'Kal milte hain 👍', time:'10:32 AM'}
-  ],
-  'Priya': [{type:'received', text:'Okay, thanks!', time:'Yesterday'}],
-  'Amit': [{type:'received', text:'Call kar lena', time:'Yesterday'}],
-  'Sneha': [{type:'received', text:'Good night 🌙', time:'Yesterday'}]
-};
-
-function openChat(name, el){
-  currentChat = name;
-  document.getElementById('chatName').textContent = name;
-  document.getElementById('chatAvatar').textContent = name[0];
-  document.querySelectorAll('.contact').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
-  renderMessages();
-}
-function renderMessages(){
-  const box = document.getElementById('messages');
-  box.innerHTML = '';
-  (chatData[currentChat] || []).forEach(m => {
-    const div = document.createElement('div');
-    div.className = 'msg ' + m.type;
-    div.innerHTML = `${m.text} <span class="time">${m.time}</span>`;
+function renderUserContent(){
+  const list=getContent();const box=document.getElementById('userContentList');box.innerHTML='';
+  if(list.length===0){box.innerHTML='<p style="font-size:13px;color:#6b7a99;">No content yet. Admin can add videos.</p>';return;}
+  list.forEach(item=>{
+    const div=document.createElement('div');div.className='content-item';
+    let media='';
+    if(item.type==='youtube'){const id=extractYouTubeId(item.url);media=`<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;}
+    else if(item.type==='video'){media=`<video src="${item.url}" controls></video>`;}
+    else if(item.type==='image'){media=`<img src="${item.url}">`;}
+    div.innerHTML=`${media}<div class="info"><h4>${item.title}</h4><p>${item.desc||''}</p></div>`;
     box.appendChild(div);
   });
-  box.scrollTop = box.scrollHeight;
 }
-function sendMessage(){
-  const input = document.getElementById('msgInput');
-  const text = input.value.trim();
-  if(!text) return;
-  const now = new Date();
-  const time = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-  if(!chatData[currentChat]) chatData[currentChat] = [];
-  chatData[currentChat].push({type:'sent', text, time});
-  input.value = '';
-  renderMessages();
-  setTimeout(() => {
-    const replies = ['Haan bilkul!', 'Theek hai 👍', 'Okay, samjha', 'Great!', 'Milte hain phir'];
-    const reply = replies[Math.floor(Math.random() * replies.length)];
-    chatData[currentChat].push({type:'received', text: reply, time});
-    renderMessages();
-  }, 1200);
-}
+function extractYouTubeId(url){const m=url.match(/(?:youtu\.be\/|v=|embed\/)([^&?/]+)/);return m?m[1]:url;}
 
-renderMessages();
+/* ===== ADMIN ===== */
+document.getElementById('openAdminBtn').addEventListener('click',()=>{
+  dashboardScreen.style.display='none';adminScreen.style.display='block';
+});
+document.getElementById('adminLoginBtn').addEventListener('click',()=>{
+  const pass=document.getElementById('adminPass').value;
+  if(pass==='admin123'){document.getElementById('adminPanel').style.display='block';renderAdminList();showToast('Admin logged in');}
+  else{showToast('Wrong password');}
+});
+document.getElementById('addContentBtn').addEventListener('click',()=>{
+  const title=document.getElementById('contentTitle').value.trim();
+  const url=document.getElementById('contentUrl').value.trim();
+  const type=document.getElementById('contentType').value;
+  const desc=document.getElementById('contentDesc').value.trim();
+  if(!title){showToast('Enter title');return;}
+  if(type!=='text'&&!url){showToast('Enter URL');return;}
+  const list=getContent();list.push({id:Date.now(),title,url,type,desc});saveContent(list);
+  document.getElementById('contentTitle').value='';document.getElementById('contentUrl').value='';document.getElementById('contentDesc').value='';
+  renderAdminList();showToast('Content added!');
+});
+function renderAdminList(){
+  const list=getContent();const box=document.getElementById('adminContentList');box.innerHTML='';
+  if(list.length===0){box.innerHTML='<p style="font-size:13px;color:#6b7a99;">No content yet.</p>';return;}
+  list.forEach(item=>{
+    const div=document.createElement('div');div.className='admin-list-item';
+    div.innerHTML=`<span>${item.title} <small>(${item.type})</small></span><button onclick="deleteContent(${item.id})">Delete</button>`;
+    box.appendChild(div);
+  });
+}
+window.deleteContent=function(id){let list=getContent();list=list.filter(x=>x.id!==id);saveContent(list);renderAdminList();showToast('Deleted');};
+document.getElementById('backToUserBtn').addEventListener('click',()=>{adminScreen.style.display='none';showDashboard();});
+
+/* ===== AUTO LOGIN ===== */
+window.addEventListener('DOMContentLoaded',()=>{
+  if(localStorage.getItem('dreamJoshLoggedIn')==='yes')showDashboard();
+});
 </script>
 </body>
 </html>
