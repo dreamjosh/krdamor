@@ -570,11 +570,12 @@
             </section>
 
             <!-- CONTACT US -->
-            <section class="section-block">
+            <section class="section-block" id="contactSection">
                 <div class="section-header">
                     <h2><i class="fas fa-address-book"></i> Contact Us</h2>
                 </div>
-                <div class="contact-grid">
+                <div class="contact-grid" id="contactGrid">
+                    <!-- Default contact cards (will be replaced by dynamic data) -->
                     <a href="tel:+919999999999" class="contact-card">
                         <div class="contact-icon"><i class="fas fa-phone"></i></div>
                         <div class="contact-label">📞 Phone</div>
@@ -655,7 +656,7 @@
 
     <!-- FLOATING WHATSAPP -->
     <a href="https://wa.me/919999999999?text=Hi%20Dream%20Josh%2C%20mujhe%20help%20chahiye"
-       target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+       target="_blank" class="whatsapp-float" title="Chat on WhatsApp" id="floatingWhatsapp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -718,6 +719,22 @@
             { label: '🗳️ Voter ID', url: '#' },
             { label: '🛂 Passport', url: '#' }
         ];
+
+        // Default contact data – used as fallback and for initial render
+        const DEFAULT_CONTACT = {
+            phone: '+919999999999',
+            email: 'info@dreamjosh.com',
+            whatsapp: '919999999999',
+            address: 'Jaipur, Rajasthan'
+        };
+
+        // Default social links
+        const DEFAULT_SOCIAL = {
+            whatsapp: 'https://wa.me/919999999999',
+            telegram: 'https://t.me/dreamjosh',
+            youtube: 'https://youtube.com/@dreamjosh',
+            instagram: 'https://instagram.com/dreamjosh'
+        };
 
         const LATEST_UPDATES = [
             '🔴 SSC CGL 2026 Notification जल्दी आ रही है',
@@ -829,6 +846,128 @@
         }
 
         // ============================================================
+        // CONTACT RENDERING (dynamic)
+        // ============================================================
+        function renderContactInfo(contact) {
+            const grid = document.getElementById('contactGrid');
+            if (!grid) return;
+
+            // Merge with defaults
+            const c = { ...DEFAULT_CONTACT, ...(contact || {}) };
+
+            // Clean phone numbers
+            const phoneDigits = (c.phone || '').replace(/\D/g, '');
+            const whatsappDigits = (c.whatsapp || c.phone || '').replace(/\D/g, '');
+            const waLink = whatsappDigits
+                ? `https://wa.me/${whatsappDigits}`
+                : '#';
+            const telLink = phoneDigits ? `tel:+${phoneDigits}` : '#';
+            const mailLink = c.email ? `mailto:${c.email}` : '#';
+
+            grid.innerHTML = `
+                <a href="${escapeHtml(telLink)}" class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-label">📞 Phone</div>
+                    <div class="contact-value">${escapeHtml(c.phone || DEFAULT_CONTACT.phone)}</div>
+                </a>
+                <a href="${escapeHtml(mailLink)}" class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-label">📧 Email</div>
+                    <div class="contact-value">${escapeHtml(c.email || DEFAULT_CONTACT.email)}</div>
+                </a>
+                <a href="${escapeHtml(waLink)}" target="_blank" class="contact-card">
+                    <div class="contact-icon" style="background:var(--whatsapp-green);">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="contact-label">💬 WhatsApp</div>
+                    <div class="contact-value">Chat Now</div>
+                </a>
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-label">📍 Address</div>
+                    <div class="contact-value">${escapeHtml(c.address || DEFAULT_CONTACT.address)}</div>
+                </div>
+            `;
+
+            // Update floating WhatsApp button
+            const floatBtn = document.getElementById('floatingWhatsapp');
+            if (floatBtn && whatsappDigits) {
+                floatBtn.href = `https://wa.me/${whatsappDigits}?text=Hi%20Dream%20Josh%2C%20mujhe%20help%20chahiye`;
+            }
+        }
+
+        // ============================================================
+        // CONTACT DATA LOADING (from Firestore / localStorage)
+        // ============================================================
+        function loadContactFromLocal() {
+            try {
+                const raw = localStorage.getItem('dreamjosh_settings');
+                if (!raw) return null;
+                const data = JSON.parse(raw);
+                // Contact may be stored under 'contact' or directly as fields
+                return data.contact || data;
+            } catch (e) { return null; }
+        }
+
+        async function fetchContactFromFirestore() {
+            if (!firebaseDB) return null;
+            try {
+                const doc = await firebaseDB.collection('dreamjosh').doc('settings').get();
+                if (doc.exists) {
+                    const data = doc.data() || {};
+                    return data.contact || data;
+                }
+            } catch (err) {
+                console.warn('Contact fetch failed:', err);
+            }
+            return null;
+        }
+
+        function subscribeContactRealtime() {
+            if (!firebaseDB) return;
+            try {
+                firebaseDB.collection('dreamjosh').doc('settings')
+                    .onSnapshot(snap => {
+                        if (!snap.exists) return;
+                        const data = snap.data() || {};
+                        const contact = data.contact || data;
+                        try {
+                            localStorage.setItem('dreamjosh_settings', JSON.stringify(data));
+                        } catch (e) {}
+                        if (contact && (contact.phone || contact.email || contact.whatsapp || contact.address)) {
+                            renderContactInfo(contact);
+                        }
+                    }, err => console.warn('Contact realtime (offline?):', err));
+            } catch (e) {}
+        }
+
+        async function initContactInfo() {
+            // First render from localStorage or defaults
+            const local = loadContactFromLocal();
+            if (local && (local.phone || local.email || local.whatsapp || local.address)) {
+                renderContactInfo(local);
+            } else {
+                renderContactInfo(DEFAULT_CONTACT);
+            }
+
+            // Then try Firestore if online
+            if (navigator.onLine) {
+                const remote = await fetchContactFromFirestore();
+                if (remote && (remote.phone || remote.email || remote.whatsapp || remote.address)) {
+                    renderContactInfo(remote);
+                    // Persist to localStorage
+                    try {
+                        const settingsRaw = localStorage.getItem('dreamjosh_settings');
+                        const settings = settingsRaw ? JSON.parse(settingsRaw) : {};
+                        settings.contact = remote;
+                        localStorage.setItem('dreamjosh_settings', JSON.stringify(settings));
+                    } catch (e) {}
+                }
+                subscribeContactRealtime();
+            }
+        }
+
+        // ============================================================
         // IMPORTANT FORMS
         // ============================================================
         function normalizeLinks(links) {
@@ -887,6 +1026,11 @@
                         try { localStorage.setItem('dreamjosh_settings', JSON.stringify(data)); } catch (e) {}
                         if (Array.isArray(data.importantForms)) renderImportantForms(data.importantForms);
                         if (Array.isArray(data.sidebarLinks)) renderOps(data.sidebarLinks);
+                        // Also update contact if present
+                        const contact = data.contact || data;
+                        if (contact && (contact.phone || contact.email || contact.whatsapp || contact.address)) {
+                            renderContactInfo(contact);
+                        }
                     }, err => console.warn('Settings realtime (offline?):', err));
             } catch (e) {}
         }
@@ -1337,6 +1481,8 @@
             renderSlidesCarousel();
             getOpsEls();
             bindOpsDrag();
+            // Load contact info BEFORE settings, so default shows immediately
+            await initContactInfo();
             await initSettingsDrivenBoxes();
             await loadJobsFromFirebase();
             console.log('✅ Home page ready (offline-capable)');
@@ -1350,6 +1496,7 @@
         window.showToast = showToast;
         window.renderImportantForms = renderImportantForms;
         window.renderOps = renderOps;
+        window.renderContactInfo = renderContactInfo;
     </script>
 
 </body>
