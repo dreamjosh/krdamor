@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Josh - AI Learning Buddy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f9fc;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .page-container {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: #fff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ===== LANDING PAGE ===== */
+  #landingView {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .bg-grid {
+    position: absolute; top: 0; left: 0; width: 100%; height: 62%;
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
+    gap: 3px; background: #e0e0e0; z-index: 1;
+  }
+  .bg-grid img { width: 100%; height: 100%; object-fit: cover; }
+  .fade-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 72%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.15) 35%, rgba(255,255,255,.85) 68%, #fff);
+    z-index: 2; pointer-events: none;
+  }
+  .content {
+    position: relative; z-index: 3; padding: 20px 24px 32px; margin-top: auto;
+    background: linear-gradient(to bottom, rgba(255,255,255,.9), #fff 18%);
+    border-radius: 24px 24px 0 0;
+  }
+  .brand-logo { text-align: center; margin: -15px 0 10px; }
+  .brand-title {
+    font-family: 'Fredoka', sans-serif; font-size: 44px; font-weight: 700;
+    background: linear-gradient(90deg, #ff9a00, #ffd000, #ff5e94, #b44cff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.15));
+  }
+  .brand-sub {
+    font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 700;
+    line-height: 1.35; color: #1e2a5a; margin-bottom: 18px;
+  }
+  .blue { color: #2b9df4; } .pink { color: #ff4f8b; } .orange { color: #ff9f1c; }
+  .login-hint { font-size: 14px; color: #4a5a7a; margin-bottom: 14px; font-weight: 500; }
+  .continue-btn {
+    width: 100%; padding: 16px; font-size: 19px; font-family: 'Fredoka', sans-serif;
+    font-weight: 700; color: #1e2a5a; background: #ffc933; border: none; border-radius: 16px;
+    cursor: pointer; box-shadow: 0 6px 16px rgba(255,190,30,.55); margin-bottom: 16px;
+    transition: .2s;
+  }
+  .continue-btn:hover { background: #ffbe1a; transform: translateY(-1px); }
+  .terms-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #1e2a5a; font-weight: 500; }
+  .terms-row input { width: 20px; height: 20px; accent-color: #1e2a5a; cursor: pointer; }
+  .terms-row a { color: #1d6ce0; text-decoration: underline; font-weight: 600; }
+
+  /* ===== TOP BAR ===== */
+  .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: linear-gradient(90deg, #ff9a00, #ff5e94, #b44cff);
+    color: #fff;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    box-shadow: 0 6px 18px rgba(180,76,255,0.25);
+  }
+  .top-header h2 { font-family: 'Fredoka', sans-serif; font-size: 19px; }
+  .top-header .header-btns { display: flex; gap: 8px; }
+  .top-header button {
+    background: rgba(255,255,255,0.25); border: none; color: #fff;
+    padding: 8px 12px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 13px;
+  }
+
+  /* ===== CARTOON CHAT VIEW ===== */
+  #cartoonView {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(180deg, #e8f4ff 0%, #fff8e7 100%);
+    flex-direction: column;
+    position: relative;
+  }
+  .cartoon-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 16px 6px;
+  }
+  .speech-bubble {
+    background: #fff;
+    border: 3px solid #b44cff;
+    border-radius: 20px 20px 20px 4px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e2a5a;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    margin-bottom: 12px;
+    min-height: 44px;
+  }
+  .cartoon-character {
+    width: 140px;
+    height: 140px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .cartoon-character.talking { animation: talkBounce 0.4s ease-in-out infinite alternate; }
+  @keyframes talkBounce { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+  /* Language & Mode Selector */
+  .selector-row {
+    display: flex;
+    gap: 8px;
+    padding: 4px 16px 10px;
+    overflow-x: auto;
+  }
+  .selector-btn {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    background: #fff;
+    border: 2px solid #ffc933;
+    border-radius: 20px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #1e2a5a;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .selector-btn.active { background: #ffc933; }
+
+  /* Chat */
+  .chat-box {
+    flex: 1;
+    padding: 8px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .msg {
+    max-width: 84%;
+    padding: 12px 15px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: 0 3px 10px rgba(30,42,90,0.08);
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: #2b9df4;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+  .msg.cartoon {
+    align-self: flex-start;
+    background: #fff;
+    color: #1e2a5a;
+    border: 2px solid #e0d4ff;
+    border-bottom-left-radius: 4px;
+  }
+
+  /* Input */
+  .chat-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px 18px;
+    background: #fff;
+    border-top: 1px solid #e5e9f2;
+  }
+  .chat-input-row input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #cbd5e8;
+    border-radius: 24px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+  }
+  .chat-input-row input:focus { border-color: #b44cff; }
+  .chat-input-row button {
+    padding: 12px 18px;
+    background: #ffc933;
+    border: none;
+    border-radius: 24px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #1e2a5a;
+    cursor: pointer;
+  }
+  .chat-input-row button:hover { background: #ffbe1a; }
+
+  .typing { display: inline-block; }
+  .typing::after { content: ''; animation: dots 1.5s steps(3, end) infinite; }
+  @keyframes dots { 0% { content: ''; } 33% { content: '.'; } 66% { content: '..'; } 100% { content: '...'; } }
+
+  /* ===== ADMIN PANEL ===== */
+  #adminView {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    background: #1e2a5a;
+    color: #fff;
+    padding: 18px;
+    flex-direction: column;
+    gap: 16px;
+  }
+  #adminView h1 { font-family: 'Fredoka', sans-serif; font-size: 24px; }
+  .admin-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .admin-tab-btn {
+    flex: 1;
+    padding: 10px;
+    background: rgba(255,255,255,0.12);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .admin-tab-btn.active { background: #ffc933; color: #1e2a5a; }
+
+  .admin-section {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .admin-section.active { display: flex; }
+
+  .admin-card {
+    background: #fff;
+    color: #1e2a5a;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .admin-card label { font-size: 13px; font-weight: 600; }
+  .admin-card input, .admin-card select, .admin-card textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e8;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+  }
+  .admin-card button {
+    padding: 12px;
+    background: #ffc933;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    color: #1e2a5a;
+  }
+  .admin-card button.secondary {
+    background: #e5e9f2;
+  }
+  .admin-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f4f7fc;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+  }
+  .admin-list-item button {
+    background: #ff5e94;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    width: auto;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1e2a5a;
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    opacity: 0;
+    transition: .35s;
+    z-index: 99;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="page-container">
+
+  <!-- ================= LANDING ================= -->
+  <div id="landingView">
+    <div class="bg-grid">
+      <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1602052793312-b99c2a9ee797?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1571210862729-78a52d3779a2?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1595454223333-6b2c2b2b0e2c?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1526634332515-d56c5fd16991?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1576495199011-eb94736d05d6?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300&q=60" alt="">
+    </div>
+    <div class="fade-overlay"></div>
+    <div class="content">
+      <div class="brand-logo"><span class="brand-title" id="landingTitle">Dream Josh</span></div>
+      <div class="brand-sub" id="landingTagline">
+        A world where dreams<br>
+        <span class="blue">Talk</span>, <span class="pink">Learn</span> &amp; <span class="orange">Play</span><br>
+        with you.
+      </div>
+      <p class="login-hint" id="landingHint">No mobile number required. Tap below to learn with your cartoon buddy!</p>
+      <button class="continue-btn" onclick="startCartoon()">Continue &rarr;</button>
+      <div class="terms-row">
+        <input type="checkbox" id="termsCheck">
+        <label for="termsCheck">I agree to the <a href="#" onclick="alert('Dream Josh Terms & Conditions'); return false;">Terms &amp; Conditions</a></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CARTOON CHAT ================= -->
+  <div id="cartoonView">
+    <div class="top-header">
+      <h2>Dream Josh Buddy</h2>
+      <div class="header-btns">
+        <button onclick="openAdmin()">⚙️ Admin</button>
+        <button onclick="backToLanding()">← Back</button>
+      </div>
+    </div>
+
+    <div class="cartoon-stage">
+      <div class="speech-bubble" id="speechBubble">Hi! I am your cartoon buddy. Let's learn together! 🎉</div>
+      <svg class="cartoon-character" id="cartoonChar" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="130" rx="55" ry="50" fill="#7C3AED"/>
+        <ellipse cx="100" cy="140" rx="34" ry="32" fill="#FDE68A"/>
+        <circle cx="100" cy="70" r="45" fill="#8B5CF6"/>
+        <polygon points="65,38 55,10 80,28" fill="#FBBF24"/>
+        <polygon points="135,38 145,10 120,28" fill="#FBBF24"/>
+        <circle cx="84" cy="65" r="9" fill="#fff"/>
+        <circle cx="116" cy="65" r="9" fill="#fff"/>
+        <circle cx="86" cy="67" r="4.5" fill="#1e2a5a"/>
+        <circle cx="114" cy="67" r="4.5" fill="#1e2a5a"/>
+        <path d="M82 84 Q100 102 118 84" stroke="#1e2a5a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="66" cy="80" r="7" fill="#FCA5A5" opacity="0.7"/>
+        <circle cx="134" cy="80" r="7" fill="#FCA5A5" opacity="0.7"/>
+        <path d="M55 120 Q25 100 40 135 Q50 145 60 140" fill="#A78BFA"/>
+        <path d="M145 120 Q175 100 160 135 Q150 145 140 140" fill="#A78BFA"/>
+        <path d="M145 160 Q180 175 170 145" stroke="#7C3AED" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Study Language Selector -->
+    <div class="selector-row" id="languageRow">
+      <button class="selector-btn active" data-lang="hindi" onclick="setStudyLanguage('hindi', this)">🇮🇳 हिंदी</button>
+      <button class="selector-btn" data-lang="english" onclick="setStudyLanguage('english', this)">🇬🇧 English</button>
+      <button class="selector-btn" data-lang="hinglish" onclick="setStudyLanguage('hinglish', this)">🔀 Hinglish</button>
+    </div>
+
+    <!-- Subject Mode Selector -->
+    <div class="selector-row" id="modeRow">
+      <button class="selector-btn active" data-mode="study" onclick="setMode('study', this)">📚 पढ़ाई</button>
+      <button class="selector-btn" data-mode="math" onclick="setMode('math', this)">🔢 गणित</button>
+      <button class="selector-btn" data-mode="gk" onclick="setMode('gk', this)">🌍 GK</button>
+      <button class="selector-btn" data-mode="story" onclick="setMode('story', this)">📖 कहानी</button>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+      <div class="msg cartoon">Hello! I am your cartoon learning buddy. Choose a language and ask me anything! 😊</div>
+    </div>
+
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Type your question...">
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN PANEL ================= -->
+  <div id="adminView">
+    <h1>Admin Panel</h1>
+
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" onclick="showAdminTab('content', this)">📦 Content</button>
+      <button class="admin-tab-btn" onclick="showAdminTab('settings', this)">⚙️ Settings</button>
+      <button class="admin-tab-btn" onclick="showAdminTab('voice', this)">🎙️ Voice</button>
+    </div>
+
+    <!-- Tab 1: Content -->
+    <div class="admin-section active" id="tab-content">
+      <div class="admin-card">
+        <label>Title</label>
+        <input type="text" id="contentTitle" placeholder="Title">
+        <label>URL (YouTube/Video/Image)</label>
+        <input type="text" id="contentUrl" placeholder="https://...">
+        <label>Type</label>
+        <select id="contentType">
+          <option value="youtube">YouTube Video</option>
+          <option value="video">Direct Video URL</option>
+          <option value="image">Image URL</option>
+          <option value="text">Text Only</option>
+        </select>
+        <label>Description</label>
+        <textarea id="contentDesc" placeholder="Short description"></textarea>
+        <button onclick="addContent()">➕ Add Content</button>
+      </div>
+      <div class="admin-card">
+        <label>Existing Content</label>
+        <div id="adminContentList"></div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Settings -->
+    <div class="admin-section" id="tab-settings">
+      <div class="admin-card">
+        <label>Landing Page Title</label>
+        <input type="text" id="setLandingTitle" placeholder="Dream Josh">
+        <label>Tagline (HTML allowed)</label>
+        <textarea id="setLandingTagline" placeholder="A world where dreams..."></textarea>
+        <label>Hint Text</label>
+        <input type="text" id="setLandingHint" placeholder="No mobile number required...">
+        <button onclick="saveLandingSettings()">💾 Save Settings</button>
+      </div>
+      <div class="admin-card">
+        <label>Default Chat Message</label>
+        <input type="text" id="setDefaultMsg" placeholder="Hello! I am your cartoon learning buddy...">
+        <button onclick="saveDefaultMsg()">💾 Save Message</button>
+      </div>
+    </div>
+
+    <!-- Tab 3: Voice -->
+    <div class="admin-section" id="tab-voice">
+      <div class="admin-card">
+        <label>Voice Gender</label>
+        <select id="voiceGender">
+          <option value="female">Female (महिला)</option>
+          <option value="male">Male (पुरुष)</option>
+        </select>
+        <label>Voice Language</label>
+        <select id="voiceLang">
+          <option value="hi-IN">Hindi (हिंदी)</option>
+          <option value="en-US">English (US)</option>
+          <option value="en-IN">English (India)</option>
+        </select>
+        <button onclick="saveVoiceSettings()">💾 Save Voice Settings</button>
+      </div>
+      <div class="admin-card">
+        <label>Voice Clone (Record Sample)</label>
+        <p style="font-size:12px;color:#5b6b8c;">ब्राउज़र सपोर्ट अनुसार—अपनी आवाज़ रिकॉर्ड करके सेव करें (प्रयोगात्मक)।</p>
+        <button id="recordBtn" onclick="toggleRecord()">🎤 Record Voice Sample</button>
+        <audio id="voicePreview" controls style="width:100%;display:none;margin-top:8px;"></audio>
+        <button class="secondary" onclick="saveClonedVoice()">💾 Use Cloned Voice</button>
+      </div>
+    </div>
+
+    <button class="continue-btn" onclick="closeAdmin()" style="margin-top:auto;">← Back to Chat</button>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const landingView = document.getElementById('landingView');
+  const cartoonView = document.getElementById('cartoonView');
+  const adminView = document.getElementById('adminView');
+  const speechBubble = document.getElementById('speechBubble');
+  const cartoonChar = document.getElementById('cartoonChar');
+  const chatBox = document.getElementById('chatBox');
+  const chatInput = document.getElementById('chatInput');
+  const toast = document.getElementById('toast');
+
+  let currentMode = 'study';
+  let currentStudyLang = 'hindi';
+  let voiceSettings = JSON.parse(localStorage.getItem('djVoiceSettings') || '{"gender":"female","lang":"hi-IN"}');
+  let clonedVoiceUrl = localStorage.getItem('djClonedVoice') || '';
+  let mediaRecorder = null;
+  let recordedChunks = [];
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  function startCartoon() {
+    const check = document.getElementById('termsCheck');
+    if (!check.checked) { alert('Please agree to Terms & Conditions first.'); return; }
+    landingView.style.display = 'none';
+    cartoonView.style.display = 'flex';
+    speak("Hello! I am your learning buddy. Let's begin!");
+  }
+
+  function backToLanding() {
+    cartoonView.style.display = 'none';
+    landingView.style.display = 'flex';
+    window.speechSynthesis && window.speechSynthesis.cancel();
+  }
+
+  function setStudyLanguage(lang, btn) {
+    currentStudyLang = lang;
+    document.querySelectorAll('#languageRow .selector-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const labels = {
+      hindi: "ठीक है! अब हम हिंदी में पढ़ाई करेंगे।",
+      english: "Okay! Now we will study in English.",
+      hinglish: "Chalo! Ab hum Hinglish mein padhai karenge."
+    };
+    speechBubble.textContent = labels[lang];
+    speak(labels[lang]);
+  }
+
+  function setMode(mode, btn) {
+    currentMode = mode;
+    document.querySelectorAll('#modeRow .selector-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const labels = {
+      study: "Let's study! Ask me anything.",
+      math: "Ask me a math question!",
+      gk: "Ask me a general knowledge question!",
+      story: "I will tell you a fun story!"
+    };
+    speechBubble.textContent = labels[mode];
+    speak(labels[mode]);
+  }
+
+  // Voice speak with gender/lang
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = voiceSettings.lang;
+    const voices = window.speechSynthesis.getVoices();
+    let chosen = null;
+    if (voiceSettings.gender === 'female') {
+      chosen = voices.find(v => v.lang.startsWith(voiceSettings.lang.split('-')[0]) && /female|woman|zira|samantha|google/i.test(v.name));
+    } else {
+      chosen = voices.find(v => v.lang.startsWith(voiceSettings.lang.split('-')[0]) && /male|man|david|ravi|google/i.test(v.name));
+    }
+    if (!chosen) chosen = voices.find(v => v.lang.startsWith(voiceSettings.lang.split('-')[0]));
+    if (chosen) utter.voice = chosen;
+    utter.rate = 0.95;
+    utter.pitch = voiceSettings.gender === 'female' ? 1.2 : 0.9;
+    cartoonChar.classList.add('talking');
+    utter.onend = () => cartoonChar.classList.remove('talking');
+    window.speechSynthesis.speak(utter);
+  }
+
+  // Multi-engine AI
+  async function fetchAI(question) {
+    const langMap = {
+      hindi: 'Reply in simple Hindi (Devanagari script) for kids, 2-3 short lines.',
+      english: 'Reply in simple English for kids, 2-3 short lines.',
+      hinglish: 'Reply in simple Hinglish (Hindi + English) for kids, 2-3 short lines.'
+    };
+    const modeMap = {
+      study: 'You are a friendly study buddy for kids.',
+      math: 'You are a fun math teacher for kids. Solve and explain.',
+      gk: 'You are a general knowledge buddy for kids. Give a fun fact.',
+      story: 'You are a storyteller for kids. Tell a short moral story.'
+    };
+    const sys = modeMap[currentMode] + ' ' + langMap[currentStudyLang];
+    const fullPrompt = sys + '\n\nKid asks: ' + question;
+
+    try {
+      const res1 = await fetch('https://text.pollinations.ai/openai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'openai', messages: [{ role: 'system', content: sys }, { role: 'user', content: question }] })
+      });
+      if (res1.ok) {
+        const data = await res1.json();
+        if (data.choices && data.choices[0]) return data.choices[0].message.content.trim();
+      }
+    } catch (e) {}
+
+    try {
+      const res2 = await fetch('https://text.pollinations.ai/' + encodeURIComponent(fullPrompt) + '?model=openai');
+      if (res2.ok) { const txt = await res2.text(); if (txt && !txt.includes('404') && txt.length > 5) return txt.trim(); }
+    } catch (e) {}
+
+    try {
+      const res3 = await fetch('https://gen.pollinations.ai/text/' + encodeURIComponent(fullPrompt));
+      if (res3.ok) { const txt = await res3.text(); if (txt && !txt.includes('404') && txt.length > 5) return txt.trim(); }
+    } catch (e) {}
+
+    return "Great question! Please check your internet connection so I can answer fully.";
+  }
+
+  async function askBuddy(question) {
+    const userMsg = document.createElement('div');
+    userMsg.className = 'msg user';
+    userMsg.textContent = question;
+    chatBox.appendChild(userMsg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    const typingMsg = document.createElement('div');
+    typingMsg.className = 'msg cartoon';
+    typingMsg.innerHTML = '<span class="typing">Thinking</span>';
+    chatBox.appendChild(typingMsg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    const reply = await fetchAI(question);
+    typingMsg.remove();
+    const botMsg = document.createElement('div');
+    botMsg.className = 'msg cartoon';
+    botMsg.textContent = reply;
+    chatBox.appendChild(botMsg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    speechBubble.textContent = reply.slice(0, 90) + (reply.length > 90 ? '...' : '');
+    speak(reply);
+  }
+
+  document.getElementById('sendBtn').addEventListener('click', () => {
+    const q = chatInput.value.trim();
+    if (!q) return;
+    chatInput.value = '';
+    askBuddy(q);
+  });
+  chatInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      const q = chatInput.value.trim();
+      if (!q) return;
+      chatInput.value = '';
+      askBuddy(q);
+    }
+  });
+
+  // ================= ADMIN =================
+  function openAdmin() { cartoonView.style.display = 'none'; adminView.style.display = 'flex'; renderAdminList(); }
+  function closeAdmin() { adminView.style.display = 'none'; cartoonView.style.display = 'flex'; }
+
+  function showAdminTab(tab, btn) {
+    document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+  }
+
+  // Content management
+  function getContent() { return JSON.parse(localStorage.getItem('dreamJoshContent') || '[]'); }
+  function saveContent(list) { localStorage.setItem('dreamJoshContent', JSON.stringify(list)); }
+
+  function addContent() {
+    const title = document.getElementById('contentTitle').value.trim();
+    const url = document.getElementById('contentUrl').value.trim();
+    const type = document.getElementById('contentType').value;
+    const desc = document.getElementById('contentDesc').value.trim();
+    if (!title) { showToast('Enter title'); return; }
+    const list = getContent();
+    list.push({ id: Date.now(), title, url, type, desc });
+    saveContent(list);
+    document.getElementById('contentTitle').value = '';
+    document.getElementById('contentUrl').value = '';
+    document.getElementById('contentDesc').value = '';
+    renderAdminList();
+    showToast('Content added!');
+  }
+
+  function renderAdminList() {
+    const list = getContent();
+    const box = document.getElementById('adminContentList');
+    box.innerHTML = '';
+    if (!list.length) { box.innerHTML = '<p style="font-size:13px;color:#6b7a99;">No content yet.</p>'; return; }
+    list.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'admin-list-item';
+      div.innerHTML = `<span>${item.title} <small>(${item.type})</small></span><button onclick="deleteContent(${item.id})">Delete</button>`;
+      box.appendChild(div);
+    });
+  }
+
+  window.deleteContent = function(id) {
+    let list = getContent();
+    list = list.filter(x => x.id !== id);
+    saveContent(list);
+    renderAdminList();
+    showToast('Deleted');
+  };
+
+  // Settings
+  function saveLandingSettings() {
+    const title = document.getElementById('setLandingTitle').value.trim();
+    const tag = document.getElementById('setLandingTagline').value.trim();
+    const hint = document.getElementById('setLandingHint').value.trim();
+    if (title) { document.getElementById('landingTitle').textContent = title; localStorage.setItem('djLandingTitle', title); }
+    if (tag) { document.getElementById('landingTagline').innerHTML = tag; localStorage.setItem('djLandingTagline', tag); }
+    if (hint) { document.getElementById('landingHint').textContent = hint; localStorage.setItem('djLandingHint', hint); }
+    showToast('Landing settings saved!');
+  }
+
+  function saveDefaultMsg() {
+    const msg = document.getElementById('setDefaultMsg').value.trim();
+    if (msg) {
+      localStorage.setItem('djDefaultMsg', msg);
+      chatBox.firstElementChild.textContent = msg;
+      showToast('Default message saved!');
+    }
+  }
+
+  // Voice settings
+  function saveVoiceSettings() {
+    voiceSettings.gender = document.getElementById('voiceGender').value;
+    voiceSettings.lang = document.getElementById('voiceLang').value;
+    localStorage.setItem('djVoiceSettings', JSON.stringify(voiceSettings));
+    showToast('Voice settings saved!');
+  }
+
+  // Voice clone (experimental)
+  function toggleRecord() {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      mediaRecorder.stop();
+      document.getElementById('recordBtn').textContent = '🎤 Record Voice Sample';
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert('Recording not supported on this browser.');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+      mediaRecorder = new MediaRecorder(stream);
+      recordedChunks = [];
+      mediaRecorder.ondataavailable = e => recordedChunks.push(e.data);
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+        const url = URL.createObjectURL(blob);
+        const audio = document.getElementById('voicePreview');
+        audio.src = url;
+        audio.style.display = 'block';
+        audio.play();
+        window._lastRecordedBlob = blob;
+      };
+      mediaRecorder.start();
+      document.getElementById('recordBtn').textContent = '⏹️ Stop Recording';
+    }).catch(() => alert('Microphone permission denied.'));
+  }
+
+  function saveClonedVoice() {
+    if (!window._lastRecordedBlob) { showToast('Record a voice first'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      localStorage.setItem('djClonedVoice', reader.result);
+      showToast('Voice sample saved! (Experimental)');
+    };
+    reader.readAsDataURL(window._lastRecordedBlob);
+  }
+
+  // Load saved settings on start
+  window.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem('djLandingTitle')) document.getElementById('landingTitle').textContent = localStorage.getItem('djLandingTitle');
+    if (localStorage.getItem('djLandingTagline')) document.getElementById('landingTagline').innerHTML = localStorage.getItem('djLandingTagline');
+    if (localStorage.getItem('djLandingHint')) document.getElementById('landingHint').textContent = localStorage.getItem('djLandingHint');
+    if (localStorage.getItem('djDefaultMsg')) chatBox.firstElementChild.textContent = localStorage.getItem('djDefaultMsg');
+    document.getElementById('voiceGender').value = voiceSettings.gender;
+    document.getElementById('voiceLang').value = voiceSettings.lang;
+  });
+</script>
+</body>
+</html>
