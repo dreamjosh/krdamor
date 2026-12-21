@@ -3,321 +3,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dream Josh - Landing Page</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Dream Josh - Cartoon Study Buddy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Poppins',sans-serif;background:#f8f9fc;display:flex;justify-content:center;min-height:100vh;overflow-x:hidden;}
-.app-container{width:100%;max-width:430px;min-height:100vh;background:#fff;position:relative;overflow:hidden;}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f9fc;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .page-container {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: #fff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
 
-/* ===== LANDING / LOGIN SCREEN ===== */
-#landingScreen{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
-.bg-grid{position:absolute;top:0;left:0;width:100%;height:62%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;background:#e0e0e0;z-index:1;}
-.bg-grid img{width:100%;height:100%;object-fit:cover;}
-.fade-overlay{position:absolute;top:0;left:0;width:100%;height:72%;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.15) 35%,rgba(255,255,255,.85) 68%,#fff);z-index:2;pointer-events:none;}
-.content{position:relative;z-index:3;padding:20px 24px 32px;margin-top:auto;background:linear-gradient(to bottom,rgba(255,255,255,.9),#fff 18%);border-radius:24px 24px 0 0;}
-.brand-logo{text-align:center;margin:-15px 0 10px;}
-.brand-title{font-family:'Fredoka';font-size:44px;font-weight:700;background:linear-gradient(90deg,#ff9a00,#ffd000,#ff5e94,#b44cff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.15));}
-.brand-sub{font-family:'Fredoka';font-size:22px;font-weight:700;line-height:1.35;color:#1e2a5a;margin-bottom:18px;}
-.blue{color:#2b9df4}.pink{color:#ff4f8b}.orange{color:#ff9f1c}
-.login-hint{font-size:14px;color:#4a5a7a;margin-bottom:16px;font-weight:500;}
-.continue-btn{width:100%;padding:16px;font-size:19px;font-family:'Fredoka';font-weight:700;color:#1e2a5a;background:#ffc933;border:none;border-radius:16px;cursor:pointer;box-shadow:0 6px 16px rgba(255,190,30,.55);margin-bottom:16px;transition:.2s;}
-.continue-btn:hover{transform:translateY(-1px);}
-.terms-row{display:flex;align-items:center;gap:10px;font-size:13px;color:#1e2a5a;font-weight:500;}
-.terms-row a{color:#1d6ce0;font-weight:600;}
+  /* ===== पहले वाला लैंडिंग व्यू ===== */
+  #landingView {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .bg-grid {
+    position: absolute; top: 0; left: 0; width: 100%; height: 62%;
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
+    gap: 3px; background: #e0e0e0; z-index: 1;
+  }
+  .bg-grid img { width: 100%; height: 100%; object-fit: cover; }
+  .fade-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 72%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.15) 35%, rgba(255,255,255,.85) 68%, #fff);
+    z-index: 2; pointer-events: none;
+  }
+  .content {
+    position: relative; z-index: 3; padding: 20px 24px 32px; margin-top: auto;
+    background: linear-gradient(to bottom, rgba(255,255,255,.9), #fff 18%);
+    border-radius: 24px 24px 0 0;
+  }
+  .brand-logo { text-align: center; margin: -15px 0 10px; }
+  .brand-title {
+    font-family: 'Fredoka', sans-serif; font-size: 44px; font-weight: 700;
+    background: linear-gradient(90deg, #ff9a00, #ffd000, #ff5e94, #b44cff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.15));
+  }
+  .brand-sub {
+    font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 700;
+    line-height: 1.35; color: #1e2a5a; margin-bottom: 18px;
+  }
+  .blue { color: #2b9df4; } .pink { color: #ff4f8b; } .orange { color: #ff9f1c; }
+  .login-hint { font-size: 14px; color: #4a5a7a; margin-bottom: 14px; font-weight: 500; }
+  .continue-btn {
+    width: 100%; padding: 16px; font-size: 19px; font-family: 'Fredoka', sans-serif;
+    font-weight: 700; color: #1e2a5a; background: #ffc933; border: none; border-radius: 16px;
+    cursor: pointer; box-shadow: 0 6px 16px rgba(255,190,30,.55); margin-bottom: 16px;
+    transition: .2s;
+  }
+  .continue-btn:hover { background: #ffbe1a; transform: translateY(-1px); }
+  .terms-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #1e2a5a; font-weight: 500; }
+  .terms-row input { width: 20px; height: 20px; accent-color: #1e2a5a; cursor: pointer; }
+  .terms-row a { color: #1d6ce0; text-decoration: underline; font-weight: 600; }
 
-/* ===== DASHBOARD ===== */
-#dashboardScreen{display:none;min-height:100vh;width:100%;background:linear-gradient(135deg,#f4f7ff,#fff6e5);flex-direction:column;}
-.dash-header{background:linear-gradient(90deg,#ff9a00,#ff5e94,#b44cff);padding:22px 20px 30px;color:#fff;border-radius:0 0 28px 28px;}
-.dash-header h1{font-family:'Fredoka';font-size:28px;}
-.dash-header p{font-size:14px;opacity:.95;}
-.dash-body{padding:22px 20px;flex:1;}
-.welcome-card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 6px 20px rgba(30,42,90,.08);margin-bottom:18px;text-align:center;}
-.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ffd000,#ff5e94);display:flex;justify-content:center;align-items:center;font-size:32px;margin:0 auto 12px;color:#fff;font-family:'Fredoka';}
-.welcome-card h2{font-family:'Fredoka';color:#1e2a5a;font-size:22px;}
-.welcome-card p{font-size:13.5px;color:#5b6b8c;}
-.section-title{font-family:'Fredoka';font-size:18px;color:#1e2a5a;margin-bottom:12px;}
-.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:18px;}
-.feature-card{background:#fff;border-radius:18px;padding:18px 14px;text-align:center;box-shadow:0 4px 14px rgba(30,42,90,.07);cursor:pointer;transition:.2s;}
-.feature-card:hover{transform:translateY(-3px);}
-.feature-icon{font-size:30px;margin-bottom:8px;display:block;}
-.feature-card h3{font-family:'Fredoka';font-size:16px;color:#1e2a5a;}
-.feature-card p{font-size:12px;color:#6b7a99;}
+  /* ===== कार्टून चैट व्यू ===== */
+  #cartoonView {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(180deg, #e8f4ff 0%, #fff8e7 100%);
+    flex-direction: column;
+    position: relative;
+  }
 
-/* ===== AI CHAT ===== */
-#aiScreen{display:none;min-height:100vh;width:100%;background:#f4f7ff;flex-direction:column;}
-.ai-header{background:linear-gradient(90deg,#2b9df4,#b44cff);padding:16px 20px;color:#fff;display:flex;align-items:center;gap:12px;}
-.ai-header button{background:rgba(255,255,255,.25);border:none;color:#fff;font-size:20px;width:36px;height:36px;border-radius:50%;cursor:pointer;}
-.ai-header h2{font-family:'Fredoka';font-size:20px;}
-.chat-box{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
-.msg{max-width:82%;padding:12px 15px;border-radius:16px;font-size:14px;line-height:1.5;}
-.msg.user{align-self:flex-end;background:#2b9df4;color:#fff;border-bottom-right-radius:4px;}
-.msg.ai{align-self:flex-start;background:#fff;color:#1e2a5a;box-shadow:0 3px 10px rgba(30,42,90,.08);border-bottom-left-radius:4px;}
-.chat-input-row{display:flex;padding:12px;background:#fff;gap:8px;border-top:1px solid #e5e9f2;}
-.chat-input-row input{flex:1;padding:12px 14px;border:2px solid #cbd5e8;border-radius:24px;font-family:'Poppins';font-size:14px;outline:none;}
-.chat-input-row button{padding:12px 18px;background:#ffc933;border:none;border-radius:24px;font-weight:700;font-family:'Fredoka';cursor:pointer;}
+  /* टॉप हेडर */
+  .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: linear-gradient(90deg, #ff9a00, #ff5e94, #b44cff);
+    color: #fff;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    box-shadow: 0 6px 18px rgba(180,76,255,0.25);
+  }
+  .top-header h2 { font-family: 'Fredoka', sans-serif; font-size: 20px; }
+  .top-header button {
+    background: rgba(255,255,255,0.25); border: none; color: #fff;
+    padding: 8px 12px; border-radius: 12px; font-weight: 600; cursor: pointer;
+  }
 
-/* ===== CONTENT LIST ===== */
-.content-item{background:#fff;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 4px 14px rgba(30,42,90,.07);display:flex;gap:12px;align-items:center;}
-.content-item iframe,.content-item video,.content-item img{width:120px;height:75px;border-radius:10px;border:none;object-fit:cover;}
-.content-item .info h4{font-family:'Fredoka';font-size:15px;color:#1e2a5a;}
-.content-item .info p{font-size:12px;color:#6b7a99;}
+  /* कार्टून कैरेक्टर एरिया */
+  .cartoon-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 16px 8px;
+    position: relative;
+  }
 
-/* ===== ADMIN ===== */
-#adminScreen{display:none;min-height:100vh;width:100%;background:#1e2a5a;padding:20px;color:#fff;}
-#adminScreen h1{font-family:'Fredoka';font-size:26px;margin-bottom:16px;}
-.admin-box{background:#fff;color:#1e2a5a;border-radius:16px;padding:16px;margin-bottom:16px;}
-.admin-box input,.admin-box select,.admin-box textarea{width:100%;padding:10px;border:1.5px solid #cbd5e8;border-radius:10px;margin-bottom:10px;font-family:'Poppins';}
-.admin-box button{width:100%;padding:12px;background:#ffc933;border:none;border-radius:10px;font-weight:700;font-family:'Fredoka';font-size:16px;cursor:pointer;margin-bottom:8px;}
-.admin-list-item{display:flex;justify-content:space-between;align-items:center;background:#f4f7fc;border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px;}
-.admin-list-item button{background:#ff5e94;color:#fff;border:none;border-radius:8px;padding:6px 10px;cursor:pointer;width:auto;margin:0;font-size:12px;}
+  .speech-bubble {
+    background: #fff;
+    border: 3px solid #b44cff;
+    border-radius: 20px 20px 20px 4px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e2a5a;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    margin-bottom: 12px;
+    min-height: 44px;
+    position: relative;
+  }
 
-.logout-btn{width:100%;padding:14px;border-radius:14px;border:2px solid #ff5e94;background:#fff;color:#ff5e94;font-weight:700;font-size:15px;cursor:pointer;margin-top:10px;}
-.logout-btn:hover{background:#ff5e94;color:#fff;}
+  /* SVG कार्टून चरित्र */
+  .cartoon-character {
+    width: 150px;
+    height: 150px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .cartoon-character.talking { animation: talkBounce 0.4s ease-in-out infinite alternate; }
+  @keyframes talkBounce {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
 
-.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:#1e2a5a;color:#fff;padding:12px 22px;border-radius:30px;font-size:14px;opacity:0;transition:.35s;z-index:99;}
-.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+  /* मोड चुनने के बटन */
+  .mode-row {
+    display: flex;
+    gap: 8px;
+    padding: 4px 16px 12px;
+    overflow-x: auto;
+  }
+  .mode-btn {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    background: #fff;
+    border: 2px solid #ffc933;
+    border-radius: 20px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #1e2a5a;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .mode-btn.active {
+    background: #ffc933;
+    color: #1e2a5a;
+  }
+
+  /* चैट बॉक्स */
+  .chat-box {
+    flex: 1;
+    padding: 8px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .msg {
+    max-width: 84%;
+    padding: 12px 15px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: 0 3px 10px rgba(30,42,90,0.08);
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: #2b9df4;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+  .msg.cartoon {
+    align-self: flex-start;
+    background: #fff;
+    color: #1e2a5a;
+    border: 2px solid #e0d4ff;
+    border-bottom-left-radius: 4px;
+  }
+
+  /* इनपुट बार */
+  .chat-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px 18px;
+    background: #fff;
+    border-top: 1px solid #e5e9f2;
+  }
+  .chat-input-row input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #cbd5e8;
+    border-radius: 24px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+  }
+  .chat-input-row input:focus { border-color: #b44cff; }
+  .chat-input-row button {
+    padding: 12px 18px;
+    background: #ffc933;
+    border: none;
+    border-radius: 24px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #1e2a5a;
+    cursor: pointer;
+  }
+  .chat-input-row button:hover { background: #ffbe1a; }
+
+  /* लोडिंग डॉट्स */
+  .typing { display: inline-block; }
+  .typing::after {
+    content: '';
+    animation: dots 1.5s steps(3, end) infinite;
+  }
+  @keyframes dots {
+    0% { content: ''; }
+    33% { content: '.'; }
+    66% { content: '..'; }
+    100% { content: '...'; }
+  }
+
+  /* छोटी स्क्रीन ट्वीक */
+  @media (max-height: 700px) {
+    .brand-title { font-size: 36px; }
+    .brand-sub { font-size: 19px; margin-bottom: 12px; }
+    .continue-btn { padding: 13px; font-size: 17px; }
+    .content { padding: 16px 20px 24px; }
+    .cartoon-character { width: 120px; height: 120px; }
+  }
 </style>
 </head>
 <body>
-<div class="app-container">
 
-  <!-- ===== LANDING / LOGIN ===== -->
-  <div id="landingScreen">
+<div class="page-container">
+
+  <!-- ================= लैंडिंग व्यू ================= -->
+  <div id="landingView">
     <div class="bg-grid">
-      <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1602052793312-b99c2a9ee797?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1571210862729-78a52d3779a2?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1595454223333-6b2c2b2b0e2c?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1526634332515-d56c5fd16991?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1576495199011-eb94736d05d6?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=300&q=60">
-      <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300&q=60">
+      <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1602052793312-b99c2a9ee797?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1571210862729-78a52d3779a2?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1595454223333-6b2c2b2b0e2c?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1526634332515-d56c5fd16991?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1576495199011-eb94736d05d6?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=300&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300&q=60" alt="">
     </div>
     <div class="fade-overlay"></div>
     <div class="content">
       <div class="brand-logo"><span class="brand-title">Dream Josh</span></div>
-      <div class="brand-sub">A world where dreams<br><span class="blue">Talk</span>, <span class="pink">Learn</span> &amp; <span class="orange">Play</span><br>with you.</div>
-      <p class="login-hint">No mobile number required. Tap below to enter instantly.</p>
-      <button class="continue-btn" id="loginBtn">Continue &rarr;</button>
-      <div class="terms-row"><input type="checkbox" id="termsCheck"><label for="termsCheck">I agree to the <a href="#" onclick="alert('Dream Josh Terms & Conditions')">Terms &amp; Conditions</a></label></div>
+      <div class="brand-sub">
+        A world where dreams<br>
+        <span class="blue">Talk</span>, <span class="pink">Learn</span> &amp; <span class="orange">Play</span><br>
+        with you.
+      </div>
+      <p class="login-hint">No mobile number required. Tap below to meet your cartoon buddy!</p>
+      <button class="continue-btn" onclick="startCartoon()">Continue &rarr;</button>
+      <div class="terms-row">
+        <input type="checkbox" id="termsCheck">
+        <label for="termsCheck">I agree to the <a href="#" onclick="alert('Dream Josh Terms & Conditions'); return false;">Terms &amp; Conditions</a></label>
+      </div>
     </div>
   </div>
 
-  <!-- ===== DASHBOARD ===== -->
-  <div id="dashboardScreen">
-    <div class="dash-header"><h1>Dream Josh</h1><p>Welcome back! Let's learn and play.</p></div>
-    <div class="dash-body">
-      <div class="welcome-card">
-        <div class="avatar">D</div>
-        <h2>Dream Explorer</h2>
-        <p>Your AI learning buddy is ready!</p>
-      </div>
-
-      <h3 class="section-title">Learn with AI 🤖</h3>
-      <div class="feature-grid">
-        <div class="feature-card" onclick="openAI('story')">
-          <span class="feature-icon">📖</span><h3>Story</h3><p>AI tells a story</p>
-        </div>
-        <div class="feature-card" onclick="openAI('math')">
-          <span class="feature-icon">🔢</span><h3>Math</h3><p>Fun math help</p>
-        </div>
-        <div class="feature-card" onclick="openAI('gk')">
-          <span class="feature-icon">🌍</span><h3>GK</h3><p>General knowledge</p>
-        </div>
-        <div class="feature-card" onclick="openAI('ask')">
-          <span class="feature-icon">💬</span><h3>Ask Anything</h3><p>Talk to AI buddy</p>
-        </div>
-      </div>
-
-      <h3 class="section-title">Latest Videos &amp; Content 🎬</h3>
-      <div id="userContentList"></div>
-
-      <button class="logout-btn" id="openAdminBtn" style="border-color:#1e2a5a;color:#1e2a5a;">Admin Panel</button>
-      <button class="logout-btn" id="logoutBtn">Logout</button>
+  <!-- ================= कार्टून चैट व्यू ================= -->
+  <div id="cartoonView">
+    <div class="top-header">
+      <h2>Dream Josh Buddy</h2>
+      <button onclick="backToLanding()">← Back</button>
     </div>
-  </div>
 
-  <!-- ===== AI SCREEN ===== -->
-  <div id="aiScreen">
-    <div class="ai-header">
-      <button onclick="closeAI()">←</button>
-      <h2 id="aiTitle">AI Buddy</h2>
+    <div class="cartoon-stage">
+      <div class="speech-bubble" id="speechBubble">नमस्ते! मैं तुम्हारा कार्टून दोस्त हूँ। पढ़ाई करें? 📚</div>
+
+      <!-- SVG कार्टून: ड्रैगन-जैसा प्यारा दोस्त (KIKO नहीं, अपना कैरेक्टर) -->
+      <svg class="cartoon-character" id="cartoonChar" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- शरीर -->
+        <ellipse cx="100" cy="130" rx="55" ry="50" fill="#7C3AED"/>
+        <!-- पेट -->
+        <ellipse cx="100" cy="140" rx="34" ry="32" fill="#FDE68A"/>
+        <!-- सिर -->
+        <circle cx="100" cy="70" r="45" fill="#8B5CF6"/>
+        <!-- सींग -->
+        <polygon points="65,38 55,10 80,28" fill="#FBBF24"/>
+        <polygon points="135,38 145,10 120,28" fill="#FBBF24"/>
+        <!-- आँखें -->
+        <circle cx="84" cy="65" r="9" fill="#fff"/>
+        <circle cx="116" cy="65" r="9" fill="#fff"/>
+        <circle cx="86" cy="67" r="4.5" fill="#1e2a5a"/>
+        <circle cx="114" cy="67" r="4.5" fill="#1e2a5a"/>
+        <!-- मुस्कान -->
+        <path d="M82 84 Q100 102 118 84" stroke="#1e2a5a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- गाल -->
+        <circle cx="66" cy="80" r="7" fill="#FCA5A5" opacity="0.7"/>
+        <circle cx="134" cy="80" r="7" fill="#FCA5A5" opacity="0.7"/>
+        <!-- पंख -->
+        <path d="M55 120 Q25 100 40 135 Q50 145 60 140" fill="#A78BFA"/>
+        <path d="M145 120 Q175 100 160 135 Q150 145 140 140" fill="#A78BFA"/>
+        <!-- पूँछ -->
+        <path d="M145 160 Q180 175 170 145" stroke="#7C3AED" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </svg>
     </div>
+
+    <!-- मोड बटन -->
+    <div class="mode-row">
+      <button class="mode-btn active" data-mode="study" onclick="setMode('study', this)">📚 पढ़ाई</button>
+      <button class="mode-btn" data-mode="math" onclick="setMode('math', this)">🔢 गणित</button>
+      <button class="mode-btn" data-mode="gk" onclick="setMode('gk', this)">🌍 GK</button>
+      <button class="mode-btn" data-mode="story" onclick="setMode('story', this)">📖 कहानी</button>
+    </div>
+
+    <!-- चैट -->
     <div class="chat-box" id="chatBox">
-      <div class="msg ai">Hi! I am your AI learning buddy. Ask me anything! 😊</div>
+      <div class="msg cartoon">हैलो! मैं तुम्हारा कार्टून दोस्त हूँ। तुम मुझसे कुछ भी पूछ सकते हो—गणित, विज्ञान, कहानी या सामान्य ज्ञान! 😊</div>
     </div>
-    <div class="chat-input-row">
-      <input type="text" id="chatInput" placeholder="Type your question...">
-      <button id="sendBtn">Send</button>
-    </div>
-  </div>
 
-  <!-- ===== ADMIN ===== -->
-  <div id="adminScreen">
-    <h1>Admin Panel</h1>
-    <div class="admin-box">
-      <input type="password" id="adminPass" placeholder="Enter admin password (default: admin123)">
-      <button id="adminLoginBtn">Login as Admin</button>
-    </div>
-    <div id="adminPanel" style="display:none;">
-      <div class="admin-box">
-        <input type="text" id="contentTitle" placeholder="Title (e.g., Fun Story)">
-        <input type="text" id="contentUrl" placeholder="YouTube/Video/Image URL">
-        <select id="contentType">
-          <option value="youtube">YouTube Video</option>
-          <option value="video">Direct Video URL</option>
-          <option value="image">Image URL</option>
-          <option value="text">Text Only</option>
-        </select>
-        <textarea id="contentDesc" placeholder="Short description (optional)"></textarea>
-        <button id="addContentBtn">➕ Add Content</button>
-      </div>
-      <div class="admin-box">
-        <h3 style="margin-bottom:10px;">Existing Content</h3>
-        <div id="adminContentList"></div>
-      </div>
-      <button class="logout-btn" id="backToUserBtn" style="border-color:#fff;color:#fff;background:transparent;">← Back to User</button>
+    <!-- इनपुट -->
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="अपना सवाल लिखें...">
+      <button id="sendBtn">भेजें</button>
     </div>
   </div>
 
 </div>
-<div class="toast" id="toast"></div>
 
 <script>
-const landingScreen=document.getElementById('landingScreen');
-const dashboardScreen=document.getElementById('dashboardScreen');
-const aiScreen=document.getElementById('aiScreen');
-const adminScreen=document.getElementById('adminScreen');
-const toast=document.getElementById('toast');
-const chatBox=document.getElementById('chatBox');
-const chatInput=document.getElementById('chatInput');
+  const landingView = document.getElementById('landingView');
+  const cartoonView = document.getElementById('cartoonView');
+  const speechBubble = document.getElementById('speechBubble');
+  const cartoonChar = document.getElementById('cartoonChar');
+  const chatBox = document.getElementById('chatBox');
+  const chatInput = document.getElementById('chatInput');
 
-function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2500);}
+  let currentMode = 'study';
 
-/* ===== LOGIN ===== */
-document.getElementById('loginBtn').addEventListener('click',()=>{
-  if(!document.getElementById('termsCheck').checked){showToast('Please agree to Terms');return;}
-  localStorage.setItem('dreamJoshLoggedIn','yes');
-  showDashboard();showToast('Logged in!');
-});
-
-function showDashboard(){
-  landingScreen.style.display='none';aiScreen.style.display='none';adminScreen.style.display='none';
-  dashboardScreen.style.display='flex';renderUserContent();
-}
-
-document.getElementById('logoutBtn').addEventListener('click',()=>{
-  localStorage.removeItem('dreamJoshLoggedIn');
-  dashboardScreen.style.display='none';landingScreen.style.display='flex';showToast('Logged out');
-});
-
-/* ===== AI ===== */
-let currentMode='ask';
-const prompts={
-  story:'You are a friendly storyteller for kids. Tell a short, fun, moral story in simple Hindi-English (Hinglish) in 4-5 lines.',
-  math:'You are a fun math teacher for kids. Explain the answer in simple Hinglish with a small example.',
-  gk:'You are a kids general knowledge teacher. Give a short, interesting answer in simple Hinglish.',
-  ask:'You are a friendly AI learning buddy for kids. Answer in simple Hinglish, short and fun.'
-};
-
-function openAI(mode){
-  currentMode=mode;
-  const titles={story:'📖 Story Buddy',math:'🔢 Math Buddy',gk:'🌍 GK Buddy',ask:'💬 Ask Anything'};
-  document.getElementById('aiTitle').textContent=titles[mode];
-  dashboardScreen.style.display='none';aiScreen.style.display='flex';
-  chatBox.innerHTML='<div class="msg ai">Hi! I am your '+titles[mode]+'. Ask me anything! 😊</div>';
-  chatInput.value='';
-}
-function closeAI(){aiScreen.style.display='none';showDashboard();}
-
-async function askAI(question){
-  chatBox.innerHTML+=`<div class="msg user">${question}</div>`;
-  chatBox.scrollTop=chatBox.scrollHeight;
-  chatBox.innerHTML+=`<div class="msg ai" id="loadingMsg">Soch raha hoon... 🤔</div>`;
-  chatBox.scrollTop=chatBox.scrollHeight;
-
-  try{
-    const prompt=prompts[currentMode]+'\n\nUser: '+question;
-    const res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt));
-    const reply=await res.text();
-    document.getElementById('loadingMsg').remove();
-    chatBox.innerHTML+=`<div class="msg ai">${reply}</div>`;
-    chatBox.scrollTop=chatBox.scrollHeight;
-  }catch(e){
-    document.getElementById('loadingMsg').remove();
-    chatBox.innerHTML+=`<div class="msg ai">Sorry, abhi answer nahi mil raha. Thodi der baad try karein.</div>`;
+  // लैंडिंग से कार्टून व्यू में जाना
+  function startCartoon() {
+    const check = document.getElementById('termsCheck');
+    if (!check.checked) {
+      alert('कृपया पहले Terms & Conditions को टिक करें।');
+      return;
+    }
+    landingView.style.display = 'none';
+    cartoonView.style.display = 'flex';
+    speak("नमस्ते! मैं तुम्हारा कार्टून दोस्त हूँ। आज क्या पढ़ें?");
   }
-}
 
-document.getElementById('sendBtn').addEventListener('click',()=>{
-  const q=chatInput.value.trim();if(!q)return;chatInput.value='';askAI(q);
-});
-chatInput.addEventListener('keypress',e=>{if(e.key==='Enter'){const q=chatInput.value.trim();if(!q)return;chatInput.value='';askAI(q);}});
+  function backToLanding() {
+    cartoonView.style.display = 'none';
+    landingView.style.display = 'flex';
+    window.speechSynthesis && window.speechSynthesis.cancel();
+  }
 
-/* ===== CONTENT MANAGEMENT ===== */
-function getContent(){return JSON.parse(localStorage.getItem('dreamJoshContent')||'[]');}
-function saveContent(list){localStorage.setItem('dreamJoshContent',JSON.stringify(list));}
+  // मोड बदलना
+  function setMode(mode, btn) {
+    currentMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const labels = {
+      study: 'चलो पढ़ाई करते हैं! तुम्हें क्या सीखना है?',
+      math: 'गणित का सवाल पूछो, मैं हल करूँगा!',
+      gk: 'सामान्य ज्ञान का सवाल पूछो!',
+      story: 'मैं तुम्हें एक मज़ेदार कहानी सुनाता हूँ!'
+    };
+    speechBubble.textContent = labels[mode];
+    speak(labels[mode]);
+  }
 
-function renderUserContent(){
-  const list=getContent();const box=document.getElementById('userContentList');box.innerHTML='';
-  if(list.length===0){box.innerHTML='<p style="font-size:13px;color:#6b7a99;">No content yet. Admin can add videos.</p>';return;}
-  list.forEach(item=>{
-    const div=document.createElement('div');div.className='content-item';
-    let media='';
-    if(item.type==='youtube'){const id=extractYouTubeId(item.url);media=`<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;}
-    else if(item.type==='video'){media=`<video src="${item.url}" controls></video>`;}
-    else if(item.type==='image'){media=`<img src="${item.url}">`;}
-    div.innerHTML=`${media}<div class="info"><h4>${item.title}</h4><p>${item.desc||''}</p></div>`;
-    box.appendChild(div);
+  // कार्टून बोलता है (Text-to-Speech)
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'hi-IN'; // हिंदी आवाज़ (फ़ोन में उपलब्ध हो तो)
+    utter.rate = 0.95;
+    utter.pitch = 1.2;
+    cartoonChar.classList.add('talking');
+    utter.onend = () => cartoonChar.classList.remove('talking');
+    window.speechSynthesis.speak(utter);
+  }
+
+  // AI से जवाब लेना (फ्री Pollinations API)
+  async function askBuddy(question) {
+    // यूज़र का मैसेज
+    const userMsg = document.createElement('div');
+    userMsg.className = 'msg user';
+    userMsg.textContent = question;
+    chatBox.appendChild(userMsg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // कार्टून टाइपिंग
+    const typingMsg = document.createElement('div');
+    typingMsg.className = 'msg cartoon';
+    typingMsg.innerHTML = '<span class="typing">सोच रहा हूँ</span>';
+    chatBox.appendChild(typingMsg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    const prompts = {
+      study: 'You are a friendly cartoon study buddy for kids. Answer in simple Hindi (Hinglish) in 2-3 short lines, fun and encouraging.',
+      math: 'You are a fun math teacher cartoon. Solve and explain in simple Hindi (Hinglish) for kids in 2-3 lines.',
+      gk: 'You are a general knowledge cartoon buddy. Give a short fun fact in simple Hindi (Hinglish) in 2-3 lines.',
+      story: 'You are a storyteller cartoon. Tell a very short moral story in simple Hindi (Hinglish) in 4-5 lines.'
+    };
+
+    try {
+      const prompt = prompts[currentMode] + '\n\nबच्चे का सवाल: ' + question;
+      const res = await fetch('https://text.pollinations.ai/' + encodeURIComponent(prompt));
+      const reply = await res.text();
+
+      typingMsg.remove();
+      const botMsg = document.createElement('div');
+      botMsg.className = 'msg cartoon';
+      botMsg.textContent = reply;
+      chatBox.appendChild(botMsg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      speechBubble.textContent = reply.slice(0, 80) + (reply.length > 80 ? '...' : '');
+      speak(reply);
+    } catch (e) {
+      typingMsg.remove();
+      const errMsg = document.createElement('div');
+      errMsg.className = 'msg cartoon';
+      errMsg.textContent = 'अरे! नेटवर्क थोड़ा धीमा है। फिर से पूछो ना! 😅';
+      chatBox.appendChild(errMsg);
+      speechBubble.textContent = 'नेटवर्क धीमा है, फिर पूछो!';
+    }
+  }
+
+  // भेजें बटन
+  document.getElementById('sendBtn').addEventListener('click', () => {
+    const q = chatInput.value.trim();
+    if (!q) return;
+    chatInput.value = '';
+    askBuddy(q);
   });
-}
-function extractYouTubeId(url){const m=url.match(/(?:youtu\.be\/|v=|embed\/)([^&?/]+)/);return m?m[1]:url;}
 
-/* ===== ADMIN ===== */
-document.getElementById('openAdminBtn').addEventListener('click',()=>{
-  dashboardScreen.style.display='none';adminScreen.style.display='block';
-});
-document.getElementById('adminLoginBtn').addEventListener('click',()=>{
-  const pass=document.getElementById('adminPass').value;
-  if(pass==='admin123'){document.getElementById('adminPanel').style.display='block';renderAdminList();showToast('Admin logged in');}
-  else{showToast('Wrong password');}
-});
-document.getElementById('addContentBtn').addEventListener('click',()=>{
-  const title=document.getElementById('contentTitle').value.trim();
-  const url=document.getElementById('contentUrl').value.trim();
-  const type=document.getElementById('contentType').value;
-  const desc=document.getElementById('contentDesc').value.trim();
-  if(!title){showToast('Enter title');return;}
-  if(type!=='text'&&!url){showToast('Enter URL');return;}
-  const list=getContent();list.push({id:Date.now(),title,url,type,desc});saveContent(list);
-  document.getElementById('contentTitle').value='';document.getElementById('contentUrl').value='';document.getElementById('contentDesc').value='';
-  renderAdminList();showToast('Content added!');
-});
-function renderAdminList(){
-  const list=getContent();const box=document.getElementById('adminContentList');box.innerHTML='';
-  if(list.length===0){box.innerHTML='<p style="font-size:13px;color:#6b7a99;">No content yet.</p>';return;}
-  list.forEach(item=>{
-    const div=document.createElement('div');div.className='admin-list-item';
-    div.innerHTML=`<span>${item.title} <small>(${item.type})</small></span><button onclick="deleteContent(${item.id})">Delete</button>`;
-    box.appendChild(div);
+  chatInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      const q = chatInput.value.trim();
+      if (!q) return;
+      chatInput.value = '';
+      askBuddy(q);
+    }
   });
-}
-window.deleteContent=function(id){let list=getContent();list=list.filter(x=>x.id!==id);saveContent(list);renderAdminList();showToast('Deleted');};
-document.getElementById('backToUserBtn').addEventListener('click',()=>{adminScreen.style.display='none';showDashboard();});
-
-/* ===== AUTO LOGIN ===== */
-window.addEventListener('DOMContentLoaded',()=>{
-  if(localStorage.getItem('dreamJoshLoggedIn')==='yes')showDashboard();
-});
 </script>
 </body>
 </html>
