@@ -4,40 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<title>Dream Josh - AI Study App</title>
+<title>Dream Josh - AI Teacher</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    height: 100%;
-    font-family: 'Poppins', sans-serif;
-    background: #0f172a;
-    overflow: hidden;
-  }
+  html, body { height: 100%; font-family: 'Poppins', sans-serif; background: #0f172a; overflow: hidden; }
   .app-shell {
-    width: 100%;
-    height: 100dvh;
-    max-width: 480px;
-    margin: 0 auto;
+    width: 100%; height: 100dvh; max-width: 480px; margin: 0 auto;
     background: linear-gradient(160deg, #eef4ff 0%, #fff7e8 100%);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 0 40px rgba(0,0,0,0.4);
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
   }
 
-  /* ===== LANDING OVERLAY ===== */
+  /* ===== LANDING ===== */
   #landingView {
-    position: absolute;
-    inset: 0;
-    z-index: 50;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    overflow: hidden;
-    background: #fff;
+    position: absolute; inset: 0; z-index: 50;
+    display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: #fff;
   }
   .bg-grid {
     position: absolute; top: 0; left: 0; width: 100%; height: 62%;
@@ -62,10 +43,7 @@
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.15));
   }
-  .brand-sub {
-    font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 700;
-    line-height: 1.3; color: #1e2a5a; margin-bottom: 14px;
-  }
+  .brand-sub { font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; color: #1e2a5a; margin-bottom: 14px; }
   .blue { color: #2b9df4; } .pink { color: #ff4f8b; } .orange { color: #ff9f1c; }
   .login-hint { font-size: 13px; color: #4a5a7a; margin-bottom: 12px; font-weight: 500; }
   .continue-btn {
@@ -77,21 +55,14 @@
   .terms-row input { width: 19px; height: 19px; accent-color: #1e2a5a; }
   .terms-row a { color: #1d6ce0; font-weight: 600; }
 
-  /* ===== MAIN APP HEADER ===== */
+  /* ===== HEADER ===== */
   .app-header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 14px;
-    background: linear-gradient(90deg, #ff9a00, #ff5e94, #b44cff);
-    color: #fff;
-    border-radius: 0 0 22px 22px;
-    box-shadow: 0 5px 16px rgba(180,76,255,0.28);
-    flex-shrink: 0;
+    display: flex; justify-content: space-between; align-items: center; padding: 12px 14px;
+    background: linear-gradient(90deg, #ff9a00, #ff5e94, #b44cff); color: #fff;
+    border-radius: 0 0 22px 22px; box-shadow: 0 5px 16px rgba(180,76,255,0.28); flex-shrink: 0;
   }
   .app-header h2 { font-family: 'Fredoka', sans-serif; font-size: 18px; display: flex; align-items: center; gap: 6px; }
-  .app-header .live-dot {
-    width: 9px; height: 9px; background: #4ade80; border-radius: 50%;
-    display: inline-block; animation: pulse 1.2s infinite;
-  }
+  .live-dot { width: 9px; height: 9px; background: #4ade80; border-radius: 50%; animation: pulse 1.2s infinite; }
   @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.3;} }
   .header-btns { display: flex; gap: 6px; }
   .header-btns button {
@@ -99,153 +70,69 @@
     padding: 6px 10px; border-radius: 10px; font-weight: 600; font-size: 12px; cursor: pointer;
   }
 
-  /* ===== MAIN CONTENT ===== */
-  #cartoonView {
-    flex: 1;
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-  }
+  /* ===== MAIN ===== */
+  #cartoonView { flex: 1; display: none; flex-direction: column; overflow: hidden; }
 
-  /* Avatar Stage */
-  .avatar-stage {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px 6px;
-    flex-shrink: 0;
-  }
+  /* Teacher Face Stage */
+  .avatar-stage { display: flex; align-items: center; gap: 10px; padding: 10px 14px 6px; flex-shrink: 0; }
   .avatar-wrap {
-    position: relative;
-    width: 88px; height: 88px; flex-shrink: 0;
-    background: radial-gradient(circle, #ede9fe 0%, #ddd6fe 100%);
-    border-radius: 50%;
-    display: flex; justify-content: center; align-items: center;
+    position: relative; width: 92px; height: 92px; flex-shrink: 0;
+    border-radius: 50%; overflow: hidden;
     border: 3px solid #b44cff;
-    box-shadow: 0 4px 14px rgba(124,58,237,0.25);
+    box-shadow: 0 4px 14px rgba(124,58,237,0.3);
+    background: #ede9fe;
   }
   .avatar-wrap.talking { animation: talkBounce 0.4s ease-in-out infinite alternate; }
   @keyframes talkBounce { from { transform: scale(1); } to { transform: scale(1.06); } }
-  .avatar-svg { width: 72px; height: 72px; }
+  .teacher-face {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+  }
   .speech-bubble {
-    flex: 1;
-    background: #fff;
-    border: 2.5px solid #b44cff;
-    border-radius: 16px 16px 16px 4px;
-    padding: 10px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #1e2a5a;
-    max-height: 82px;
-    overflow-y: auto;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
-    line-height: 1.4;
+    flex: 1; background: #fff; border: 2.5px solid #b44cff;
+    border-radius: 16px 16px 16px 4px; padding: 10px 12px;
+    font-size: 13px; font-weight: 600; color: #1e2a5a;
+    max-height: 82px; overflow-y: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.07); line-height: 1.4;
   }
 
-  /* Class & Subject Row */
-  .control-bar {
-    display: flex; gap: 6px; padding: 4px 14px 8px; flex-shrink: 0;
-  }
+  /* Controls */
+  .control-bar { display: flex; gap: 6px; padding: 4px 14px 8px; flex-shrink: 0; }
   .control-bar select {
-    flex: 1;
-    padding: 8px 8px;
-    border: 2px solid #b44cff;
-    border-radius: 10px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    color: #1e2a5a;
-    background: #fff;
-    outline: none;
+    flex: 1; padding: 8px; border: 2px solid #b44cff; border-radius: 10px;
+    font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600;
+    color: #1e2a5a; background: #fff; outline: none;
   }
 
-  /* Language Row */
-  .lang-row {
-    display: flex; gap: 6px; padding: 0 14px 8px; overflow-x: auto; flex-shrink: 0;
-  }
+  .lang-row { display: flex; gap: 6px; padding: 0 14px 8px; overflow-x: auto; flex-shrink: 0; }
   .lang-btn {
-    flex: 0 0 auto;
-    padding: 6px 12px;
-    background: #fff;
-    border: 2px solid #ffc933;
-    border-radius: 18px;
-    font-family: 'Fredoka', sans-serif;
-    font-weight: 700;
-    font-size: 12px;
-    color: #1e2a5a;
-    cursor: pointer;
+    flex: 0 0 auto; padding: 6px 12px; background: #fff; border: 2px solid #ffc933;
+    border-radius: 18px; font-family: 'Fredoka', sans-serif; font-weight: 700;
+    font-size: 12px; color: #1e2a5a; cursor: pointer;
   }
   .lang-btn.active { background: #ffc933; }
 
-  /* Chat Box */
-  .chat-box {
-    flex: 1;
-    padding: 6px 14px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .msg {
-    max-width: 85%;
-    padding: 10px 13px;
-    border-radius: 16px;
-    font-size: 13.5px;
-    line-height: 1.45;
-    box-shadow: 0 3px 8px rgba(30,42,90,0.07);
-  }
-  .msg.user {
-    align-self: flex-end;
-    background: #2b9df4;
-    color: #fff;
-    border-bottom-right-radius: 4px;
-  }
-  .msg.bot {
-    align-self: flex-start;
-    background: #fff;
-    color: #1e2a5a;
-    border: 2px solid #e0d4ff;
-    border-bottom-left-radius: 4px;
-  }
+  /* Chat */
+  .chat-box { flex: 1; padding: 6px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 85%; padding: 10px 13px; border-radius: 16px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 3px 8px rgba(30,42,90,0.07); }
+  .msg.user { align-self: flex-end; background: #2b9df4; color: #fff; border-bottom-right-radius: 4px; }
+  .msg.bot { align-self: flex-start; background: #fff; color: #1e2a5a; border: 2px solid #e0d4ff; border-bottom-left-radius: 4px; }
   .repeat-btn {
-    display: inline-flex; align-items: center; gap: 4px;
-    margin-top: 6px;
-    padding: 5px 10px;
-    background: #f3e8ff;
-    border: 1.5px solid #b44cff;
-    border-radius: 14px;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #7c3aed;
-    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;
+    padding: 5px 10px; background: #f3e8ff; border: 1.5px solid #b44cff;
+    border-radius: 14px; font-size: 11.5px; font-weight: 700; color: #7c3aed; cursor: pointer;
   }
-  .repeat-btn:active { transform: scale(0.96); }
 
-  /* Input Row */
-  .input-row {
-    display: flex; align-items: center; gap: 6px;
-    padding: 10px 12px 14px;
-    background: #fff;
-    border-top: 1px solid #e5e9f2;
-    flex-shrink: 0;
-  }
+  /* Input */
+  .input-row { display: flex; align-items: center; gap: 6px; padding: 10px 12px 14px; background: #fff; border-top: 1px solid #e5e9f2; flex-shrink: 0; }
   .input-row input[type="text"] {
-    flex: 1;
-    padding: 11px 14px;
-    border: 2px solid #cbd5e8;
-    border-radius: 22px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 13.5px;
-    outline: none;
+    flex: 1; padding: 11px 14px; border: 2px solid #cbd5e8; border-radius: 22px;
+    font-family: 'Poppins', sans-serif; font-size: 13.5px; outline: none;
   }
   .input-row input[type="text"]:focus { border-color: #b44cff; }
   .icon-btn {
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    border: none;
+    width: 44px; height: 44px; border-radius: 50%; border: none;
     display: flex; justify-content: center; align-items: center;
-    font-size: 19px;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: .2s;
+    font-size: 19px; cursor: pointer; flex-shrink: 0; transition: .2s;
   }
   .mic-btn { background: #ede9fe; color: #7c3aed; }
   .mic-btn.recording { background: #ff4f8b; color: #fff; animation: pulse 1s infinite; }
@@ -255,30 +142,15 @@
   .typing::after { content: ''; animation: dots 1.5s steps(3, end) infinite; }
   @keyframes dots { 0%{content:'';} 33%{content:'.';} 66%{content:'..';} 100%{content:'...';} }
 
-  /* ===== ADMIN PANEL ===== */
-  #adminView {
-    display: none;
-    flex: 1;
-    background: #1e2a5a;
-    color: #fff;
-    padding: 16px;
-    flex-direction: column;
-    gap: 12px;
-    overflow-y: auto;
-  }
+  /* ===== ADMIN ===== */
+  #adminView { display: none; flex: 1; background: #1e2a5a; color: #fff; padding: 16px; flex-direction: column; gap: 12px; overflow-y: auto; }
   #adminView h1 { font-family: 'Fredoka', sans-serif; font-size: 22px; }
   .admin-tabs { display: flex; gap: 6px; }
-  .admin-tab-btn {
-    flex: 1; padding: 9px; background: rgba(255,255,255,0.12);
-    border: none; border-radius: 10px; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer;
-  }
+  .admin-tab-btn { flex: 1; padding: 9px; background: rgba(255,255,255,0.12); border: none; border-radius: 10px; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
   .admin-tab-btn.active { background: #ffc933; color: #1e2a5a; }
   .admin-section { display: none; flex-direction: column; gap: 10px; }
   .admin-section.active { display: flex; }
-  .admin-card {
-    background: #fff; color: #1e2a5a; border-radius: 14px; padding: 14px;
-    display: flex; flex-direction: column; gap: 8px;
-  }
+  .admin-card { background: #fff; color: #1e2a5a; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
   .admin-card label { font-size: 12px; font-weight: 600; }
   .admin-card input, .admin-card select, .admin-card textarea {
     width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e8;
@@ -288,20 +160,13 @@
     padding: 11px; background: #ffc933; border: none; border-radius: 9px;
     font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; color: #1e2a5a;
   }
-  .admin-list-item {
-    display: flex; justify-content: space-between; align-items: center;
-    background: #f4f7fc; border-radius: 9px; padding: 9px; font-size: 12.5px;
-  }
-  .admin-list-item button {
-    background: #ff5e94; color: #fff; border: none; border-radius: 7px;
-    padding: 5px 9px; cursor: pointer; font-size: 11px; width: auto;
-  }
+  .admin-list-item { display: flex; justify-content: space-between; align-items: center; background: #f4f7fc; border-radius: 9px; padding: 9px; font-size: 12.5px; }
+  .admin-list-item button { background: #ff5e94; color: #fff; border: none; border-radius: 7px; padding: 5px 9px; cursor: pointer; font-size: 11px; width: auto; }
 
   .toast {
-    position: fixed; bottom: 24px; left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: #1e2a5a; color: #fff; padding: 10px 20px;
-    border-radius: 26px; font-size: 13px; opacity: 0; transition: .3s; z-index: 99;
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: #1e2a5a; color: #fff; padding: 10px 20px; border-radius: 26px;
+    font-size: 13px; opacity: 0; transition: .3s; z-index: 99;
   }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 </style>
@@ -310,7 +175,7 @@
 
 <div class="app-shell">
 
-  <!-- ================= LANDING OVERLAY ================= -->
+  <!-- ================= LANDING ================= -->
   <div id="landingView">
     <div class="bg-grid">
       <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=300&q=60" alt="">
@@ -338,7 +203,7 @@
         <span class="blue">Talk</span>, <span class="pink">Learn</span> &amp; <span class="orange">Play</span><br>
         with you.
       </div>
-      <p class="login-hint" id="landingHint">Live AI Video/Voice Chat for Nursery to 12th!</p>
+      <p class="login-hint" id="landingHint">Live AI Teacher for Nursery to 12th!</p>
       <button class="continue-btn" onclick="startApp()">Continue &rarr;</button>
       <div class="terms-row">
         <input type="checkbox" id="termsCheck">
@@ -356,28 +221,14 @@
     </div>
   </div>
 
-  <!-- ================= CARTOON / AI STAGE ================= -->
+  <!-- ================= AI TEACHER STAGE ================= -->
   <div id="cartoonView">
     <div class="avatar-stage">
       <div class="avatar-wrap" id="avatarWrap">
-        <svg class="avatar-svg" id="cartoonChar" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="100" cy="130" rx="55" ry="50" fill="#7C3AED"/>
-          <ellipse cx="100" cy="140" rx="34" ry="32" fill="#FDE68A"/>
-          <circle cx="100" cy="70" r="45" fill="#8B5CF6"/>
-          <polygon points="65,38 55,10 80,28" fill="#FBBF24"/>
-          <polygon points="135,38 145,10 120,28" fill="#FBBF24"/>
-          <circle cx="84" cy="65" r="9" fill="#fff"/>
-          <circle cx="116" cy="65" r="9" fill="#fff"/>
-          <circle cx="86" cy="67" r="4.5" fill="#1e2a5a"/>
-          <circle cx="114" cy="67" r="4.5" fill="#1e2a5a"/>
-          <path d="M82 84 Q100 102 118 84" stroke="#1e2a5a" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <circle cx="66" cy="80" r="7" fill="#FCA5A5" opacity="0.7"/>
-          <circle cx="134" cy="80" r="7" fill="#FCA5A5" opacity="0.7"/>
-          <path d="M55 120 Q25 100 40 135 Q50 145 60 140" fill="#A78BFA"/>
-          <path d="M145 120 Q175 100 160 135 Q150 145 140 140" fill="#A78BFA"/>
-        </svg>
+        <!-- यहाँ आपकी फोटो (AI टीचर फेस) लगी है -->
+        <img class="teacher-face" id="teacherFace" src="https://i.ibb.co/6R1v4YQ/teacher-face.jpg" alt="AI Teacher">
       </div>
-      <div class="speech-bubble" id="speechBubble">Hi! I am your live AI teacher. Choose class & subject and ask me anything! 🎉</div>
+      <div class="speech-bubble" id="speechBubble">Hi! I am your AI Teacher. Choose class & subject and ask me anything! 🎉</div>
     </div>
 
     <div class="control-bar">
@@ -470,7 +321,7 @@
         <label>Tagline (HTML allowed)</label>
         <textarea id="setLandingTagline" placeholder="A world where dreams..."></textarea>
         <label>Hint Text</label>
-        <input type="text" id="setLandingHint" placeholder="Live AI Video/Voice Chat...">
+        <input type="text" id="setLandingHint" placeholder="Live AI Teacher...">
         <button onclick="saveLandingSettings()">💾 Save Settings</button>
       </div>
     </div>
@@ -489,6 +340,13 @@
           <option value="en-IN">English (India)</option>
         </select>
         <button onclick="saveVoiceSettings()">💾 Save Voice Settings</button>
+      </div>
+      <div class="admin-card">
+        <label>Voice Clone (आपकी आवाज़)</label>
+        <button id="recordBtn" onclick="toggleRecord()">🎤 Record Voice Sample</button>
+        <audio id="voicePreview" controls style="width:100%;display:none;margin-top:8px;"></audio>
+        <button onclick="saveClonedVoice()">💾 Use Cloned Voice</button>
+        <p style="font-size:11px;color:#5b6b8c;">अभी रिकॉर्डिंग प्रीव्यू के लिए है। असली AI क्लोनिंग के लिए ElevenLabs API जोड़ें।</p>
       </div>
     </div>
 
@@ -509,14 +367,16 @@
   const chatInput = document.getElementById('chatInput');
   const toast = document.getElementById('toast');
   const micBtn = document.getElementById('micBtn');
+  const teacherFace = document.getElementById('teacherFace');
 
-  // 🔑 आपकी API Key
   const POLLINATIONS_API_KEY = 'sk_H9z6DEEcO61ZigR53xaquvzasHqQfSUG';
 
   let currentStudyLang = 'hindi';
   let voiceSettings = JSON.parse(localStorage.getItem('djVoiceSettings') || '{"gender":"female","lang":"hi-IN"}');
   let recognition = null;
   let isRecording = false;
+  let mediaRecorder = null;
+  let recordedChunks = [];
 
   function showToast(msg) {
     toast.textContent = msg;
@@ -610,13 +470,8 @@
         if (data.choices && data.choices[0] && data.choices[0].message) {
           return data.choices[0].message.content.trim();
         }
-      } else {
-        console.log('API Error:', res.status, await res.text());
       }
-    } catch (e) {
-      console.log('Fetch failed:', e);
-    }
-
+    } catch (e) { console.log('Fetch failed:', e); }
     return "AI अभी व्यस्त है, कृपया थोड़ी देर बाद पूछें।";
   }
 
@@ -647,7 +502,6 @@
     speak(reply);
   }
 
-  // Repeat button
   window.repeatText = function(btn) {
     const botMsg = btn.closest('.msg.bot');
     const text = botMsg.dataset.text || botMsg.textContent;
@@ -665,17 +519,11 @@
     if (e.key === 'Enter') sendQuestion();
   });
 
-  // 🎤 Voice Input (Speech Recognition)
+  // Voice Input
   function toggleMic() {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      showToast('Voice input is not supported on this browser.');
-      return;
-    }
-    if (isRecording) {
-      recognition.stop();
-      return;
-    }
+    if (!SpeechRecognition) { showToast('Voice input is not supported on this browser.'); return; }
+    if (isRecording) { recognition.stop(); return; }
     recognition = new SpeechRecognition();
     recognition.lang = currentStudyLang === 'english' ? 'en-IN' : 'hi-IN';
     recognition.interimResults = false;
@@ -691,9 +539,7 @@
       chatInput.value = transcript;
       sendQuestion();
     };
-    recognition.onerror = () => {
-      showToast('Could not hear properly. Try again.');
-    };
+    recognition.onerror = () => { showToast('Could not hear properly. Try again.'); };
     recognition.onend = () => {
       isRecording = false;
       micBtn.classList.remove('recording');
@@ -767,6 +613,45 @@
     voiceSettings.lang = document.getElementById('voiceLang').value;
     localStorage.setItem('djVoiceSettings', JSON.stringify(voiceSettings));
     showToast('Voice settings saved!');
+  }
+
+  // Voice record
+  function toggleRecord() {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      mediaRecorder.stop();
+      document.getElementById('recordBtn').textContent = '🎤 Record Voice Sample';
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert('Recording not supported on this browser.');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+      mediaRecorder = new MediaRecorder(stream);
+      recordedChunks = [];
+      mediaRecorder.ondataavailable = e => recordedChunks.push(e.data);
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+        const url = URL.createObjectURL(blob);
+        const audio = document.getElementById('voicePreview');
+        audio.src = url;
+        audio.style.display = 'block';
+        audio.play();
+        window._lastRecordedBlob = blob;
+      };
+      mediaRecorder.start();
+      document.getElementById('recordBtn').textContent = '⏹️ Stop Recording';
+    }).catch(() => alert('Microphone permission denied.'));
+  }
+
+  function saveClonedVoice() {
+    if (!window._lastRecordedBlob) { showToast('Record a voice first'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      localStorage.setItem('djClonedVoice', reader.result);
+      showToast('Voice sample saved! (Experimental)');
+    };
+    reader.readAsDataURL(window._lastRecordedBlob);
   }
 
   window.addEventListener('DOMContentLoaded', () => {
