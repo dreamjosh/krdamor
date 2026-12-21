@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dream Josh - AI Learning for Kids</title>
+<title>Dream Josh - Landing Page</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Poppins',sans-serif;background:#f8f9fc;display:flex;justify-content:center;min-height:100vh;overflow-x:hidden;}
 .app-container{width:100%;max-width:430px;min-height:100vh;background:#fff;position:relative;overflow:hidden;}
 
-/* ===== LOGIN SCREEN ===== */
-#loginScreen{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
+/* ===== LANDING / LOGIN SCREEN ===== */
+#landingScreen{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
 .bg-grid{position:absolute;top:0;left:0;width:100%;height:62%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;background:#e0e0e0;z-index:1;}
 .bg-grid img{width:100%;height:100%;object-fit:cover;}
 .fade-overlay{position:absolute;top:0;left:0;width:100%;height:72%;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.15) 35%,rgba(255,255,255,.85) 68%,#fff);z-index:2;pointer-events:none;}
@@ -82,8 +82,8 @@ body{font-family:'Poppins',sans-serif;background:#f8f9fc;display:flex;justify-co
 <body>
 <div class="app-container">
 
-  <!-- ===== LOGIN ===== -->
-  <div id="loginScreen">
+  <!-- ===== LANDING / LOGIN ===== -->
+  <div id="landingScreen">
     <div class="bg-grid">
       <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=300&q=60">
       <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=300&q=60">
@@ -193,7 +193,7 @@ body{font-family:'Poppins',sans-serif;background:#f8f9fc;display:flex;justify-co
 <div class="toast" id="toast"></div>
 
 <script>
-const loginScreen=document.getElementById('loginScreen');
+const landingScreen=document.getElementById('landingScreen');
 const dashboardScreen=document.getElementById('dashboardScreen');
 const aiScreen=document.getElementById('aiScreen');
 const adminScreen=document.getElementById('adminScreen');
@@ -211,13 +211,13 @@ document.getElementById('loginBtn').addEventListener('click',()=>{
 });
 
 function showDashboard(){
-  loginScreen.style.display='none';aiScreen.style.display='none';adminScreen.style.display='none';
+  landingScreen.style.display='none';aiScreen.style.display='none';adminScreen.style.display='none';
   dashboardScreen.style.display='flex';renderUserContent();
 }
 
 document.getElementById('logoutBtn').addEventListener('click',()=>{
   localStorage.removeItem('dreamJoshLoggedIn');
-  dashboardScreen.style.display='none';loginScreen.style.display='flex';showToast('Logged out');
+  dashboardScreen.style.display='none';landingScreen.style.display='flex';showToast('Logged out');
 });
 
 /* ===== AI ===== */
