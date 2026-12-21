@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Study Centre - AI Study & Image App</title>
+<title>Dream Josh - Study Centre</title>
+<link rel="icon" id="favicon" type="image/png" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -36,9 +37,10 @@
     background: linear-gradient(to bottom, rgba(255,255,255,.92), #fff 18%);
     border-radius: 24px 24px 0 0;
   }
-  .brand-logo { text-align: center; margin: -10px 0 8px; }
+  .brand-logo { text-align: center; margin: -10px 0 8px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .brand-favicon { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
   .brand-title {
-    font-family: 'Fredoka', sans-serif; font-size: 42px; font-weight: 700;
+    font-family: 'Fredoka', sans-serif; font-size: 40px; font-weight: 700;
     background: linear-gradient(90deg, #ff9a00, #ffd000, #ff5e94, #b44cff);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.15));
@@ -62,6 +64,7 @@
     border-radius: 0 0 22px 22px; box-shadow: 0 5px 16px rgba(180,76,255,0.28); flex-shrink: 0;
   }
   .app-header h2 { font-family: 'Fredoka', sans-serif; font-size: 18px; display: flex; align-items: center; gap: 6px; }
+  .header-logo { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; background: #fff; }
   .live-dot { width: 9px; height: 9px; background: #4ade80; border-radius: 50%; animation: pulse 1.2s infinite; }
   @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.3;} }
   .header-btns { display: flex; gap: 6px; }
@@ -198,7 +201,10 @@
     </div>
     <div class="fade-overlay"></div>
     <div class="landing-content">
-      <div class="brand-logo"><span class="brand-title">Study Centre</span></div>
+      <div class="brand-logo">
+        <img class="brand-favicon" id="brandFavicon" src="favicon.png" alt="Logo">
+        <span class="brand-title">Dream Josh</span>
+      </div>
       <div class="brand-sub">
         A world where dreams<br>
         <span class="blue">Talk</span>, <span class="pink">Learn</span> &amp; <span class="orange">Draw</span><br>
@@ -208,14 +214,14 @@
       <button class="continue-btn" onclick="startApp()">Continue &rarr;</button>
       <div class="terms-row">
         <input type="checkbox" id="termsCheck">
-        <label for="termsCheck">I agree to the <a href="#" onclick="alert('Study Centre Terms'); return false;">Terms &amp; Conditions</a></label>
+        <label for="termsCheck">I agree to the <a href="#" onclick="alert('Dream Josh Terms'); return false;">Terms &amp; Conditions</a></label>
       </div>
     </div>
   </div>
 
   <!-- ================= APP HEADER ================= -->
   <div class="app-header" id="appHeader" style="display:none;">
-    <h2><span class="live-dot"></span> Study Centre AI</h2>
+    <h2><img class="header-logo" id="headerLogo" src="favicon.png" alt=""> <span class="live-dot"></span> Dream Josh AI</h2>
     <div class="header-btns">
       <button onclick="openAdmin()">⚙️</button>
       <button onclick="backToLanding()">←</button>
@@ -226,10 +232,10 @@
   <div id="cartoonView">
     <div class="avatar-stage">
       <div class="avatar-wrap" id="avatarWrap">
-        <!-- यहाँ आपकी फोटो teacher.jpg के नाम से रखें -->
+        <!-- AI Teacher Face -->
         <img class="teacher-face" id="teacherFace" src="teacher.jpg" alt="AI Teacher">
       </div>
-      <div class="speech-bubble" id="speechBubble">Hi! I am your Study Centre AI Teacher. Ask me anything or ask me to draw! 🎨</div>
+      <div class="speech-bubble" id="speechBubble">Hi! I am your Dream Josh AI Teacher. Ask me anything or ask me to draw! 🎨</div>
     </div>
 
     <div class="control-bar">
@@ -273,7 +279,7 @@
     </div>
 
     <div class="chat-box" id="chatBox">
-      <div class="msg bot">Hello! I am your Study Centre AI Teacher. Ask any study question, or say "Draw a cat" / "बनाओ तस्वीर" to generate an image! 🎨</div>
+      <div class="msg bot">Hello! I am your Dream Josh AI Teacher. Ask any study question, or say "Draw a cat" / "बनाओ तस्वीर" to generate an image! 🎨</div>
     </div>
 
     <div class="input-row">
@@ -289,6 +295,7 @@
     <div class="admin-tabs">
       <button class="admin-tab-btn active" onclick="showAdminTab('settings', this)">⚙️ Settings</button>
       <button class="admin-tab-btn" onclick="showAdminTab('voice', this)">🎙️ Voice</button>
+      <button class="admin-tab-btn" onclick="showAdminTab('brand', this)">🖼️ Brand</button>
     </div>
 
     <div class="admin-section active" id="tab-settings">
@@ -313,6 +320,15 @@
           <option value="en-IN">English (India)</option>
         </select>
         <button onclick="saveVoiceSettings()">💾 Save Voice Settings</button>
+      </div>
+    </div>
+
+    <div class="admin-section" id="tab-brand">
+      <div class="admin-card">
+        <label>Favicon / Logo अपलोड करें (PNG/JPG/ICO)</label>
+        <input type="file" id="faviconInput" accept="image/*">
+        <button onclick="uploadFavicon()">💾 Set Favicon &amp; Logo</button>
+        <p style="font-size:11px;color:#5b6b8c;">यह इमेज ब्राउज़र टैब (favicon), लैंडिंग पेज और हेडर में लोगो के रूप में दिखेगी।</p>
       </div>
     </div>
 
@@ -353,7 +369,7 @@
     landingView.style.display = 'none';
     appHeader.style.display = 'flex';
     cartoonView.style.display = 'flex';
-    speak("Hello! I am your Study Centre AI teacher. Ask me anything or ask me to draw!");
+    speak("Hello! I am your Dream Josh AI teacher. Ask me anything or ask me to draw!");
   }
 
   function backToLanding() {
@@ -418,7 +434,7 @@
       hinglish: 'Reply in simple Hinglish (Hindi + English) for kids, 2-3 short lines.'
     };
 
-    const sys = `You are a friendly live Study Centre AI teacher for a student of ${classVal}, subject: ${subjectVal}. ${langMap[currentStudyLang]} Answer every question clearly and accurately.`;
+    const sys = `You are a friendly live Dream Josh AI teacher for a student of ${classVal}, subject: ${subjectVal}. ${langMap[currentStudyLang]} Answer every question clearly and accurately.`;
 
     try {
       const res = await fetch('https://gen.pollinations.ai/v1/chat/completions', {
@@ -571,9 +587,39 @@
     showToast('Voice settings saved!');
   }
 
+  // Favicon / Logo Upload
+  function uploadFavicon() {
+    const fileInput = document.getElementById('faviconInput');
+    if (!fileInput.files.length) { showToast('Select an image file first'); return; }
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      // Apply favicon
+      document.getElementById('favicon').href = dataUrl;
+      // Apply landing logo
+      document.getElementById('brandFavicon').src = dataUrl;
+      // Apply header logo
+      document.getElementById('headerLogo').src = dataUrl;
+      // Save
+      localStorage.setItem('scFavicon', dataUrl);
+      showToast('Favicon & Logo updated!');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Load saved favicon on start
   window.addEventListener('DOMContentLoaded', () => {
     const savedHint = localStorage.getItem('scLandingHint');
     if (savedHint) document.querySelector('.login-hint').textContent = savedHint;
+
+    const savedFav = localStorage.getItem('scFavicon');
+    if (savedFav) {
+      document.getElementById('favicon').href = savedFav;
+      document.getElementById('brandFavicon').src = savedFav;
+      document.getElementById('headerLogo').src = savedFav;
+    }
+
     document.getElementById('voiceGender').value = voiceSettings.gender;
     document.getElementById('voiceLang').value = voiceSettings.lang;
   });
