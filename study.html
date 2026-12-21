@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dream Josh - AI Learning Buddy</title>
+<title>Dream Josh - AI Study Buddy</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -125,35 +125,55 @@
     min-height: 44px;
   }
   .cartoon-character {
-    width: 140px;
-    height: 140px;
+    width: 130px;
+    height: 130px;
     animation: float 3s ease-in-out infinite;
   }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
   .cartoon-character.talking { animation: talkBounce 0.4s ease-in-out infinite alternate; }
   @keyframes talkBounce { from { transform: scale(1); } to { transform: scale(1.06); } }
 
-  /* Language & Mode Selector */
+  /* Scrollable Rows */
   .selector-row {
     display: flex;
     gap: 8px;
     padding: 4px 16px 10px;
     overflow-x: auto;
+    white-space: nowrap;
   }
   .selector-btn {
     flex: 0 0 auto;
-    padding: 8px 14px;
+    padding: 7px 12px;
     background: #fff;
     border: 2px solid #ffc933;
     border-radius: 20px;
     font-family: 'Fredoka', sans-serif;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12px;
     color: #1e2a5a;
     cursor: pointer;
     transition: .2s;
   }
   .selector-btn.active { background: #ffc933; }
+
+  /* Class/Subject Bar */
+  .study-bar {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px 8px;
+  }
+  .study-bar select {
+    flex: 1;
+    padding: 8px 10px;
+    border: 2px solid #b44cff;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e2a5a;
+    background: #fff;
+    outline: none;
+  }
 
   /* Chat */
   .chat-box {
@@ -215,7 +235,6 @@
     color: #1e2a5a;
     cursor: pointer;
   }
-  .chat-input-row button:hover { background: #ffbe1a; }
 
   .typing { display: inline-block; }
   .typing::after { content: ''; animation: dots 1.5s steps(3, end) infinite; }
@@ -233,95 +252,42 @@
     gap: 16px;
   }
   #adminView h1 { font-family: 'Fredoka', sans-serif; font-size: 24px; }
-  .admin-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
+  .admin-tabs { display: flex; gap: 8px; margin-bottom: 6px; }
   .admin-tab-btn {
-    flex: 1;
-    padding: 10px;
-    background: rgba(255,255,255,0.12);
-    border: none;
-    border-radius: 12px;
-    color: #fff;
-    font-weight: 600;
-    cursor: pointer;
+    flex: 1; padding: 10px; background: rgba(255,255,255,0.12);
+    border: none; border-radius: 12px; color: #fff; font-weight: 600; cursor: pointer;
   }
   .admin-tab-btn.active { background: #ffc933; color: #1e2a5a; }
-
-  .admin-section {
-    display: none;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .admin-section { display: none; flex-direction: column; gap: 12px; }
   .admin-section.active { display: flex; }
-
   .admin-card {
-    background: #fff;
-    color: #1e2a5a;
-    border-radius: 16px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    background: #fff; color: #1e2a5a; border-radius: 16px; padding: 16px;
+    display: flex; flex-direction: column; gap: 10px;
   }
   .admin-card label { font-size: 13px; font-weight: 600; }
   .admin-card input, .admin-card select, .admin-card textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid #cbd5e8;
-    border-radius: 10px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
+    width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e8;
+    border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 14px;
   }
   .admin-card button {
-    padding: 12px;
-    background: #ffc933;
-    border: none;
-    border-radius: 10px;
-    font-family: 'Fredoka', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    cursor: pointer;
-    color: #1e2a5a;
+    padding: 12px; background: #ffc933; border: none; border-radius: 10px;
+    font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; color: #1e2a5a;
   }
-  .admin-card button.secondary {
-    background: #e5e9f2;
-  }
+  .admin-card button.secondary { background: #e5e9f2; }
   .admin-list-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #f4f7fc;
-    border-radius: 10px;
-    padding: 10px;
-    font-size: 13px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: #f4f7fc; border-radius: 10px; padding: 10px; font-size: 13px;
   }
   .admin-list-item button {
-    background: #ff5e94;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 6px 10px;
-    cursor: pointer;
-    font-size: 12px;
-    width: auto;
+    background: #ff5e94; color: #fff; border: none; border-radius: 8px;
+    padding: 6px 10px; cursor: pointer; font-size: 12px; width: auto;
   }
 
   .toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
+    position: fixed; bottom: 30px; left: 50%;
     transform: translateX(-50%) translateY(100px);
-    background: #1e2a5a;
-    color: #fff;
-    padding: 12px 22px;
-    border-radius: 30px;
-    font-size: 14px;
-    opacity: 0;
-    transition: .35s;
-    z-index: 99;
+    background: #1e2a5a; color: #fff; padding: 12px 22px;
+    border-radius: 30px; font-size: 14px; opacity: 0; transition: .35s; z-index: 99;
   }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 </style>
@@ -378,7 +344,7 @@
     </div>
 
     <div class="cartoon-stage">
-      <div class="speech-bubble" id="speechBubble">Hi! I am your cartoon buddy. Let's learn together! 🎉</div>
+      <div class="speech-bubble" id="speechBubble">Hi! I am your study buddy. Choose class & subject and ask anything! 🎉</div>
       <svg class="cartoon-character" id="cartoonChar" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
         <ellipse cx="100" cy="130" rx="55" ry="50" fill="#7C3AED"/>
         <ellipse cx="100" cy="140" rx="34" ry="32" fill="#FDE68A"/>
@@ -398,23 +364,50 @@
       </svg>
     </div>
 
-    <!-- Study Language Selector -->
+    <!-- Language Selector -->
     <div class="selector-row" id="languageRow">
       <button class="selector-btn active" data-lang="hindi" onclick="setStudyLanguage('hindi', this)">🇮🇳 हिंदी</button>
       <button class="selector-btn" data-lang="english" onclick="setStudyLanguage('english', this)">🇬🇧 English</button>
       <button class="selector-btn" data-lang="hinglish" onclick="setStudyLanguage('hinglish', this)">🔀 Hinglish</button>
     </div>
 
-    <!-- Subject Mode Selector -->
-    <div class="selector-row" id="modeRow">
-      <button class="selector-btn active" data-mode="study" onclick="setMode('study', this)">📚 पढ़ाई</button>
-      <button class="selector-btn" data-mode="math" onclick="setMode('math', this)">🔢 गणित</button>
-      <button class="selector-btn" data-mode="gk" onclick="setMode('gk', this)">🌍 GK</button>
-      <button class="selector-btn" data-mode="story" onclick="setMode('story', this)">📖 कहानी</button>
+    <!-- Class & Subject Selector -->
+    <div class="study-bar">
+      <select id="classSelect">
+        <option value="Nursery">Nursery</option>
+        <option value="LKG">LKG</option>
+        <option value="UKG">UKG</option>
+        <option value="Class 1">Class 1</option>
+        <option value="Class 2">Class 2</option>
+        <option value="Class 3">Class 3</option>
+        <option value="Class 4">Class 4</option>
+        <option value="Class 5">Class 5</option>
+        <option value="Class 6">Class 6</option>
+        <option value="Class 7">Class 7</option>
+        <option value="Class 8">Class 8</option>
+        <option value="Class 9">Class 9</option>
+        <option value="Class 10">Class 10</option>
+        <option value="Class 11">Class 11</option>
+        <option value="Class 12">Class 12</option>
+      </select>
+      <select id="subjectSelect">
+        <option value="All Subjects">All Subjects</option>
+        <option value="English">English</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Maths">Maths</option>
+        <option value="EVS">EVS</option>
+        <option value="Science">Science</option>
+        <option value="Social Science">Social Science</option>
+        <option value="Physics">Physics</option>
+        <option value="Chemistry">Chemistry</option>
+        <option value="Biology">Biology</option>
+        <option value="Computer">Computer</option>
+        <option value="GK">GK</option>
+      </select>
     </div>
 
     <div class="chat-box" id="chatBox">
-      <div class="msg cartoon">Hello! I am your cartoon learning buddy. Choose a language and ask me anything! 😊</div>
+      <div class="msg cartoon">Hello! I am your study buddy. Select your class and subject above, then ask me anything! 😊</div>
     </div>
 
     <div class="chat-input-row">
@@ -433,7 +426,6 @@
       <button class="admin-tab-btn" onclick="showAdminTab('voice', this)">🎙️ Voice</button>
     </div>
 
-    <!-- Tab 1: Content -->
     <div class="admin-section active" id="tab-content">
       <div class="admin-card">
         <label>Title</label>
@@ -457,7 +449,6 @@
       </div>
     </div>
 
-    <!-- Tab 2: Settings -->
     <div class="admin-section" id="tab-settings">
       <div class="admin-card">
         <label>Landing Page Title</label>
@@ -475,7 +466,6 @@
       </div>
     </div>
 
-    <!-- Tab 3: Voice -->
     <div class="admin-section" id="tab-voice">
       <div class="admin-card">
         <label>Voice Gender</label>
@@ -493,7 +483,7 @@
       </div>
       <div class="admin-card">
         <label>Voice Clone (Record Sample)</label>
-        <p style="font-size:12px;color:#5b6b8c;">ब्राउज़र सपोर्ट अनुसार—अपनी आवाज़ रिकॉर्ड करके सेव करें (प्रयोगात्मक)।</p>
+        <p style="font-size:12px;color:#5b6b8c;">अपनी आवाज़ रिकॉर्ड करके सेव करें (प्रयोगात्मक)।</p>
         <button id="recordBtn" onclick="toggleRecord()">🎤 Record Voice Sample</button>
         <audio id="voicePreview" controls style="width:100%;display:none;margin-top:8px;"></audio>
         <button class="secondary" onclick="saveClonedVoice()">💾 Use Cloned Voice</button>
@@ -516,10 +506,12 @@
   const chatInput = document.getElementById('chatInput');
   const toast = document.getElementById('toast');
 
+  // 🔑 आपकी डाली हुई API Key
+  const POLLINATIONS_API_KEY = 'sk_H9z6DEEcO61ZigR53xaquvzasHqQfSUG';
+
   let currentMode = 'study';
   let currentStudyLang = 'hindi';
   let voiceSettings = JSON.parse(localStorage.getItem('djVoiceSettings') || '{"gender":"female","lang":"hi-IN"}');
-  let clonedVoiceUrl = localStorage.getItem('djClonedVoice') || '';
   let mediaRecorder = null;
   let recordedChunks = [];
 
@@ -534,7 +526,7 @@
     if (!check.checked) { alert('Please agree to Terms & Conditions first.'); return; }
     landingView.style.display = 'none';
     cartoonView.style.display = 'flex';
-    speak("Hello! I am your learning buddy. Let's begin!");
+    speak("Hello! I am your study buddy. Let's begin!");
   }
 
   function backToLanding() {
@@ -556,21 +548,7 @@
     speak(labels[lang]);
   }
 
-  function setMode(mode, btn) {
-    currentMode = mode;
-    document.querySelectorAll('#modeRow .selector-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const labels = {
-      study: "Let's study! Ask me anything.",
-      math: "Ask me a math question!",
-      gk: "Ask me a general knowledge question!",
-      story: "I will tell you a fun story!"
-    };
-    speechBubble.textContent = labels[mode];
-    speak(labels[mode]);
-  }
-
-  // Voice speak with gender/lang
+  // Voice speak
   function speak(text) {
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
@@ -592,45 +570,49 @@
     window.speechSynthesis.speak(utter);
   }
 
-  // Multi-engine AI
+  // ✅ नया अपडेटेड AI फंक्शन (API Key के साथ)
   async function fetchAI(question) {
+    const classVal = document.getElementById('classSelect').value;
+    const subjectVal = document.getElementById('subjectSelect').value;
+
     const langMap = {
       hindi: 'Reply in simple Hindi (Devanagari script) for kids, 2-3 short lines.',
       english: 'Reply in simple English for kids, 2-3 short lines.',
       hinglish: 'Reply in simple Hinglish (Hindi + English) for kids, 2-3 short lines.'
     };
-    const modeMap = {
-      study: 'You are a friendly study buddy for kids.',
-      math: 'You are a fun math teacher for kids. Solve and explain.',
-      gk: 'You are a general knowledge buddy for kids. Give a fun fact.',
-      story: 'You are a storyteller for kids. Tell a short moral story.'
-    };
-    const sys = modeMap[currentMode] + ' ' + langMap[currentStudyLang];
-    const fullPrompt = sys + '\n\nKid asks: ' + question;
+
+    const sys = `You are a friendly study teacher for a student of ${classVal}, subject: ${subjectVal}. ${langMap[currentStudyLang]} Answer every question clearly and accurately according to Indian school syllabus.`;
 
     try {
-      const res1 = await fetch('https://text.pollinations.ai/openai', {
+      const res = await fetch('https://gen.pollinations.ai/v1/chat/completions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'openai', messages: [{ role: 'system', content: sys }, { role: 'user', content: question }] })
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + POLLINATIONS_API_KEY
+        },
+        body: JSON.stringify({
+          model: 'openai',
+          messages: [
+            { role: 'system', content: sys },
+            { role: 'user', content: question }
+          ]
+        })
       });
-      if (res1.ok) {
-        const data = await res1.json();
-        if (data.choices && data.choices[0]) return data.choices[0].message.content.trim();
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data.choices && data.choices[0] && data.choices[0].message) {
+          return data.choices[0].message.content.trim();
+        }
+      } else {
+        const errTxt = await res.text();
+        console.log('API Error:', res.status, errTxt);
       }
-    } catch (e) {}
+    } catch (e) {
+      console.log('Fetch failed:', e);
+    }
 
-    try {
-      const res2 = await fetch('https://text.pollinations.ai/' + encodeURIComponent(fullPrompt) + '?model=openai');
-      if (res2.ok) { const txt = await res2.text(); if (txt && !txt.includes('404') && txt.length > 5) return txt.trim(); }
-    } catch (e) {}
-
-    try {
-      const res3 = await fetch('https://gen.pollinations.ai/text/' + encodeURIComponent(fullPrompt));
-      if (res3.ok) { const txt = await res3.text(); if (txt && !txt.includes('404') && txt.length > 5) return txt.trim(); }
-    } catch (e) {}
-
-    return "Great question! Please check your internet connection so I can answer fully.";
+    return "AI अभी व्यस्त है, कृपया थोड़ी देर बाद पूछें। (API Error)";
   }
 
   async function askBuddy(question) {
@@ -684,7 +666,6 @@
     document.getElementById('tab-' + tab).classList.add('active');
   }
 
-  // Content management
   function getContent() { return JSON.parse(localStorage.getItem('dreamJoshContent') || '[]'); }
   function saveContent(list) { localStorage.setItem('dreamJoshContent', JSON.stringify(list)); }
 
@@ -725,7 +706,6 @@
     showToast('Deleted');
   };
 
-  // Settings
   function saveLandingSettings() {
     const title = document.getElementById('setLandingTitle').value.trim();
     const tag = document.getElementById('setLandingTagline').value.trim();
@@ -745,7 +725,6 @@
     }
   }
 
-  // Voice settings
   function saveVoiceSettings() {
     voiceSettings.gender = document.getElementById('voiceGender').value;
     voiceSettings.lang = document.getElementById('voiceLang').value;
@@ -753,7 +732,7 @@
     showToast('Voice settings saved!');
   }
 
-  // Voice clone (experimental)
+  // Voice clone
   function toggleRecord() {
     if (mediaRecorder && mediaRecorder.state === 'recording') {
       mediaRecorder.stop();
@@ -792,7 +771,6 @@
     reader.readAsDataURL(window._lastRecordedBlob);
   }
 
-  // Load saved settings on start
   window.addEventListener('DOMContentLoaded', () => {
     if (localStorage.getItem('djLandingTitle')) document.getElementById('landingTitle').textContent = localStorage.getItem('djLandingTitle');
     if (localStorage.getItem('djLandingTagline')) document.getElementById('landingTagline').innerHTML = localStorage.getItem('djLandingTagline');
