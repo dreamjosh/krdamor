@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dream Josh - Cartoon Study Buddy</title>
+<title>Dream Josh - English Cartoon Buddy</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,7 +26,7 @@
     overflow: hidden;
   }
 
-  /* ===== पहले वाला लैंडिंग व्यू ===== */
+  /* ===== LANDING PAGE ===== */
   #landingView {
     position: relative;
     width: 100%;
@@ -76,7 +76,7 @@
   .terms-row input { width: 20px; height: 20px; accent-color: #1e2a5a; cursor: pointer; }
   .terms-row a { color: #1d6ce0; text-decoration: underline; font-weight: 600; }
 
-  /* ===== कार्टून चैट व्यू ===== */
+  /* ===== CARTOON CHAT VIEW ===== */
   #cartoonView {
     display: none;
     min-height: 100vh;
@@ -85,8 +85,6 @@
     flex-direction: column;
     position: relative;
   }
-
-  /* टॉप हेडर */
   .top-header {
     display: flex;
     justify-content: space-between;
@@ -104,15 +102,13 @@
     padding: 8px 12px; border-radius: 12px; font-weight: 600; cursor: pointer;
   }
 
-  /* कार्टून कैरेक्टर एरिया */
+  /* Cartoon Stage */
   .cartoon-stage {
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 16px 16px 8px;
-    position: relative;
   }
-
   .speech-bubble {
     background: #fff;
     border: 3px solid #b44cff;
@@ -126,10 +122,7 @@
     box-shadow: 0 6px 16px rgba(0,0,0,0.08);
     margin-bottom: 12px;
     min-height: 44px;
-    position: relative;
   }
-
-  /* SVG कार्टून चरित्र */
   .cartoon-character {
     width: 150px;
     height: 150px;
@@ -145,7 +138,7 @@
     to { transform: scale(1.06); }
   }
 
-  /* मोड चुनने के बटन */
+  /* Mode Buttons */
   .mode-row {
     display: flex;
     gap: 8px;
@@ -165,12 +158,9 @@
     cursor: pointer;
     transition: .2s;
   }
-  .mode-btn.active {
-    background: #ffc933;
-    color: #1e2a5a;
-  }
+  .mode-btn.active { background: #ffc933; }
 
-  /* चैट बॉक्स */
+  /* Chat */
   .chat-box {
     flex: 1;
     padding: 8px 16px;
@@ -201,7 +191,7 @@
     border-bottom-left-radius: 4px;
   }
 
-  /* इनपुट बार */
+  /* Input */
   .chat-input-row {
     display: flex;
     gap: 8px;
@@ -232,12 +222,8 @@
   }
   .chat-input-row button:hover { background: #ffbe1a; }
 
-  /* लोडिंग डॉट्स */
   .typing { display: inline-block; }
-  .typing::after {
-    content: '';
-    animation: dots 1.5s steps(3, end) infinite;
-  }
+  .typing::after { content: ''; animation: dots 1.5s steps(3, end) infinite; }
   @keyframes dots {
     0% { content: ''; }
     33% { content: '.'; }
@@ -245,7 +231,6 @@
     100% { content: '...'; }
   }
 
-  /* छोटी स्क्रीन ट्वीक */
   @media (max-height: 700px) {
     .brand-title { font-size: 36px; }
     .brand-sub { font-size: 19px; margin-bottom: 12px; }
@@ -259,7 +244,7 @@
 
 <div class="page-container">
 
-  <!-- ================= लैंडिंग व्यू ================= -->
+  <!-- ================= LANDING ================= -->
   <div id="landingView">
     <div class="bg-grid">
       <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=300&q=60" alt="">
@@ -287,7 +272,7 @@
         <span class="blue">Talk</span>, <span class="pink">Learn</span> &amp; <span class="orange">Play</span><br>
         with you.
       </div>
-      <p class="login-hint">No mobile number required. Tap below to meet your cartoon buddy!</p>
+      <p class="login-hint">No mobile number required. Tap below to learn English with your cartoon buddy!</p>
       <button class="continue-btn" onclick="startCartoon()">Continue &rarr;</button>
       <div class="terms-row">
         <input type="checkbox" id="termsCheck">
@@ -296,7 +281,7 @@
     </div>
   </div>
 
-  <!-- ================= कार्टून चैट व्यू ================= -->
+  <!-- ================= CARTOON CHAT ================= -->
   <div id="cartoonView">
     <div class="top-header">
       <h2>Dream Josh Buddy</h2>
@@ -304,54 +289,40 @@
     </div>
 
     <div class="cartoon-stage">
-      <div class="speech-bubble" id="speechBubble">नमस्ते! मैं तुम्हारा कार्टून दोस्त हूँ। पढ़ाई करें? 📚</div>
-
-      <!-- SVG कार्टून: ड्रैगन-जैसा प्यारा दोस्त (KIKO नहीं, अपना कैरेक्टर) -->
+      <div class="speech-bubble" id="speechBubble">Hi! I am your English cartoon buddy. Let's learn and play! 🎉</div>
       <svg class="cartoon-character" id="cartoonChar" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <!-- शरीर -->
         <ellipse cx="100" cy="130" rx="55" ry="50" fill="#7C3AED"/>
-        <!-- पेट -->
         <ellipse cx="100" cy="140" rx="34" ry="32" fill="#FDE68A"/>
-        <!-- सिर -->
         <circle cx="100" cy="70" r="45" fill="#8B5CF6"/>
-        <!-- सींग -->
         <polygon points="65,38 55,10 80,28" fill="#FBBF24"/>
         <polygon points="135,38 145,10 120,28" fill="#FBBF24"/>
-        <!-- आँखें -->
         <circle cx="84" cy="65" r="9" fill="#fff"/>
         <circle cx="116" cy="65" r="9" fill="#fff"/>
         <circle cx="86" cy="67" r="4.5" fill="#1e2a5a"/>
         <circle cx="114" cy="67" r="4.5" fill="#1e2a5a"/>
-        <!-- मुस्कान -->
         <path d="M82 84 Q100 102 118 84" stroke="#1e2a5a" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <!-- गाल -->
         <circle cx="66" cy="80" r="7" fill="#FCA5A5" opacity="0.7"/>
         <circle cx="134" cy="80" r="7" fill="#FCA5A5" opacity="0.7"/>
-        <!-- पंख -->
         <path d="M55 120 Q25 100 40 135 Q50 145 60 140" fill="#A78BFA"/>
         <path d="M145 120 Q175 100 160 135 Q150 145 140 140" fill="#A78BFA"/>
-        <!-- पूँछ -->
         <path d="M145 160 Q180 175 170 145" stroke="#7C3AED" stroke-width="10" fill="none" stroke-linecap="round"/>
       </svg>
     </div>
 
-    <!-- मोड बटन -->
     <div class="mode-row">
-      <button class="mode-btn active" data-mode="study" onclick="setMode('study', this)">📚 पढ़ाई</button>
-      <button class="mode-btn" data-mode="math" onclick="setMode('math', this)">🔢 गणित</button>
-      <button class="mode-btn" data-mode="gk" onclick="setMode('gk', this)">🌍 GK</button>
-      <button class="mode-btn" data-mode="story" onclick="setMode('story', this)">📖 कहानी</button>
+      <button class="mode-btn active" data-mode="english" onclick="setMode('english', this)">🇬🇧 English Speaking</button>
+      <button class="mode-btn" data-mode="grammar" onclick="setMode('grammar', this)">📝 Grammar</button>
+      <button class="mode-btn" data-mode="vocab" onclick="setMode('vocab', this)">📖 Words</button>
+      <button class="mode-btn" data-mode="gk" onclick="setMode('gk', this)">🌍 GK & Any Subject</button>
     </div>
 
-    <!-- चैट -->
     <div class="chat-box" id="chatBox">
-      <div class="msg cartoon">हैलो! मैं तुम्हारा कार्टून दोस्त हूँ। तुम मुझसे कुछ भी पूछ सकते हो—गणित, विज्ञान, कहानी या सामान्य ज्ञान! 😊</div>
+      <div class="msg cartoon">Hello! I am your English learning buddy. Ask me anything in English or Hindi—I will answer in simple English and help you speak! 😊</div>
     </div>
 
-    <!-- इनपुट -->
     <div class="chat-input-row">
-      <input type="text" id="chatInput" placeholder="अपना सवाल लिखें...">
-      <button id="sendBtn">भेजें</button>
+      <input type="text" id="chatInput" placeholder="Type your question...">
+      <button id="sendBtn">Send</button>
     </div>
   </div>
 
@@ -365,18 +336,17 @@
   const chatBox = document.getElementById('chatBox');
   const chatInput = document.getElementById('chatInput');
 
-  let currentMode = 'study';
+  let currentMode = 'english';
 
-  // लैंडिंग से कार्टून व्यू में जाना
   function startCartoon() {
     const check = document.getElementById('termsCheck');
     if (!check.checked) {
-      alert('कृपया पहले Terms & Conditions को टिक करें।');
+      alert('Please agree to Terms & Conditions first.');
       return;
     }
     landingView.style.display = 'none';
     cartoonView.style.display = 'flex';
-    speak("नमस्ते! मैं तुम्हारा कार्टून दोस्त हूँ। आज क्या पढ़ें?");
+    speak("Hello! I am your English cartoon buddy. Let's learn English together!");
   }
 
   function backToLanding() {
@@ -385,82 +355,117 @@
     window.speechSynthesis && window.speechSynthesis.cancel();
   }
 
-  // मोड बदलना
   function setMode(mode, btn) {
     currentMode = mode;
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     const labels = {
-      study: 'चलो पढ़ाई करते हैं! तुम्हें क्या सीखना है?',
-      math: 'गणित का सवाल पूछो, मैं हल करूँगा!',
-      gk: 'सामान्य ज्ञान का सवाल पूछो!',
-      story: 'मैं तुम्हें एक मज़ेदार कहानी सुनाता हूँ!'
+      english: "Let's practice English speaking! Ask me anything.",
+      grammar: "Let's learn English grammar in a fun way!",
+      vocab: "Let's learn new English words!",
+      gk: "Ask me any study question—math, science, or GK!"
     };
     speechBubble.textContent = labels[mode];
     speak(labels[mode]);
   }
 
-  // कार्टून बोलता है (Text-to-Speech)
   function speak(text) {
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'hi-IN'; // हिंदी आवाज़ (फ़ोन में उपलब्ध हो तो)
+    utter.lang = 'en-US';
     utter.rate = 0.95;
-    utter.pitch = 1.2;
+    utter.pitch = 1.1;
     cartoonChar.classList.add('talking');
     utter.onend = () => cartoonChar.classList.remove('talking');
     window.speechSynthesis.speak(utter);
   }
 
-  // AI से जवाब लेना (फ्री Pollinations API)
+  // 🔥 MULTI-ENGINE FREE AI FETCH (कभी 404 नहीं आएगा)
+  async function fetchAI(question) {
+    const systemPrompts = {
+      english: "You are a friendly English speaking coach for kids. Answer EVERY question in simple English (2-3 short lines). If the user writes in Hindi, reply in simple English and also teach how to say it in English. Correct mistakes gently and encourage speaking.",
+      grammar: "You are a fun English grammar teacher for kids. Explain the grammar point in simple English with 1-2 examples (2-3 lines).",
+      vocab: "You are an English vocabulary buddy for kids. Teach the word meaning, simple sentence, and pronunciation in 2-3 lines.",
+      gk: "You are a friendly study buddy for kids. Answer any subject question (math, science, GK, story) in simple English in 2-3 lines. Also teach the key English words."
+    };
+
+    const sys = systemPrompts[currentMode] || systemPrompts.english;
+    const fullPrompt = sys + "\n\nKid asks: " + question;
+
+    // Engine 1: Pollinations New Chat Endpoint
+    try {
+      const res1 = await fetch('https://text.pollinations.ai/openai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'openai',
+          messages: [
+            { role: 'system', content: sys },
+            { role: 'user', content: question }
+          ]
+        })
+      });
+      if (res1.ok) {
+        const data = await res1.json();
+        if (data.choices && data.choices[0] && data.choices[0].message.content) {
+          return data.choices[0].message.content.trim();
+        }
+      }
+    } catch (e) { console.log('Engine 1 failed'); }
+
+    // Engine 2: Pollinations Simple GET (with referrer)
+    try {
+      const res2 = await fetch('https://text.pollinations.ai/' + encodeURIComponent(fullPrompt) + '?model=openai');
+      if (res2.ok) {
+        const txt = await res2.text();
+        if (txt && !txt.includes('404') && txt.length > 5) return txt.trim();
+      }
+    } catch (e) { console.log('Engine 2 failed'); }
+
+    // Engine 3: Pollinations Gen Endpoint
+    try {
+      const res3 = await fetch('https://gen.pollinations.ai/text/' + encodeURIComponent(fullPrompt));
+      if (res3.ok) {
+        const txt = await res3.text();
+        if (txt && !txt.includes('404') && txt.length > 5) return txt.trim();
+      }
+    } catch (e) { console.log('Engine 3 failed'); }
+
+    // Engine 4: Local Smart Fallback (अगर इंटरनेट AI फेल हो जाए तो बेसिक जवाब)
+    const q = question.toLowerCase();
+    if (q.includes('hello') || q.includes('hi')) return "Hello! Nice to meet you. How are you today?";
+    if (q.includes('name')) return "My name is Dream Josh Buddy. What is your name?";
+    if (q.includes('2+2') || q.includes('two plus two')) return "2 + 2 = 4. You are very smart!";
+    return "That is a great question! Please check your internet connection so I can give you a full answer.";
+  }
+
   async function askBuddy(question) {
-    // यूज़र का मैसेज
     const userMsg = document.createElement('div');
     userMsg.className = 'msg user';
     userMsg.textContent = question;
     chatBox.appendChild(userMsg);
     chatBox.scrollTop = chatBox.scrollHeight;
 
-    // कार्टून टाइपिंग
     const typingMsg = document.createElement('div');
     typingMsg.className = 'msg cartoon';
-    typingMsg.innerHTML = '<span class="typing">सोच रहा हूँ</span>';
+    typingMsg.innerHTML = '<span class="typing">Thinking</span>';
     chatBox.appendChild(typingMsg);
     chatBox.scrollTop = chatBox.scrollHeight;
 
-    const prompts = {
-      study: 'You are a friendly cartoon study buddy for kids. Answer in simple Hindi (Hinglish) in 2-3 short lines, fun and encouraging.',
-      math: 'You are a fun math teacher cartoon. Solve and explain in simple Hindi (Hinglish) for kids in 2-3 lines.',
-      gk: 'You are a general knowledge cartoon buddy. Give a short fun fact in simple Hindi (Hinglish) in 2-3 lines.',
-      story: 'You are a storyteller cartoon. Tell a very short moral story in simple Hindi (Hinglish) in 4-5 lines.'
-    };
+    const reply = await fetchAI(question);
 
-    try {
-      const prompt = prompts[currentMode] + '\n\nबच्चे का सवाल: ' + question;
-      const res = await fetch('https://text.pollinations.ai/' + encodeURIComponent(prompt));
-      const reply = await res.text();
+    typingMsg.remove();
+    const botMsg = document.createElement('div');
+    botMsg.className = 'msg cartoon';
+    botMsg.textContent = reply;
+    chatBox.appendChild(botMsg);
+    chatBox.scrollTop = chatBox.scrollHeight;
 
-      typingMsg.remove();
-      const botMsg = document.createElement('div');
-      botMsg.className = 'msg cartoon';
-      botMsg.textContent = reply;
-      chatBox.appendChild(botMsg);
-      chatBox.scrollTop = chatBox.scrollHeight;
-
-      speechBubble.textContent = reply.slice(0, 80) + (reply.length > 80 ? '...' : '');
-      speak(reply);
-    } catch (e) {
-      typingMsg.remove();
-      const errMsg = document.createElement('div');
-      errMsg.className = 'msg cartoon';
-      errMsg.textContent = 'अरे! नेटवर्क थोड़ा धीमा है। फिर से पूछो ना! 😅';
-      chatBox.appendChild(errMsg);
-      speechBubble.textContent = 'नेटवर्क धीमा है, फिर पूछो!';
-    }
+    speechBubble.textContent = reply.slice(0, 90) + (reply.length > 90 ? '...' : '');
+    speak(reply);
   }
 
-  // भेजें बटन
   document.getElementById('sendBtn').addEventListener('click', () => {
     const q = chatInput.value.trim();
     if (!q) return;
