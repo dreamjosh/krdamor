@@ -220,6 +220,29 @@
   .menu-sub.open{display:block;}
   .menu-sub button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);padding:8px 11px;border-radius:8px;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;}
 
+  /* ================= SETTINGS PAGE (NEW FULL SCREEN) ================= */
+  .settings-screen{position:fixed;inset:0;background:var(--bg);z-index:700;display:none;flex-direction:column;}
+  .settings-screen.open{display:flex;}
+  .settings-topbar{background:var(--navy);color:#fff;height:58px;padding:0 10px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .settings-topbar h2{font-size:19px;font-weight:800;flex:1;}
+  .settings-body{flex:1;overflow-y:auto;padding-bottom:40px;}
+  .settings-section-title{color:#0284c7;font-size:13px;font-weight:800;letter-spacing:.4px;padding:16px 18px 8px;text-transform:uppercase;}
+  .settings-row{display:flex;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);cursor:pointer;background:var(--card);}
+  .settings-row:active{background:rgba(128,128,128,.08);}
+  .settings-row .s-icon{width:28px;text-align:center;font-size:19px;color:var(--muted);flex-shrink:0;}
+  .settings-row .s-text{flex:1;min-width:0;}
+  .settings-row .s-title{font-size:15.5px;font-weight:600;}
+  .settings-row .s-sub{font-size:12.5px;color:var(--muted);margin-top:1px;}
+  .settings-row .s-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+
+  /* Toggle Switch */
+  .switch{position:relative;width:46px;height:26px;flex-shrink:0;}
+  .switch input{opacity:0;width:0;height:0;}
+  .slider{position:absolute;cursor:pointer;inset:0;background:#cbd5e1;transition:.25s;border-radius:26px;}
+  .slider:before{position:absolute;content:"";height:20px;width:20px;left:3px;bottom:3px;background:#fff;transition:.25s;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.3);}
+  input:checked + .slider{background:#0b8ce8;}
+  input:checked + .slider:before{transform:translateX(20px);}
+
   /* ================= MODAL / GENERAL POPUP ================= */
   .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:800;display:none;align-items:center;justify-content:center;padding:16px;}
   .modal-backdrop.open{display:flex;}
@@ -232,6 +255,7 @@
   .modal-close{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;}
 
   .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:10px 20px;border-radius:30px;font-weight:700;z-index:950;box-shadow:0 8px 20px rgba(0,0,0,.35);font-size:13px;max-width:90vw;text-align:center;}
+  .tag-pill{display:inline-block;background:var(--brand-light);color:var(--brand-dark);padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:700;margin-right:3px;}
 </style>
 </head>
 <body>
@@ -248,7 +272,7 @@
     <button class="icon-btn" onclick="toggleDarkMode()" title="Theme">🌓</button>
     <button class="icon-btn crown-btn" onclick="openPremiumModal()">👑</button>
     <button class="icon-btn" onclick="focusHomeSearch()">🔍</button>
-    <button class="icon-btn" onclick="openBackupModal()" title="Backup">⋮</button>
+    <button class="icon-btn" onclick="openSettingsScreen()" title="Settings">⚙️</button>
   </div>
 </header>
 
@@ -271,7 +295,7 @@
       <div class="drawer-item" onclick="showFavourites()"><div class="di-icon bg-teal">♥</div><span data-i18n="fav">Favourite</span></div>
       <div class="drawer-item" onclick="openFoldersModal()"><div class="di-icon bg-blue">📁</div><span data-i18n="folders">Folders / Tags</span></div>
       <div class="drawer-item" onclick="showTrash()"><div class="di-icon bg-gray">🗑</div><span data-i18n="trash">Trash</span></div>
-      <div class="drawer-item" onclick="openSettingsModal()"><div class="di-icon bg-green">⚙</div><span data-i18n="settings">Settings</span></div>
+      <div class="drawer-item" onclick="openSettingsScreen()"><div class="di-icon bg-green">⚙</div><span data-i18n="settings">Settings</span></div>
     </div>
   </div>
 
@@ -285,20 +309,21 @@
       <div class="drawer-item" onclick="closeDrawer();openPassportTool();"><div class="di-icon bg-teal">🖼️</div><span>Passport / Photo Resizer</span></div>
       <div class="drawer-item" onclick="closeDrawer();openSignatureTool();"><div class="di-icon bg-blue">✍️</div><span>Signature Resizer</span></div>
       <div class="drawer-item" onclick="closeDrawer();openMergePdfTool();"><div class="di-icon bg-gray">📑</div><span>Merge PDFs</span></div>
+      <div class="drawer-item" onclick="closeDrawer();openImportFilesTool();"><div class="di-icon bg-lightblue">📥</div><span>Import Phone Files</span></div>
     </div>
   </div>
 
   <div class="drawer-section">
     <div class="drawer-section-head" onclick="toggleSec(this)"><span data-i18n="other">Other</span><span class="chev">⌄</span></div>
     <div class="drawer-section-body" style="display:none;">
-      <div class="drawer-item" onclick="openBackupModal()"><div class="di-icon bg-lightblue">💾</div><span>Backup / Restore</span></div>
+      <div class="drawer-item" onclick="openBackupModal()"><div class="di-icon bg-lightblue">💾</div><span>On-device Backup / Restore</span></div>
       <div class="drawer-item" onclick="toggleLanguage()"><div class="di-icon bg-blue">🌐</div><span>Language: <b id="langLabel">EN</b></span></div>
       <div class="drawer-item" onclick="installPWA()"><div class="di-icon bg-green">📲</div><span>Install App (PWA)</span></div>
     </div>
   </div>
 
   <div class="drawer-section">
-    <div class="drawer-item" onclick="toast('ℹ️ Dream Josh Smart Scan Pro v2.0')"><div class="di-icon bg-lightblue">i</div><span data-i18n="about">About us</span></div>
+    <div class="drawer-item" onclick="toast('ℹ️ Dream Josh Smart Scan Pro v6.9.16')"><div class="di-icon bg-lightblue">i</div><span data-i18n="about">About us</span></div>
   </div>
 
   <div class="follow-us">
@@ -329,6 +354,15 @@
     </div>
   </div>
 
+  <!-- Optional Shortcuts Row (Tools Shortcut setting) -->
+  <div id="homeToolsShortcut" style="display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;">
+    <button class="chip active" onclick="openLiveCamera()">📷 Camera</button>
+    <button class="chip" onclick="openScanner()">📄 Scan</button>
+    <button class="chip" onclick="openOCRModal()">🔤 OCR</button>
+    <button class="chip" onclick="openIDCardTool()">🪪 ID</button>
+    <button class="chip" onclick="openPassportTool()">🖼️ Photo</button>
+  </div>
+
   <div class="doc-heading">
     <span id="docHeading">Documents (0)</span>
     <span id="trashBanner" style="display:none;color:#ef4444;font-weight:800;">🗑️ Trash View</span>
@@ -337,7 +371,7 @@
 </main>
 
 <!-- Floating Camera + Button -->
-<div class="fab-pill">
+<div class="fab-pill" id="fabPill">
   <button class="fab-half" onclick="openLiveCamera()">📷</button>
   <div class="fab-divider"></div>
   <button class="fab-half" onclick="openScanner()">＋</button>
@@ -350,7 +384,7 @@
     <button class="cam-top-btn" id="flashBtn" onclick="toggleFlash()">⚡</button>
     <button class="cam-top-btn" id="gridBtn" onclick="toggleGrid()">⊞</button>
     <button class="cam-top-btn" onclick="switchCameraFacing()">⇄</button>
-    <button class="cam-top-btn" onclick="openSettingsModal()">⚙</button>
+    <button class="cam-top-btn" onclick="openSettingsScreen()">⚙</button>
   </div>
 
   <div class="cam-viewport">
@@ -364,11 +398,11 @@
   </div>
 
   <div class="cam-modes" id="camModes">
-    <button class="cam-mode" onclick="setCamMode('photo', this)">Photo</button>
-    <button class="cam-mode" onclick="setCamMode('idcard', this)">ID Card</button>
-    <button class="cam-mode active" onclick="setCamMode('document', this)">Document</button>
-    <button class="cam-mode" onclick="setCamMode('book', this)">Book</button>
-    <button class="cam-mode" onclick="setCamMode('signature', this)">Signature</button>
+    <button class="cam-mode" data-mode="photo" onclick="setCamMode('photo', this)">Photo</button>
+    <button class="cam-mode" data-mode="idcard" onclick="setCamMode('idcard', this)">ID Card</button>
+    <button class="cam-mode active" data-mode="document" onclick="setCamMode('document', this)">Document</button>
+    <button class="cam-mode" data-mode="book" onclick="setCamMode('book', this)">Book</button>
+    <button class="cam-mode" data-mode="signature" onclick="setCamMode('signature', this)">Signature</button>
   </div>
 
   <div class="cam-bottom">
@@ -403,7 +437,7 @@
       <h4>Scan Photo or PDF</h4>
       <p>Auto clean & crop ready</p>
       <label class="upload-btn">
-        📁 Choose File
+        📁 Choose File (Phone / Gallery)
         <input type="file" id="scanFile" accept="image/*,application/pdf" onchange="handleScanFile(event)">
       </label>
     </div>
@@ -501,6 +535,7 @@
             <button onclick="moveToFolderPrompt()">📁 Move to Folder</button>
             <button onclick="addWatermarkToCurrentDoc()">💧 Add Watermark</button>
             <button onclick="runOCRCurrentDoc()">🔤 Extract Text (OCR)</button>
+            <button onclick="addTagsToCurrentDoc()">🏷️ Add Tags</button>
           </div>
 
           <div class="menu-row" onclick="copyCurrentDoc()">
@@ -526,6 +561,18 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ================= FULL SETTINGS SCREEN ================= -->
+<div class="settings-screen" id="settingsScreen">
+  <div class="settings-topbar">
+    <button class="icon-btn" onclick="closeSettingsScreen()">←</button>
+    <h2>Settings</h2>
+    <button class="icon-btn" onclick="filterSettings()">🔍</button>
+  </div>
+  <div class="settings-body" id="settingsBody">
+    <!-- Dynamically built from all screenshot options -->
   </div>
 </div>
 
@@ -587,28 +634,51 @@ function openDB(){
 
 let savedDocs = [];
 let appState = {
-  filterMode: 'all',   // all | fav | trash | folder:<name>
+  filterMode: 'all',
   search: '',
-  sort: 'new',         // new | old | name | size
-  view: 'list',        // list | grid
+  sort: 'new',
+  view: 'list',
   activeFolder: 'All',
   folders: ['All','Personal','Bank','College','Office'],
   dark: false,
   lang: 'en',
   watermarkText: '',
-  addPageNumbers: true
+  addPageNumbers: true,
+  // New Screenshot Settings
+  dateFormat: 'DD/MM/YYYY',
+  toolsShortcut: true,
+  showTags: true,
+  showFavHome: true,
+  showRecentHome: true,
+  recentDocCount: 50,
+  pdfSettings: 'A4 Portrait',
+  newDocNameFormat: 'DreamJosh_{DATE}_{TIME}',
+  scanQuality: 'Medium quality',
+  defaultColorFilter: 'Vivid Light',
+  cloudSync: false,
+  protectDoc: false,
+  autoSaveGallery: false,
+  ocrLang: 'Auto',
+  analytics: true,
+  emailAddress: '',
+  systemGallery: false,
+  cameraAsHome: false,
+  systemCamera: false,
+  captureSound: true,
+  volumeCapture: false,
+  folderNavPath: true,
+  pin: ''
 };
 
 async function loadAppData(){
-  // Load state
   try{
     const st = JSON.parse(localStorage.getItem('dj_state') || '{}');
     Object.assign(appState, st);
   }catch(_){}
   if(appState.dark) document.body.classList.add('dark');
   $('#langLabel').textContent = appState.lang.toUpperCase();
+  applyHomeSettings();
 
-  // Load docs from IndexedDB first, fallback localStorage
   await openDB();
   if(db){
     savedDocs = await new Promise((resolve)=>{
@@ -622,14 +692,17 @@ async function loadAppData(){
   if(!savedDocs || savedDocs.length === 0){
     try{ savedDocs = JSON.parse(localStorage.getItem('dj_docs') || '[]'); }catch(_){ savedDocs = []; }
   }
-  // Normalize fields
   savedDocs.forEach(d=>{
     if(!d.id) d.id = 'doc_' + Math.random().toString(36).slice(2);
     if(!d.folder) d.folder = 'Personal';
     if(typeof d.fav !== 'boolean') d.fav = false;
     if(typeof d.trashed !== 'boolean') d.trashed = false;
+    if(!Array.isArray(d.tags)) d.tags = [];
   });
   renderHomeDocs();
+  if(appState.cameraAsHome){
+    setTimeout(()=>openLiveCamera(), 500);
+  }
 }
 
 async function persistDocs(){
@@ -647,6 +720,11 @@ async function persistDocs(){
 }
 function saveState(){
   try{ localStorage.setItem('dj_state', JSON.stringify(appState)); }catch(_){}
+}
+
+function applyHomeSettings(){
+  $('#homeToolsShortcut').style.display = appState.toolsShortcut ? 'flex' : 'none';
+  $('#latestStrip').style.display = appState.showRecentHome ? 'flex' : 'none';
 }
 
 /* ================= DRAWER ================= */
@@ -699,6 +777,18 @@ function calcDocSizeKB(doc){
   return Math.max(1, Math.round(bytes / 1024 * 0.75));
 }
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+function formatDate(ts){
+  const d = new Date(ts);
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const yyyy = d.getFullYear();
+  const hh = String(d.getHours()).padStart(2,'0');
+  const mi = String(d.getMinutes()).padStart(2,'0');
+  if(appState.dateFormat === 'DD/MM/YYYY') return `${dd}/${mm}/${yyyy} ${hh}:${mi}`;
+  if(appState.dateFormat === 'MM/DD/YYYY') return `${mm}/${dd}/${yyyy} ${hh}:${mi}`;
+  if(appState.dateFormat === 'YYYY-MM-DD') return `${yyyy}-${mm}-${dd} ${hh}:${mi}`;
+  return timeAgo(ts);
+}
 function timeAgo(ts){
   const diff = Date.now() - ts;
   const m = Math.floor(diff/60000);
@@ -775,8 +865,6 @@ function renderHomeDocs(){
   list.className = 'doc-grid' + (appState.view === 'grid' ? ' grid-view' : '');
 
   let docs = [...savedDocs];
-
-  // Filter: fav / trash / folder / all
   if(appState.filterMode === 'fav') docs = docs.filter(d=>d.fav && !d.trashed);
   else if(appState.filterMode === 'trash') docs = docs.filter(d=>d.trashed);
   else if(appState.filterMode.startsWith('folder:')){
@@ -786,16 +874,19 @@ function renderHomeDocs(){
     docs = docs.filter(d=>!d.trashed);
   }
 
-  // Search
   if(searchQ){
     docs = docs.filter(d=> (d.name||'').toLowerCase().includes(searchQ) || (d.folder||'').toLowerCase().includes(searchQ));
   }
 
-  // Sort
   if(appState.sort === 'new') docs.sort((a,b)=>b.time - a.time);
   else if(appState.sort === 'old') docs.sort((a,b)=>a.time - b.time);
   else if(appState.sort === 'name') docs.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   else if(appState.sort === 'size') docs.sort((a,b)=>calcDocSizeKB(b)-calcDocSizeKB(a));
+
+  // Limit recent documents count (setting: Recent Document on Home: 50)
+  if(appState.filterMode === 'all' && docs.length > appState.recentDocCount){
+    docs = docs.slice(0, appState.recentDocCount);
+  }
 
   heading.textContent = `Documents (${docs.length})`;
   const latest = savedDocs.filter(d=>!d.trashed).sort((a,b)=>b.time-a.time)[0];
@@ -815,7 +906,7 @@ function renderHomeDocs(){
   }
 
   list.innerHTML = docs.map((doc)=>{
-    const realIdx = savedDocs.indexOf(doc);
+    const realIdx = savedDocs.findIndex(x=>x.id === doc.id);
     const firstThumb = doc.pages[0] || '';
     const thumbHtml = firstThumb ? `<img src="${firstThumb}">` : `<div class="placeholder">📄</div>`;
     const sizeKB = calcDocSizeKB(doc);
@@ -825,46 +916,51 @@ function renderHomeDocs(){
           <div class="doc-thumb-wrap">${thumbHtml}</div>
           <div class="doc-info">
             <div class="doc-title">${escapeHtml(doc.name)}</div>
-            <div class="doc-time">${sizeKB} kB • ${timeAgo(doc.time)}</div>
+            <div class="doc-time">${sizeKB} kB • ${formatDate(doc.time)}</div>
             <div class="doc-badges">
-              <button class="chip" onclick="restoreDoc(${realIdx})">Restore</button>
-              <button class="chip" style="color:#dc2626;" onclick="permanentDeleteDoc(${realIdx})">Delete</button>
+              <button class="chip" onclick="restoreDoc('${doc.id}')">Restore</button>
+              <button class="chip" style="color:#dc2626;" onclick="permanentDeleteDoc('${doc.id}')">Delete</button>
             </div>
           </div>
         </div>`;
     }
     return `
-      <div class="doc-card" onclick="openDoc(${realIdx})">
+      <div class="doc-card" onclick="openDoc('${doc.id}')">
         ${doc.fav ? '<span class="fav-star">⭐</span>' : ''}
         <div class="doc-thumb-wrap">${thumbHtml}</div>
         <div class="doc-info">
           <div class="doc-title">${escapeHtml(doc.name)}</div>
-          <div class="doc-time">${timeAgo(doc.time)} • ${sizeKB} kB • ${escapeHtml(doc.folder)}</div>
+          <div class="doc-time">${formatDate(doc.time)} • ${sizeKB} kB • ${escapeHtml(doc.folder)}</div>
           <div class="doc-badges">
             <span class="pill">${doc.pages.length}</span>
             <span class="pill blue">PDF</span>
+            ${appState.showTags ? (doc.tags||[]).map(t=>`<span class="tag-pill">${escapeHtml(t)}</span>`).join('') : ''}
           </div>
         </div>
-        <button class="doc-more" onclick="event.stopPropagation();moveToTrash(${realIdx})">⋮</button>
+        <button class="doc-more" onclick="event.stopPropagation();moveToTrash('${doc.id}')">⋮</button>
       </div>`;
   }).join('');
 }
 
-function moveToTrash(i){
-  savedDocs[i].trashed = true;
+function moveToTrash(id){
+  const doc = savedDocs.find(x=>x.id===id);
+  if(!doc) return;
+  doc.trashed = true;
   persistDocs();
   renderHomeDocs();
   toast('🗑️ Moved to Trash');
 }
-function restoreDoc(i){
-  savedDocs[i].trashed = false;
+function restoreDoc(id){
+  const doc = savedDocs.find(x=>x.id===id);
+  if(!doc) return;
+  doc.trashed = false;
   persistDocs();
   renderHomeDocs();
   toast('♻️ Restored');
 }
-function permanentDeleteDoc(i){
+function permanentDeleteDoc(id){
   if(!confirm('Permanently delete this document?')) return;
-  savedDocs.splice(i,1);
+  savedDocs = savedDocs.filter(x=>x.id!==id);
   persistDocs();
   renderHomeDocs();
   toast('🗑️ Deleted');
@@ -877,13 +973,31 @@ let camFlashOn = false;
 let camGridOn = false;
 let camAutoOn = true;
 let camMode = 'document';
+let captureSoundAudio = null;
+
+function playCaptureSound(){
+  if(!appState.captureSound) return;
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.15);
+  }catch(_){}
+}
 
 async function openLiveCamera(){
   closeDrawer();
   $('#cameraUI').classList.add('open');
   document.body.style.overflow='hidden';
   $$('.cam-mode').forEach(b=>b.classList.remove('active'));
-  $$('.cam-mode')[2].classList.add('active');
+  const docBtn = document.querySelector('.cam-mode[data-mode="document"]');
+  if(docBtn) docBtn.classList.add('active');
   camMode = 'document';
   await startCameraStream();
 }
@@ -948,19 +1062,28 @@ function setCamMode(mode, btn){
   btn.classList.add('active');
 }
 
+// Volume button capture support (keydown)
+document.addEventListener('keydown', e=>{
+  if(!$('#cameraUI').classList.contains('open')) return;
+  if(appState.volumeCapture && (e.key === 'VolumeUp' || e.key === 'VolumeDown' || e.key === 'AudioVolumeUp' || e.key === 'AudioVolumeDown')){
+    e.preventDefault();
+    captureCameraPhoto();
+  }
+});
+
 async function captureCameraPhoto(){
   const video = $('#camVideo');
   if(!video || !video.videoWidth){
     $('#camGalleryInput').click();
     return;
   }
+  playCaptureSound();
   const c = document.createElement('canvas');
   c.width = video.videoWidth; c.height = video.videoHeight;
   const ctx = c.getContext('2d');
   if(camFacing === 'user'){ ctx.translate(c.width,0); ctx.scale(-1,1); }
   ctx.drawImage(video, 0, 0, c.width, c.height);
 
-  // If ID Card mode -> capture front and ask for back
   if(camMode === 'idcard'){
     const dataUrl = c.toDataURL('image/jpeg', 0.92);
     closeLiveCamera();
@@ -1033,14 +1156,22 @@ async function loadPdfFile(file){
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   const data = await file.arrayBuffer();
   const pdf = await pdfjsLib.getDocument({data}).promise;
-  const page = await pdf.getPage(1);
-  const vp = page.getViewport({scale:2});
-  const c = document.createElement('canvas');
-  c.width = vp.width; c.height = vp.height;
-  await page.render({canvasContext:c.getContext('2d'), viewport:vp}).promise;
-  const img = await loadImage(c.toDataURL('image/png'));
-  await setWorkImage(img, false);
-  toast('📄 PDF loaded');
+  for(let p=1; p<=pdf.numPages; p++){
+    const page = await pdf.getPage(p);
+    const vp = page.getViewport({scale:2});
+    const c = document.createElement('canvas');
+    c.width = vp.width; c.height = vp.height;
+    await page.render({canvasContext:c.getContext('2d'), viewport:vp}).promise;
+    if(p === 1){
+      const img = await loadImage(c.toDataURL('image/png'));
+      await setWorkImage(img, false);
+    } else {
+      scan.pages.push({ canvas: c });
+      scan.activeIdx = scan.pages.length - 1;
+      renderPageStrip();
+    }
+  }
+  toast(`📄 ${pdf.numPages} PDF pages loaded`);
 }
 
 async function setWorkImage(img, autoClean){
@@ -1416,6 +1547,7 @@ function saveCurrentPage(){
   }
   scan.pages.push({ canvas: out });
   scan.activeIdx = scan.pages.length - 1;
+  scan.rotation = 0;
   renderPageStrip();
   toast(`✅ Page ${scan.pages.length} saved`);
 }
@@ -1472,7 +1604,8 @@ async function runOCRCurrentPage(){
   toast('🔤 Recognizing text...');
   try{
     const c = scan.workCanvas;
-    const { data:{ text } } = await Tesseract.recognize(c.toDataURL('image/jpeg'), appState.lang === 'hi' ? 'hin+eng' : 'eng');
+    const langCode = appState.ocrLang === 'Hindi' ? 'hin+eng' : 'eng';
+    const { data:{ text } } = await Tesseract.recognize(c.toDataURL('image/jpeg'), langCode);
     openOCRResultModal(text || '(No text detected)');
   }catch(err){
     toast('❌ OCR failed');
@@ -1513,8 +1646,13 @@ function openOCRModal(){
 function saveAllPages(){
   if(scan.pages.length === 0){ toast('❌ Save at least one page'); return; }
   const now = new Date();
-  const name = 'DreamJosh ' + now.toLocaleDateString('en-GB') + ' ' +
-               now.getHours() + '-' + String(now.getMinutes()).padStart(2,'0');
+  let name = appState.newDocNameFormat
+    .replace('{DATE}', now.toLocaleDateString('en-GB').replace(/\//g,'-'))
+    .replace('{TIME}', now.getHours() + '-' + String(now.getMinutes()).padStart(2,'0'));
+  if(!name) name = 'DreamJosh ' + now.toLocaleTimeString();
+
+  const quality = appState.scanQuality === 'High quality' ? 0.92 : appState.scanQuality === 'Low quality' ? 0.6 : 0.78;
+
   const doc = {
     id: 'doc_' + Date.now(),
     name,
@@ -1522,23 +1660,32 @@ function saveAllPages(){
     folder: appState.activeFolder === 'All' ? 'Personal' : appState.activeFolder,
     fav: false,
     trashed: false,
-    pages: scan.pages.map(p=>p.canvas.toDataURL('image/jpeg', 0.78))
+    tags: [],
+    pages: scan.pages.map(p=>p.canvas.toDataURL('image/jpeg', quality))
   };
   savedDocs.unshift(doc);
   persistDocs();
   renderHomeDocs();
+
+  if(appState.autoSaveGallery){
+    downloadDocAsJPG(doc);
+  }
   downloadDocAsPDF(doc);
   closeScanner();
-  setTimeout(()=>{ openDoc(savedDocs.indexOf(doc)); toast('📄 Saved! Details opened'); }, 300);
+  setTimeout(()=>{
+    const idx = savedDocs.findIndex(x=>x.id===doc.id);
+    if(idx >= 0) openDoc(doc.id);
+    toast('📄 Saved! Details opened');
+  }, 300);
 }
 
 /* ================= VIEWER + SHEET ================= */
-let viewedDocIndex = -1;
+let viewedDocId = null;
 
-function openDoc(i){
-  viewedDocIndex = i;
-  const doc = savedDocs[i];
+function openDoc(id){
+  const doc = savedDocs.find(x=>x.id===id);
   if(!doc) return;
+  viewedDocId = id;
   $('#viewerTopTitle').textContent = doc.name;
   $('#viewerFavBtn').textContent = doc.fav ? '★' : '☆';
 
@@ -1554,7 +1701,7 @@ function openDoc(i){
 
   $('#sheetDocTitle').textContent = doc.name;
   const sizeKB = calcDocSizeKB(doc);
-  $('#sheetDocMeta').textContent = `${doc.pages.length} ${doc.pages.length>1?'Files':'File'} | ${sizeKB} kB | ${timeAgo(doc.time)} • ${doc.folder}`;
+  $('#sheetDocMeta').textContent = `${doc.pages.length} ${doc.pages.length>1?'Files':'File'} | ${sizeKB} kB | ${formatDate(doc.time)} • ${doc.folder}`;
   $('#sheetThumb').innerHTML = doc.pages[0] ? `<img src="${doc.pages[0]}">` : '📄';
 
   $('#viewer').classList.add('open');
@@ -1568,8 +1715,9 @@ function closeViewer(){
   renderHomeDocs();
 }
 function toggleFavouriteCurrent(){
-  if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
   doc.fav = !doc.fav;
   $('#viewerFavBtn').textContent = doc.fav ? '★' : '☆';
   persistDocs();
@@ -1578,8 +1726,9 @@ function toggleFavouriteCurrent(){
 
 /* Sheet Actions */
 function exportViewedPdf(){
-  if(viewedDocIndex < 0) return;
-  downloadDocAsPDF(savedDocs[viewedDocIndex]);
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  downloadDocAsPDF(doc);
 }
 async function downloadDocAsPDF(doc){
   if(!doc || !doc.pages.length) return;
@@ -1594,7 +1743,6 @@ async function downloadDocAsPDF(doc){
       c.width = img.width; c.height = img.height;
       const ctx = c.getContext('2d');
       ctx.drawImage(img,0,0);
-      // watermark
       if(appState.watermarkText){
         ctx.font = 'bold 28px Inter';
         ctx.fillStyle = 'rgba(255,106,0,.35)';
@@ -1624,8 +1772,9 @@ async function downloadDocAsJPG(doc){
   toast('🖼️ JPG Saved');
 }
 async function shareCurrentDoc(){
-  if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
   try{
     const blob = await (await fetch(doc.pages[0])).blob();
     const file = new File([blob], (doc.name||'scan')+'.jpg', { type:'image/jpeg' });
@@ -1638,33 +1787,49 @@ async function shareCurrentDoc(){
   else toast('🔗 Share ready');
 }
 function emailCurrentDoc(){
-  if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
-  window.location.href = `mailto:?subject=${encodeURIComponent(doc.name||'Dream Josh Scan')}&body=${encodeURIComponent('Scanned with Dream Josh Smart Scan')}`;
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
+  const mail = appState.emailAddress || '';
+  window.location.href = `mailto:${mail}?subject=${encodeURIComponent(doc.name||'Dream Josh Scan')}&body=${encodeURIComponent('Scanned with Dream Josh Smart Scan')}`;
 }
 function compressCurrentDoc(){
-  if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
   const before = calcDocSizeKB(doc);
-  const after = Math.max(8, Math.round(before * 0.65));
-  $('#sheetDocMeta').textContent = `${doc.pages.length} File | ${after} kB | ${timeAgo(doc.time)}`;
+  // Real compression via canvas
+  doc.pages = doc.pages.map(p=>{
+    const img = new Image(); img.src = p;
+    const c = document.createElement('canvas');
+    c.width = img.width * 0.7; c.height = img.height * 0.7;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.55);
+  });
+  persistDocs();
+  const after = calcDocSizeKB(doc);
+  $('#sheetDocMeta').textContent = `${doc.pages.length} File | ${after} kB | ${formatDate(doc.time)}`;
   toast(`🗜️ Compressed: ${before} kB → ${after} kB`);
 }
 function saveCurrentDocToGallery(){
-  if(viewedDocIndex < 0) return;
-  downloadDocAsJPG(savedDocs[viewedDocIndex]);
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  downloadDocAsJPG(doc);
 }
 function deleteViewedDoc(){
-  if(viewedDocIndex < 0) return;
-  savedDocs[viewedDocIndex].trashed = true;
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
+  doc.trashed = true;
   persistDocs();
   renderHomeDocs();
   closeViewer();
   toast('🗑️ Moved to Trash');
 }
 function renameCurrentDoc(){
-  if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
   const newName = prompt('Rename document:', doc.name);
   if(newName && newName.trim()){
     doc.name = newName.trim();
@@ -1675,9 +1840,22 @@ function renameCurrentDoc(){
     toast('✏️ Renamed');
   }
 }
+function addTagsToCurrentDoc(){
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
+  const tags = prompt('Enter tags (comma separated):', (doc.tags||[]).join(', '));
+  if(tags !== null){
+    doc.tags = tags.split(',').map(t=>t.trim()).filter(Boolean);
+    persistDocs();
+    renderHomeDocs();
+    toast('🏷️ Tags updated');
+  }
+}
 function copyCurrentDoc(){
-  if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
   const copy = JSON.parse(JSON.stringify(doc));
   copy.id = 'doc_' + Date.now();
   copy.name = doc.name + ' Copy';
@@ -1689,8 +1867,9 @@ function copyCurrentDoc(){
   toast('📋 Duplicated');
 }
 function moveToFolderPrompt(){
-  if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
   const f = prompt('Enter folder name:', doc.folder || 'Personal');
   if(f && f.trim()){
     doc.folder = f.trim();
@@ -1698,7 +1877,7 @@ function moveToFolderPrompt(){
     saveState();
     persistDocs();
     renderHomeDocs();
-    $('#sheetDocMeta').textContent = `${doc.pages.length} File | ${calcDocSizeKB(doc)} kB | ${timeAgo(doc.time)} • ${doc.folder}`;
+    $('#sheetDocMeta').textContent = `${doc.pages.length} File | ${calcDocSizeKB(doc)} kB | ${formatDate(doc.time)} • ${doc.folder}`;
     toast('📁 Moved to ' + doc.folder);
   }
 }
@@ -1711,8 +1890,9 @@ function addWatermarkToCurrentDoc(){
   }
 }
 function printCurrentDoc(){
-  if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
   const w = window.open('', '_blank');
   w.document.write(`<html><head><title>${escapeHtml(doc.name)}</title><style>body{margin:0;text-align:center;}img{max-width:100%;margin:8px auto;display:block;}</style></head><body>${doc.pages.map(p=>`<img src="${p}">`).join('')}</body></html>`);
   w.document.close();
@@ -1720,32 +1900,35 @@ function printCurrentDoc(){
   setTimeout(()=>w.print(), 400);
 }
 async function importIntoCurrentDoc(){
-  if(viewedDocIndex < 0) return;
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
   const input = document.createElement('input');
   input.type='file'; input.accept='image/*';
   input.onchange = async e=>{
     const file = e.target.files[0]; if(!file) return;
     const dataUrl = await readFile(file);
-    savedDocs[viewedDocIndex].pages.push(dataUrl);
+    doc.pages.push(dataUrl);
     persistDocs();
     renderHomeDocs();
-    openDoc(viewedDocIndex);
+    openDoc(viewedDocId);
     toast('➕ Page added');
   };
   input.click();
 }
 function reverseCurrentDocPages(){
-  if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
   if(!doc || doc.pages.length < 2){ toast('⚠️ Need 2+ pages'); return; }
   doc.pages.reverse();
   persistDocs();
-  openDoc(viewedDocIndex);
+  openDoc(viewedDocId);
   toast('🔄 Reversed');
 }
 async function rotateAllPagesCurrentDoc(){
-  if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
   const rotated = [];
   for(const p of doc.pages){
     const img = await loadImage(p);
@@ -1759,12 +1942,13 @@ async function rotateAllPagesCurrentDoc(){
   }
   doc.pages = rotated;
   persistDocs();
-  openDoc(viewedDocIndex);
+  openDoc(viewedDocId);
   toast('↻ Rotated');
 }
 function openReorderModal(){
-  if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
+  if(!viewedDocId) return;
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
   const html = `
     <h3>↕️ Reorder Pages <button class="modal-close" onclick="closeModal()">×</button></h3>
     <div id="reorderList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
@@ -1781,14 +1965,15 @@ function openReorderModal(){
   openModal(html);
 }
 function movePage(idx, dir){
-  const doc = savedDocs[viewedDocIndex];
+  const doc = savedDocs.find(x=>x.id===viewedDocId);
+  if(!doc) return;
   const ni = idx + dir;
   if(ni < 0 || ni >= doc.pages.length) return;
   const tmp = doc.pages[idx];
   doc.pages[idx] = doc.pages[ni];
   doc.pages[ni] = tmp;
   persistDocs();
-  openDoc(viewedDocIndex);
+  openDoc(viewedDocId);
   openReorderModal();
 }
 function toggleMenuSub(id, row){
@@ -1799,7 +1984,7 @@ function toggleMenuSub(id, row){
   if(chev) chev.textContent = isOpen ? '⌃' : '⌄';
 }
 
-/* ================= TOOLS: ID CARD, PASSPORT, SIGNATURE, MERGE PDF ================= */
+/* ================= TOOLS ================= */
 function openIDCardTool(){
   openModal(`
     <h3>🪪 ID Card (Front + Back) <button class="modal-close" onclick="closeModal()">×</button></h3>
@@ -1842,13 +2027,14 @@ async function buildIDCard(){
     time: Date.now(),
     folder: 'Personal',
     fav: false, trashed: false,
+    tags: ['ID'],
     pages: [data]
   };
   savedDocs.unshift(doc);
   persistDocs();
   renderHomeDocs();
   closeModal();
-  openDoc(0);
+  openDoc(doc.id);
   toast('🪪 ID Card created!');
 }
 
@@ -1947,7 +2133,274 @@ async function mergePDFFiles(){
   }
 }
 
-/* ================= MODALS: SETTINGS, BACKUP, WATERMARK, PREMIUM ================= */
+function openImportFilesTool(){
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*,application/pdf';
+  input.multiple = true;
+  input.onchange = async e=>{
+    const files = e.target.files;
+    if(!files || files.length === 0) return;
+    toast(`📥 Importing ${files.length} file(s)...`);
+    for(const file of files){
+      if(file.type === 'application/pdf'){
+        await loadPdfFile(file);
+      } else {
+        const img = await loadImage(await readFile(file));
+        const c = document.createElement('canvas');
+        c.width = img.width; c.height = img.height;
+        c.getContext('2d').drawImage(img,0,0);
+        const doc = {
+          id: 'doc_' + Date.now() + Math.random().toString(36).slice(2,6),
+          name: file.name.replace(/\.[^.]+$/, ''),
+          time: Date.now(),
+          folder: 'Personal',
+          fav: false, trashed: false,
+          tags: ['Imported'],
+          pages: [c.toDataURL('image/jpeg', 0.85)]
+        };
+        savedDocs.unshift(doc);
+      }
+    }
+    persistDocs();
+    renderHomeDocs();
+    toast('✅ Import complete!');
+  };
+  input.click();
+}
+
+/* ================= FULL SETTINGS SCREEN ================= */
+function openSettingsScreen(){
+  closeDrawer();
+  buildSettingsScreen();
+  $('#settingsScreen').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeSettingsScreen(){
+  $('#settingsScreen').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function buildSettingsScreen(){
+  const b = $('#settingsBody');
+  b.innerHTML = `
+    <div class="settings-section-title">APP UI AND DISPLAY SETTING</div>
+    <div class="settings-row" onclick="toggleDarkMode()">
+      <div class="s-icon">🎨</div>
+      <div class="s-text"><div class="s-title">Theme</div><div class="s-sub">Try Themes to get new look to your App UI</div></div>
+      <div class="s-right"><span class="chip">${appState.dark?'Dark':'Light'}</span></div>
+    </div>
+    <div class="settings-row" onclick="promptDateFormat()">
+      <div class="s-icon">📅</div>
+      <div class="s-text"><div class="s-title">Date and Time Display Format</div><div class="s-sub">This will change format of Date and Time for Folders, Documents and Images</div></div>
+      <div class="s-right"><span class="chip">${appState.dateFormat}</span></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">💬</div>
+      <div class="s-text"><div class="s-title">Tools Shortcut</div><div class="s-sub">Show Tools on home screen.</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.toolsShortcut?'checked':''} onchange="setSetting('toolsShortcut', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">🏷️</div>
+      <div class="s-text"><div class="s-title">Tags</div><div class="s-sub">Show tags on home screen.</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.showTags?'checked':''} onchange="setSetting('showTags', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">♥</div>
+      <div class="s-text"><div class="s-title">Favourite Documents</div><div class="s-sub">Show favourite documents on home screen.</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.showFavHome?'checked':''} onchange="setSetting('showFavHome', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">🕒</div>
+      <div class="s-text"><div class="s-title">Recent Documents</div><div class="s-sub">Show recent documents on home screen.</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.showRecentHome?'checked':''} onchange="setSetting('showRecentHome', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row" onclick="promptRecentCount()">
+      <div class="s-icon">📄</div>
+      <div class="s-text"><div class="s-title">Recent Document on Home</div><div class="s-sub">${appState.recentDocCount}</div></div>
+      <div class="s-right"><span class="chip">Edit</span></div>
+    </div>
+
+    <div class="settings-section-title">PDF</div>
+    <div class="settings-row" onclick="promptPdfSettings()">
+      <div class="s-icon">⚙️</div>
+      <div class="s-text"><div class="s-title">PDF Settings</div><div class="s-sub">${appState.pdfSettings}</div></div>
+    </div>
+
+    <div class="settings-section-title">DOCUMENT</div>
+    <div class="settings-row" onclick="openImportFilesTool()">
+      <div class="s-icon">⇅</div>
+      <div class="s-text"><div class="s-title">Document import and export</div><div class="s-sub">Import and export documents to your local storage.</div></div>
+    </div>
+    <div class="settings-row" onclick="promptDocNameFormat()">
+      <div class="s-icon">📝</div>
+      <div class="s-text"><div class="s-title">New document name format</div><div class="s-sub">Set name template for auto naming new documents.</div></div>
+      <div class="s-right"><span class="chip">${escapeHtml(appState.newDocNameFormat)}</span></div>
+    </div>
+    <div class="settings-row" onclick="promptScanQuality()">
+      <div class="s-icon">HQ</div>
+      <div class="s-text"><div class="s-title">Scan Quality</div><div class="s-sub">Select export quality : ${appState.scanQuality}</div></div>
+    </div>
+    <div class="settings-row" onclick="promptColorFilter()">
+      <div class="s-icon">🎨</div>
+      <div class="s-text"><div class="s-title">Default Color Filter</div><div class="s-sub">${appState.defaultColorFilter}</div></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">☁️</div>
+      <div class="s-text"><div class="s-title">Cloud Sync</div><div class="s-sub">Upload document to cloud storage</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.cloudSync?'checked':''} onchange="setSetting('cloudSync', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">🔒</div>
+      <div class="s-text"><div class="s-title">Protect Document</div><div class="s-sub">Enable and disable password protection, Forget password</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.protectDoc?'checked':''} onchange="setSetting('protectDoc', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">💾</div>
+      <div class="s-text"><div class="s-title">Auto save into gallery</div><div class="s-sub">Auto save new scans into gallery.</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.autoSaveGallery?'checked':''} onchange="setSetting('autoSaveGallery', this.checked)"><span class="slider"></span></label></div>
+    </div>
+
+    <div class="settings-section-title">OCR</div>
+    <div class="settings-row" onclick="promptOcrLang()">
+      <div class="s-icon">T</div>
+      <div class="s-text"><div class="s-title">OCR setting</div><div class="s-sub">Change the ocr other settings (${appState.ocrLang})</div></div>
+    </div>
+
+    <div class="settings-section-title">APP</div>
+    <div class="settings-row" onclick="toggleLanguage()">
+      <div class="s-icon">🌐</div>
+      <div class="s-text"><div class="s-title">Language Settings</div><div class="s-sub">${appState.lang === 'hi' ? 'Hindi' : 'English'}</div></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">📊</div>
+      <div class="s-text"><div class="s-title">Analytics settings</div><div class="s-sub">Assists developers to optimize app & enhance user experience.</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.analytics?'checked':''} onchange="setSetting('analytics', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row" onclick="promptEmail()">
+      <div class="s-icon">✉️</div>
+      <div class="s-text"><div class="s-title">Send to Email</div><div class="s-sub">${appState.emailAddress || 'Add or delete email address'}</div></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">🖼️</div>
+      <div class="s-text"><div class="s-title">Enable System Gallery</div><div class="s-sub">Set system image gallery as default picker</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.systemGallery?'checked':''} onchange="setSetting('systemGallery', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">🏠</div>
+      <div class="s-text"><div class="s-title">Set camera as home</div><div class="s-sub">Set camera as home screen</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.cameraAsHome?'checked':''} onchange="setSetting('cameraAsHome', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">📷</div>
+      <div class="s-text"><div class="s-title">System camera</div><div class="s-sub">Only single document can be captured</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.systemCamera?'checked':''} onchange="setSetting('systemCamera', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">🔊</div>
+      <div class="s-text"><div class="s-title">Capture sound</div><div class="s-sub">Camera capture sound</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.captureSound?'checked':''} onchange="setSetting('captureSound', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">🎚️</div>
+      <div class="s-text"><div class="s-title">Volume buttons to capture</div><div class="s-sub">Use the volume buttons to capture image.</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.volumeCapture?'checked':''} onchange="setSetting('volumeCapture', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row">
+      <div class="s-icon">📁</div>
+      <div class="s-text"><div class="s-title">Folder Navigation Path</div><div class="s-sub">Show folder navigation path on the app.</div></div>
+      <div class="s-right"><label class="switch"><input type="checkbox" ${appState.folderNavPath?'checked':''} onchange="setSetting('folderNavPath', this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="settings-row" onclick="resetAllSettings()">
+      <div class="s-icon">↩️</div>
+      <div class="s-text"><div class="s-title">Reset Setting</div><div class="s-sub">Reset all saved settings from the app</div></div>
+    </div>
+    <div class="settings-row" onclick="toast('❤️ Thank you for supporting Dream Josh!')">
+      <div class="s-icon">💯</div>
+      <div class="s-text"><div class="s-title">Support Development</div></div>
+    </div>
+    <div class="settings-row" onclick="sendFeedbackEmail()">
+      <div class="s-icon">💬</div>
+      <div class="s-text"><div class="s-title">Send Feedback Over Email</div></div>
+    </div>
+    <div class="settings-row" onclick="showPrivacyPolicy()">
+      <div class="s-icon">🛡️</div>
+      <div class="s-text"><div class="s-title">Privacy Policy</div></div>
+    </div>
+
+    <div class="settings-section-title">Backup and recovery</div>
+    <div class="settings-row" onclick="openBackupModal()">
+      <div class="s-icon">⇅</div>
+      <div class="s-text"><div class="s-title">On-device backup</div><div class="s-sub">Save copies on this phone and restore them after reinstalling.</div></div>
+    </div>
+    <div style="text-align:center;color:var(--muted);font-size:13px;padding:20px;">Version : 6.9.16</div>
+  `;
+}
+
+function setSetting(key, val){
+  appState[key] = val;
+  saveState();
+  applyHomeSettings();
+  toast('✅ Saved');
+}
+
+function promptDateFormat(){
+  const val = prompt('Enter Date Format:\nDD/MM/YYYY\nMM/DD/YYYY\nYYYY-MM-DD', appState.dateFormat);
+  if(val && ['DD/MM/YYYY','MM/DD/YYYY','YYYY-MM-DD'].includes(val.trim())){
+    appState.dateFormat = val.trim();
+    saveState(); buildSettingsScreen(); renderHomeDocs(); toast('📅 Format updated');
+  }
+}
+function promptRecentCount(){
+  const val = prompt('Recent documents count on home:', appState.recentDocCount);
+  const n = parseInt(val, 10);
+  if(!isNaN(n) && n > 0){
+    appState.recentDocCount = n;
+    saveState(); buildSettingsScreen(); renderHomeDocs(); toast('📄 Count updated');
+  }
+}
+function promptPdfSettings(){
+  const val = prompt('PDF Settings (A4 Portrait / A4 Landscape / Letter):', appState.pdfSettings);
+  if(val){ appState.pdfSettings = val.trim(); saveState(); buildSettingsScreen(); }
+}
+function promptDocNameFormat(){
+  const val = prompt('Name format ({DATE}, {TIME}):', appState.newDocNameFormat);
+  if(val){ appState.newDocNameFormat = val.trim(); saveState(); buildSettingsScreen(); }
+}
+function promptScanQuality(){
+  const val = prompt('Scan Quality:\nHigh quality\nMedium quality\nLow quality', appState.scanQuality);
+  if(val){ appState.scanQuality = val.trim(); saveState(); buildSettingsScreen(); }
+}
+function promptColorFilter(){
+  const val = prompt('Default Color Filter:\nAuto Clean\nMagic\nB&W\nGray\nVivid Light\nOriginal', appState.defaultColorFilter);
+  if(val){ appState.defaultColorFilter = val.trim(); saveState(); buildSettingsScreen(); }
+}
+function promptOcrLang(){
+  const val = prompt('OCR Language:\nAuto\nEnglish\nHindi', appState.ocrLang);
+  if(val){ appState.ocrLang = val.trim(); saveState(); buildSettingsScreen(); }
+}
+function promptEmail(){
+  const val = prompt('Enter email for Send to Email:', appState.emailAddress || '');
+  if(val !== null){ appState.emailAddress = val.trim(); saveState(); buildSettingsScreen(); }
+}
+function resetAllSettings(){
+  if(!confirm('Reset all settings?')) return;
+  localStorage.removeItem('dj_state');
+  location.reload();
+}
+function sendFeedbackEmail(){
+  window.location.href = `mailto:support@dreamjosh.app?subject=Dream%20Josh%20Feedback&body=App%20Version:%206.9.16`;
+  toast('✉️ Opening email...');
+}
+function showPrivacyPolicy(){
+  openModal(`
+    <h3>🛡️ Privacy Policy <button class="modal-close" onclick="closeModal()">×</button></h3>
+    <p style="font-size:13.5px;line-height:1.6;">Your documents are stored locally on your device. We do not upload your personal scans to any server unless Cloud Sync is explicitly enabled. OCR processing happens offline using Tesseract.js. Analytics settings can be disabled anytime.</p>
+    <button class="m-btn" onclick="closeModal()">Close</button>
+  `);
+}
+
+/* ================= MODALS: BACKUP, WATERMARK, PREMIUM ================= */
 function openModal(html){
   $('#modalBox').innerHTML = html;
   $('#modalBackdrop').classList.add('open');
@@ -1975,48 +2428,11 @@ function saveWatermarkSettings(){
   closeModal();
   toast('💧 Watermark settings saved');
 }
-function openSettingsModal(){
-  closeDrawer();
-  const html = `
-    <h3>⚙️ Settings <button class="modal-close" onclick="closeModal()">×</button></h3>
-    <label>App Lock PIN (optional 4-digit)</label>
-    <input type="password" id="pinInput" maxlength="4" placeholder="Set PIN">
-    <button class="m-btn" onclick="savePin()">🔐 Save PIN</button>
-    <label style="margin-top:14px;">Theme</label>
-    <select id="themeSelect" onchange="setThemeFromSelect(this.value)">
-      <option value="light" ${!appState.dark?'selected':''}>Light</option>
-      <option value="dark" ${appState.dark?'selected':''}>Dark</option>
-    </select>
-    <button class="m-btn secondary" onclick="clearAllData()">🗑️ Clear All Data</button>
-  `;
-  openModal(html);
-}
-function savePin(){
-  const pin = $('#pinInput').value.trim();
-  if(pin && !/^\d{4}$/.test(pin)){ toast('❌ Enter 4-digit PIN'); return; }
-  appState.pin = pin;
-  saveState();
-  toast(pin ? '🔐 PIN set!' : 'PIN removed');
-}
-function setThemeFromSelect(val){
-  appState.dark = val === 'dark';
-  document.body.classList.toggle('dark', appState.dark);
-  saveState();
-}
-function clearAllData(){
-  if(!confirm('Delete ALL documents and settings?')) return;
-  savedDocs = [];
-  persistDocs();
-  localStorage.removeItem('dj_docs');
-  localStorage.removeItem('dj_state');
-  renderHomeDocs();
-  closeModal();
-  toast('🗑️ All data cleared');
-}
 
 function openBackupModal(){
   const html = `
-    <h3>💾 Backup / Restore <button class="modal-close" onclick="closeModal()">×</button></h3>
+    <h3>💾 On-device Backup / Restore <button class="modal-close" onclick="closeModal()">×</button></h3>
+    <p style="font-size:13px;color:var(--muted);">Save copies on this phone and restore them after reinstalling.</p>
     <button class="m-btn" onclick="exportBackupJSON()">⬇️ Export Backup (JSON)</button>
     <label style="margin-top:14px;">Import Backup</label>
     <input type="file" id="backupFile" accept="application/json">
@@ -2088,11 +2504,9 @@ function installPWA(){
   if(window.pdfjsLib){
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   }
-  // Service worker registration (for offline PWA)
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(()=>{});
   }
-  // Simple PIN lock check
   if(appState.pin){
     setTimeout(()=>{
       const pin = prompt('🔐 Enter 4-digit Dream Josh PIN:');
