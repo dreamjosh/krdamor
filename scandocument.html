@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dream Josh – Smart Document Scanner</title>
-<meta name="description" content="Dream Josh – Smart document scanner with filters, auto crop, multi-page PDF.">
+<title>Dream Josh – Smart Scan</title>
+<meta name="description" content="Dream Josh Smart Scan – Scan photos & PDFs with smart edge detection, filters, multi-page PDF.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   :root{
@@ -59,6 +60,12 @@
   .scan-empty h4{font-size:20px;color:#fff;margin-bottom:8px;}
   .scan-empty p{font-size:14px;}
 
+  /* crop overlay */
+  .crop-overlay{position:absolute;inset:0;pointer-events:none;}
+  .crop-handle{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--brand);border:3px solid #fff;pointer-events:all;cursor:grab;box-shadow:0 2px 10px rgba(0,0,0,.5);transform:translate(-50%,-50%);z-index:10;}
+  .crop-handle:active{cursor:grabbing;transform:translate(-50%,-50%) scale(1.15);}
+  .crop-poly{position:absolute;inset:0;pointer-events:none;}
+
   .scan-filters{background:#111827;padding:14px 16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex-shrink:0;border-top:1px solid #1f2937;}
   .filter-btn{background:#1f2937;border:2px solid transparent;color:#9ca3af;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:80px;transition:.2s;}
   .filter-btn:hover{color:#fff;border-color:#374151;}
@@ -99,7 +106,7 @@
   <div class="logo">Dream <span>Josh</span></div>
   <p>Smart Document Scanner — Scan • Filter • Save PDF</p>
   <div class="badges">
-    <div class="badge">🤖 Smart Scan</div>
+    <div class="badge">🤖 Smart Edge Detect</div>
     <div class="badge">📄 Multi-Page PDF</div>
     <div class="badge">✨ Magic Filters</div>
   </div>
@@ -108,17 +115,17 @@
 <div class="container">
   <div class="scan-hero">
     <h2>📷 Scan Documents Instantly</h2>
-    <p>Auto crop • Perspective fix • Magic filters • Multi-page PDF</p>
+    <p>Auto edge detect • Perspective fix • Magic filters • Multi-page PDF</p>
     <button class="scan-btn" onclick="openScanner()">📷 Start Scanning</button>
   </div>
 
   <div class="features">
-    <div class="feat"><div class="fi">✂️</div><h4>Auto Crop</h4><p>Smart border detection</p></div>
+    <div class="feat"><div class="fi">🔍</div><h4>Smart Edge Detect</h4><p>Auto finds document corners</p></div>
+    <div class="feat"><div class="fi">✂️</div><h4>Perspective Crop</h4><p>4-corner manual adjust</p></div>
     <div class="feat"><div class="fi">✨</div><h4>Magic Filter</h4><p>Crystal clear documents</p></div>
     <div class="feat"><div class="fi">🔄</div><h4>Rotate</h4><p>Fix orientation easily</p></div>
     <div class="feat"><div class="fi">📄</div><h4>Multi-Page PDF</h4><p>Combine all pages</p></div>
     <div class="feat"><div class="fi">✍️</div><h4>Signature</h4><p>Add sign to documents</p></div>
-    <div class="feat"><div class="fi">💾</div><h4>Download</h4><p>Save as PDF instantly</p></div>
   </div>
 </div>
 
@@ -137,14 +144,15 @@
   <div class="scan-stage" id="scanStage">
     <div class="scan-empty" id="scanEmpty">
       <div style="font-size:60px;">📄</div>
-      <h4>Upload Document Photo</h4>
-      <p>Or take a photo with your camera</p>
+      <h4>Upload Photo or PDF</h4>
+      <p>Choose an image or PDF file to scan</p>
       <label class="upload-btn">
         📁 Choose File
-        <input type="file" id="scanFile" accept="image/*" capture="environment" onchange="handleScanFile(event)">
+        <input type="file" id="scanFile" accept="image/*,application/pdf" capture="environment" onchange="handleScanFile(event)">
       </label>
     </div>
     <canvas id="scanCanvas" style="display:none;"></canvas>
+    <div class="crop-overlay" id="cropOverlay" style="display:none;"></div>
   </div>
 
   <div class="scan-filters" id="scanFilters" style="display:none;">
@@ -172,7 +180,7 @@
   <div class="scan-bottom" id="scanBottom" style="display:none;">
     <button onclick="rotatePage(-90)"><span class="b-emoji">↺</span>Rotate L</button>
     <button onclick="rotatePage(90)"><span class="b-emoji">↻</span>Rotate R</button>
-    <button onclick="autoCrop()"><span class="b-emoji">✂️</span>Auto Crop</button>
+    <button onclick="startCropMode()"><span class="b-emoji">✂️</span>Crop</button>
     <button onclick="addSignatureToPage()"><span class="b-emoji">✍️</span>Sign</button>
     <button class="primary" onclick="saveCurrentPage()"><span class="b-emoji">💾</span>Save Page</button>
   </div>
@@ -207,7 +215,9 @@ let scan = {
   pages: [],
   activeIdx: -1,
   filter: 'original',
-  rotation: 0
+  rotation: 0,
+  cropMode: false,
+  corners: []   // 4 points in preview canvas coords
 };
 
 function openScanner(){
@@ -224,39 +234,71 @@ async function handleScanFile(e){
   const file = e.target.files[0];
   if(!file) return;
   try{
-    const dataUrl = await readFile(file);
-    const img = await loadImage(dataUrl);
-    const maxDim = 2000;
-    let w = img.width, h = img.height;
-    if(w > maxDim || h > maxDim){
-      const r = Math.min(maxDim/w, maxDim/h);
-      w = Math.round(w*r); h = Math.round(h*r);
+    if(file.type === 'application/pdf'){
+      await loadPdfFile(file);
+    } else {
+      await loadImageFile(file);
     }
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    c.getContext('2d').drawImage(img, 0, 0, w, h);
-
-    scan.originalImg = img;
-    scan.workCanvas = c;
-    scan.filter = 'original';
-    scan.rotation = 0;
-
-    $('#scanEmpty').style.display='none';
-    $('#scanCanvas').style.display='block';
-    $('#scanFilters').style.display='flex';
-    $('#scanPages').style.display='flex';
-    $('#scanBottom').style.display='flex';
-
-    $$('.filter-btn').forEach(b=>b.classList.remove('active'));
-    $$('.filter-btn')[0].classList.add('active');
-
-    drawPreview();
-    flash('📄 Image loaded!');
   }catch(err){
     console.error(err);
-    flash('❌ Failed to load image');
+    flash('❌ Failed to load file');
   }
   e.target.value = '';
+}
+
+async function loadImageFile(file){
+  const dataUrl = await readFile(file);
+  const img = await loadImage(dataUrl);
+  await setWorkImage(img);
+  flash('📄 Image loaded!');
+}
+
+async function loadPdfFile(file){
+  if(!window.pdfjsLib){ flash('❌ PDF engine not loaded'); return; }
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const data = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({data}).promise;
+  const page = await pdf.getPage(1);
+  const vp = page.getViewport({scale: 2});
+  const c = document.createElement('canvas');
+  c.width = vp.width; c.height = vp.height;
+  await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+  const img = await loadImage(c.toDataURL('image/png'));
+  await setWorkImage(img);
+  flash(`📄 PDF loaded (${pdf.numPages} page${pdf.numPages>1?'s':''})`);
+}
+
+async function setWorkImage(img){
+  const maxDim = 2000;
+  let w = img.width, h = img.height;
+  if(w > maxDim || h > maxDim){
+    const r = Math.min(maxDim/w, maxDim/h);
+    w = Math.round(w*r); h = Math.round(h*r);
+  }
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(img, 0, 0, w, h);
+
+  scan.originalImg = img;
+  scan.workCanvas = c;
+  scan.filter = 'original';
+  scan.rotation = 0;
+  scan.cropMode = false;
+  scan.corners = [];
+
+  $('#scanEmpty').style.display='none';
+  $('#scanCanvas').style.display='block';
+  $('#scanFilters').style.display='flex';
+  $('#scanPages').style.display='flex';
+  $('#scanBottom').style.display='flex';
+  $('#cropOverlay').style.display='none';
+
+  $$('.filter-btn').forEach(b=>b.classList.remove('active'));
+  $$('.filter-btn')[0].classList.add('active');
+
+  drawPreview();
+  // auto-edge detect
+  autoDetectEdges();
 }
 
 /* ---------- DRAW PREVIEW ---------- */
@@ -288,6 +330,10 @@ function drawPreview(){
   vis.width = out.width;
   vis.height = out.height;
   vis.getContext('2d').drawImage(out, 0, 0);
+  vis.style.display = 'block';
+
+  // draw crop overlay if in crop mode
+  if(scan.cropMode) renderCropOverlay();
 }
 
 /* ---------- FILTERS ---------- */
@@ -355,25 +401,37 @@ function rotatePage(deg){
   flash('🔄 Rotated');
 }
 
-/* ---------- AUTO CROP ---------- */
-function autoCrop(){
-  if(!scan.workCanvas){ flash('❌ Load a page first'); return; }
+/* ---------- SMART EDGE DETECTION ---------- */
+function autoDetectEdges(){
+  if(!scan.workCanvas) return;
 
+  // Work on a downscaled version for speed
   const src = scan.workCanvas;
+  const maxDim = 400;
+  let w = src.width, h = src.height;
+  if(w > maxDim || h > maxDim){
+    const r = Math.min(maxDim/w, maxDim/h);
+    w = Math.round(w*r); h = Math.round(h*r);
+  }
   const c = document.createElement('canvas');
-  c.width = src.width; c.height = src.height;
+  c.width = w; c.height = h;
   const ctx = c.getContext('2d');
-  ctx.drawImage(src, 0, 0);
-  applyFilterToCanvas(c, scan.filter);
+  ctx.drawImage(src, 0, 0, w, h);
+  const data = ctx.getImageData(0,0,w,h).data;
 
-  const data = ctx.getImageData(0,0,c.width,c.height).data;
-  let minX=c.width, minY=c.height, maxX=0, maxY=0;
-  const th = 235;
-  for(let y=0;y<c.height;y+=2){
-    for(let x=0;x<c.width;x+=2){
-      const i=(y*c.width+x)*4;
-      const r=data[i], g=data[i+1], b=data[i+2];
-      if(r<th || g<th || b<th){
+  // Convert to grayscale + compute simple luminance
+  const gray = new Float32Array(w*h);
+  for(let i=0;i<w*h;i++){
+    const r=data[i*4], g=data[i*4+1], b=data[i*4+2];
+    gray[i] = 0.299*r + 0.587*g + 0.114*b;
+  }
+
+  // Find non-white bounds (document region)
+  let minX=w, minY=h, maxX=0, maxY=0;
+  const th = 230;
+  for(let y=0;y<h;y++){
+    for(let x=0;x<w;x++){
+      if(gray[y*w+x] < th){
         if(x<minX) minX=x;
         if(x>maxX) maxX=x;
         if(y<minY) minY=y;
@@ -382,28 +440,267 @@ function autoCrop(){
     }
   }
 
+  // fallback: full image
   if(maxX<=minX || maxY<=minY){
-    flash('⚠️ Nothing to crop (page is blank)');
+    minX=0; minY=0; maxX=w-1; maxY=h-1;
+  }
+
+  // scale back to full workCanvas coords
+  const sx = scan.workCanvas.width / w;
+  const sy = scan.workCanvas.height / h;
+
+  const pad = 6;
+  minX = Math.max(0, minX - pad);
+  minY = Math.max(0, minY - pad);
+  maxX = Math.min(w-1, maxX + pad);
+  maxY = Math.min(h-1, maxY + pad);
+
+  // corners: TL, TR, BR, BL
+  const corners = [
+    {x: minX*sx, y: minY*sy},
+    {x: maxX*sx, y: minY*sy},
+    {x: maxX*sx, y: maxY*sy},
+    {x: minX*sx, y: maxY*sy}
+  ];
+  scan.corners = corners;
+
+  // draw guide on preview
+  drawCornersGuide();
+}
+
+function drawCornersGuide(){
+  // Just show a subtle guide (dashed box) on preview
+  const vis = $('#scanCanvas');
+  const ctx = vis.getContext('2d');
+  const cs = scan.corners;
+  if(!cs || cs.length !== 4) return;
+
+  // map workCanvas coords to preview coords
+  const sx = vis.width / scan.workCanvas.width;
+  const sy = vis.height / scan.workCanvas.height;
+
+  ctx.save();
+  ctx.strokeStyle = '#ff6a00';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([10, 6]);
+  ctx.beginPath();
+  ctx.moveTo(cs[0].x*sx, cs[0].y*sy);
+  ctx.lineTo(cs[1].x*sx, cs[1].y*sy);
+  ctx.lineTo(cs[2].x*sx, cs[2].y*sy);
+  ctx.lineTo(cs[3].x*sx, cs[3].y*sy);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+}
+
+/* ---------- CROP MODE (manual 4-corner) ---------- */
+function startCropMode(){
+  if(!scan.workCanvas){ flash('❌ Load a page first'); return; }
+
+  if(scan.cropMode){
+    // exit crop mode
+    scan.cropMode = false;
+    $('#cropOverlay').style.display='none';
+    $('#cropOverlay').innerHTML='';
+    drawPreview();
+    flash('✂️ Crop cancelled');
     return;
   }
 
-  const pad = 10;
-  minX = Math.max(0, minX-pad);
-  minY = Math.max(0, minY-pad);
-  maxX = Math.min(c.width, maxX+pad);
-  maxY = Math.min(c.height, maxY+pad);
-
-  const cw = maxX-minX, ch = maxY-minY;
-  if(cw < 20 || ch < 20){ flash('⚠️ Crop area too small'); return; }
-
-  const nc = document.createElement('canvas');
-  nc.width = cw; nc.height = ch;
-  nc.getContext('2d').drawImage(c, minX, minY, cw, ch, 0, 0, cw, ch);
-  scan.workCanvas = nc;
-  scan.rotation = 0;
-
+  scan.cropMode = true;
   drawPreview();
-  flash(`✂️ Auto-cropped to ${cw}×${ch}`);
+  $('#cropOverlay').style.display='block';
+  renderCropOverlay();
+  flash('✂️ Drag corners to adjust, then press Crop again');
+}
+
+function renderCropOverlay(){
+  const overlay = $('#cropOverlay');
+  const vis = $('#scanCanvas');
+  const stage = $('#scanStage');
+
+  // position overlay exactly over the canvas
+  const canvasRect = vis.getBoundingClientRect();
+  const stageRect = stage.getBoundingClientRect();
+  const left = canvasRect.left - stageRect.left;
+  const top = canvasRect.top - stageRect.top;
+  overlay.style.left = left + 'px';
+  overlay.style.top = top + 'px';
+  overlay.style.width = canvasRect.width + 'px';
+  overlay.style.height = canvasRect.height + 'px';
+  overlay.style.right = 'auto';
+  overlay.style.bottom = 'auto';
+
+  overlay.innerHTML = '';
+
+  // scale from workCanvas coords to display coords
+  const sx = canvasRect.width / scan.workCanvas.width;
+  const sy = canvasRect.height / scan.workCanvas.height;
+
+  // SVG polygon overlay for lines
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('width', canvasRect.width);
+  svg.setAttribute('height', canvasRect.height);
+  svg.style.position = 'absolute';
+  svg.style.top = '0';
+  svg.style.left = '0';
+  svg.style.pointerEvents = 'none';
+  overlay.appendChild(svg);
+
+  const pts = scan.corners.map(c => ({x: c.x*sx, y: c.y*sy}));
+
+  const polygon = document.createElementNS('http://www.w3.org/2000/svg','polygon');
+  polygon.setAttribute('points', pts.map(p=>`${p.x},${p.y}`).join(' '));
+  polygon.setAttribute('fill', 'rgba(255,106,0,.18)');
+  polygon.setAttribute('stroke', '#ff6a00');
+  polygon.setAttribute('stroke-width', '3');
+  polygon.setAttribute('stroke-dasharray', '8 5');
+  svg.appendChild(polygon);
+
+  // handles
+  pts.forEach((p, idx)=>{
+    const h = document.createElement('div');
+    h.className = 'crop-handle';
+    h.style.left = p.x + 'px';
+    h.style.top = p.y + 'px';
+    h.dataset.idx = idx;
+    overlay.appendChild(h);
+
+    // drag
+    let dragging = false;
+    h.addEventListener('pointerdown', e=>{
+      dragging = true;
+      h.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    h.addEventListener('pointermove', e=>{
+      if(!dragging) return;
+      const rect = overlay.getBoundingClientRect();
+      let x = e.clientX - rect.left;
+      let y = e.clientY - rect.top;
+      x = Math.max(0, Math.min(rect.width, x));
+      y = Math.max(0, Math.min(rect.height, y));
+      // convert back to workCanvas coords
+      scan.corners[idx].x = x / sx;
+      scan.corners[idx].y = y / sy;
+      // redraw overlay
+      renderCropOverlay();
+    });
+    h.addEventListener('pointerup', e=>{
+      dragging = false;
+      h.releasePointerCapture(e.pointerId);
+    });
+  });
+}
+
+/* ---------- APPLY PERSPECTIVE CROP ---------- */
+function applyCrop(){
+  if(!scan.workCanvas || !scan.corners || scan.corners.length !== 4) return;
+  const src = scan.workCanvas;
+  const c = document.createElement('canvas');
+  c.width = src.width; c.height = src.height;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(src, 0, 0);
+  applyFilterToCanvas(c, scan.filter);
+
+  // Compute output size from corners
+  const cs = scan.corners;
+  const widthTop = Math.hypot(cs[1].x-cs[0].x, cs[1].y-cs[0].y);
+  const widthBottom = Math.hypot(cs[2].x-cs[3].x, cs[2].y-cs[3].y);
+  const heightLeft = Math.hypot(cs[3].x-cs[0].x, cs[3].y-cs[0].y);
+  const heightRight = Math.hypot(cs[2].x-cs[1].x, cs[2].y-cs[1].y);
+  const outW = Math.round(Math.max(widthTop, widthBottom));
+  const outH = Math.round(Math.max(heightLeft, heightRight));
+
+  // Perspective transform: map corners -> output rectangle
+  // Use "solve homography" approach with 4-point mapping
+  const srcPts = cs.map(c=>({x:c.x, y:c.y}));
+  const dstPts = [
+    {x:0, y:0},
+    {x:outW, y:0},
+    {x:outW, y:outH},
+    {x:0, y:outH}
+  ];
+
+  const H = getPerspectiveTransform(srcPts, dstPts);
+
+  const out = document.createElement('canvas');
+  out.width = outW; out.height = outH;
+  const octx = out.getContext('2d');
+  const srcData = ctx.getImageData(0,0,c.width,c.height);
+  const outData = octx.createImageData(outW, outH);
+
+  for(let y=0;y<outH;y++){
+    for(let x=0;x<outW;x++){
+      // inverse map dst->src
+      const px = (H[0]*x + H[1]*y + H[2]) / (H[6]*x + H[7]*y + H[8]);
+      const py = (H[3]*x + H[4]*y + H[5]) / (H[6]*x + H[7]*y + H[8]);
+      if(px<0||px>=c.width-1||py<0||py>=c.height-1) continue;
+      const x0=Math.floor(px), y0=Math.floor(py);
+      const x1=x0+1, y1=y0+1;
+      const dx=px-x0, dy=py-y0;
+      const i00=(y0*c.width+x0)*4;
+      const i10=(y0*c.width+x1)*4;
+      const i01=(y1*c.width+x0)*4;
+      const i11=(y1*c.width+x1)*4;
+      const o=(y*outW+x)*4;
+      for(let k=0;k<3;k++){
+        const top = srcData.data[i00+k]*(1-dx) + srcData.data[i10+k]*dx;
+        const bottom = srcData.data[i01+k]*(1-dx) + srcData.data[i11+k]*dx;
+        outData.data[o+k] = top*(1-dy) + bottom*dy;
+      }
+      outData.data[o+3] = 255;
+    }
+  }
+  octx.putImageData(outData, 0, 0);
+
+  scan.workCanvas = out;
+  scan.rotation = 0;
+  scan.cropMode = false;
+  $('#cropOverlay').style.display='none';
+  $('#cropOverlay').innerHTML='';
+  drawPreview();
+  flash('✂️ Cropped!');
+}
+
+/* get perspective transform matrix from 4 src points -> 4 dst points */
+function getPerspectiveTransform(src, dst){
+  // solve linear system: for each i, (x_i, y_i) -> (u_i, v_i)
+  // H = [a b c; d e f; g h 1]
+  // Equations:
+  // a*x + b*y + c - g*x*u - h*y*u = u
+  // d*x + e*y + f - g*x*v - h*y*v = v
+  const A = [];
+  const B = [];
+  for(let i=0;i<4;i++){
+    const {x,y} = src[i];
+    const {x:u,y:v} = dst[i];
+    A.push([x,y,1,0,0,0,-x*u,-y*u]); B.push(u);
+    A.push([0,0,0,x,y,1,-x*v,-y*v]); B.push(v);
+  }
+  return solve(A, B);
+}
+
+function solve(A, B){
+  // Gaussian elimination
+  const n = A.length;
+  const M = A.map((r,i)=>[...r, B[i]]);
+  for(let i=0;i<n;i++){
+    // pivot
+    let maxRow = i;
+    for(let r=i+1;r<n;r++) if(Math.abs(M[r][i]) > Math.abs(M[maxRow][i])) maxRow = r;
+    [M[i],M[maxRow]] = [M[maxRow],M[i]];
+    if(Math.abs(M[i][i]) < 1e-10) continue;
+    for(let r=0;r<n;r++){
+      if(r===i) continue;
+      const f = M[r][i]/M[i][i];
+      for(let c=i;c<=n;c++) M[r][c] -= f*M[i][c];
+    }
+  }
+  const x = new Array(n).fill(0);
+  for(let i=0;i<n;i++) x[i] = M[i][n]/M[i][i];
+  // H = [a b c d e f g h 1]
+  return [x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7],1];
 }
 
 /* ---------- SAVE PAGE ---------- */
@@ -518,7 +815,7 @@ function saveAllPages(){
       }
       pdf.addImage(p.canvas.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, p.canvas.width, p.canvas.height);
     });
-    pdf.save('dream-josh-scan.pdf');
+    pdf.save('dream-josh-smart-scan.pdf');
     flash(`📄 PDF saved (${scan.pages.length} pages)`);
   }catch(err){
     console.error(err);
@@ -533,6 +830,28 @@ function flash(msg){
   el.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:12px 24px;border-radius:30px;font-weight:700;z-index:3000;box-shadow:0 8px 20px rgba(0,0,0,.4);font-size:14px;';
   document.body.appendChild(el);
   setTimeout(()=>el.remove(), 2000);
+}
+
+/* ---------- HOOK: Crop button toggles + applies ---------- */
+const origStartCropMode = startCropMode;
+window.startCropMode = function(){
+  if(!scan.workCanvas){ flash('❌ Load a page first'); return; }
+  if(!scan.cropMode){
+    // enter crop mode
+    scan.cropMode = true;
+    drawPreview();
+    $('#cropOverlay').style.display='block';
+    renderCropOverlay();
+    flash('✂️ Drag corners, then press Crop again');
+  } else {
+    // apply
+    applyCrop();
+  }
+};
+
+/* init pdf worker */
+if(window.pdfjsLib){
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 }
 </script>
 </body>
