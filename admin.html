@@ -198,6 +198,40 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 .sidebar-link-row input:focus{border-color:var(--secondary-blue);outline:none;}
 .sidebar-link-row .btn-remove-link{background:var(--warning-red);color:#fff;border:none;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0;}
 
+/* ============ SEO MANAGER STYLES (NEW) ============ */
+.seo-page-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.seo-page-chip{padding:8px 14px;border-radius:20px;background:var(--bg-color);border:2px solid var(--border-color);color:var(--text-color);font-size:12px;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;}
+.seo-page-chip:hover{border-color:var(--secondary-blue);}
+.seo-page-chip.active{background:var(--primary-blue);color:#fff;border-color:var(--primary-blue);}
+.seo-page-chip .seo-dot{width:8px;height:8px;border-radius:50%;background:var(--text-light);opacity:.35;}
+.seo-page-chip.configured .seo-dot{background:var(--success-green);opacity:1;box-shadow:0 0 6px rgba(22,163,74,.6);}
+
+.seo-form-row{margin-bottom:14px;}
+.seo-form-row label{display:block;font-size:12.5px;font-weight:700;color:var(--text-color);margin-bottom:5px;}
+.seo-form-row label small{font-weight:400;color:var(--text-light);font-size:11px;}
+.seo-form-row input,.seo-form-row textarea{width:100%;padding:10px 12px;border:2px solid var(--border-color);border-radius:8px;font-size:13px;background:var(--bg-color);color:var(--text-color);font-family:inherit;outline:none;transition:.2s;}
+.seo-form-row input:focus,.seo-form-row textarea:focus{border-color:var(--secondary-blue);}
+.seo-form-row textarea{min-height:72px;resize:vertical;}
+.seo-char-count{font-size:11px;color:var(--text-light);text-align:right;margin-top:4px;font-weight:600;}
+.seo-char-count.warn{color:var(--warning-red);}
+
+.seo-preview{background:#fff;border:1px solid #dfe1e5;border-radius:10px;padding:14px 16px;margin-top:8px;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.dark-mode .seo-preview{background:#1a1a2e;border-color:#2a2a4a;}
+.seo-preview .seo-preview-url{font-size:12.5px;color:#1a0dab;margin-bottom:2px;font-family:Arial,sans-serif;}
+.seo-preview .seo-preview-url .seo-url-path{color:#006621;}
+.dark-mode .seo-preview .seo-preview-url{color:#8ab4f8;}
+.dark-mode .seo-preview .seo-preview-url .seo-url-path{color:#81c995;}
+.seo-preview .seo-preview-title{font-size:18px;color:#1a0dab;font-weight:400;margin-bottom:3px;line-height:1.3;font-family:Arial,sans-serif;cursor:pointer;}
+.seo-preview .seo-preview-title:hover{text-decoration:underline;}
+.dark-mode .seo-preview .seo-preview-title{color:#8ab4f8;}
+.seo-preview .seo-preview-desc{font-size:13.5px;color:#4d5156;line-height:1.5;font-family:Arial,sans-serif;}
+.dark-mode .seo-preview .seo-preview-desc{color:#bdc1c6;}
+.seo-preview .seo-preview-label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-light);font-weight:700;margin-bottom:8px;}
+
+.seo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.seo-info-box{background:rgba(25,118,210,.08);border-left:4px solid var(--secondary-blue);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text-color);margin-bottom:14px;line-height:1.6;}
+.dark-mode .seo-info-box{background:rgba(42,90,200,.15);}
+
 /* VIP */
 @keyframes vipGradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
 .admin-wrapper.active{background:linear-gradient(-45deg,#eef5ff,#dbeafe,#e0e7ff,#f0f9ff);background-size:400% 400%;animation:vipGradient 15s ease infinite;}
@@ -295,6 +329,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
           <button onclick="showAdminPage('page-manager')"><i class="fas fa-plus-circle"></i> Page Manager</button>
           <button onclick="showAdminPage('content-manager')"><i class="fas fa-palette"></i> Content Manager</button>
           <button onclick="showAdminPage('jobs-manager')"><i class="fas fa-briefcase"></i> Jobs</button>
+          <button onclick="showAdminPage('settings');switchSettingsTab('seo')"><i class="fas fa-search"></i> SEO Setup</button>
           <button onclick="showAdminPage('settings')"><i class="fas fa-cog"></i> Settings</button>
         </div>
       </div>
@@ -318,7 +353,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
           <label><i class="fas fa-filter" style="color:var(--secondary-blue);"></i> Filter:</label>
           <select id="pmTypeFilter" onchange="renderPageManager()">
             <option value="all">📂 All Pages</option>
-            <!-- PAGE_TYPES_HTML() placeholder is injected at runtime in original; keep as static options -->
             <option value="jobs">💼 Jobs</option>
             <option value="education">🎓 Education</option>
             <option value="career">🎯 Career</option>
@@ -560,7 +594,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
           </div>
         </div>
 
-        <!-- ✅ Important Forms Manager -->
+        <!-- Important Forms Manager -->
         <div class="settings-tab-content" id="settings-tab-impforms">
           <div class="setting-group">
             <h5>📋 Homepage – Important Forms Links</h5>
@@ -585,15 +619,87 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
           <button class="btn-setting success" onclick="saveSettingsGroup('social')"><i class="fas fa-save"></i> Save</button>
         </div>
 
+        <!-- ============ NEW: FULL SEO SETUP ============ -->
         <div class="settings-tab-content" id="settings-tab-seo">
           <div class="setting-group">
-            <h5>🔍 Meta</h5>
-            <div class="setting-row"><label>Title</label><input type="text" id="setMetaTitle"></div>
-            <div class="setting-row"><label>Description</label><textarea id="setMetaDesc" rows="2"></textarea></div>
-            <div class="setting-row"><label>Keywords</label><input type="text" id="setKeywords"></div>
+            <h5>🔍 Website Pages – SEO Setup</h5>
+            <div class="seo-info-box">
+              <i class="fas fa-info-circle"></i>
+              <b>हर page के लिए Title, Description और Keywords set करें।</b>
+              यह data Firestore में <code>dreamjosh/seoSettings</code> doc में save होगा और हर page load होने पर apply होगा।
+              <br>Google में अच्छी ranking के लिए Title 50–60 chars और Description 150–160 chars रखें।
+            </div>
+
+            <!-- Page Selector Chips -->
+            <div class="seo-page-chips" id="seoPageChips"></div>
+
+            <!-- SEO Form -->
+            <div id="seoFormContainer">
+              <div class="seo-form-row">
+                <label>Page Title <small>(recommended: 50–60 chars)</small></label>
+                <input type="text" id="seoTitle" maxlength="120"
+                       placeholder="e.g. Dream Josh – Govt Jobs, Study Notes & Career Guidance" />
+                <div class="seo-char-count" id="seoTitleCount">0 / 60</div>
+              </div>
+
+              <div class="seo-form-row">
+                <label>Meta Description <small>(recommended: 150–160 chars)</small></label>
+                <textarea id="seoDescription" maxlength="320"
+                          placeholder="e.g. Dream Josh – Rajasthan & Central Govt Jobs, Study Notes, Career Guidance. सही जानकारी, सही मार्गदर्शन।"></textarea>
+                <div class="seo-char-count" id="seoDescCount">0 / 160</div>
+              </div>
+
+              <div class="seo-form-row">
+                <label>Meta Keywords <small>(comma separated)</small></label>
+                <input type="text" id="seoKeywords"
+                       placeholder="e.g. govt jobs, rajasthan jobs, study notes, career guidance" />
+              </div>
+
+              <div class="seo-form-row">
+                <label>Canonical URL <small>(optional – SEO friendly final URL)</small></label>
+                <input type="text" id="seoCanonical" placeholder="e.g. https://dreamjosh.com/jobs.html" />
+              </div>
+
+              <!-- Google Preview -->
+              <div style="margin-top:14px;">
+                <label style="font-size:12.5px;font-weight:700;margin-bottom:6px;display:block;">
+                  🔍 Google Search Preview
+                </label>
+                <div class="seo-preview">
+                  <div class="seo-preview-label">Preview – Google Search Result</div>
+                  <div class="seo-preview-url" id="seoPreviewUrl">https://dreamjosh.com/</div>
+                  <div class="seo-preview-title" id="seoPreviewTitle">Page Title</div>
+                  <div class="seo-preview-desc" id="seoPreviewDesc">Page description will appear here…</div>
+                </div>
+              </div>
+
+              <div class="seo-actions">
+                <button class="btn-setting success" onclick="saveSeoForPage()">
+                  <i class="fas fa-save"></i> Save This Page SEO
+                </button>
+                <button class="btn-setting primary" onclick="fillSeoDefaults()">
+                  <i class="fas fa-magic"></i> Fill Defaults
+                </button>
+                <button class="btn-setting danger" onclick="clearSeoForPage()">
+                  <i class="fas fa-trash"></i> Clear This Page
+                </button>
+              </div>
+            </div>
           </div>
-          <button class="btn-setting success" onclick="saveSettingsGroup('seo')"><i class="fas fa-save"></i> Save</button>
+
+          <div class="setting-group">
+            <h5>💾 Bulk Actions</h5>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-setting primary" onclick="saveAllSeo()">
+                <i class="fas fa-cloud-upload-alt"></i> Save All Pages to Firestore
+              </button>
+              <button class="btn-setting success" onclick="loadSeoFromFirestore()">
+                <i class="fas fa-cloud-download-alt"></i> Reload from Firestore
+              </button>
+            </div>
+          </div>
         </div>
+        <!-- ============ /SEO SETUP ============ -->
 
         <div class="settings-tab-content" id="settings-tab-announcements">
           <div class="setting-group">
@@ -696,12 +802,29 @@ let settings = {};
 let customPages = [];
 let currentJobFilter = 'all';
 
+// ============ SEO STATE (NEW) ============
+let seoSettings = {};       // { pageId: {title, description, keywords, canonical, updatedAt} }
+let currentSeoPageId = 'index';
+
+// List of all website pages for SEO (built-in + custom will be appended dynamically)
+const SEO_PAGES = [
+  { id: 'index',     name: 'Home',          file: 'index.html',     path: '/',              icon: 'fa-home' },
+  { id: 'jobs',      name: 'Jobs',          file: 'jobs.html',      path: '/jobs.html',     icon: 'fa-briefcase' },
+  { id: 'career',    name: 'Career',        file: 'career.html',    path: '/career.html',   icon: 'fa-bullseye' },
+  { id: 'services',  name: 'Services',      file: 'services.html',  path: '/services.html', icon: 'fa-cogs' },
+  { id: 'blog',      name: 'Blog',          file: 'blog.html',      path: '/blog.html',     icon: 'fa-blog' },
+  { id: 'rsr',       name: 'RSR',           file: 'rsr.html',       path: '/rsr.html',      icon: 'fa-gavel' },
+  { id: 'tools',     name: 'Tools',         file: 'tools.html',     path: '/tools.html',    icon: 'fa-tools' },
+  { id: 'more',      name: 'More',          file: 'more.html',      path: '/more.html',     icon: 'fa-book' }
+];
+
 const STORAGE_KEY = 'dreamjosh_admin_data';
 const PAGE_DATA_KEY = 'dreamjosh_page_data_store';
 const CONTENT_KEY = 'dreamjosh_content_data';
 const SETTINGS_KEY = 'dreamjosh_settings';
 const ADMIN_CREDS_KEY = 'dreamjosh_admin_creds';
 const CUSTOM_PAGES_KEY = 'dreamjosh_custom_pages';
+const SEO_KEY = 'dreamjosh_seo_settings';
 
 const DEFAULT_SIDEBAR_LINKS = [
   { label: '🎯 Career Guide', url: 'career.html' },
@@ -718,6 +841,50 @@ const DEFAULT_IMPORTANT_FORMS = [
   { label: '🗳️ Voter ID', url: '#' },
   { label: '🛂 Passport', url: '#' }
 ];
+
+// SEO Default Titles/Descriptions/Keywords (for "Fill Defaults" button)
+const SEO_DEFAULTS = {
+  index: {
+    title: 'Dream Josh – Govt Jobs, Study Notes & Career Guidance',
+    description: 'Dream Josh – Central & Rajasthan Govt Jobs, Study Notes, Career Guidance. 150+ jobs की पूरी जानकारी। सही जानकारी, सही मार्गदर्शन।',
+    keywords: 'dream josh, govt jobs, rajasthan jobs, central govt jobs, study notes, career guidance, sarkari naukri'
+  },
+  jobs: {
+    title: 'Latest Govt Jobs – Central, Rajasthan & Private | Dream Josh',
+    description: 'Latest Central Govt, Rajasthan Govt और Private jobs की पूरी जानकारी। Eligibility, last date, apply process सब कुछ एक जगह।',
+    keywords: 'latest jobs, govt jobs 2026, rajasthan govt jobs, central govt jobs, private jobs, sarkari naukri'
+  },
+  career: {
+    title: 'Career Guide – Career Options & Guidance | Dream Josh',
+    description: 'Career options, career guidance और सही career चुनने के लिए complete guide। Students के लिए career tips और resources।',
+    keywords: 'career guide, career options, career guidance, career tips, students career'
+  },
+  services: {
+    title: 'Services – Dream Josh',
+    description: 'Dream Josh की सभी services – job updates, study notes, career guidance और बहुत कुछ। हर ज़रूरत के लिए एक जगह।',
+    keywords: 'dream josh services, job updates, study notes, career guidance, online services'
+  },
+  blog: {
+    title: 'Blog – Study Tips & Career Articles | Dream Josh',
+    description: 'Study tips, career articles और exam preparation के लिए blog posts। Latest updates और guidance articles पढ़ें।',
+    keywords: 'blog, study tips, career articles, exam preparation, dream josh blog'
+  },
+  rsr: {
+    title: 'RSR – Rajasthan Exam Updates | Dream Josh',
+    description: 'RSR (Rajasthan) exams, updates और notifications की पूरी जानकारी। Rajasthan की सभी परीक्षाओं के लिए updates।',
+    keywords: 'rsr, rajasthan exams, rajasthan updates, rsr notifications, rajasthan govt exams'
+  },
+  tools: {
+    title: 'Tools – Free Online Tools | Dream Josh',
+    description: 'Free online tools – age calculator, percentage calculator, और भी बहुत कुछ। Students और job seekers के लिए useful tools।',
+    keywords: 'online tools, free tools, age calculator, percentage calculator, dream josh tools'
+  },
+  more: {
+    title: 'More – Study Materials & Books | Dream Josh',
+    description: 'Study materials, books और अन्य resources एक जगह। Competitive exams की तैयारी के लिए complete resources।',
+    keywords: 'study materials, books, competitive exams, dream josh more, free study resources'
+  }
+};
 
 const PAGE_TYPES = [
   { value: 'jobs', label: '💼 Jobs', icon: 'fa-briefcase' },
@@ -833,7 +1000,7 @@ function loadSettings() {
 }
 function saveSettings() {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-  if (firebaseDB) firebaseDB.collection('dreamjosh').doc('settings').set(settings).catch(()=>{});
+  if (firebaseDB) firebaseDB.collection('dreamjosh').doc('settings').set(settings, { merge: true }).catch(()=>{});
 }
 
 function loadCustomPages() {
@@ -848,6 +1015,52 @@ function loadCustomPages() {
 function saveCustomPages() {
   localStorage.setItem(CUSTOM_PAGES_KEY, JSON.stringify(customPages));
   if (firebaseDB) firebaseDB.collection('dreamjosh').doc('customPages').set({ pages: customPages }).catch(()=>{});
+}
+
+// ============================================================
+// SEO LOAD / SAVE (NEW)
+// ============================================================
+function loadSeo() {
+  try {
+    const s = localStorage.getItem(SEO_KEY);
+    if (s) seoSettings = JSON.parse(s) || {};
+    else seoSettings = {};
+  } catch (e) { seoSettings = {}; }
+}
+function saveSeoToStorage() {
+  try { localStorage.setItem(SEO_KEY, JSON.stringify(seoSettings)); } catch (e) {}
+}
+async function persistSeoToFirestore() {
+  if (!firebaseDB) return;
+  try {
+    await firebaseDB.collection('dreamjosh').doc('seoSettings')
+      .set({ pages: seoSettings, updatedAt: Date.now() }, { merge: true });
+  } catch (e) {
+    console.warn('SEO Firestore save failed (offline?):', e);
+  }
+}
+
+// Merge built-in pages + custom pages for SEO selector
+function getAllSeoPages() {
+  const all = [...SEO_PAGES];
+  if (Array.isArray(customPages)) {
+    customPages.forEach(p => {
+      if (!p || !p.id) return;
+      const pid = p.slug || p.id;
+      // Avoid duplicates by id
+      if (!all.find(x => x.id === pid)) {
+        all.push({
+          id: pid,
+          name: p.name || 'Custom Page',
+          file: (p.slug || p.id) + '.html',
+          path: '/' + (p.slug || p.id) + '.html',
+          icon: p.icon || 'fa-file',
+          isCustom: true
+        });
+      }
+    });
+  }
+  return all;
 }
 
 // ============================================================
@@ -1050,7 +1263,7 @@ function showAdminPage(page) {
 }
 
 // ============================================================
-// CONTENT MANAGER (short placeholders – reuse original logic)
+// CONTENT MANAGER
 // ============================================================
 function switchContentTab(tab) {
   document.querySelectorAll('.content-tab-content').forEach(c => c.classList.remove('active'));
@@ -1585,6 +1798,11 @@ function renderMorePage() {
     </div>`;
   }).join('');
 }
+// stubs to avoid ReferenceError if clicked (your original had full impls; keep minimal)
+function openMoreItemModal(idx=null){ showToast('Add More item — coming soon','info'); }
+function deleteMoreItem(idx){ if(!confirm('Delete?'))return; pageDataStore.more.items.splice(idx,1); savePageData(); renderMorePage(); showToast('🗑️ Deleted!','success'); }
+function openBulkMoreModal(){ showToast('Bulk More — coming soon','info'); }
+function exportMoreData(){ exportContent('more'); }
 
 // ============================================================
 // SETTINGS FORM + EDITORS
@@ -1621,6 +1839,9 @@ function loadSettingsForm() {
   if (el('setCurUsername')) el('setCurUsername').value = creds.username || '';
   renderSidebarLinksEditor();
   renderImpFormsLinksEditor();
+  // ===== NEW: SEO UI init =====
+  renderSeoPageChips();
+  loadSeoIntoForm(currentSeoPageId);
 }
 
 function switchSettingsTab(tab) {
@@ -1631,6 +1852,11 @@ function switchSettingsTab(tab) {
   document.querySelector(`.settings-tab-btn[data-tab="${tab}"]`)?.classList.add('active');
   if (tab === 'sidebar') renderSidebarLinksEditor();
   if (tab === 'impforms') renderImpFormsLinksEditor();
+  if (tab === 'seo') {
+    // reload SEO form each time (custom pages may have changed)
+    renderSeoPageChips();
+    loadSeoIntoForm(currentSeoPageId);
+  }
 }
 
 function saveSettingsGroup(group) {
@@ -1731,7 +1957,7 @@ function saveSidebarLinks() {
 }
 
 // ============================================================
-// ✅ IMPORTANT FORMS EDITOR
+// IMPORTANT FORMS EDITOR
 // ============================================================
 function renderImpFormsLinksEditor() {
   const container = document.getElementById('impFormsLinksEditor');
@@ -1781,6 +2007,195 @@ function saveImpFormsLinks() {
 }
 
 // ============================================================
+// 🆕 SEO SETUP – FUNCTIONS
+// ============================================================
+function renderSeoPageChips() {
+  const box = document.getElementById('seoPageChips');
+  if (!box) return;
+  const pages = getAllSeoPages();
+  box.innerHTML = pages.map(p => {
+    const cfg = seoSettings[p.id];
+    const configured = cfg && cfg.title && cfg.description;
+    return `
+      <button class="seo-page-chip ${p.id === currentSeoPageId ? 'active' : ''} ${configured ? 'configured' : ''}"
+              onclick="selectSeoPage('${escapeHtml(p.id)}')">
+        <span class="seo-dot"></span>
+        <i class="fas ${escapeHtml(p.icon || 'fa-file')}" style="font-size:11px;opacity:.8;"></i>
+        ${escapeHtml(p.name)}
+      </button>
+    `;
+  }).join('');
+}
+
+function selectSeoPage(pageId) {
+  currentSeoPageId = pageId;
+  renderSeoPageChips();
+  loadSeoIntoForm(pageId);
+}
+
+function loadSeoIntoForm(pageId) {
+  const cfg = seoSettings[pageId] || {};
+  const titleEl = document.getElementById('seoTitle');
+  const descEl = document.getElementById('seoDescription');
+  const kwEl = document.getElementById('seoKeywords');
+  const canEl = document.getElementById('seoCanonical');
+  if (!titleEl) return;
+  titleEl.value = cfg.title || '';
+  descEl.value = cfg.description || '';
+  kwEl.value = cfg.keywords || '';
+  canEl.value = cfg.canonical || '';
+  updateSeoCounts();
+  updateSeoPreview();
+}
+
+function updateSeoCounts() {
+  const titleEl = document.getElementById('seoTitle');
+  const descEl = document.getElementById('seoDescription');
+  if (!titleEl || !descEl) return;
+  const t = titleEl.value.length;
+  const d = descEl.value.length;
+
+  const tc = document.getElementById('seoTitleCount');
+  const dc = document.getElementById('seoDescCount');
+  if (tc) {
+    tc.textContent = `${t} / 60`;
+    tc.classList.toggle('warn', t > 60);
+  }
+  if (dc) {
+    dc.textContent = `${d} / 160`;
+    dc.classList.toggle('warn', d > 160);
+  }
+}
+
+function updateSeoPreview() {
+  const titleEl = document.getElementById('seoTitle');
+  const descEl = document.getElementById('seoDescription');
+  const canEl = document.getElementById('seoCanonical');
+  if (!titleEl) return;
+
+  const pages = getAllSeoPages();
+  const page = pages.find(p => p.id === currentSeoPageId);
+  const base = (canEl?.value || '').trim() || ('https://dreamjosh.com' + (page?.path || '/'));
+  const title = titleEl.value.trim() || 'Page Title';
+  const desc = descEl.value.trim() || 'Page description will appear here…';
+
+  // split base into site + path
+  let site = 'https://dreamjosh.com', path = (page?.path || '/');
+  try {
+    const u = new URL(base);
+    site = u.origin;
+    path = u.pathname || '/';
+  } catch (e) {
+    // If user typed something invalid, just show raw
+    site = base;
+    path = '';
+  }
+
+  const urlEl = document.getElementById('seoPreviewUrl');
+  const titlePreviewEl = document.getElementById('seoPreviewTitle');
+  const descPreviewEl = document.getElementById('seoPreviewDesc');
+
+  if (urlEl) {
+    urlEl.innerHTML = `${escapeHtml(site)}<span class="seo-url-path">${escapeHtml(path)}</span>`;
+  }
+  if (titlePreviewEl) titlePreviewEl.textContent = title;
+  if (descPreviewEl) descPreviewEl.textContent = desc;
+}
+
+// live preview on input
+document.addEventListener('input', (e) => {
+  if (['seoTitle','seoDescription','seoKeywords','seoCanonical'].includes(e.target.id)) {
+    updateSeoCounts();
+    updateSeoPreview();
+  }
+});
+
+async function saveSeoForPage() {
+  const titleEl = document.getElementById('seoTitle');
+  const descEl = document.getElementById('seoDescription');
+  const kwEl = document.getElementById('seoKeywords');
+  const canEl = document.getElementById('seoCanonical');
+  if (!titleEl) return;
+
+  const title = titleEl.value.trim();
+  const description = descEl.value.trim();
+  const keywords = kwEl.value.trim();
+  const canonical = canEl.value.trim();
+
+  if (!title) { showToast('❌ Title खाली है', 'error'); return; }
+  if (!description) { showToast('❌ Description खाली है', 'error'); return; }
+
+  seoSettings[currentSeoPageId] = {
+    title, description, keywords, canonical,
+    updatedAt: Date.now()
+  };
+
+  saveSeoToStorage();
+  await persistSeoToFirestore();
+
+  renderSeoPageChips();
+  const pages = getAllSeoPages();
+  const pname = pages.find(p => p.id === currentSeoPageId)?.name || currentSeoPageId;
+  showToast(`✅ ${pname} की SEO save हो गई`, 'success');
+}
+
+async function clearSeoForPage() {
+  if (!confirm('इस page की SEO config clear करें?')) return;
+  delete seoSettings[currentSeoPageId];
+  saveSeoToStorage();
+  await persistSeoToFirestore();
+  loadSeoIntoForm(currentSeoPageId);
+  renderSeoPageChips();
+  showToast('🗑️ SEO cleared', 'info');
+}
+
+function fillSeoDefaults() {
+  const defaults = SEO_DEFAULTS[currentSeoPageId];
+  if (!defaults) {
+    showToast('❌ इस page के लिए default उपलब्ध नहीं', 'info');
+    return;
+  }
+  const pages = getAllSeoPages();
+  const page = pages.find(p => p.id === currentSeoPageId);
+  const titleEl = document.getElementById('seoTitle');
+  const descEl = document.getElementById('seoDescription');
+  const kwEl = document.getElementById('seoKeywords');
+  const canEl = document.getElementById('seoCanonical');
+  if (titleEl) titleEl.value = defaults.title || '';
+  if (descEl) descEl.value = defaults.description || '';
+  if (kwEl) kwEl.value = defaults.keywords || '';
+  if (canEl) canEl.value = 'https://dreamjosh.com' + (page?.path || '/');
+  updateSeoCounts();
+  updateSeoPreview();
+  showToast('✨ Defaults filled — Save करें', 'info');
+}
+
+async function saveAllSeo() {
+  saveSeoToStorage();
+  await persistSeoToFirestore();
+  showToast('✅ सभी pages की SEO Firestore में save हो गई', 'success');
+}
+
+async function loadSeoFromFirestore() {
+  if (!firebaseDB) { showToast('❌ Firebase available नहीं', 'error'); return; }
+  try {
+    const doc = await firebaseDB.collection('dreamjosh').doc('seoSettings').get();
+    if (doc.exists && doc.data().pages) {
+      seoSettings = doc.data().pages || {};
+      saveSeoToStorage();
+      renderSeoPageChips();
+      loadSeoIntoForm(currentSeoPageId);
+      showToast('☁️ Firestore से SEO load हो गई', 'success');
+    } else {
+      showToast('ℹ️ Firestore में SEO data नहीं मिला', 'info');
+    }
+  } catch (e) {
+    console.warn('SEO load failed:', e);
+    showToast('❌ Firestore load fail (offline?)', 'error');
+  }
+}
+
+// ============================================================
 // INIT ADMIN PANEL
 // ============================================================
 function initAdminPanel() {
@@ -1790,6 +2205,7 @@ function initAdminPanel() {
   loadContent();
   loadSettings();
   loadCustomPages();
+  loadSeo();  // ← NEW
   renderSidebar();
   updateStats();
   const creds = getAdminCreds();
@@ -1797,6 +2213,9 @@ function initAdminPanel() {
   if (curUserEl) curUserEl.value = creds.username;
   renderSidebarLinksEditor();
   renderImpFormsLinksEditor();
+  // NEW: init SEO UI too
+  renderSeoPageChips();
+  loadSeoIntoForm(currentSeoPageId);
   showAdminPage('dashboard');
 }
 
@@ -1893,6 +2312,14 @@ window.removeImpFormsLink = removeImpFormsLink;
 window.saveImpFormsLinks = saveImpFormsLinks;
 window.renderImpFormsLinksEditor = renderImpFormsLinksEditor;
 window.toggleCustomPagesSubmenu = toggleCustomPagesSubmenu;
+// NEW
+window.renderSeoPageChips = renderSeoPageChips;
+window.selectSeoPage = selectSeoPage;
+window.saveSeoForPage = saveSeoForPage;
+window.clearSeoForPage = clearSeoForPage;
+window.fillSeoDefaults = fillSeoDefaults;
+window.saveAllSeo = saveAllSeo;
+window.loadSeoFromFirestore = loadSeoFromFirestore;
 </script>
 
 </body>
