@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Josh – Free Tools</title>
+<meta name="description" content="Dream Josh Free Tools – 20+ Online Photo, Signature, PDF & Job Tools. Easy, Fast, Free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#ff6a00;
+    --brand-dark:#e65c00;
+    --brand-light:#fff3e8;
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --text:#111827;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --radius:18px;
+    --shadow:0 4px 20px rgba(0,0,0,.06);
+    --shadow-hover:0 14px 34px rgba(255,106,0,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ================= HEADER ================= */
+  header{
+    background:linear-gradient(135deg,#ff6a00 0%,#ff8f3c 55%,#ffb347 100%);
+    color:#fff;padding:34px 16px 78px;text-align:center;position:relative;overflow:hidden;
+  }
+  header::before{
+    content:"";position:absolute;top:-60px;right:-60px;width:220px;height:220px;
+    background:rgba(255,255,255,.14);border-radius:50%;
+  }
+  header::after{
+    content:"";position:absolute;bottom:-80px;left:-40px;width:200px;height:200px;
+    background:rgba(255,255,255,.10);border-radius:50%;
+  }
+  .header-inner{position:relative;z-index:2;max-width:1150px;margin:0 auto;}
+  .logo{
+    font-size:28px;font-weight:900;letter-spacing:-.5px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .logo span{
+    background:#fff;color:var(--brand);padding:3px 12px;border-radius:10px;
+    font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.12);
+  }
+  header p{margin-top:12px;font-size:15.5px;opacity:.96;font-weight:500;}
+  .badges{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .badge{
+    background:rgba(255,255,255,.22);backdrop-filter:blur(6px);
+    padding:7px 16px;border-radius:24px;font-size:13px;font-weight:700;
+    border:1px solid rgba(255,255,255,.35);
+  }
+
+  /* ================= CONTAINER ================= */
+  .container{max-width:1150px;margin:0 auto;padding:0 16px;}
+
+  /* ================= CONTROLS ================= */
+  .controls{
+    background:var(--card);border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    margin-top:-46px;padding:20px;position:relative;z-index:5;
+    border:1px solid var(--border);
+  }
+  .search-box{
+    display:flex;align-items:center;gap:12px;
+    border:2px solid var(--border);border-radius:14px;padding:12px 16px;
+    transition:.25s;background:#fafbfc;
+  }
+  .search-box:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(255,106,0,.10);}
+  .search-box svg{width:20px;height:20px;fill:var(--muted);flex-shrink:0;}
+  .search-box input{
+    border:none;outline:none;flex:1;font-size:15px;background:transparent;
+    font-family:inherit;color:var(--text);
+  }
+  .search-box input::placeholder{color:#9ca3af;}
+  .tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+  .tab{
+    border:1.5px solid var(--border);background:#fff;padding:9px 20px;border-radius:30px;
+    font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;
+    transition:.2s;font-family:inherit;
+  }
+  .tab:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-light);}
+  .tab.active{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 4px 12px rgba(255,106,0,.30);}
+
+  /* ================= SECTION HEAD ================= */
+  .section-head{
+    display:flex;justify-content:space-between;align-items:center;
+    margin:30px 0 18px;flex-wrap:wrap;gap:10px;
+  }
+  .section-head h2{font-size:22px;font-weight:800;letter-spacing:-.3px;}
+  .count{
+    font-size:13.5px;color:var(--brand);font-weight:800;
+    background:var(--brand-light);padding:6px 14px;border-radius:20px;
+  }
+
+  /* ================= GRID ================= */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:18px;padding-bottom:50px;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px;transition:.28s cubic-bezier(.2,.8,.2,1);
+    display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--brand),#ffb347);
+    transform:scaleX(0);transform-origin:left;transition:.3s;
+  }
+  .card:hover{
+    transform:translateY(-6px);box-shadow:var(--shadow-hover);
+    border-color:var(--brand);
+  }
+  .card:hover::before{transform:scaleX(1);}
+  .icon{
+    width:48px;height:48px;border-radius:14px;background:var(--brand-light);
+    color:var(--brand);display:flex;align-items:center;justify-content:center;
+    font-size:22px;font-weight:800;transition:.25s;
+  }
+  .card:hover .icon{background:var(--brand);color:#fff;transform:scale(1.08) rotate(-4deg);}
+  .card h3{font-size:16.5px;font-weight:800;letter-spacing:-.2px;}
+  .card p{font-size:13.5px;color:var(--muted);flex:1;line-height:1.5;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    background:var(--brand);color:#fff;text-decoration:none;
+    font-size:14px;font-weight:700;padding:11px;border-radius:12px;
+    margin-top:8px;transition:.22s;font-family:inherit;
+  }
+  .btn:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 6px 16px rgba(255,106,0,.35);}
+  .no-result{
+    grid-column:1/-1;text-align:center;padding:50px 20px;
+    color:var(--muted);font-weight:600;font-size:15px;
+    background:var(--card);border-radius:var(--radius);border:1px dashed var(--border);
+  }
+
+  /* ================= FOOTER ================= */
+  footer{
+    background:#111827;color:#9ca3af;text-align:center;
+    padding:30px 16px;font-size:14px;
+  }
+  footer strong{color:#fff;font-weight:800;}
+  footer .foot-links{margin-top:10px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  footer .foot-links a{color:#9ca3af;text-decoration:none;font-weight:600;transition:.2s;}
+  footer .foot-links a:hover{color:var(--brand);}
+
+  /* ================= RESPONSIVE ================= */
+  @media(max-width:600px){
+    .logo{font-size:23px;}
+    header{padding:26px 12px 70px;}
+    .controls{padding:16px;margin-top:-40px;}
+    .section-head h2{font-size:19px;}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}
+    .card{padding:16px;}
+    .card h3{font-size:14.5px;}
+    .card p{font-size:12.5px;}
+    .icon{width:42px;height:42px;font-size:19px;}
+    .btn{font-size:13px;padding:9px;}
+    .tab{padding:8px 15px;font-size:13px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="header-inner">
+    <div class="logo">Dream <span>Josh</span></div>
+    <p>All Smart Utilities in One Place — Easy • Fast • Free</p>
+    <div class="badges">
+      <div class="badge">20 Tools</div>
+      <div class="badge">100% Free</div>
+      <div class="badge">No Sign-Up</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ================= CONTROLS ================= -->
+  <div class="controls">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
+      <input type="text" id="searchInput" placeholder="Search tool... (e.g. Photo, PDF, Signature)">
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-filter="all">All Tools</button>
+      <button class="tab" data-filter="photo">Photo Tools</button>
+      <button class="tab" data-filter="signature">Signature</button>
+      <button class="tab" data-filter="pdf">PDF Tools</button>
+      <button class="tab" data-filter="job">Job Tools</button>
+    </div>
+  </div>
+
+  <!-- ================= SECTION HEAD ================= -->
+  <div class="section-head">
+    <h2>Choose a Tool to Get Started</h2>
+    <div class="count" id="toolCount">Showing 20 Tools</div>
+  </div>
+
+  <!-- ================= TOOLS GRID ================= -->
+  <div class="grid" id="toolsGrid">
+
+    <!-- 1 -->
+    <div class="card" data-cat="signature" data-name="attest signature">
+      <div class="icon">✍️</div>
+      <h3>Attest Signature</h3>
+      <p>Add your signature to photos.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 2 -->
+    <div class="card" data-cat="photo" data-name="attest name date">
+      <div class="icon">📝</div>
+      <h3>Attest Name &amp; Date</h3>
+      <p>Add your name and date to photos.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 3 -->
+    <div class="card" data-cat="photo" data-name="passport photo resizer">
+      <div class="icon">🪪</div>
+      <h3>Passport Photo Resizer</h3>
+      <p>Resize photo to 240 × 320 px.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 4 -->
+    <div class="card" data-cat="photo" data-name="resize image in kb">
+      <div class="icon">📦</div>
+      <h3>Resize Image in KB</h3>
+      <p>Adjust image size in kilobytes.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 5 -->
+    <div class="card" data-cat="photo" data-name="photo resizer 3.5 x 4.5">
+      <div class="icon">🖼️</div>
+      <h3>Photo Resizer 3.5 × 4.5</h3>
+      <p>Standard passport photo dimensions.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 6 -->
+    <div class="card" data-cat="photo" data-name="postcard image resizer">
+      <div class="icon">📮</div>
+      <h3>Postcard Image Resizer</h3>
+      <p>Resize images to 4 × 6 inches.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 7 -->
+    <div class="card" data-cat="signature" data-name="resize signature">
+      <div class="icon">✒️</div>
+      <h3>Resize Signature</h3>
+      <p>Resize signature to 140 × 60 px.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 8 -->
+    <div class="card" data-cat="signature" data-name="signature editor">
+      <div class="icon">🖊️</div>
+      <h3>Signature Editor</h3>
+      <p>Prepare a 6 × 2 cm signature.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 9 -->
+    <div class="card" data-cat="photo" data-name="agniveer photo resizer">
+      <div class="icon">🎖️</div>
+      <h3>Agniveer Photo Resizer</h3>
+      <p>Prepare photos for Agniveer forms.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 10 -->
+    <div class="card" data-cat="signature" data-name="agniveer signature">
+      <div class="icon">🎖️</div>
+      <h3>Agniveer Signature</h3>
+      <p>Resize signature for Agniveer forms.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 11 -->
+    <div class="card" data-cat="signature" data-name="ssc signature resizer">
+      <div class="icon">📋</div>
+      <h3>SSC Signature Resizer</h3>
+      <p>Prepare a signature for SSC forms.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 12 -->
+    <div class="card" data-cat="pdf" data-name="merge aadhaar cards">
+      <div class="icon">🪪</div>
+      <h3>Merge Aadhaar Cards</h3>
+      <p>Combine both sides into one PDF.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 13 -->
+    <div class="card" data-cat="photo" data-name="image compressor">
+      <div class="icon">🗜️</div>
+      <h3>Image Compressor</h3>
+      <p>Compress images to your desired size.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 14 -->
+    <div class="card" data-cat="photo" data-name="crop image in cm">
+      <div class="icon">✂️</div>
+      <h3>Crop Image in CM</h3>
+      <p>Crop photos by pixels or centimeters.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 15 -->
+    <div class="card" data-cat="photo" data-name="universal image cropper">
+      <div class="icon">🔲</div>
+      <h3>Universal Image Cropper</h3>
+      <p>Crop images to custom dimensions.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 16 -->
+    <div class="card" data-cat="photo" data-name="ai document crop">
+      <div class="icon">🤖</div>
+      <h3>AI Document Crop</h3>
+      <p>Manual Document Crop with smart AI.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 17 -->
+    <div class="card" data-cat="pdf" data-name="pdf to image">
+      <div class="icon">📄</div>
+      <h3>PDF to Image</h3>
+      <p>Convert PDF pages into images.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 18 -->
+    <div class="card" data-cat="job" data-name="sarkari resume maker">
+      <div class="icon">📑</div>
+      <h3>Sarkari Resume Maker</h3>
+      <p>Create a professional job resume.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 19 -->
+    <div class="card" data-cat="photo" data-name="pan card photo resizer">
+      <div class="icon">🪪</div>
+      <h3>PAN Card Photo Resizer</h3>
+      <p>Resize photos for PAN applications.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+    <!-- 20 -->
+    <div class="card" data-cat="photo" data-name="india post gds resizer">
+      <div class="icon">📬</div>
+      <h3>India Post GDS Resizer</h3>
+      <p>Prepare photos for GDS applications.</p>
+      <a href="#" class="btn">Open Tool ↗</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  © 2026 <strong>Dream Josh</strong> — Free Online Tools. All Rights Reserved.
+  <div class="foot-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Use</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const tabs = document.querySelectorAll('.tab');
+  const searchInput = document.getElementById('searchInput');
+  const toolCount = document.getElementById('toolCount');
+  const grid = document.getElementById('toolsGrid');
+  let activeFilter = 'all';
+
+  function applyFilters(){
+    const query = searchInput.value.toLowerCase().trim();
+    let visible = 0;
+
+    cards.forEach(card => {
+      const cat = card.dataset.cat;
+      const name = card.dataset.name;
+      const matchCat = (activeFilter === 'all' || cat === activeFilter);
+      const matchSearch = name.includes(query);
+
+      if(matchCat && matchSearch){
+        card.style.display = 'flex';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    toolCount.textContent = visible > 0
+      ? `Showing ${visible} Tool${visible > 1 ? 's' : ''}`
+      : 'No tools found';
+
+    const existing = grid.querySelector('.no-result');
+    if(existing) existing.remove();
+    if(visible === 0){
+      const msg = document.createElement('div');
+      msg.className = 'no-result';
+      msg.textContent = '😕 No tools found. Try a different keyword.';
+      grid.appendChild(msg);
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeFilter = tab.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilters);
+</script>
+
+</body>
+</html>
