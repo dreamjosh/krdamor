@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
     <title>Dream Josh - Jobs</title>
+    <meta name="description" content="Latest Central Govt, Rajasthan Govt और Private jobs की पूरी जानकारी। Eligibility, last date, apply process सब कुछ एक जगह।" />
+    <meta name="keywords" content="latest jobs, govt jobs 2026, rajasthan govt jobs, central govt jobs, private jobs, sarkari naukri" />
+    <meta name="theme-color" content="#123c9b" />
+    <link rel="canonical" href="https://dreamjosh.com/jobs.html" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <!-- Firebase SDK -->
@@ -11,6 +17,97 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+    <!-- ============================================================
+         🔍 AUTO SEO LOADER (Admin SEO Settings → apply on page load)
+         ============================================================ -->
+    <script>
+        (function () {
+            // 🔹 इस page का ID – admin में इसी ID से SEO save होती है
+            const PAGE_ID = 'jobs';
+
+            // 🔹 Fallback SEO (अगर Firestore/localStorage उपलब्ध न हो)
+            const FALLBACK = {
+                title: 'Latest Govt Jobs – Central, Rajasthan & Private | Dream Josh',
+                description: 'Latest Central Govt, Rajasthan Govt और Private jobs की पूरी जानकारी। Eligibility, last date, apply process सब कुछ एक जगह।',
+                keywords: 'latest jobs, govt jobs 2026, rajasthan govt jobs, central govt jobs, private jobs, sarkari naukri'
+            };
+
+            function setMeta(attr, name, content) {
+                if (!content) return;
+                let m = document.querySelector(`meta[${attr}="${name}"]`);
+                if (!m) {
+                    m = document.createElement('meta');
+                    m.setAttribute(attr, name);
+                    document.head.appendChild(m);
+                }
+                m.setAttribute('content', content);
+            }
+
+            function applySeo(seo) {
+                if (!seo) return;
+                if (seo.title) {
+                    document.title = seo.title;
+                    setMeta('property', 'og:title', seo.title);
+                    setMeta('name', 'twitter:title', seo.title);
+                    setMeta('name', 'twitter:card', 'summary_large_image');
+                }
+                if (seo.description) {
+                    setMeta('name', 'description', seo.description);
+                    setMeta('property', 'og:description', seo.description);
+                    setMeta('name', 'twitter:description', seo.description);
+                }
+                if (seo.keywords) setMeta('name', 'keywords', seo.keywords);
+                if (seo.canonical) {
+                    let link = document.querySelector('link[rel="canonical"]');
+                    if (!link) {
+                        link = document.createElement('link');
+                        link.rel = 'canonical';
+                        document.head.appendChild(link);
+                    }
+                    link.href = seo.canonical;
+                    setMeta('property', 'og:url', seo.canonical);
+                }
+            }
+
+            // 1️⃣ तुरंत fallback apply करें
+            applySeo(FALLBACK);
+
+            // 2️⃣ localStorage cache से apply करें
+            try {
+                const cached = JSON.parse(localStorage.getItem('dreamjosh_seo_settings') || '{}');
+                if (cached[PAGE_ID]) applySeo(cached[PAGE_ID]);
+            } catch (e) {}
+
+            // 3️⃣ Firestore से latest SEO fetch करें
+            function fetchSeoFromFirestore() {
+                if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) return;
+                try {
+                    const db = firebase.firestore();
+                    db.collection('dreamjosh').doc('seoSettings').get()
+                        .then(doc => {
+                            if (doc.exists && doc.data().pages && doc.data().pages[PAGE_ID]) {
+                                const seo = doc.data().pages[PAGE_ID];
+                                applySeo(seo);
+                                try {
+                                    const all = JSON.parse(localStorage.getItem('dreamjosh_seo_settings') || '{}');
+                                    all[PAGE_ID] = seo;
+                                    localStorage.setItem('dreamjosh_seo_settings', JSON.stringify(all));
+                                } catch (e) {}
+                            }
+                        })
+                        .catch(() => {});
+                } catch (e) {}
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', fetchSeoFromFirestore);
+            } else {
+                fetchSeoFromFirestore();
+            }
+            setTimeout(fetchSeoFromFirestore, 1000);
+        })();
+    </script>
 
     <style>
         :root {
@@ -459,13 +556,12 @@
         let currentSubCategory = 'all';
 
         // ============================================================
-        // RENDER NAV — Full navigation
+        // RENDER NAV
         // ============================================================
         function renderNav() {
             const nav = document.getElementById('dynamicNav');
             let html = `<a href="index.html" class="nav-btn">🏠 Home</a>`;
 
-            // 💼 Jobs dropdown (active)
             html += `
                 <div class="dropdown-wrapper" id="govtDropdown">
                     <button class="dropdown-btn active" onclick="toggleDropdownMobile('govt', event)">💼 Jobs <span class="arrow">▾</span></button>
@@ -484,7 +580,6 @@
                 </div>
             `;
 
-            // 🎯 Career dropdown
             html += `
                 <div class="dropdown-wrapper" id="careerDropdown">
                     <button class="dropdown-btn" onclick="toggleDropdownMobile('career', event)">🎯 Career <span class="arrow">▾</span></button>
@@ -497,7 +592,6 @@
                 </div>
             `;
 
-            // ⚙️ More dropdown
             html += `
                 <div class="dropdown-wrapper" id="moreDropdown">
                     <button class="dropdown-btn" onclick="toggleDropdownMobile('more', event)">⚙️ More <span class="arrow">▾</span></button>
@@ -510,7 +604,6 @@
                 </div>
             `;
 
-            // 🛠️ Services dropdown
             html += `
                 <div class="dropdown-wrapper" id="serviceDropdown">
                     <button class="dropdown-btn" onclick="toggleDropdownMobile('service', event)">🛠️ Services <span class="arrow">▾</span></button>
@@ -523,7 +616,6 @@
                 </div>
             `;
 
-            // 📝 Blog dropdown
             html += `
                 <div class="dropdown-wrapper" id="blogDropdown">
                     <button class="dropdown-btn" onclick="toggleDropdownMobile('blog', event)">📝 Blog <span class="arrow">▾</span></button>
@@ -536,7 +628,6 @@
                 </div>
             `;
 
-            // 📜 RSR dropdown
             html += `
                 <div class="dropdown-wrapper" id="rsrDropdown">
                     <button class="dropdown-btn" onclick="toggleDropdownMobile('rsr', event)">📜 RSR <span class="arrow">▾</span></button>
@@ -549,10 +640,7 @@
                 </div>
             `;
 
-            // 🛠️ Tools
             html += `<a href="tools.html" class="nav-btn">🛠️ Tools</a>`;
-
-            // 🔐 Admin
             html += `<a href="admin.html" class="nav-btn admin-btn">🔐 Admin</a>`;
 
             nav.innerHTML = html;
@@ -751,7 +839,7 @@
         }
 
         // ============================================================
-        // URL PARAM SUPPORT — ?cat=central / ?cat=state / ?cat=private
+        // URL PARAM SUPPORT
         // ============================================================
         function getCategoryFromURL() {
             const params = new URLSearchParams(window.location.search);
@@ -765,7 +853,6 @@
         // ============================================================
         document.addEventListener('DOMContentLoaded', () => {
             renderNav();
-            // URL se category check karo
             const urlCat = getCategoryFromURL();
             if (urlCat) currentCategory = urlCat;
             updateJobsUI();
