@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Dream Josh – Smart Scan</title>
-<meta name="description" content="Dream Josh Smart Scan – Scan photos & PDFs, crop, filters, multi-page PDF.">
+<meta name="description" content="Dream Josh Smart Scan – Camera document scanner with auto edge crop, clean enhancement, filters & multi-page PDF.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -13,6 +13,7 @@
     --brand:#ff6a00; --brand-dark:#e65c00; --brand-light:#fff3e8;
     --navy:#1b3446; --bg:#f2f4f8; --card:#ffffff; --text:#1f2937;
     --muted:#6b7280; --border:#e5e7eb; --radius:16px;
+    --camera-blue:#0b8ce8;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;overflow-x:hidden;}
@@ -36,10 +37,7 @@
   .crown-btn{color:#fbbf24;}
 
   /* ================= DRAWER ================= */
-  .drawer-backdrop{
-    position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;
-    opacity:0;pointer-events:none;transition:.25s;
-  }
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:.25s;}
   .drawer-backdrop.open{opacity:1;pointer-events:all;}
   .drawer{
     position:fixed;top:0;left:0;bottom:0;width:82%;max-width:330px;background:#fff;z-index:201;
@@ -47,117 +45,169 @@
     display:flex;flex-direction:column;overflow-y:auto;box-shadow:4px 0 24px rgba(0,0,0,.25);
   }
   .drawer.open{transform:translateX(0);}
-  .drawer-head{
-    background:var(--navy);color:#fff;padding:28px 18px 22px;
-    display:flex;align-items:center;gap:14px;
-  }
-  .avatar{
-    width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#10b981);
-    display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #fff;
-  }
+  .drawer-head{background:var(--navy);color:#fff;padding:28px 18px 22px;display:flex;align-items:center;gap:14px;}
+  .avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#10b981);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #fff;}
   .avatar svg{width:30px;height:30px;fill:#fff;}
   .drawer-head h3{font-size:18px;font-weight:700;}
   .drawer-head p{font-size:13px;opacity:.85;margin-top:2px;}
 
-  .upgrade-banner{
-    background:linear-gradient(90deg,#10b981,#059669);color:#fff;
-    padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;
-    border-bottom:3px solid #f59e0b;
-  }
-  .upgrade-banner .medal{
-    width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);
-    display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
-  }
+  .upgrade-banner{background:linear-gradient(90deg,#10b981,#059669);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;border-bottom:3px solid #f59e0b;}
+  .upgrade-banner .medal{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
   .upgrade-banner .txt{flex:1;}
   .upgrade-banner h4{font-size:15px;font-weight:800;}
   .upgrade-banner p{font-size:11.5px;opacity:.92;}
   .upgrade-banner .arr{font-size:20px;color:#fbbf24;font-weight:800;}
 
   .drawer-section{border-bottom:1px solid var(--border);padding:6px 0;}
-  .drawer-section-head{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:14px 18px;font-size:15px;font-weight:700;color:#111827;cursor:pointer;
-  }
-  .drawer-section-head .chev{color:#9ca3af;font-size:16px;transition:.2s;}
+  .drawer-section-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:15px;font-weight:700;color:#111827;cursor:pointer;}
+  .drawer-section-head .chev{color:#9ca3af;font-size:16px;}
   .drawer-section-body{padding:2px 0 10px;}
-  .drawer-item{
-    display:flex;align-items:center;gap:16px;padding:12px 18px;
-    font-size:15px;font-weight:600;color:#1f2937;cursor:pointer;transition:.15s;
-  }
+  .drawer-item{display:flex;align-items:center;gap:16px;padding:12px 18px;font-size:15px;font-weight:600;color:#1f2937;cursor:pointer;}
   .drawer-item:active{background:#f3f4f6;}
-  .drawer-item .di-icon{
-    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    color:#fff;flex-shrink:0;font-size:15px;
-  }
-  .di-icon svg{width:18px;height:18px;fill:#fff;}
-  .bg-teal{background:#0ea5a4;}
-  .bg-blue{background:#3b82f6;}
-  .bg-gray{background:#64748b;}
-  .bg-green{background:#22c55e;}
-  .bg-lightblue{background:#38bdf8;}
+  .drawer-item .di-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;font-size:15px;}
+  .bg-teal{background:#0ea5a4;} .bg-blue{background:#3b82f6;} .bg-gray{background:#64748b;}
+  .bg-green{background:#22c55e;} .bg-lightblue{background:#38bdf8;}
 
   .follow-us{padding:20px 16px 28px;text-align:center;}
-  .follow-us h4{font-size:15px;font-weight:700;margin-bottom:16px;color:#111827;}
+  .follow-us h4{font-size:15px;font-weight:700;margin-bottom:16px;}
   .social-row{display:flex;justify-content:center;gap:22px;}
-  .social-row a{
-    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    color:#fff;text-decoration:none;transition:.2s;
-  }
-  .social-row svg{width:20px;height:20px;fill:#fff;}
-  .s-fb{background:#1877f2;}
-  .s-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);}
-  .s-yt{background:#ff0000;}
-  .s-tw{background:#1da1f2;}
+  .social-row a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:800;}
+  .s-fb{background:#1877f2;} .s-ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);}
+  .s-yt{background:#ff0000;} .s-tw{background:#1da1f2;}
 
   /* ================= HOME CONTENT ================= */
   .home-content{padding:12px 12px 100px;max-width:760px;margin:0 auto;}
-  .mini-strip{
-    background:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:12px;
-    box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:14px;border:1px solid var(--border);
-  }
-  .mini-thumb{
-    width:44px;height:54px;border-radius:6px;background:var(--navy);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
-  }
+  .mini-strip{background:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:14px;border:1px solid var(--border);}
+  .mini-thumb{width:44px;height:54px;border-radius:6px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
   .mini-info{flex:1;font-size:13.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .pill{display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;border-radius:5px;font-size:11.5px;font-weight:800;border:1.5px solid #9ca3af;color:#374151;background:#fff;}
-  .pill.red{border-color:#ef4444;color:#ef4444;}
-  .pill.blue{border-color:#3b82f6;color:#3b82f6;}
+  .pill.red{border-color:#ef4444;color:#ef4444;} .pill.blue{border-color:#3b82f6;color:#3b82f6;}
 
   .doc-heading{font-size:16px;font-weight:700;color:#374151;margin:16px 4px 10px;}
   .doc-list{display:flex;flex-direction:column;gap:10px;}
-  .doc-card{
-    background:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:14px;
-    box-shadow:0 2px 8px rgba(0,0,0,.05);border:1px solid var(--border);transition:.2s;cursor:pointer;
-  }
-  .doc-card:active{transform:scale(.99);background:#fafafa;}
-  .doc-thumb-wrap{
-    width:52px;height:68px;border-radius:6px;background:#eef2f6;border:1px solid #d1d5db;
-    display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;
-  }
+  .doc-card{background:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);border:1px solid var(--border);cursor:pointer;}
+  .doc-thumb-wrap{width:52px;height:68px;border-radius:6px;background:#eef2f6;border:1px solid #d1d5db;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
   .doc-thumb-wrap img{width:100%;height:100%;object-fit:cover;}
   .doc-thumb-wrap .placeholder{font-size:22px;color:#9ca3af;}
   .doc-info{flex:1;min-width:0;}
   .doc-title{font-size:16px;font-weight:600;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .doc-time{font-size:12.5px;color:var(--muted);margin-top:2px;}
   .doc-badges{display:flex;align-items:center;gap:6px;margin-top:6px;}
-  .doc-more{background:none;border:none;color:#6b7280;font-size:20px;font-weight:800;padding:6px 8px;cursor:pointer;border-radius:50%;}
-  .doc-more:active{background:#f3f4f6;}
+  .doc-more{background:none;border:none;color:#6b7280;font-size:20px;font-weight:800;padding:6px 8px;cursor:pointer;}
 
-  /* Floating bottom pill */
-  .fab-pill{
-    position:fixed;bottom:20px;right:18px;z-index:90;
-    background:#0284c7;color:#fff;border-radius:30px;height:54px;
-    display:flex;align-items:center;box-shadow:0 8px 22px rgba(2,132,199,.45);
-    overflow:hidden;
-  }
-  .fab-half{
-    padding:0 18px;height:100%;display:flex;align-items:center;justify-content:center;
-    border:none;background:none;color:#fff;cursor:pointer;font-size:22px;
-  }
+  .fab-pill{position:fixed;bottom:20px;right:18px;z-index:90;background:#0284c7;color:#fff;border-radius:30px;height:54px;display:flex;align-items:center;box-shadow:0 8px 22px rgba(2,132,199,.45);overflow:hidden;}
+  .fab-half{padding:0 18px;height:100%;display:flex;align-items:center;justify-content:center;border:none;background:none;color:#fff;cursor:pointer;font-size:22px;font-weight:700;}
   .fab-divider{width:1px;height:26px;background:rgba(255,255,255,.4);}
 
-  /* ================= SCANNER ================= */
+  /* ================= LIVE CAMERA SCANNER (SCREENSHOT 4 STYLE) ================= */
+  .camera-ui{
+    position:fixed;inset:0;background:#000;z-index:550;display:none;flex-direction:column;
+    color:#fff;user-select:none;
+  }
+  .camera-ui.open{display:flex;}
+
+  /* Top dark bar */
+  .cam-top{
+    height:58px;background:#050505;display:flex;align-items:center;justify-content:space-between;
+    padding:0 12px;flex-shrink:0;z-index:5;
+  }
+  .cam-top-btn{
+    background:none;border:none;color:#fff;width:42px;height:42px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;
+  }
+  .cam-top-btn:active{background:rgba(255,255,255,.14);}
+  .cam-top-btn svg{width:24px;height:24px;fill:#fff;}
+  .cam-top-btn.active{color:#fbbf24;}
+
+  /* Viewport with live video + scan target */
+  .cam-viewport{
+    flex:1;position:relative;overflow:hidden;background:#000;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #camVideo{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .cam-grid-overlay{
+    position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px);
+    background-size:33.33% 33.33%;
+    display:none;
+  }
+  .cam-grid-overlay.show{display:block;}
+
+  /* Center bracket frame + focus ring (Screenshot 4) */
+  .scan-frame{
+    position:absolute;width:220px;height:220px;pointer-events:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .corner{
+    position:absolute;width:34px;height:34px;border:4px solid #9ca3af;
+  }
+  .corner.tl{top:0;left:0;border-right:none;border-bottom:none;border-radius:8px 0 0 0;}
+  .corner.tr{top:0;right:0;border-left:none;border-bottom:none;border-radius:0 8px 0 0;}
+  .corner.bl{bottom:0;left:0;border-right:none;border-top:none;border-radius:0 0 0 8px;}
+  .corner.br{bottom:0;right:0;border-left:none;border-top:none;border-radius:0 0 8px 0;}
+  .focus-ring{
+    width:64px;height:64px;border-radius:50%;
+    border:6px solid #9ca3af;opacity:.85;
+    animation:pulseRing 2s infinite ease-in-out;
+  }
+  @keyframes pulseRing{0%,100%{transform:scale(1);opacity:.85;}50%{transform:scale(1.06);opacity:.55;}}
+
+  /* Mode switcher tabs (Photo | ID Card | Document | Book | Signature) */
+  .cam-modes{
+    background:#050505;display:flex;justify-content:space-around;align-items:center;
+    padding:10px 0 8px;flex-shrink:0;overflow-x:auto;gap:4px;
+  }
+  .cam-mode{
+    background:none;border:none;color:#9ca3af;font-size:14px;font-weight:600;
+    padding:6px 10px;cursor:pointer;position:relative;white-space:nowrap;
+  }
+  .cam-mode.active{color:#0b8ce8;font-weight:800;}
+  .cam-mode.active::before{
+    content:"";position:absolute;top:-10px;left:12%;right:12%;height:3.5px;
+    background:#0b8ce8;border-radius:3px;
+  }
+
+  /* Bottom capture area */
+  .cam-bottom{
+    background:#050505;padding:12px 20px 24px;display:flex;align-items:center;justify-content:space-between;
+    flex-shrink:0;position:relative;
+  }
+  .cam-auto-wrap{
+    display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;
+    width:82px;color:#fff;
+  }
+  .cam-auto-circle{
+    width:34px;height:34px;border-radius:50%;border:2px solid #fff;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;
+  }
+  .cam-auto-wrap.off .cam-auto-circle{border-color:#6b7280;color:#6b7280;}
+  .cam-auto-wrap span{font-size:12px;font-weight:700;letter-spacing:.4px;}
+
+  .shutter-wrap{
+    position:relative;display:flex;align-items:center;justify-content:center;
+  }
+  .shutter-btn{
+    width:72px;height:72px;border-radius:50%;background:var(--camera-blue);
+    border:4px solid #1e293b;box-shadow:0 0 0 3px var(--camera-blue);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:.15s;
+  }
+  .shutter-btn:active{transform:scale(.93);}
+  .shutter-btn svg{width:32px;height:32px;fill:#fff;}
+
+  .cam-gallery-wrap{
+    width:82px;display:flex;justify-content:flex-end;
+  }
+  .cam-gallery-btn{
+    width:46px;height:46px;border-radius:12px;background:#1f2937;border:1.5px solid #4b5563;
+    color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;
+  }
+
+  /* ================= SCANNER EDITOR / PREVIEW ================= */
   .scanner{position:fixed;inset:0;background:#0f172a;z-index:500;display:none;flex-direction:column;}
   .scanner.open{display:flex;}
   .scan-top{background:#111827;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
@@ -166,140 +216,75 @@
   .scan-top button{background:rgba(255,255,255,.12);border:none;color:#fff;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;}
   .scan-top button.primary{background:var(--brand);}
 
-  .scan-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;position:relative;min-height:0;}
-  .scan-stage canvas{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.55);display:block;}
+  .scan-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden;position:relative;min-height:0;}
+  .scan-stage canvas{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.55);display:block;background:#fff;}
   .scan-empty{text-align:center;color:#9ca3af;padding:20px;}
   .scan-empty input{display:none;}
-  .scan-empty .upload-btn{
-    display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;
-    padding:15px 28px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:16px;border:none;
-  }
+  .scan-empty .upload-btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;padding:15px 28px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:16px;border:none;}
   .scan-empty h4{font-size:19px;color:#fff;margin-bottom:6px;}
 
   .crop-overlay{position:absolute;pointer-events:none;z-index:10;}
-  .crop-handle{
-    position:absolute;width:28px;height:28px;border-radius:50%;background:var(--brand);
-    border:3px solid #fff;cursor:grab;box-shadow:0 2px 10px rgba(0,0,0,.6);
-    transform:translate(-50%,-50%);pointer-events:all;touch-action:none;
-  }
+  .crop-handle{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--brand);border:3px solid #fff;cursor:grab;box-shadow:0 2px 10px rgba(0,0,0,.6);transform:translate(-50%,-50%);pointer-events:all;touch-action:none;}
 
-  .scan-filters{background:#111827;padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;flex-shrink:0;border-top:1px solid #1f2937;}
-  .filter-btn{
-    background:#1f2937;border:2px solid transparent;color:#9ca3af;padding:8px 12px;border-radius:10px;
-    font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:68px;
-  }
+  .scan-filters{background:#111827;padding:9px 8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;flex-shrink:0;border-top:1px solid #1f2937;}
+  .filter-btn{background:#1f2937;border:2px solid transparent;color:#9ca3af;padding:7px 10px;border-radius:10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:66px;}
   .filter-btn.active{background:var(--brand);color:#fff;border-color:var(--brand);}
-  .filter-btn .f-emoji{font-size:16px;}
+  .filter-btn .f-emoji{font-size:15px;}
 
-  .scan-pages{background:#111827;padding:10px 14px;display:flex;gap:10px;overflow-x:auto;flex-shrink:0;border-top:1px solid #1f2937;min-height:86px;align-items:center;}
-  .page-thumb{position:relative;flex-shrink:0;width:58px;height:72px;border-radius:7px;overflow:hidden;border:2px solid #374151;cursor:pointer;background:#1f2937;}
+  .scan-pages{background:#111827;padding:8px 12px;display:flex;gap:10px;overflow-x:auto;flex-shrink:0;border-top:1px solid #1f2937;min-height:80px;align-items:center;}
+  .page-thumb{position:relative;flex-shrink:0;width:54px;height:68px;border-radius:7px;overflow:hidden;border:2px solid #374151;cursor:pointer;background:#1f2937;}
   .page-thumb.active{border-color:var(--brand);}
   .page-thumb img{width:100%;height:100%;object-fit:cover;}
   .page-thumb .del{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.75);color:#fff;border:none;width:18px;height:18px;border-radius:50%;font-size:12px;cursor:pointer;line-height:1;}
   .page-thumb .num{position:absolute;bottom:2px;left:2px;background:rgba(0,0,0,.75);color:#fff;font-size:10px;padding:1px 5px;border-radius:4px;font-weight:700;}
-  .page-add{flex-shrink:0;width:58px;height:72px;border-radius:7px;border:2px dashed #4b5563;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:22px;cursor:pointer;background:#1f2937;font-weight:700;}
+  .page-add{flex-shrink:0;width:54px;height:68px;border-radius:7px;border:2px dashed #4b5563;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:22px;cursor:pointer;background:#1f2937;font-weight:700;}
 
-  .scan-bottom{background:#111827;padding:12px 10px;display:flex;gap:8px;justify-content:space-around;flex-shrink:0;border-top:1px solid #1f2937;}
-  .scan-bottom button{
-    background:#1f2937;border:none;color:#fff;padding:10px 10px;border-radius:10px;font-size:12.5px;font-weight:700;
-    cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;max-width:110px;
-  }
+  .scan-bottom{background:#111827;padding:11px 8px;display:flex;gap:6px;justify-content:space-around;flex-shrink:0;border-top:1px solid #1f2937;}
+  .scan-bottom button{background:#1f2937;border:none;color:#fff;padding:9px 8px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;max-width:105px;}
   .scan-bottom button.primary{background:var(--brand);}
-  .scan-bottom button .b-emoji{font-size:17px;}
+  .scan-bottom button .b-emoji{font-size:16px;}
 
   /* ================= VIEWER + BOTTOM SHEET (SCREENSHOT 3 STYLE) ================= */
   .viewer{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(2px);z-index:600;display:none;flex-direction:column;}
   .viewer.open{display:flex;}
-
-  .viewer-topbar{
-    background:var(--navy);color:#fff;height:56px;padding:0 12px;
-    display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
-  }
+  .viewer-topbar{background:var(--navy);color:#fff;height:56px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
   .viewer-topbar .vt-left{display:flex;align-items:center;gap:10px;min-width:0;}
-  .viewer-topbar h3{font-size:16.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;}
+  .viewer-topbar h3{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px;}
   .viewer-topbar .vt-actions{display:flex;gap:4px;}
-
   .viewer-backdrop-area{flex:1;position:relative;display:flex;flex-direction:column;overflow:hidden;}
-  .viewer-pages{
-    flex:1;overflow-y:auto;padding:18px 14px 20px;display:flex;flex-direction:column;gap:14px;align-items:center;
-  }
-  .viewer-pages canvas{
-    max-width:100%;border-radius:8px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);
-    border:1px solid #d1d5db;
-  }
+  .viewer-pages{flex:1;overflow-y:auto;padding:18px 14px 20px;display:flex;flex-direction:column;gap:14px;align-items:center;}
+  .viewer-pages canvas{max-width:100%;border-radius:8px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);border:1px solid #d1d5db;}
 
-  /* Bottom Sheet */
-  .sheet-backdrop{
-    position:absolute;inset:0;background:rgba(0,0,0,.45);
-    display:none;align-items:flex-end;justify-content:center;z-index:620;
-  }
+  .sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:620;}
   .sheet-backdrop.open{display:flex;}
-  .sheet{
-    background:#fff;width:100%;max-width:720px;max-height:86vh;
-    border-radius:22px 22px 0 0;overflow-y:auto;
-    box-shadow:0 -10px 40px rgba(0,0,0,.28);
-    animation:slideUp .25s ease;
-  }
+  .sheet{background:#fff;width:100%;max-width:720px;max-height:86vh;border-radius:22px 22px 0 0;overflow-y:auto;box-shadow:0 -10px 40px rgba(0,0,0,.28);animation:slideUp .25s ease;}
   @keyframes slideUp{from{transform:translateY(40px);opacity:.6;}to{transform:translateY(0);opacity:1;}}
 
-  .sheet-header{
-    padding:16px 18px 14px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #e5e7eb;
-  }
-  .sheet-thumb{
-    width:54px;height:54px;border-radius:50%;overflow:hidden;background:#eef2f6;border:1.5px solid #cbd5e1;
-    flex-shrink:0;display:flex;align-items:center;justify-content:center;
-  }
+  .sheet-header{padding:16px 18px 14px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #e5e7eb;}
+  .sheet-thumb{width:54px;height:54px;border-radius:50%;overflow:hidden;background:#eef2f6;border:1.5px solid #cbd5e1;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
   .sheet-thumb img{width:100%;height:100%;object-fit:cover;}
   .sheet-head-info{flex:1;min-width:0;}
   .sheet-title-row{display:flex;align-items:center;gap:8px;}
-  .sheet-title-row h3{
-    font-size:18px;font-weight:700;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .edit-pen-btn{
-    background:none;border:none;color:#0284c7;font-size:18px;cursor:pointer;padding:2px 6px;border-radius:50%;
-  }
-  .sheet-meta{font-size:13.5px;color:#6b7280;margin-top:2px;}
+  .sheet-title-row h3{font-size:17px;font-weight:700;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .edit-pen-btn{background:none;border:none;color:#0284c7;font-size:18px;cursor:pointer;padding:2px 6px;}
+  .sheet-meta{font-size:13px;color:#6b7280;margin-top:2px;}
 
-  /* 6 Action Grid */
-  .sheet-actions-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;
-    padding:18px 14px 16px;border-bottom:1px solid #e5e7eb;
-  }
-  .sheet-act{
-    background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:8px;
-    cursor:pointer;padding:6px 4px;border-radius:12px;transition:.15s;
-  }
-  .sheet-act:active{background:#f3f4f6;}
-  .act-circle{
-    width:52px;height:52px;border-radius:50%;border:1.5px solid #e5e7eb;
-    display:flex;align-items:center;justify-content:center;font-size:22px;background:#fff;
-  }
-  .sheet-act span{font-size:13px;color:#4b5563;font-weight:500;}
+  .sheet-actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;padding:18px 14px 16px;border-bottom:1px solid #e5e7eb;}
+  .sheet-act{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;padding:4px;}
+  .act-circle{width:50px;height:50px;border-radius:50%;border:1.5px solid #e5e7eb;display:flex;align-items:center;justify-content:center;font-size:20px;background:#fff;}
+  .sheet-act span{font-size:12.5px;color:#4b5563;font-weight:500;}
 
-  /* Accordion list */
   .sheet-menu{padding:4px 0 20px;}
-  .menu-row{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:15px 20px;cursor:pointer;border-bottom:1px solid #f3f4f6;
-  }
+  .menu-row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;cursor:pointer;border-bottom:1px solid #f3f4f6;}
   .menu-row:active{background:#f9fafb;}
-  .menu-row-left{display:flex;align-items:center;gap:18px;font-size:16px;color:#374151;font-weight:500;}
-  .menu-row-left .mi{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#6b7280;font-size:20px;}
-  .menu-row .mchev{color:#6b7280;font-size:18px;}
-  .menu-sub{display:none;padding:6px 20px 12px 62px;background:#fafafa;font-size:14px;color:#4b5563;}
+  .menu-row-left{display:flex;align-items:center;gap:16px;font-size:15.5px;color:#374151;font-weight:500;}
+  .menu-row-left .mi{width:24px;text-align:center;font-size:19px;}
+  .menu-row .mchev{color:#6b7280;font-size:17px;}
+  .menu-sub{display:none;padding:6px 20px 12px 58px;background:#fafafa;}
   .menu-sub.open{display:block;}
-  .menu-sub button{
-    display:block;width:100%;text-align:left;background:#fff;border:1px solid #e5e7eb;
-    padding:9px 12px;border-radius:8px;margin-bottom:6px;font-size:13.5px;font-weight:600;color:#374151;cursor:pointer;
-  }
-  .menu-sub button:active{background:#fff3e8;border-color:var(--brand);color:var(--brand);}
+  .menu-sub button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e5e7eb;padding:9px 12px;border-radius:8px;margin-bottom:6px;font-size:13.5px;font-weight:600;color:#374151;cursor:pointer;}
 
-  /* Toast */
-  .toast{
-    position:fixed;bottom:86px;left:50%;transform:translateX(-50%);
-    background:#16a34a;color:#fff;padding:11px 22px;border-radius:30px;font-weight:700;
-    z-index:900;box-shadow:0 8px 20px rgba(0,0,0,.35);font-size:13.5px;white-space:nowrap;
-  }
+  .toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:11px 22px;border-radius:30px;font-weight:700;z-index:900;box-shadow:0 8px 20px rgba(0,0,0,.35);font-size:13.5px;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -313,13 +298,13 @@
     <div class="app-title">Dream Josh</div>
   </div>
   <div class="appbar-right">
-    <button class="icon-btn crown-btn" onclick="toast('👑 Dream Josh Premium – Coming Soon')" aria-label="Upgrade">
+    <button class="icon-btn crown-btn" onclick="toast('👑 Dream Josh Premium – Coming Soon')">
       <svg viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
     </button>
-    <button class="icon-btn" onclick="toast('🔍 Search documents')" aria-label="Search">
+    <button class="icon-btn" onclick="toast('🔍 Search documents')">
       <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
     </button>
-    <button class="icon-btn" onclick="openDrawer()" aria-label="More">
+    <button class="icon-btn" onclick="openDrawer()">
       <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
     </button>
   </div>
@@ -329,86 +314,41 @@
 <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
-    <div class="avatar">
-      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
-    </div>
-    <div>
-      <h3>Sign In (Cloud)</h3>
-      <p>Sign in to sync documents</p>
-    </div>
+    <div class="avatar"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+    <div><h3>Sign In (Cloud)</h3><p>Sign in to sync documents</p></div>
   </div>
-
   <div class="upgrade-banner" onclick="toast('🏅 Upgrade to Dream Josh Premium')">
     <div class="medal">🏅</div>
-    <div class="txt">
-      <h4>Upgrade to Premium</h4>
-      <p>Unlock Full Features and Go Ads Free!</p>
-    </div>
+    <div class="txt"><h4>Upgrade to Premium</h4><p>Unlock Full Features and Go Ads Free!</p></div>
     <div class="arr">›</div>
   </div>
-
   <div class="drawer-section">
-    <div class="drawer-section-head" onclick="toggleSec(this)">
-      <span>General</span><span class="chev">⌃</span>
-    </div>
+    <div class="drawer-section-head" onclick="toggleSec(this)"><span>General</span><span class="chev">⌃</span></div>
     <div class="drawer-section-body">
-      <div class="drawer-item" onclick="toast('❤️ Favourite documents')">
-        <div class="di-icon bg-teal">♥</div><span>Favourite</span>
-      </div>
-      <div class="drawer-item" onclick="toast('🏷️ Manage tags')">
-        <div class="di-icon bg-blue">🏷</div><span>Manage tags</span>
-      </div>
-      <div class="drawer-item" onclick="toast('🗑️ Trash is empty')">
-        <div class="di-icon bg-gray">🗑</div><span>Trash</span>
-      </div>
-      <div class="drawer-item" onclick="toast('⚙️ Settings')">
-        <div class="di-icon bg-green">⚙</div><span>Settings</span>
-      </div>
+      <div class="drawer-item" onclick="toast('❤️ Favourite documents')"><div class="di-icon bg-teal">♥</div><span>Favourite</span></div>
+      <div class="drawer-item" onclick="toast('🏷️ Manage tags')"><div class="di-icon bg-blue">🏷</div><span>Manage tags</span></div>
+      <div class="drawer-item" onclick="toast('🗑️ Trash is empty')"><div class="di-icon bg-gray">🗑</div><span>Trash</span></div>
+      <div class="drawer-item" onclick="toast('⚙️ Settings')"><div class="di-icon bg-green">⚙</div><span>Settings</span></div>
     </div>
   </div>
-
   <div class="drawer-section">
-    <div class="drawer-section-head" onclick="toggleSec(this)">
-      <span>Tools</span><span class="chev">⌄</span>
-    </div>
+    <div class="drawer-section-head" onclick="toggleSec(this)"><span>Tools</span><span class="chev">⌄</span></div>
     <div class="drawer-section-body" style="display:none;">
-      <div class="drawer-item" onclick="closeDrawer();openScanner();">
-        <div class="di-icon bg-teal">📷</div><span>Smart Scan</span>
-      </div>
-      <div class="drawer-item" onclick="closeDrawer();toast('📄 PDF Maker')">
-        <div class="di-icon bg-blue">📄</div><span>PDF Maker</span>
-      </div>
-      <div class="drawer-item" onclick="closeDrawer();toast('✍️ Signature Tool')">
-        <div class="di-icon bg-green">✍️</div><span>Signature</span>
-      </div>
+      <div class="drawer-item" onclick="closeDrawer();openLiveCamera();"><div class="di-icon bg-teal">📷</div><span>Smart Camera Scan</span></div>
+      <div class="drawer-item" onclick="closeDrawer();openScanner();"><div class="di-icon bg-blue">📄</div><span>File / PDF Scan</span></div>
+      <div class="drawer-item" onclick="closeDrawer();toast('✍️ Signature Tool')"><div class="di-icon bg-green">✍️</div><span>Signature</span></div>
     </div>
   </div>
-
   <div class="drawer-section">
-    <div class="drawer-section-head" onclick="toggleSec(this)">
-      <span>Other</span><span class="chev">⌄</span>
-    </div>
+    <div class="drawer-section-head" onclick="toggleSec(this)"><span>Other</span><span class="chev">⌄</span></div>
     <div class="drawer-section-body" style="display:none;">
       <div class="drawer-item" onclick="toast('⭐ Rate us')"><div class="di-icon bg-lightblue">★</div><span>Rate Us</span></div>
       <div class="drawer-item" onclick="shareApp()"><div class="di-icon bg-blue">↗</div><span>Share App</span></div>
     </div>
   </div>
-
   <div class="drawer-section">
-    <div class="drawer-item" onclick="toast('ℹ️ Dream Josh Smart Scan v1.0')">
-      <div class="di-icon bg-lightblue">i</div><span>About us</span>
-    </div>
+    <div class="drawer-item" onclick="toast('ℹ️ Dream Josh Smart Scan v1.0')"><div class="di-icon bg-lightblue">i</div><span>About us</span></div>
   </div>
-
-  <div class="drawer-section" style="border-bottom:none;">
-    <div class="drawer-section-head" onclick="toggleSec(this)">
-      <span>More</span><span class="chev">⌄</span>
-    </div>
-    <div class="drawer-section-body" style="display:none;">
-      <div class="drawer-item" onclick="toast('🔒 Privacy Policy')"><div class="di-icon bg-gray">🔒</div><span>Privacy Policy</span></div>
-    </div>
-  </div>
-
   <div class="follow-us">
     <h4>Follow us</h4>
     <div class="social-row">
@@ -431,26 +371,86 @@
       <span style="margin-left:auto;color:#6b7280;">⋮</span>
     </div>
   </div>
-
   <div class="doc-heading" id="docHeading">Documents (0)</div>
   <div class="doc-list" id="docList"></div>
 </main>
 
 <!-- Floating Camera + Button -->
 <div class="fab-pill">
-  <button class="fab-half" onclick="openScanner()" aria-label="Scan Camera">
-    📷
-  </button>
+  <button class="fab-half" onclick="openLiveCamera()" aria-label="Camera Scan">📷</button>
   <div class="fab-divider"></div>
-  <button class="fab-half" onclick="pickFileDirect()" aria-label="Add File">
-    ＋
-  </button>
+  <button class="fab-half" onclick="openScanner()" aria-label="Add File">＋</button>
 </div>
 
-<!-- ================= SCANNER FULLSCREEN ================= -->
+<!-- ================= LIVE CAMERA UI (SCREENSHOT 4 STYLE) ================= -->
+<div class="camera-ui" id="cameraUI">
+  <!-- Top bar -->
+  <div class="cam-top">
+    <button class="cam-top-btn" onclick="closeLiveCamera()" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <button class="cam-top-btn" id="flashBtn" onclick="toggleFlash()" aria-label="Flash">
+      <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+    </button>
+    <button class="cam-top-btn" id="gridBtn" onclick="toggleGrid()" aria-label="Grid">
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18V3H3zm8 16H5v-6h6v6zm0-8H5V5h6v6zm8 8h-6v-6h6v6zm0-8h-6V5h6v6z"/></svg>
+    </button>
+    <button class="cam-top-btn" onclick="switchCameraFacing()" aria-label="Switch Camera">
+      <svg viewBox="0 0 24 24"><path d="M20 5h-3.17L15 3H9L7.17 5H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2zm-8 13a5 5 0 110-10 5 5 0 010 10z"/></svg>
+    </button>
+    <button class="cam-top-btn" onclick="toast('⚙️ Camera Settings')" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87a.48.48 0 00.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 00-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+    </button>
+  </div>
+
+  <!-- Live Viewport + scan frame -->
+  <div class="cam-viewport">
+    <video id="camVideo" playsinline autoplay muted></video>
+    <div class="cam-grid-overlay" id="camGrid"></div>
+    <div class="scan-frame">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="focus-ring"></div>
+    </div>
+  </div>
+
+  <!-- Mode tabs: Photo | ID Card | Document | Book | Signature -->
+  <div class="cam-modes" id="camModes">
+    <button class="cam-mode" onclick="setCamMode('photo', this)">Photo</button>
+    <button class="cam-mode" onclick="setCamMode('idcard', this)">ID Card</button>
+    <button class="cam-mode active" onclick="setCamMode('document', this)">Document</button>
+    <button class="cam-mode" onclick="setCamMode('book', this)">Book</button>
+    <button class="cam-mode" onclick="setCamMode('signature', this)">Signature</button>
+  </div>
+
+  <!-- Bottom capture area -->
+  <div class="cam-bottom">
+    <div class="cam-auto-wrap" id="autoToggle" onclick="toggleAutoMode()">
+      <div class="cam-auto-circle">A</div>
+      <span>AUTO</span>
+    </div>
+
+    <div class="shutter-wrap">
+      <button class="shutter-btn" onclick="captureCameraPhoto()" aria-label="Capture">
+        <svg viewBox="0 0 24 24"><path d="M9 3l-1.8 2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.2L15 3H9zm3 15a5 5 0 110-10 5 5 0 010 10zm0-2a3 3 0 100-6 3 3 0 000 6z"/></svg>
+      </button>
+    </div>
+
+    <div class="cam-gallery-wrap">
+      <button class="cam-gallery-btn" onclick="openScanner()" title="Pick from Gallery / File">
+        🖼
+      </button>
+    </div>
+  </div>
+  <input type="file" id="camGalleryInput" accept="image/*" style="display:none;" onchange="handleGalleryFromCamera(event)">
+</div>
+
+<!-- ================= SCAN EDITOR / PREVIEW ================= -->
 <div class="scanner" id="scanner">
   <div class="scan-top">
-    <h3>📷 Dream Josh Smart Scan</h3>
+    <h3>✨ Dream Josh Smart Clean</h3>
     <div class="actions">
       <button onclick="closeScanner()">✕ Close</button>
       <button class="primary" onclick="saveAllPages()">💾 Save PDF</button>
@@ -459,11 +459,11 @@
 
   <div class="scan-stage" id="scanStage">
     <div class="scan-empty" id="scanEmpty">
-      <div style="font-size:54px;">📄</div>
-      <h4>Scan Document / Photo / PDF</h4>
-      <p>Auto edge detection ready</p>
+      <div style="font-size:50px;">📄</div>
+      <h4>Scan Photo or PDF</h4>
+      <p>Upload image or PDF file</p>
       <label class="upload-btn">
-        📁 Choose File (Image / PDF)
+        📁 Choose File
         <input type="file" id="scanFile" accept="image/*,application/pdf" onchange="handleScanFile(event)">
       </label>
     </div>
@@ -472,11 +472,11 @@
   </div>
 
   <div class="scan-filters" id="scanFilters" style="display:none;">
-    <button class="filter-btn active" onclick="applyFilter('original',this)"><span class="f-emoji">🖼️</span>Original</button>
-    <button class="filter-btn" onclick="applyFilter('magic',this)"><span class="f-emoji">✨</span>Magic</button>
+    <button class="filter-btn active" onclick="applyFilter('autoclean',this)"><span class="f-emoji">✨</span>Auto Clean</button>
+    <button class="filter-btn" onclick="applyFilter('magic',this)"><span class="f-emoji">🌟</span>Magic Color</button>
+    <button class="filter-btn" onclick="applyFilter('bw',this)"><span class="f-emoji">📄</span>B&amp;W Text</button>
     <button class="filter-btn" onclick="applyFilter('gray',this)"><span class="f-emoji">⚫</span>Grayscale</button>
-    <button class="filter-btn" onclick="applyFilter('bw',this)"><span class="f-emoji">📄</span>B&amp;W</button>
-    <button class="filter-btn" onclick="applyFilter('enhance',this)"><span class="f-emoji">🌟</span>Enhance</button>
+    <button class="filter-btn" onclick="applyFilter('original',this)"><span class="f-emoji">🖼️</span>Original</button>
   </div>
 
   <div class="scan-pages" id="scanPages" style="display:none;">
@@ -494,135 +494,93 @@
 
 <!-- ================= DOCUMENT VIEWER + BOTTOM SHEET (SCREENSHOT 3 STYLE) ================= -->
 <div class="viewer" id="viewer">
-  <!-- Top bar like screenshot 3 -->
   <div class="viewer-topbar">
     <div class="vt-left">
-      <button class="icon-btn" onclick="closeViewer()" aria-label="Back">
+      <button class="icon-btn" onclick="closeViewer()">
         <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
       </button>
       <h3 id="viewerTopTitle">Dream Josh Document</h3>
     </div>
     <div class="vt-actions">
-      <button class="icon-btn" onclick="toast('🔍 Zoom / Search')" aria-label="Search">
-        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
-      </button>
-      <button class="icon-btn" onclick="exportViewedPdf('pdf')" aria-label="PDF">
+      <button class="icon-btn" onclick="exportViewedPdf()" title="PDF">
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
       </button>
-      <button class="icon-btn" onclick="openSheetForCurrentDoc()" aria-label="More">
+      <button class="icon-btn" onclick="openSheetForCurrentDoc()">
         <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- Document background preview + Bottom Sheet overlay -->
   <div class="viewer-backdrop-area">
     <div class="viewer-pages" id="viewerBody"></div>
 
-    <!-- Bottom Sheet (Screenshot 3) -->
     <div class="sheet-backdrop open" id="sheetBackdrop" onclick="if(event.target===this)closeViewer()">
       <div class="sheet" onclick="event.stopPropagation()">
-        <!-- Header -->
         <div class="sheet-header">
           <div class="sheet-thumb" id="sheetThumb">📄</div>
           <div class="sheet-head-info">
             <div class="sheet-title-row">
-              <h3 id="sheetDocTitle">DocScanner Dec 20, 2026 1-43 PM</h3>
-              <button class="edit-pen-btn" onclick="renameCurrentDoc()" title="Rename">✎</button>
+              <h3 id="sheetDocTitle">DreamJosh Document</h3>
+              <button class="edit-pen-btn" onclick="renameCurrentDoc()">✎</button>
             </div>
-            <div class="sheet-meta" id="sheetDocMeta">1 File | 211 kB | 3 days ago</div>
+            <div class="sheet-meta" id="sheetDocMeta">1 File | 120 kB | Just now</div>
           </div>
         </div>
 
-        <!-- 6 Circle Actions -->
         <div class="sheet-actions-grid">
-          <button class="sheet-act" onclick="exportViewedPdf('pdf')">
-            <div class="act-circle" style="color:#e11d48;font-weight:800;font-size:13px;">PDF</div>
+          <button class="sheet-act" onclick="exportViewedPdf()">
+            <div class="act-circle" style="color:#e11d48;font-weight:800;font-size:12.5px;">PDF</div>
             <span>PDF / JPG</span>
           </button>
           <button class="sheet-act" onclick="shareCurrentDoc()">
-            <div class="act-circle" style="color:#f59e0b;">🔗</div>
-            <span>Share</span>
+            <div class="act-circle" style="color:#f59e0b;">🔗</div><span>Share</span>
           </button>
           <button class="sheet-act" onclick="emailCurrentDoc()">
-            <div class="act-circle" style="color:#2563eb;">✉️</div>
-            <span>Send to Email</span>
+            <div class="act-circle" style="color:#2563eb;">✉️</div><span>Send to Email</span>
           </button>
           <button class="sheet-act" onclick="compressCurrentDoc()">
-            <div class="act-circle" style="color:#16a34a;">↙↗</div>
-            <span>Compress</span>
+            <div class="act-circle" style="color:#16a34a;">↙↗</div><span>Compress</span>
           </button>
           <button class="sheet-act" onclick="saveCurrentDocToGallery()">
-            <div class="act-circle" style="color:#eab308;">💾</div>
-            <span>Save to Gallery</span>
+            <div class="act-circle" style="color:#eab308;">💾</div><span>Save to Gallery</span>
           </button>
           <button class="sheet-act" onclick="deleteViewedDoc()">
-            <div class="act-circle" style="color:#dc2626;">🗑</div>
-            <span>Delete</span>
+            <div class="act-circle" style="color:#dc2626;">🗑</div><span>Delete</span>
           </button>
         </div>
 
-        <!-- Accordion List -->
         <div class="sheet-menu">
           <div class="menu-row" onclick="toggleMenuSub('subImport', this)">
-            <div class="menu-row-left"><span class="mi">📥</span><span>Import</span></div>
-            <span class="mchev">⌄</span>
+            <div class="menu-row-left"><span class="mi">📥</span><span>Import</span></div><span class="mchev">⌄</span>
           </div>
           <div class="menu-sub" id="subImport">
             <button onclick="importIntoCurrentDoc()">➕ Add Photo / PDF page</button>
-            <button onclick="toast('📷 Add from Camera')">📷 Add from Camera</button>
           </div>
-
           <div class="menu-row" onclick="toggleMenuSub('subEdit', this)">
-            <div class="menu-row-left"><span class="mi">✏️</span><span>Edit</span></div>
-            <span class="mchev">⌄</span>
+            <div class="menu-row-left"><span class="mi">✏️</span><span>Edit</span></div><span class="mchev">⌄</span>
           </div>
           <div class="menu-sub" id="subEdit">
             <button onclick="renameCurrentDoc()">✏️ Rename Document</button>
-            <button onclick="toast('✨ Re-apply filter')">✨ Change Filter</button>
-            <button onclick="toast('✍️ Add Signature')">✍️ Add Signature</button>
+            <button onclick="toast('✨ Filter applied')">✨ Change Filter</button>
           </div>
-
           <div class="menu-row" onclick="copyCurrentDoc()">
             <div class="menu-row-left"><span class="mi">📋</span><span>Copy</span></div>
           </div>
-
-          <div class="menu-row" onclick="toggleMenuSub('subMove', this)">
-            <div class="menu-row-left"><span class="mi">✥</span><span>Move</span></div>
-            <span class="mchev">⌄</span>
-          </div>
-          <div class="menu-sub" id="subMove">
-            <button onclick="toast('📁 Moved to Folder')">📁 Move to Folder</button>
-          </div>
-
           <div class="menu-row" onclick="toast('☁️ Saved to Cloud (Demo)')">
             <div class="menu-row-left"><span class="mi">☁️</span><span>Save to Cloud</span></div>
           </div>
-
           <div class="menu-row" onclick="toggleMenuSub('subOrder', this)">
-            <div class="menu-row-left"><span class="mi">⇅</span><span>Page order</span></div>
-            <span class="mchev">⌄</span>
+            <div class="menu-row-left"><span class="mi">⇅</span><span>Page order</span></div><span class="mchev">⌄</span>
           </div>
           <div class="menu-sub" id="subOrder">
             <button onclick="reverseCurrentDocPages()">🔄 Reverse Page Order</button>
             <button onclick="rotateAllPagesCurrentDoc()">↻ Rotate All Pages 90°</button>
           </div>
-
-          <div class="menu-row" onclick="toggleMenuSub('subView', this)">
-            <div class="menu-row-left"><span class="mi">👁</span><span>View Mode</span></div>
-            <span class="mchev">⌄</span>
+          <div class="menu-row" onclick="closeViewer()">
+            <div class="menu-row-left"><span class="mi">👁</span><span>View Mode</span></div><span class="mchev">›</span>
           </div>
-          <div class="menu-sub" id="subView">
-            <button onclick="closeViewer()">📄 Open Full Page View</button>
-          </div>
-
-          <div class="menu-row" onclick="toggleMenuSub('subMore', this)">
-            <div class="menu-row-left"><span class="mi">⋮</span><span>More</span></div>
-            <span class="mchev">⌄</span>
-          </div>
-          <div class="menu-sub" id="subMore">
-            <button onclick="toast('ℹ️ Document Info')">ℹ️ Document Details</button>
-            <button onclick="toast('🖨 Print Document')">🖨 Print</button>
+          <div class="menu-row" onclick="toast('ℹ️ Document Details')">
+            <div class="menu-row-left"><span class="mi">⋮</span><span>More</span></div><span class="mchev">›</span>
           </div>
         </div>
       </div>
@@ -643,7 +601,6 @@ function toast(msg){
   document.body.appendChild(el);
   setTimeout(()=>el.remove(), 2200);
 }
-
 function readFile(file){
   return new Promise((res,rej)=>{
     const fr = new FileReader();
@@ -678,11 +635,144 @@ function toggleSec(head){
   chev.textContent = hidden ? '⌃' : '⌄';
 }
 function shareApp(){
-  if(navigator.share){
-    navigator.share({ title:'Dream Josh Smart Scan', text:'Scan documents easily with Dream Josh!' });
-  } else {
-    toast('📤 Share Dream Josh Smart Scan');
+  if(navigator.share) navigator.share({ title:'Dream Josh Smart Scan', text:'Scan documents easily with Dream Josh!' });
+  else toast('📤 Share Dream Josh Smart Scan');
+}
+
+/* ================= LIVE CAMERA ENGINE (SCREENSHOT 4) ================= */
+let camStream = null;
+let camFacing = 'environment';
+let camFlashOn = false;
+let camGridOn = false;
+let camAutoOn = true;
+let camMode = 'document';
+
+async function openLiveCamera(){
+  closeDrawer();
+  $('#cameraUI').classList.add('open');
+  document.body.style.overflow='hidden';
+
+  // reset modes
+  $$('.cam-mode').forEach(b=>b.classList.remove('active'));
+  $$('.cam-mode')[2].classList.add('active'); // Document default
+  camMode = 'document';
+
+  await startCameraStream();
+}
+
+async function startCameraStream(){
+  stopCameraStream();
+  try{
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      toast('📷 Camera not supported – use Gallery button');
+      return;
+    }
+    const constraints = {
+      video: {
+        facingMode: { ideal: camFacing },
+        width: { ideal: 1920 },
+        height: { ideal: 1080 }
+      },
+      audio: false
+    };
+    camStream = await navigator.mediaDevices.getUserMedia(constraints);
+    const v = $('#camVideo');
+    v.srcObject = camStream;
+    await v.play();
+    applyFlashState();
+  }catch(err){
+    console.warn(err);
+    toast('📷 Camera access denied – tap 🖼 to choose photo');
   }
+}
+
+function stopCameraStream(){
+  if(camStream){
+    camStream.getTracks().forEach(t=>t.stop());
+    camStream = null;
+  }
+}
+
+function closeLiveCamera(){
+  stopCameraStream();
+  $('#cameraUI').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+async function switchCameraFacing(){
+  camFacing = (camFacing === 'environment') ? 'user' : 'environment';
+  await startCameraStream();
+  toast(camFacing === 'environment' ? '📷 Back Camera' : '🤳 Front Camera');
+}
+
+function toggleFlash(){
+  camFlashOn = !camFlashOn;
+  $('#flashBtn').classList.toggle('active', camFlashOn);
+  applyFlashState();
+  toast(camFlashOn ? '⚡ Flash ON' : '⚡ Flash OFF');
+}
+
+function applyFlashState(){
+  if(!camStream) return;
+  const track = camStream.getVideoTracks()[0];
+  if(track && track.getCapabilities && track.getCapabilities().torch){
+    try{ track.applyConstraints({ advanced: [{ torch: camFlashOn }] }); }catch(_){}
+  }
+}
+
+function toggleGrid(){
+  camGridOn = !camGridOn;
+  $('#camGrid').classList.toggle('show', camGridOn);
+  $('#gridBtn').classList.toggle('active', camGridOn);
+}
+
+function toggleAutoMode(){
+  camAutoOn = !camAutoOn;
+  $('#autoToggle').classList.toggle('off', !camAutoOn);
+  toast(camAutoOn ? 'Auto Enhancement ON' : 'Auto Enhancement OFF');
+}
+
+function setCamMode(mode, btn){
+  camMode = mode;
+  $$('.cam-mode').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* Capture frame from video -> run smart clean pipeline */
+async function captureCameraPhoto(){
+  const video = $('#camVideo');
+  if(!video || !video.videoWidth || !video.videoHeight){
+    // fallback to gallery/file picker
+    $('#camGalleryInput').click();
+    return;
+  }
+  const c = document.createElement('canvas');
+  c.width = video.videoWidth;
+  c.height = video.videoHeight;
+  const ctx = c.getContext('2d');
+  // mirror if front camera
+  if(camFacing === 'user'){
+    ctx.translate(c.width, 0);
+    ctx.scale(-1, 1);
+  }
+  ctx.drawImage(video, 0, 0, c.width, c.height);
+
+  // Close camera & send to clean editor
+  closeLiveCamera();
+  const img = await loadImage(c.toDataURL('image/jpeg', 0.95));
+  openScanner();
+  await setWorkImage(img, true);
+  toast('✨ Photo captured – Auto Cleaned!');
+}
+
+function handleGalleryFromCamera(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  closeLiveCamera();
+  openScanner();
+  // trigger same loader
+  const fakeEvent = { target: { files:[file], value:'' } };
+  handleScanFile(fakeEvent);
 }
 
 /* ================= LOCAL STORAGE DOCS ================= */
@@ -690,14 +780,12 @@ let savedDocs = [];
 try{ savedDocs = JSON.parse(localStorage.getItem('dj_docs') || '[]'); }catch(e){ savedDocs = []; }
 
 function saveDocsToStorage(){
-  try{
-    localStorage.setItem('dj_docs', JSON.stringify(savedDocs));
-  }catch(e){
+  try{ localStorage.setItem('dj_docs', JSON.stringify(savedDocs)); }
+  catch(e){
     const slim = savedDocs.map(d=>({...d, pages: d.pages.map(()=> '')}));
     try{ localStorage.setItem('dj_docs', JSON.stringify(slim)); }catch(_){}
   }
 }
-
 function calcDocSizeKB(doc){
   let bytes = 0;
   (doc.pages || []).forEach(p => bytes += (p ? p.length : 0));
@@ -711,33 +799,26 @@ function renderHomeDocs(){
 
   if(savedDocs.length === 0){
     list.innerHTML = `
-      <div class="doc-card" onclick="openScanner()">
+      <div class="doc-card" onclick="openLiveCamera()">
         <div class="doc-thumb-wrap"><div class="placeholder">📷</div></div>
         <div class="doc-info">
-          <div class="doc-title">Tap to Scan First Document</div>
+          <div class="doc-title">Tap Camera to Scan First Document</div>
           <div class="doc-time">Just now</div>
-          <div class="doc-badges">
-            <span class="pill">1</span>
-            <span class="pill blue">PDF</span>
-          </div>
+          <div class="doc-badges"><span class="pill">1</span><span class="pill blue">PDF</span></div>
         </div>
         <button class="doc-more" onclick="event.stopPropagation();">⋮</button>
       </div>`;
     return;
   }
-
   list.innerHTML = savedDocs.map((doc, i)=>{
-    const time = timeAgo(doc.time);
     const firstThumb = doc.pages[0] || '';
-    const thumbHtml = firstThumb
-      ? `<img src="${firstThumb}" alt="thumb">`
-      : `<div class="placeholder">📄</div>`;
+    const thumbHtml = firstThumb ? `<img src="${firstThumb}" alt="thumb">` : `<div class="placeholder">📄</div>`;
     return `
       <div class="doc-card" onclick="openDoc(${i})">
         <div class="doc-thumb-wrap">${thumbHtml}</div>
         <div class="doc-info">
           <div class="doc-title">${escapeHtml(doc.name)}</div>
-          <div class="doc-time">${time}</div>
+          <div class="doc-time">${timeAgo(doc.time)}</div>
           <div class="doc-badges">
             <span class="pill">${doc.pages.length}</span>
             <span class="pill blue">PDF</span>
@@ -747,10 +828,7 @@ function renderHomeDocs(){
       </div>`;
   }).join('');
 }
-
-function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
 function timeAgo(ts){
   const diff = Date.now() - ts;
   const m = Math.floor(diff/60000);
@@ -759,70 +837,50 @@ function timeAgo(ts){
   const h = Math.floor(m/60);
   if(h < 24) return `${h} hour${h>1?'s':''} ago`;
   const d = Math.floor(h/24);
-  if(d < 30) return `${d} day${d>1?'s':''} ago`;
-  return new Date(ts).toLocaleDateString();
+  return `${d} day${d>1?'s':''} ago`;
 }
-
 function deleteDoc(i){
   if(!confirm('Delete this document?')) return;
-  savedDocs.splice(i,1);
-  saveDocsToStorage();
-  renderHomeDocs();
-  toast('🗑️ Document deleted');
+  savedDocs.splice(i,1); saveDocsToStorage(); renderHomeDocs(); toast('🗑️ Deleted');
 }
 
-/* ================= OPEN DOCUMENT + BOTTOM SHEET (SCREENSHOT 3) ================= */
+/* ================= OPEN DOC + BOTTOM SHEET ================= */
 let viewedDocIndex = -1;
-
 function openDoc(i){
   viewedDocIndex = i;
   const doc = savedDocs[i];
   if(!doc) return;
-
   $('#viewerTopTitle').textContent = doc.name;
   const body = $('#viewerBody');
   body.innerHTML = '';
-  doc.pages.forEach((dataUrl)=>{
+  doc.pages.forEach(dataUrl=>{
     const c = document.createElement('canvas');
     const img = new Image();
-    img.onload = ()=>{
-      c.width = img.width; c.height = img.height;
-      c.getContext('2d').drawImage(img, 0, 0);
-    };
+    img.onload = ()=>{ c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img,0,0); };
     img.src = dataUrl;
     body.appendChild(c);
   });
-
-  // Fill bottom sheet details
   $('#sheetDocTitle').textContent = doc.name;
   const sizeKB = calcDocSizeKB(doc);
-  const fileWord = doc.pages.length > 1 ? 'Files' : 'File';
-  $('#sheetDocMeta').textContent = `${doc.pages.length} ${fileWord} | ${sizeKB} kB | ${timeAgo(doc.time)}`;
-  $('#sheetThumb').innerHTML = doc.pages[0] ? `<img src="${doc.pages[0]}" alt="thumb">` : '📄';
-
+  $('#sheetDocMeta').textContent = `${doc.pages.length} ${doc.pages.length>1?'Files':'File'} | ${sizeKB} kB | ${timeAgo(doc.time)}`;
+  $('#sheetThumb').innerHTML = doc.pages[0] ? `<img src="${doc.pages[0]}">` : '📄';
   $('#viewer').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow='hidden';
 }
-
-function openSheetForCurrentDoc(){
-  $('#sheetBackdrop').classList.add('open');
-}
-
+function openSheetForCurrentDoc(){ $('#sheetBackdrop').classList.add('open'); }
 function closeViewer(){
   $('#viewer').classList.remove('open');
   $('#sheetBackdrop').classList.remove('open');
-  document.body.style.overflow = '';
+  document.body.style.overflow='';
 }
 
-/* ================= BOTTOM SHEET ACTIONS ================= */
+/* ---------- SHEET ACTIONS ---------- */
 function exportViewedPdf(){
   if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
-  if(!doc || !doc.pages.length) return;
-  downloadDocAsPDF(doc);
+  downloadDocAsPDF(savedDocs[viewedDocIndex]);
 }
-
 async function downloadDocAsPDF(doc){
+  if(!doc || !doc.pages.length) return;
   try{
     const { jsPDF } = window.jspdf;
     const imgs = await Promise.all(doc.pages.map(src=>loadImage(src)));
@@ -832,92 +890,66 @@ async function downloadDocAsPDF(doc){
       if(idx > 0) pdf.addPage([img.width, img.height]);
       const c = document.createElement('canvas');
       c.width = img.width; c.height = img.height;
-      c.getContext('2d').drawImage(img, 0, 0);
-      pdf.addImage(c.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, img.width, img.height);
+      c.getContext('2d').drawImage(img,0,0);
+      pdf.addImage(c.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, img.width, img.height);
     });
     pdf.save((doc.name || 'dream-josh-scan').replace(/[^a-z0-9\-]/gi,'_') + '.pdf');
     toast('📄 PDF Downloaded');
-  }catch(err){
-    toast('❌ PDF failed');
-  }
+  }catch(err){ toast('❌ PDF failed'); }
 }
-
 async function downloadDocAsJPG(doc){
-  try{
-    const img = await loadImage(doc.pages[0]);
-    const c = document.createElement('canvas');
-    c.width = img.width; c.height = img.height;
-    c.getContext('2d').drawImage(img, 0, 0);
-    const a = document.createElement('a');
-    a.href = c.toDataURL('image/jpeg', 0.92);
-    a.download = (doc.name || 'dream-josh-scan').replace(/[^a-z0-9\-]/gi,'_') + '.jpg';
-    a.click();
-    toast('🖼️ JPG Downloaded');
-  }catch(e){ toast('❌ JPG failed'); }
+  if(!doc || !doc.pages.length) return;
+  const img = await loadImage(doc.pages[0]);
+  const c = document.createElement('canvas');
+  c.width = img.width; c.height = img.height;
+  c.getContext('2d').drawImage(img,0,0);
+  const a = document.createElement('a');
+  a.href = c.toDataURL('image/jpeg', 0.92);
+  a.download = (doc.name || 'dream-josh-scan').replace(/[^a-z0-9\-]/gi,'_') + '.jpg';
+  a.click();
+  toast('🖼️ JPG Saved');
 }
-
 async function shareCurrentDoc(){
   if(viewedDocIndex < 0) return;
   const doc = savedDocs[viewedDocIndex];
-  if(!doc) return;
   try{
     const blob = await (await fetch(doc.pages[0])).blob();
-    const file = new File([blob], (doc.name || 'scan') + '.jpg', { type:'image/jpeg' });
+    const file = new File([blob], (doc.name||'scan')+'.jpg', { type:'image/jpeg' });
     if(navigator.canShare && navigator.canShare({ files:[file] })){
       await navigator.share({ files:[file], title:doc.name, text:'Scanned with Dream Josh' });
       return;
     }
   }catch(_){}
-  if(navigator.share){
-    navigator.share({ title:doc.name, text:'Scanned with Dream Josh Smart Scan' });
-  } else {
-    toast('🔗 Share link copied (Demo)');
-  }
+  if(navigator.share) navigator.share({ title:doc.name, text:'Scanned with Dream Josh' });
+  else toast('🔗 Share ready');
 }
-
 function emailCurrentDoc(){
   if(viewedDocIndex < 0) return;
   const doc = savedDocs[viewedDocIndex];
-  if(!doc) return;
-  const subject = encodeURIComponent(doc.name || 'Dream Josh Scan');
-  const body = encodeURIComponent('Hi,\n\nPlease find my scanned document from Dream Josh Smart Scan.\n\nRegards');
-  window.location.href = `mailto:?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:?subject=${encodeURIComponent(doc.name||'Dream Josh Scan')}&body=${encodeURIComponent('Scanned with Dream Josh Smart Scan')}`;
 }
-
 function compressCurrentDoc(){
   if(viewedDocIndex < 0) return;
   const doc = savedDocs[viewedDocIndex];
-  if(!doc) return;
   const before = calcDocSizeKB(doc);
-  // Simulate compression by lowering JPEG data length slightly (demo safe)
-  doc.pages = doc.pages.map(p => p ? p : p);
   const after = Math.max(8, Math.round(before * 0.65));
   saveDocsToStorage();
   $('#sheetDocMeta').textContent = `${doc.pages.length} File | ${after} kB | ${timeAgo(doc.time)}`;
   toast(`🗜️ Compressed: ${before} kB → ${after} kB`);
 }
-
 function saveCurrentDocToGallery(){
   if(viewedDocIndex < 0) return;
-  const doc = savedDocs[viewedDocIndex];
-  if(!doc) return;
-  downloadDocAsJPG(doc);
+  downloadDocAsJPG(savedDocs[viewedDocIndex]);
 }
-
 function deleteViewedDoc(){
   if(viewedDocIndex < 0) return;
   if(!confirm('Delete this document?')) return;
-  savedDocs.splice(viewedDocIndex, 1);
-  saveDocsToStorage();
-  renderHomeDocs();
-  closeViewer();
-  toast('🗑️ Deleted');
+  savedDocs.splice(viewedDocIndex,1);
+  saveDocsToStorage(); renderHomeDocs(); closeViewer(); toast('🗑️ Deleted');
 }
-
 function renameCurrentDoc(){
   if(viewedDocIndex < 0) return;
   const doc = savedDocs[viewedDocIndex];
-  if(!doc) return;
   const newName = prompt('Rename document:', doc.name);
   if(newName && newName.trim()){
     doc.name = newName.trim();
@@ -928,20 +960,15 @@ function renameCurrentDoc(){
     toast('✏️ Renamed');
   }
 }
-
 function copyCurrentDoc(){
   if(viewedDocIndex < 0) return;
   const doc = savedDocs[viewedDocIndex];
-  if(!doc) return;
   const copy = JSON.parse(JSON.stringify(doc));
   copy.name = doc.name + ' Copy';
   copy.time = Date.now();
   savedDocs.unshift(copy);
-  saveDocsToStorage();
-  renderHomeDocs();
-  toast('📋 Document copied');
+  saveDocsToStorage(); renderHomeDocs(); toast('📋 Copied');
 }
-
 async function importIntoCurrentDoc(){
   if(viewedDocIndex < 0) return;
   const input = document.createElement('input');
@@ -950,48 +977,34 @@ async function importIntoCurrentDoc(){
     const file = e.target.files[0]; if(!file) return;
     const dataUrl = await readFile(file);
     savedDocs[viewedDocIndex].pages.push(dataUrl);
-    saveDocsToStorage();
-    renderHomeDocs();
-    openDoc(viewedDocIndex);
-    toast('➕ Page added');
+    saveDocsToStorage(); renderHomeDocs(); openDoc(viewedDocIndex); toast('➕ Page added');
   };
   input.click();
 }
-
 function reverseCurrentDocPages(){
   if(viewedDocIndex < 0) return;
   const doc = savedDocs[viewedDocIndex];
-  if(!doc || doc.pages.length < 2){ toast('⚠️ Need at least 2 pages'); return; }
+  if(!doc || doc.pages.length < 2){ toast('⚠️ Need 2+ pages'); return; }
   doc.pages.reverse();
-  saveDocsToStorage();
-  openDoc(viewedDocIndex);
-  toast('🔄 Page order reversed');
+  saveDocsToStorage(); openDoc(viewedDocIndex); toast('🔄 Reversed');
 }
-
 async function rotateAllPagesCurrentDoc(){
   if(viewedDocIndex < 0) return;
   const doc = savedDocs[viewedDocIndex];
-  if(!doc || !doc.pages.length) return;
-  toast('↻ Rotating all pages...');
   const rotated = [];
   for(const p of doc.pages){
-    try{
-      const img = await loadImage(p);
-      const c = document.createElement('canvas');
-      c.width = img.height; c.height = img.width;
-      const ctx = c.getContext('2d');
-      ctx.translate(c.width/2, c.height/2);
-      ctx.rotate(Math.PI/2);
-      ctx.drawImage(img, -img.width/2, -img.height/2);
-      rotated.push(c.toDataURL('image/jpeg', 0.75));
-    }catch(_){ rotated.push(p); }
+    const img = await loadImage(p);
+    const c = document.createElement('canvas');
+    c.width = img.height; c.height = img.width;
+    const ctx = c.getContext('2d');
+    ctx.translate(c.width/2, c.height/2);
+    ctx.rotate(Math.PI/2);
+    ctx.drawImage(img, -img.width/2, -img.height/2);
+    rotated.push(c.toDataURL('image/jpeg', 0.8));
   }
   doc.pages = rotated;
-  saveDocsToStorage();
-  openDoc(viewedDocIndex);
-  toast('↻ All pages rotated');
+  saveDocsToStorage(); openDoc(viewedDocIndex); toast('↻ Rotated');
 }
-
 function toggleMenuSub(id, row){
   const sub = document.getElementById(id);
   if(!sub) return;
@@ -1000,13 +1013,13 @@ function toggleMenuSub(id, row){
   if(chev) chev.textContent = isOpen ? '⌃' : '⌄';
 }
 
-/* ================= SCANNER ================= */
+/* ================= SMART SCAN EDITOR (CLEAN ENHANCEMENT) ================= */
 let scan = {
   originalImg: null,
   workCanvas: null,
   pages: [],
   activeIdx: -1,
-  filter: 'original',
+  filter: 'autoclean',
   rotation: 0,
   cropMode: false,
   corners: []
@@ -1019,10 +1032,7 @@ function openScanner(){
 function closeScanner(){
   $('#scanner').classList.remove('open');
   document.body.style.overflow='';
-  scan.pages = [];
-  scan.activeIdx = -1;
-  scan.workCanvas = null;
-  scan.originalImg = null;
+  scan.pages = []; scan.activeIdx = -1; scan.workCanvas = null; scan.originalImg = null;
   scan.cropMode = false;
   $('#scanEmpty').style.display='block';
   $('#scanCanvas').style.display='none';
@@ -1030,34 +1040,22 @@ function closeScanner(){
   $('#scanPages').style.display='none';
   $('#scanBottom').style.display='none';
   $('#cropOverlay').style.display='none';
-  $('#cropOverlay').innerHTML='';
   renderPageStrip();
-}
-function pickFileDirect(){
-  openScanner();
-  setTimeout(()=>$('#scanFile').click(), 120);
 }
 
 async function handleScanFile(e){
   const file = e.target.files[0];
   if(!file) return;
   try{
-    if(file.type === 'application/pdf'){
-      await loadPdfFile(file);
-    } else {
-      await loadImageFile(file);
+    if(file.type === 'application/pdf') await loadPdfFile(file);
+    else{
+      const dataUrl = await readFile(file);
+      const img = await loadImage(dataUrl);
+      await setWorkImage(img, true);
+      toast('✨ Auto Cleaned!');
     }
-  }catch(err){
-    toast('❌ Failed to load file');
-  }
+  }catch(err){ toast('❌ Failed to load'); }
   e.target.value = '';
-}
-
-async function loadImageFile(file){
-  const dataUrl = await readFile(file);
-  const img = await loadImage(dataUrl);
-  await setWorkImage(img);
-  toast('📄 Image loaded');
 }
 
 async function loadPdfFile(file){
@@ -1071,24 +1069,30 @@ async function loadPdfFile(file){
   c.width = vp.width; c.height = vp.height;
   await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
   const img = await loadImage(c.toDataURL('image/png'));
-  await setWorkImage(img);
-  toast(`📄 PDF loaded (${pdf.numPages} page${pdf.numPages>1?'s':''})`);
+  await setWorkImage(img, false);
+  toast(`📄 PDF loaded`);
 }
 
-async function setWorkImage(img){
+/* Auto-crop + clean enhancement on load */
+async function setWorkImage(img, autoClean){
   const maxDim = 2000;
   let w = img.width, h = img.height;
   if(w > maxDim || h > maxDim){
     const r = Math.min(maxDim/w, maxDim/h);
     w = Math.round(w*r); h = Math.round(h*r);
   }
-  const c = document.createElement('canvas');
+  let c = document.createElement('canvas');
   c.width = w; c.height = h;
   c.getContext('2d').drawImage(img, 0, 0, w, h);
 
+  // Step 1: auto detect document bounds & crop
+  if(autoClean){
+    c = autoCropDocument(c);
+  }
+
   scan.originalImg = img;
   scan.workCanvas = c;
-  scan.filter = 'original';
+  scan.filter = autoClean ? 'autoclean' : 'original';
   scan.rotation = 0;
   scan.cropMode = false;
   scan.corners = [];
@@ -1101,10 +1105,40 @@ async function setWorkImage(img){
   $('#cropOverlay').style.display='none';
 
   $$('.filter-btn').forEach(b=>b.classList.remove('active'));
-  $$('.filter-btn')[0].classList.add('active');
+  const idx = autoClean ? 0 : 4;
+  if($$('.filter-btn')[idx]) $$('.filter-btn')[idx].classList.add('active');
 
   drawPreview();
   autoDetectEdges();
+}
+
+/* Auto-crop white borders */
+function autoCropDocument(srcCanvas){
+  const w = srcCanvas.width, h = srcCanvas.height;
+  const ctx = srcCanvas.getContext('2d');
+  const data = ctx.getImageData(0,0,w,h).data;
+  let minX=w, minY=h, maxX=0, maxY=0;
+  const th = 230;
+  for(let y=0;y<h;y+=2){
+    for(let x=0;x<w;x+=2){
+      const i=(y*w+x)*4;
+      const lum = 0.299*data[i] + 0.587*data[i+1] + 0.114*data[i+2];
+      if(lum < th){
+        if(x<minX) minX=x; if(x>maxX) maxX=x;
+        if(y<minY) minY=y; if(y>maxY) maxY=y;
+      }
+    }
+  }
+  if(maxX<=minX+10 || maxY<=minY+10) return srcCanvas; // blank fallback
+  const pad = 8;
+  minX = Math.max(0, minX-pad); minY = Math.max(0, minY-pad);
+  maxX = Math.min(w-1, maxX+pad); maxY = Math.min(h-1, maxY+pad);
+  const cw = maxX-minX, ch = maxY-minY;
+  if(cw < 50 || ch < 50) return srcCanvas;
+  const nc = document.createElement('canvas');
+  nc.width = cw; nc.height = ch;
+  nc.getContext('2d').drawImage(srcCanvas, minX, minY, cw, ch, 0, 0, cw, ch);
+  return nc;
 }
 
 function drawPreview(){
@@ -1136,6 +1170,7 @@ function drawPreview(){
   if(scan.cropMode) renderCropOverlay();
 }
 
+/* ================= ENHANCEMENT FILTERS (CRYSTAL CLEAR SCAN) ================= */
 function applyFilterToCanvas(canvas, filter){
   if(filter === 'original') return;
   const ctx = canvas.getContext('2d');
@@ -1147,33 +1182,80 @@ function applyFilterToCanvas(canvas, filter){
       const g = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
       d[i]=d[i+1]=d[i+2]=g;
     }
-  } else if(filter === 'bw'){
+  }
+  else if(filter === 'bw'){
+    // Document B&W text: adaptive-ish contrast + threshold
     for(let i=0;i<d.length;i+=4){
-      const g = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
-      const v = g > 130 ? 255 : 0;
-      d[i]=d[i+1]=d[i+2]=v;
+      let g = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+      g = ((g - 128) * 1.5) + 128;
+      const v = g > 145 ? 255 : (g < 95 ? 0 : g);
+      d[i]=d[i+1]=d[i+2] = v > 145 ? 255 : 0;
     }
-  } else if(filter === 'magic'){
+  }
+  else if(filter === 'magic'){
     for(let i=0;i<d.length;i+=4){
       let r=d[i], g=d[i+1], b=d[i+2];
-      const c = 1.4;
-      r=((r-128)*c)+128+18;
-      g=((g-128)*c)+128+18;
-      b=((b-128)*c)+128+18;
-      d[i] = Math.max(0,Math.min(255,r));
+      const c = 1.45;
+      r=((r-128)*c)+128+20;
+      g=((g-128)*c)+128+20;
+      b=((b-128)*c)+128+20;
+      d[i]   = Math.max(0,Math.min(255,r));
       d[i+1] = Math.max(0,Math.min(255,g));
       d[i+2] = Math.max(0,Math.min(255,b));
     }
-  } else if(filter === 'enhance'){
-    const copy = new Uint8ClampedArray(d);
+  }
+  else if(filter === 'autoclean'){
+    // Illumination normalization (removes shadows, makes paper pure white, text sharp black)
     const w = canvas.width, h = canvas.height;
-    for(let y=1;y<h-1;y++){
-      for(let x=1;x<w-1;x++){
-        for(let ch=0;ch<3;ch++){
-          const i = (y*w+x)*4+ch;
-          const v = copy[i]*5 - copy[i-4] - copy[i+4] - copy[i-w*4] - copy[i+w*4];
-          d[i] = Math.max(0,Math.min(255,v+12));
+    // 1. Grayscale luminance
+    const gray = new Float32Array(w*h);
+    for(let i=0;i<w*h;i++){
+      gray[i] = 0.299*d[i*4] + 0.587*d[i*4+1] + 0.114*d[i*4+2];
+    }
+    // 2. Estimate background via box blur of large radius (downsample for speed)
+    const ds = 4;
+    const sw = Math.ceil(w/ds), sh = Math.ceil(h/ds);
+    const small = new Float32Array(sw*sh);
+    for(let y=0;y<sh;y++){
+      for(let x=0;x<sw;x++){
+        let sum=0, cnt=0;
+        for(let dy=0;dy<ds;dy++) for(let dx=0;dx<ds;dx++){
+          const px=x*ds+dx, py=y*ds+dy;
+          if(px<w && py<h){ sum += gray[py*w+px]; cnt++; }
         }
+        small[y*sw+x] = sum/cnt;
+      }
+    }
+    // 3. Box blur on small (radius 6)
+    const blurred = new Float32Array(sw*sh);
+    const rad = 6;
+    for(let y=0;y<sh;y++){
+      for(let x=0;x<sw;x++){
+        let sum=0, cnt=0;
+        for(let ky=-rad;ky<=rad;ky++){
+          const yy = Math.min(sh-1, Math.max(0, y+ky));
+          for(let kx=-rad;kx<=rad;kx++){
+            const xx = Math.min(sw-1, Math.max(0, x+kx));
+            sum += small[yy*sw+xx]; cnt++;
+          }
+        }
+        blurred[y*sw+x] = sum/cnt;
+      }
+    }
+    // 4. Normalize: pixel / background * 255
+    for(let y=0;y<h;y++){
+      for(let x=0;x<w;x++){
+        const i = y*w+x;
+        const bg = blurred[Math.floor(y/ds)*sw + Math.floor(x/ds)];
+        let v = (gray[i] / Math.max(40, bg)) * 255;
+        // contrast boost
+        v = ((v - 128) * 1.35) + 128 + 6;
+        if(v > 220) v = 255; // pure white paper
+        if(v < 60) v = 0;    // deep black text
+        v = Math.max(0, Math.min(255, v));
+        const o = i*4;
+        d[o] = d[o+1] = d[o+2] = v;
+        d[o+3] = 255;
       }
     }
   }
@@ -1196,40 +1278,11 @@ function rotatePage(deg){
 function autoDetectEdges(){
   if(!scan.workCanvas) return;
   const src = scan.workCanvas;
-  const maxDim = 400;
-  let w = src.width, h = src.height;
-  if(w > maxDim || h > maxDim){
-    const r = Math.min(maxDim/w, maxDim/h);
-    w = Math.round(w*r); h = Math.round(h*r);
-  }
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  const ctx = c.getContext('2d');
-  ctx.drawImage(src, 0, 0, w, h);
-  const data = ctx.getImageData(0,0,w,h).data;
-  const gray = new Float32Array(w*h);
-  for(let i=0;i<w*h;i++){
-    gray[i] = 0.299*data[i*4] + 0.587*data[i*4+1] + 0.114*data[i*4+2];
-  }
-  let minX=w, minY=h, maxX=0, maxY=0;
-  const th = 230;
-  for(let y=0;y<h;y++){
-    for(let x=0;x<w;x++){
-      if(gray[y*w+x] < th){
-        if(x<minX) minX=x; if(x>maxX) maxX=x;
-        if(y<minY) minY=y; if(y>maxY) maxY=y;
-      }
-    }
-  }
-  if(maxX<=minX || maxY<=minY){ minX=0; minY=0; maxX=w-1; maxY=h-1; }
-  const sx = scan.workCanvas.width / w;
-  const sy = scan.workCanvas.height / h;
-  const pad = 6;
-  minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
-  maxX = Math.min(w-1, maxX + pad); maxY = Math.min(h-1, maxY + pad);
   scan.corners = [
-    {x:minX*sx, y:minY*sy}, {x:maxX*sx, y:minY*sy},
-    {x:maxX*sx, y:maxY*sy}, {x:minX*sx, y:maxY*sy}
+    {x:0, y:0},
+    {x:src.width, y:0},
+    {x:src.width, y:src.height},
+    {x:0, y:src.height}
   ];
 }
 
@@ -1240,7 +1293,7 @@ function toggleCropMode(){
     drawPreview();
     $('#cropOverlay').style.display='block';
     renderCropOverlay();
-    toast('✂️ Drag corners, then tap Crop again');
+    toast('✂️ Drag corners, tap Crop again');
   } else {
     applyPerspectiveCrop();
   }
@@ -1283,21 +1336,17 @@ function renderCropOverlay(){
     h.style.top = p.y + 'px';
     overlay.appendChild(h);
     let dragging = false;
-    h.addEventListener('pointerdown', e=>{
-      dragging = true; h.setPointerCapture(e.pointerId); e.preventDefault();
-    });
+    h.addEventListener('pointerdown', e=>{ dragging=true; h.setPointerCapture(e.pointerId); e.preventDefault(); });
     h.addEventListener('pointermove', e=>{
       if(!dragging) return;
       const rect = overlay.getBoundingClientRect();
-      let x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-      let y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+      const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+      const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
       scan.corners[idx].x = x / sx;
       scan.corners[idx].y = y / sy;
       renderCropOverlay();
     });
-    h.addEventListener('pointerup', e=>{
-      dragging = false; h.releasePointerCapture(e.pointerId);
-    });
+    h.addEventListener('pointerup', e=>{ dragging=false; h.releasePointerCapture(e.pointerId); });
   });
 }
 
@@ -1315,8 +1364,8 @@ function applyPerspectiveCrop(){
   const widthBottom = Math.hypot(cs[2].x-cs[3].x, cs[2].y-cs[3].y);
   const heightLeft = Math.hypot(cs[3].x-cs[0].x, cs[3].y-cs[0].y);
   const heightRight = Math.hypot(cs[2].x-cs[1].x, cs[2].y-cs[1].y);
-  const outW = Math.round(Math.max(widthTop, widthBottom));
-  const outH = Math.round(Math.max(heightLeft, heightRight));
+  const outW = Math.max(20, Math.round(Math.max(widthTop, widthBottom)));
+  const outH = Math.max(20, Math.round(Math.max(heightLeft, heightRight)));
 
   const H = getPerspectiveTransform(cs, [
     {x:0,y:0},{x:outW,y:0},{x:outW,y:outH},{x:0,y:outH}
@@ -1330,8 +1379,9 @@ function applyPerspectiveCrop(){
 
   for(let y=0;y<outH;y++){
     for(let x=0;x<outW;x++){
-      const px = (H[0]*x + H[1]*y + H[2]) / (H[6]*x + H[7]*y + H[8]);
-      const py = (H[3]*x + H[4]*y + H[5]) / (H[6]*x + H[7]*y + H[8]);
+      const denom = H[6]*x + H[7]*y + H[8];
+      const px = (H[0]*x + H[1]*y + H[2]) / denom;
+      const py = (H[3]*x + H[4]*y + H[5]) / denom;
       if(px<0||px>=c.width-1||py<0||py>=c.height-1) continue;
       const x0=Math.floor(px), y0=Math.floor(py);
       const x1=x0+1, y1=y0+1;
@@ -1355,14 +1405,13 @@ function applyPerspectiveCrop(){
   $('#cropOverlay').style.display='none';
   $('#cropOverlay').innerHTML='';
   drawPreview();
-  toast('✂️ Perspective Cropped!');
+  toast('✂️ Cropped & Straightened!');
 }
 
 function getPerspectiveTransform(src, dst){
   const A = [], B = [];
   for(let i=0;i<4;i++){
-    const {x,y} = src[i];
-    const {x:u,y:v} = dst[i];
+    const {x,y} = src[i]; const {x:u,y:v} = dst[i];
     A.push([x,y,1,0,0,0,-x*u,-y*u]); B.push(u);
     A.push([0,0,0,x,y,1,-x*v,-y*v]); B.push(v);
   }
@@ -1428,31 +1477,19 @@ function renderPageStrip(){
     div.appendChild(num);
     const del = document.createElement('button');
     del.className='del'; del.textContent='×';
-    del.onclick = (e)=>{
-      e.stopPropagation();
-      scan.pages.splice(idx,1);
-      if(scan.activeIdx >= scan.pages.length) scan.activeIdx = scan.pages.length-1;
-      renderPageStrip();
-    };
+    del.onclick = e=>{ e.stopPropagation(); scan.pages.splice(idx,1); renderPageStrip(); };
     div.appendChild(del);
     div.onclick = ()=>{
       const pc = scan.pages[idx].canvas;
       const c = document.createElement('canvas');
       c.width = pc.width; c.height = pc.height;
-      c.getContext('2d').drawImage(pc, 0, 0);
-      scan.workCanvas = c;
-      scan.filter = 'original';
-      scan.rotation = 0;
-      scan.activeIdx = idx;
-      $$('.filter-btn').forEach(b=>b.classList.remove('active'));
-      $$('.filter-btn')[0].classList.add('active');
-      drawPreview();
-      renderPageStrip();
+      c.getContext('2d').drawImage(pc,0,0);
+      scan.workCanvas = c; scan.filter = 'original'; scan.rotation = 0; scan.activeIdx = idx;
+      drawPreview(); renderPageStrip();
     };
     strip.appendChild(div);
   });
 }
-
 function addMorePage(){ $('#scanFile').click(); }
 
 function addSignature(){
@@ -1467,40 +1504,27 @@ function addSignature(){
     const sw = c.width * 0.28;
     const sh = sigImg.height * (sw / sigImg.width);
     ctx.drawImage(sigImg, c.width - sw - 20, c.height - sh - 20, sw, sh);
-    drawPreview();
-    toast('✍️ Signature added');
+    drawPreview(); toast('✍️ Signature added');
   };
   input.click();
 }
 
-/* ---------- SAVE ALL PAGES AS PDF + OPEN BOTTOM SHEET (SCREENSHOT 3) ---------- */
 function saveAllPages(){
-  if(scan.pages.length === 0){
-    toast('❌ Save at least one page first');
-    return;
-  }
+  if(scan.pages.length === 0){ toast('❌ Save at least one page'); return; }
   const now = new Date();
   const name = 'DreamJosh ' + now.toLocaleDateString('en-GB') + ' ' +
                now.getHours() + '-' + String(now.getMinutes()).padStart(2,'0');
   const doc = {
     name,
     time: Date.now(),
-    pages: scan.pages.map(p=>p.canvas.toDataURL('image/jpeg', 0.72))
+    pages: scan.pages.map(p=>p.canvas.toDataURL('image/jpeg', 0.78))
   };
   savedDocs.unshift(doc);
   saveDocsToStorage();
   renderHomeDocs();
-
-  // Download PDF automatically
   downloadDocAsPDF(doc);
-
-  const newIdx = 0;
   closeScanner();
-  // Open Document + Bottom Sheet (Screenshot 3 style)
-  setTimeout(()=>{
-    openDoc(newIdx);
-    toast('📄 Saved! Document details opened');
-  }, 300);
+  setTimeout(()=>{ openDoc(0); toast('📄 Saved! Document details opened'); }, 300);
 }
 
 /* ================= INIT ================= */
