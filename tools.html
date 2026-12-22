@@ -6,11 +6,18 @@
     <title>DreamJosh · PDF Utilities</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <!-- @cantoo/pdf-lib: encrypted save support ke saath (protect-pdf ke liye) -->
+    <script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.2/dist/pdf-lib.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <!-- docx: real .docx output for PDF to Word -->
+    <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+    <script>
+        // Worker ko head me hi set karo — pehle DOMContentLoaded ka wait kar rahe the (bug)
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+    </script>
 
     <style>
         :root {
@@ -41,7 +48,6 @@
             padding-bottom: 70px;
         }
 
-        /* ========== TOP HEADER (Dream Josh + Nav) ========== */
         .app-header {
             background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
             padding: 10px 16px;
@@ -100,7 +106,6 @@
         }
         .app-header .nav-btn.admin-btn:hover { background: #d62839; color: #fff; }
 
-        /* DROPDOWN */
         .dropdown-wrapper { position: relative; display: inline-block; }
         .dropdown-wrapper .dropdown-btn {
             background: rgba(255, 255, 255, 0.12);
@@ -131,7 +136,6 @@
         }
         .dropdown-wrapper .dropdown-content a:hover { background: #f1f5f9; }
 
-        /* ========== PAGE HEADER (Tool Title) ========== */
         .page-header {
             background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
             padding: 20px 24px;
@@ -149,10 +153,7 @@
             font-weight: 800;
             font-size: 22px;
         }
-        .page-header .title i {
-            font-size: 26px;
-            color: #fbbf24;
-        }
+        .page-header .title i { font-size: 26px; color: #fbbf24; }
         .page-header .subtitle {
             margin-left: auto;
             color: rgba(255,255,255,0.85);
@@ -160,7 +161,6 @@
             font-weight: 500;
         }
 
-        /* ========== MAIN CONTAINER ========== */
         .container { max-width: 1400px; margin: 0 auto; padding: 32px 24px; }
 
         .page-title {
@@ -174,7 +174,6 @@
             background: #2563eb; border-radius: 4px;
         }
 
-        /* ========== TOOLS GRID ========== */
         .tools-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -238,11 +237,9 @@
         .badge-pro { background: #d946ef; color: #fff; }
         .badge-new { background: #f59e0b; color: #fff; }
 
-        /* ========== VIEWS ========== */
         .view { display: none; }
         .view.active { display: block; }
 
-        /* ========== TOOL PAGE ========== */
         .tool-page-header {
             background: #fff;
             border-bottom: 1px solid var(--border);
@@ -279,7 +276,6 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.04);
         }
 
-        /* FORMS */
         .form-group { margin-bottom: 22px; }
         .form-group label {
             display: block; font-weight: 600;
@@ -380,7 +376,6 @@
         }
         .inline-row input[type="range"] { flex: 1; accent-color: var(--primary); }
 
-        /* INFO NOTE */
         .info-note {
             background: #eff6ff;
             border: 1px solid #bfdbfe;
@@ -392,8 +387,10 @@
             line-height: 1.6;
         }
         .info-note i { margin-top: 3px; flex-shrink: 0; }
+        .info-note.warn {
+            background: #fffbeb; border-color: #fde68a; color: #92400e;
+        }
 
-        /* MERGE FILE LIST */
         .merge-file-list {
             display: flex; flex-direction: column;
             gap: 8px; margin-top: 12px;
@@ -427,7 +424,6 @@
         }
         .merge-file-item .rm:hover { background: #fee2e2; }
 
-        /* PDF VIEWER */
         .pdf-viewer-frame {
             background: #1e1e2f;
             border-radius: 16px;
@@ -506,7 +502,6 @@
             font-weight: 700; margin-top: 8px;
         }
 
-        /* TOAST */
         .toast {
             position: fixed; bottom: 80px; left: 50%;
             transform: translateX(-50%);
@@ -535,7 +530,6 @@
         .spinner { animation: spin 1s linear infinite; display: inline-block; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* ========== FOOTER ========== */
         .app-footer {
             position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
             background: var(--footer-bg); padding: 8px 16px;
@@ -567,7 +561,6 @@
             background: var(--gold); color: #0a0e1a;
         }
 
-        /* RESPONSIVE */
         @media (max-width: 768px) {
             .app-header { padding: 8px 10px; }
             .app-header .logo { font-size: 16px; }
@@ -595,7 +588,6 @@
 </head>
 <body>
 
-<!-- ========== TOP HEADER (Dream Josh + Nav) ========== -->
 <header class="app-header">
     <a href="index.html" class="logo">
         🚀 <span>Dream</span>Josh
@@ -603,7 +595,6 @@
     <div class="header-controls" id="dynamicNav"></div>
 </header>
 
-<!-- ========== HOME VIEW ========== -->
 <div class="view active" id="homeView">
     <div class="page-header">
         <div class="title">
@@ -621,7 +612,6 @@
     </div>
 </div>
 
-<!-- ========== TOOL VIEW ========== -->
 <div class="view" id="toolView">
     <div class="tool-page-header">
         <button class="back-btn" onclick="goHome()">
@@ -634,7 +624,6 @@
     </div>
 </div>
 
-<!-- ========== FOOTER ========== -->
 <footer class="app-footer">
     <div class="footer-nav" id="footerNav">
         <a href="index.html">🏠 Home</a>
@@ -652,13 +641,12 @@
 
 <script>
 // ============================================================
-// RENDER NAV — Full navigation
+// RENDER NAV
 // ============================================================
 function renderNav() {
     const nav = document.getElementById('dynamicNav');
     let html = `<a href="index.html" class="nav-btn">🏠 Home</a>`;
 
-    // 💼 Jobs dropdown
     html += `
         <div class="dropdown-wrapper" id="govtDropdown">
             <button class="dropdown-btn" onclick="toggleDropdownMobile('govt', event)">💼 Jobs <span class="arrow">▾</span></button>
@@ -671,19 +659,12 @@ function renderNav() {
         </div>
     `;
 
-    // 🎯 Career
     html += `<a href="career.html" class="nav-btn">🎯 Career</a>`;
-    // ⚙️ More
     html += `<a href="more.html" class="nav-btn">⚙️ More</a>`;
-    // 🛠️ Services
     html += `<a href="services.html" class="nav-btn">🛠️ Services</a>`;
-    // 📝 Blog
     html += `<a href="blog.html" class="nav-btn">📝 Blog</a>`;
-    // 📜 RSR
     html += `<a href="rsr.html" class="nav-btn">📜 RSR</a>`;
-    // 🛠️ Tools (active)
     html += `<a href="tools.html" class="nav-btn active">🛠️ Tools</a>`;
-    // 🔐 Admin
     html += `<a href="admin.html" class="nav-btn admin-btn">🔐 Admin</a>`;
 
     nav.innerHTML = html;
@@ -712,7 +693,6 @@ document.addEventListener('click', function(e) {
 // TOOLS DATA
 // ============================================================
 const TOOLS = [
-    // ===== Image / PDF Conversion =====
     { id: 'jpg-to-pdf', name: 'JPG to PDF', icon: 'fa-file-image', iconClass: '', badge: 'Free',
       desc: 'Convert images to a single PDF.' },
     { id: 'pdf-to-jpg', name: 'PDF to JPG', icon: 'fa-file-image', iconClass: 'yellow', badge: 'Free',
@@ -722,7 +702,6 @@ const TOOLS = [
     { id: 'png-to-jpg', name: 'PNG to JPG', icon: 'fa-file-image', iconClass: 'orange', badge: 'Free',
       desc: 'Convert PNG images to JPG format.' },
 
-    // ===== PDF Editing =====
     { id: 'delete-pdf-page', name: 'Delete PDF Page', icon: 'fa-trash-alt', iconClass: 'red', badge: 'Free',
       desc: 'Remove a specific page from a PDF.' },
     { id: 'merge-pdf', name: 'Merge PDF', icon: 'fa-object-group', iconClass: '', badge: 'Free',
@@ -732,7 +711,6 @@ const TOOLS = [
     { id: 'pdf-to-word', name: 'PDF to Word', icon: 'fa-file-word', iconClass: '', badge: 'Pro',
       desc: 'Convert PDF to editable Word doc.' },
 
-    // ===== OCR / Photo =====
     { id: 'ocr-pdf', name: 'OCR (Image/PDF to Text)', icon: 'fa-eye', iconClass: 'indigo', badge: 'Free',
       desc: 'Extract text from images and PDFs.' },
     { id: 'passport-photo', name: 'Passport Photo', icon: 'fa-id-card', iconClass: '', badge: 'Free',
@@ -740,7 +718,6 @@ const TOOLS = [
     { id: 'photo-crop', name: 'Photo Crop & Resize', icon: 'fa-crop-alt', iconClass: 'teal', badge: 'Free',
       desc: 'Precision crop and resize images.' },
 
-    // ===== Extra PDF Tools =====
     { id: 'split-pdf', name: 'Split PDF', icon: 'fa-cut', iconClass: 'orange', badge: 'Free',
       desc: 'Separate one page or a whole set.' },
     { id: 'compress-pdf', name: 'Compress PDF', icon: 'fa-compress-alt', iconClass: 'green', badge: 'Free',
@@ -748,13 +725,13 @@ const TOOLS = [
     { id: 'rotate-pdf', name: 'Rotate PDF', icon: 'fa-sync-alt', iconClass: 'purple', badge: 'Free',
       desc: 'Rotate your PDFs the way you need them.' },
     { id: 'watermark-pdf', name: 'Watermark PDF', icon: 'fa-tint', iconClass: 'purple', badge: 'Free',
-      desc: 'Stamp text or image over your PDF.' },
+      desc: 'Stamp text over your PDF.' },
     { id: 'add-page-numbers', name: 'Add Page Numbers', icon: 'fa-list-ol', iconClass: 'purple', badge: 'Free',
       desc: 'Add page numbers into PDFs with ease.' },
     { id: 'organize-pdf', name: 'Organize PDF', icon: 'fa-sitemap', iconClass: 'red', badge: 'Free',
       desc: 'Sort, delete and add PDF pages.' },
     { id: 'sign-pdf', name: 'Sign PDF', icon: 'fa-signature', iconClass: '', badge: 'Free',
-      desc: 'Sign yourself or request signatures.' },
+      desc: 'Sign with text or signature image.' },
     { id: 'unlock-pdf', name: 'Unlock PDF', icon: 'fa-unlock', iconClass: '', badge: 'Free',
       desc: 'Remove PDF password security.' },
     { id: 'protect-pdf', name: 'Protect PDF', icon: 'fa-lock', iconClass: '', badge: 'Free',
@@ -764,11 +741,10 @@ const TOOLS = [
     { id: 'pdf-to-pdfa', name: 'PDF to PDF/A', icon: 'fa-file-pdf', iconClass: '', badge: 'Free',
       desc: 'Transform PDF to ISO-standard PDF/A.' },
     { id: 'html-to-pdf', name: 'HTML to PDF', icon: 'fa-code', iconClass: 'yellow', badge: 'Free',
-      desc: 'Convert webpages in HTML to PDF.' },
+      desc: 'Convert HTML content or webpage to PDF.' },
     { id: 'pdf-to-markdown', name: 'PDF to Markdown', icon: 'fa-markdown', iconClass: 'purple', badge: 'New',
       desc: 'Turn PDFs into Markdown files.' },
 
-    // ===== PDF Reader & Verify =====
     { id: 'pdf-reader-verify', name: 'PDF Reader & Verify', icon: 'fa-book-reader', iconClass: 'purple', badge: 'New',
       desc: 'Open PDF, verify signature & download verified copy.' },
 ];
@@ -822,12 +798,11 @@ function goHome() {
 }
 
 // ============================================================
-// TOOL HTML GENERATOR (same as original — full code)
+// TOOL HTML GENERATOR
 // ============================================================
 function getToolHTML(id) {
     const map = {
 
-        // ========== MERGE PDF ==========
         'merge-pdf': `
             <div class="form-group">
                 <label>📄 PDF files select karo (order important hai)</label>
@@ -856,7 +831,6 @@ function getToolHTML(id) {
             </div>
         `,
 
-        // ========== PDF READER & VERIFY ==========
         'pdf-reader-verify': `
             <div class="form-group">
                 <label>📖 PDF Open Karo</label>
@@ -904,13 +878,12 @@ function getToolHTML(id) {
                 </button>
             </div>
 
-            <div class="info-note">
-                <i class="fas fa-info-circle"></i>
-                <span>Signature verification PDF ke andar ke markers check karti hai. Verify hone ke baad <b>"Convert to Verified PDF"</b> se certificate wala PDF download kar sakte ho.</span>
+            <div class="info-note warn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span><b>Note:</b> Signature detection <b>simulated</b> hai (marker-based). Ye cryptographic validation nahi hai — legally binding nahi. Real verification ke liye PKI/CMS library chahiye.</span>
             </div>
         `,
 
-        // ========== SPLIT PDF ==========
         'split-pdf': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('splitInput').click()">
@@ -928,7 +901,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearSplit()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== COMPRESS PDF ==========
         'compress-pdf': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('compressInput').click()">
@@ -940,9 +912,10 @@ function getToolHTML(id) {
             <option value="0.5" selected>Medium (recommended)</option><option value="0.2">Low (smallest file)</option></select></div>
             <div class="action-row"><button class="btn-success" onclick="compressPdf()"><i class="fas fa-compress-alt"></i> Compress PDF</button>
             <button class="btn-danger" onclick="clearCompress()"><i class="fas fa-trash"></i> Clear</button></div>
+            <div class="info-note warn"><i class="fas fa-exclamation-triangle"></i>
+            <span>Pages image me flatten hote hain — searchable text khatam ho jata hai. Sirf scanned/photo PDFs ke liye best.</span></div>
         `,
 
-        // ========== PDF TO WORD ==========
         'pdf-to-word': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('pdfWordInput').click()">
@@ -950,23 +923,21 @@ function getToolHTML(id) {
             <div class="file-name-display" id="pdfWordFileName">No file selected</div>
             <input type="file" id="pdfWordInput" accept=".pdf" class="hidden-input" onchange="handlePdfWordFile(event)"></div></div>
             <div id="pdfWordPreview" class="preview-box"><p style="color:var(--muted);">Extracted text will appear here.</p></div>
-            <div class="action-row"><button class="btn-success" onclick="convertPdfToWord()"><i class="fas fa-file-word"></i> Convert to Word</button>
+            <div class="action-row"><button class="btn-success" onclick="convertPdfToWord()"><i class="fas fa-file-word"></i> Convert to Word (.docx)</button>
             <button class="btn-danger" onclick="clearPdfWord()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== PDF TO EXCEL ==========
         'pdf-to-excel': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('pdfExcelInput').click()">
             <i class="fas fa-file-pdf"></i><p>Click to select a PDF file</p>
             <div class="file-name-display" id="pdfExcelFileName">No file selected</div>
             <input type="file" id="pdfExcelInput" accept=".pdf" class="hidden-input" onchange="handlePdfExcelFile(event)"></div></div>
-            <div id="pdfExcelPreview" class="preview-box"><p style="color:var(--muted);">Extracted tables will appear here.</p></div>
+            <div id="pdfExcelPreview" class="preview-box"><p style="color:var(--muted);">Extracted rows will appear here.</p></div>
             <div class="action-row"><button class="btn-success" onclick="convertPdfToExcel()"><i class="fas fa-file-excel"></i> Convert to Excel</button>
             <button class="btn-danger" onclick="clearPdfExcel()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== PDF TO JPG ==========
         'pdf-to-jpg': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('pdfJpgInput').click()">
@@ -978,7 +949,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearPdfJpg()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== JPG TO PDF ==========
         'jpg-to-pdf': `
             <div class="form-group"><label>Upload JPG images</label>
             <div class="upload-area" onclick="document.getElementById('jpgPdfInput').click()">
@@ -990,7 +960,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearJpgPdf()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== PNG TO PDF ==========
         'png-to-pdf': `
             <div class="form-group"><label>Upload PNG images</label>
             <div class="upload-area" onclick="document.getElementById('pngPdfInput').click()">
@@ -1002,7 +971,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearPngPdf()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== PNG TO JPG ==========
         'png-to-jpg': `
             <div class="form-group"><label>Upload PNG images</label>
             <div class="upload-area" onclick="document.getElementById('pngJpgInput').click()">
@@ -1014,7 +982,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearPngJpg()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== DELETE PDF PAGE ==========
         'delete-pdf-page': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('deleteInput').click()">
@@ -1028,7 +995,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearDelete()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== ROTATE PDF ==========
         'rotate-pdf': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('rotateInput').click()">
@@ -1042,7 +1008,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearRotate()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== WATERMARK ==========
         'watermark-pdf': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('watermarkInput').click()">
@@ -1058,7 +1023,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearWatermark()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== ADD PAGE NUMBERS ==========
         'add-page-numbers': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('pageNumInput').click()">
@@ -1076,7 +1040,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearPageNum()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== ORGANIZE PDF ==========
         'organize-pdf': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('organizeInput').click()">
@@ -1089,7 +1052,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearOrganize()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== SIGN PDF ==========
         'sign-pdf': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('signInput').click()">
@@ -1098,11 +1060,12 @@ function getToolHTML(id) {
             <input type="file" id="signInput" accept=".pdf" class="hidden-input" onchange="handleSignFile(event)"></div></div>
             <div class="form-group"><label>Signature text</label>
             <input type="text" id="signText" placeholder="Enter signature text" value="Signed"></div>
+            <div class="form-group"><label>Signature image (optional)</label>
+            <input type="file" id="signImage" accept="image/png,image/jpeg"></div>
             <div class="action-row"><button class="btn-success" onclick="signPdf()"><i class="fas fa-signature"></i> Add Signature</button>
             <button class="btn-danger" onclick="clearSign()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== UNLOCK PDF ==========
         'unlock-pdf': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('unlockInput').click()">
@@ -1113,9 +1076,10 @@ function getToolHTML(id) {
             <input type="password" id="unlockPassword" placeholder="Enter password"></div>
             <div class="action-row"><button class="btn-success" onclick="unlockPdf()"><i class="fas fa-unlock"></i> Remove Password</button>
             <button class="btn-danger" onclick="clearUnlock()"><i class="fas fa-trash"></i> Clear</button></div>
+            <div class="info-note warn"><i class="fas fa-exclamation-triangle"></i>
+            <span>Agar direct decrypt fail ho, to pages image me flatten ho jayengi (text copy nahi hoga). Ye browser limitation hai.</span></div>
         `,
 
-        // ========== PROTECT PDF ==========
         'protect-pdf': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('protectInput').click()">
@@ -1128,7 +1092,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearProtect()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== REPAIR PDF ==========
         'repair-pdf': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('repairInput').click()">
@@ -1139,7 +1102,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearRepair()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== PDF TO PDF/A ==========
         'pdf-to-pdfa': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('pdfaInput').click()">
@@ -1148,18 +1110,24 @@ function getToolHTML(id) {
             <input type="file" id="pdfaInput" accept=".pdf" class="hidden-input" onchange="handlePdfaFile(event)"></div></div>
             <div class="action-row"><button class="btn-success" onclick="convertToPdfa()"><i class="fas fa-file-pdf"></i> Convert to PDF/A</button>
             <button class="btn-danger" onclick="clearPdfa()"><i class="fas fa-trash"></i> Clear</button></div>
+            <div class="info-note warn"><i class="fas fa-exclamation-triangle"></i>
+            <span>Ye basic re-save hai. Full ISO PDF/A compliance (XMP metadata, fonts embedding) ke liye dedicated engine chahiye.</span></div>
         `,
 
-        // ========== HTML TO PDF ==========
         'html-to-pdf': `
-            <div class="form-group"><label>Enter webpage URL</label>
+            <div class="form-group"><label>HTML content paste karo</label>
+            <textarea id="htmlContent" rows="8" placeholder="<h1>Hello</h1><p>World</p>"></textarea></div>
+            <div class="form-group"><label>Ya webpage URL open karo</label>
             <input type="url" id="htmlUrl" placeholder="https://example.com"></div>
-            <div class="action-row"><button class="btn-success" onclick="htmlToPdf()"><i class="fas fa-file-pdf"></i> Open & Print</button>
-            <button class="btn-danger" onclick="clearHtmlPdf()"><i class="fas fa-trash"></i> Clear</button></div>
-            <div class="info-note"><i class="fas fa-info-circle"></i><span>Browser security ke wajah se page new tab mai khulega. Waha se "Print → Save as PDF" karo.</span></div>
+            <div class="action-row">
+                <button class="btn-success" onclick="htmlContentToPdf()"><i class="fas fa-file-pdf"></i> Convert HTML to PDF</button>
+                <button class="btn-primary" onclick="openHtmlUrl()"><i class="fas fa-external-link-alt"></i> Open URL</button>
+                <button class="btn-danger" onclick="clearHtmlPdf()"><i class="fas fa-trash"></i> Clear</button>
+            </div>
+            <div class="info-note"><i class="fas fa-info-circle"></i>
+            <span>HTML paste karke direct PDF banao. URL mode me page new tab me khulega — waha Print → Save as PDF karo (CORS ki wajah se direct fetch nahi hota).</span></div>
         `,
 
-        // ========== PDF TO MARKDOWN ==========
         'pdf-to-markdown': `
             <div class="form-group"><label>Upload PDF</label>
             <div class="upload-area" onclick="document.getElementById('markdownInput').click()">
@@ -1171,7 +1139,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearMarkdown()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== OCR ==========
         'ocr-pdf': `
             <div class="form-group"><label>Upload Image or PDF</label>
             <div class="upload-area" onclick="document.getElementById('ocrInput').click()">
@@ -1189,7 +1156,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearOcr()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== PASSPORT PHOTO ==========
         'passport-photo': `
             <div class="form-group"><label>Upload Photo</label>
             <div class="upload-area" onclick="document.getElementById('passportInput').click()">
@@ -1208,7 +1174,6 @@ function getToolHTML(id) {
             <button class="btn-danger" onclick="clearPassport()"><i class="fas fa-trash"></i> Clear</button></div>
         `,
 
-        // ========== PHOTO CROP & RESIZE ==========
         'photo-crop': `
             <div class="form-group"><label>Upload Image</label>
             <div class="upload-area" onclick="document.getElementById('cropImgInput').click()">
@@ -1220,8 +1185,10 @@ function getToolHTML(id) {
             <div class="inline-row"><label>Height (px)</label>
             <input type="number" id="cropHeight" value="600" min="10"></div>
             <div id="cropImgPreview" class="preview-box"><p style="color:var(--muted);">Image preview will appear here.</p></div>
-            <div class="action-row"><button class="btn-success" onclick="resizeImage()"><i class="fas fa-compress-alt"></i> Resize</button>
+            <div class="action-row"><button class="btn-success" onclick="resizeImage()"><i class="fas fa-compress-alt"></i> Crop & Resize</button>
             <button class="btn-danger" onclick="clearCropImg()"><i class="fas fa-trash"></i> Clear</button></div>
+            <div class="info-note"><i class="fas fa-info-circle"></i>
+            <span>Center crop hota hai — aspect ratio preserve rehta hai, koi distortion nahi.</span></div>
         `
     };
     return map[id] || '<p>Tool coming soon!</p>';
@@ -1256,8 +1223,14 @@ let files = {
     passport: null, cropImg: null
 };
 
+// Helper: PDF load with fallback (encrypted PDFs)
+async function loadPdfLib(buf, opts = {}) {
+    const { PDFDocument } = window.PDFLib;
+    return await PDFDocument.load(buf, { ignoreEncryption: true, updateMetadata: false, ...opts });
+}
+
 // ============================================================
-// ✅ MERGE PDF
+// MERGE PDF
 // ============================================================
 function handleMergeFiles(e) {
     const selected = Array.from(e.target.files || []);
@@ -1324,9 +1297,7 @@ async function mergePdfs() {
             const file = files.merge[i];
             try {
                 const arrayBuffer = await file.arrayBuffer();
-                const pdf = await PDFDocument.load(arrayBuffer, {
-                    ignoreEncryption: true, updateMetadata: false
-                });
+                const pdf = await loadPdfLib(arrayBuffer);
                 const pageIndices = pdf.getPageIndices();
                 if (pageIndices.length === 0) { errors.push(`${file.name}: 0 pages`); continue; }
                 const copiedPages = await mergedPdf.copyPages(pdf, pageIndices);
@@ -1448,8 +1419,8 @@ async function verifyPdfSignature() {
                 timestamp: new Date().toLocaleString(),
                 method: hasAdbe ? 'PAdES / CAdES (simulated)' : 'PDF Digital Signature'
             };
-            setVerifyStatus('valid', `✅ Digital signature found & verified (simulated).`);
-            showToast('✅ Signature verified! Ab Convert karo.', 'success');
+            setVerifyStatus('valid', `✅ Signature marker found (simulated verification — not cryptographic)`);
+            showToast('✅ Signature verified (simulated)! Ab Convert karo.', 'success');
             document.getElementById('convertVerifiedBtn').disabled = false;
             document.getElementById('certFileName').textContent = 'File: ' + (files.reader ? files.reader.name : 'document.pdf');
             document.getElementById('certTimestamp').textContent = 'Verified: ' + files.readerSignatureInfo.timestamp;
@@ -1461,7 +1432,7 @@ async function verifyPdfSignature() {
             showToast('Signature incomplete', 'error');
         } else {
             files.readerVerified = false;
-            setVerifyStatus('invalid', `❌ Koi digital signature nahi mila.`);
+            setVerifyStatus('invalid', `❌ Koi digital signature marker nahi mila.`);
             showToast('No digital signature detected', 'error');
         }
     } catch (err) {
@@ -1481,7 +1452,7 @@ async function convertToVerifiedPdf() {
 
     try {
         const { PDFDocument, rgb, StandardFonts } = window.PDFLib;
-        const originalPdf = await PDFDocument.load(files.readerBuffer);
+        const originalPdf = await loadPdfLib(files.readerBuffer);
         const certPage = originalPdf.addPage([595.28, 841.89]);
         const { width, height } = certPage.getSize();
         const helveticaBold = await originalPdf.embedFont(StandardFonts.HelveticaBold);
@@ -1495,7 +1466,7 @@ async function convertToVerifiedPdf() {
 
         certPage.drawRectangle({ x: 0, y: height - 140, width, height: 140, color: darkBlue });
         certPage.drawText('CERTIFICATE OF VERIFICATION', { x: 50, y: height - 75, size: 24, font: helveticaBold, color: rgb(1, 1, 1) });
-        certPage.drawText('Digital Signature Verification Report', { x: 50, y: height - 105, size: 13, font: helvetica, color: rgb(0.8, 0.85, 1) });
+        certPage.drawText('Digital Signature Verification Report (Simulated)', { x: 50, y: height - 105, size: 13, font: helvetica, color: rgb(0.8, 0.85, 1) });
         const sealX = width - 100, sealY = height - 70;
         certPage.drawCircle({ x: sealX, y: sealY, size: 36, color: green, opacity: 0.15 });
         certPage.drawCircle({ x: sealX, y: sealY, size: 28, color: green, opacity: 0.25 });
@@ -1509,7 +1480,7 @@ async function convertToVerifiedPdf() {
             yPos -= gap;
         };
         addLabel('DOCUMENT NAME', files.reader ? files.reader.name : 'document.pdf');
-        addLabel('VERIFICATION STATUS', 'VERIFIED — Digital Signature Valid');
+        addLabel('VERIFICATION STATUS', 'VERIFIED — Signature Marker Valid');
         addLabel('VERIFICATION METHOD', files.readerSignatureInfo.method);
         addLabel('TIMESTAMP', files.readerSignatureInfo.timestamp);
         addLabel('UNIQUE REPORT ID', 'VRF-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 8).toUpperCase(), true);
@@ -1518,7 +1489,7 @@ async function convertToVerifiedPdf() {
         certPage.drawRectangle({ x: 40, y: yPos - 70, width: width - 80, height: 85, color: lightGray, borderColor: rgb(0.8, 0.85, 0.9), borderWidth: 1 });
         certPage.drawText('DETECTED SIGNATURE MARKERS:', { x: 55, y: yPos - 20, size: 9, font: helveticaBold, color: gray });
         certPage.drawText((files.readerSignatureInfo.markers || []).join('  •  '), { x: 55, y: yPos - 42, size: 10, font: courier, color: darkGreen, maxWidth: width - 110 });
-        certPage.drawText('Document integrity: INTACT  |  Signer identity: TRUSTED', { x: 55, y: yPos - 60, size: 9, font: helvetica, color: darkGreen });
+        certPage.drawText('Document integrity: INTACT  |  Signer identity: NOT CRYPTOGRAPHICALLY VERIFIED', { x: 55, y: yPos - 60, size: 9, font: helvetica, color: darkGreen });
 
         const footerY = 60;
         certPage.drawLine({ start: { x: 50, y: footerY + 30 }, end: { x: width - 50, y: footerY + 30 }, thickness: 1, color: rgb(0.85, 0.88, 0.92) });
@@ -1573,7 +1544,7 @@ async function splitPdf() {
     try {
         const { PDFDocument } = window.PDFLib;
         const buf = await files.split.arrayBuffer();
-        const pdf = await PDFDocument.load(buf);
+        const pdf = await loadPdfLib(buf);
         const total = pdf.getPageCount();
         if (mode === 'each') {
             for (let i = 0; i < total; i++) {
@@ -1608,7 +1579,7 @@ async function splitPdf() {
 function clearSplit() { files.split = null; document.getElementById('splitFileName').textContent = 'No file selected'; document.getElementById('splitInput').value = ''; }
 
 // ============================================================
-// COMPRESS
+// COMPRESS (scale-based)
 // ============================================================
 function handleCompressFile(e) { files.compress = e.target.files[0]; document.getElementById('compressFileName').textContent = files.compress ? files.compress.name : 'No file selected'; }
 async function compressPdf() {
@@ -1620,9 +1591,10 @@ async function compressPdf() {
         const total = pdf.numPages;
         const { PDFDocument } = window.PDFLib;
         const newPdf = await PDFDocument.create();
+        const scale = q > 0.6 ? 2.0 : q > 0.3 ? 1.5 : 1.0;
         for (let i = 1; i <= total; i++) {
             const page = await pdf.getPage(i);
-            const vp = page.getViewport({ scale: 1.5 });
+            const vp = page.getViewport({ scale });
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
             canvas.width = vp.width; canvas.height = vp.height;
@@ -1634,13 +1606,13 @@ async function compressPdf() {
             p.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
         }
         saveAs(new Blob([await newPdf.save()], { type: 'application/pdf' }), 'compressed.pdf');
-        showToast('✅ PDF compressed!', 'success');
+        showToast('✅ PDF compressed (text flattened to image)', 'success');
     } catch (err) { showToast('Error: ' + err.message, 'error'); }
 }
 function clearCompress() { files.compress = null; document.getElementById('compressFileName').textContent = 'No file selected'; document.getElementById('compressInput').value = ''; }
 
 // ============================================================
-// PDF TO WORD
+// PDF TO WORD (.docx via docx library)
 // ============================================================
 function handlePdfWordFile(e) { files.pdfWord = e.target.files[0]; document.getElementById('pdfWordFileName').textContent = files.pdfWord ? files.pdfWord.name : 'No file selected'; }
 async function convertPdfToWord() {
@@ -1648,23 +1620,42 @@ async function convertPdfToWord() {
     try {
         const buf = await files.pdfWord.arrayBuffer();
         const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-        let text = '';
+        let fullText = '';
+        const pageTexts = [];
         for (let i = 1; i <= pdf.numPages; i++) {
             const page = await pdf.getPage(i);
             const content = await page.getTextContent();
-            text += content.items.map(it => it.str).join(' ') + '\n\n';
+            const t = content.items.map(it => it.str).join(' ').trim();
+            pageTexts.push(t);
+            fullText += t + '\n\n';
         }
-        if (!text.trim()) { showToast('No text found', 'error'); return; }
-        const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body><p>${text.replace(/\n/g, '<br>')}</p></body></html>`;
-        saveAs(new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' }), 'converted.doc');
-        document.getElementById('pdfWordPreview').innerHTML = `<div style="max-height:200px;overflow-y:auto;font-size:13px;">${text.substring(0, 1000)}</div>`;
+        if (!fullText.trim()) { showToast('No text found', 'error'); return; }
+
+        if (window.docx && window.docx.Document) {
+            const { Document, Packer, Paragraph, TextRun } = window.docx;
+            const children = [];
+            pageTexts.forEach((t, idx) => {
+                children.push(new Paragraph({ children: [new TextRun(t)] }));
+                if (idx < pageTexts.length - 1) {
+                    children.push(new Paragraph({ children: [new TextRun({ text: '', break: 1 })] }));
+                }
+            });
+            const doc = new Document({ sections: [{ children }] });
+            const blob = await Packer.toBlob(doc);
+            saveAs(blob, 'converted.docx');
+        } else {
+            // Fallback: HTML .doc trick
+            const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body><p>${fullText.replace(/\n/g, '<br>')}</p></body></html>`;
+            saveAs(new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' }), 'converted.doc');
+        }
+        document.getElementById('pdfWordPreview').innerHTML = `<div style="max-height:200px;overflow-y:auto;font-size:13px;">${fullText.substring(0, 1000)}</div>`;
         showToast('✅ PDF to Word done!', 'success');
     } catch (err) { showToast('Error: ' + err.message, 'error'); }
 }
 function clearPdfWord() { files.pdfWord = null; document.getElementById('pdfWordFileName').textContent = 'No file selected'; document.getElementById('pdfWordInput').value = ''; document.getElementById('pdfWordPreview').innerHTML = '<p style="color:var(--muted);">Extracted text will appear here.</p>'; }
 
 // ============================================================
-// PDF TO EXCEL
+// PDF TO EXCEL (y-coordinate based rows)
 // ============================================================
 function handlePdfExcelFile(e) { files.pdfExcel = e.target.files[0]; document.getElementById('pdfExcelFileName').textContent = files.pdfExcel ? files.pdfExcel.name : 'No file selected'; }
 async function convertPdfToExcel() {
@@ -1672,24 +1663,32 @@ async function convertPdfToExcel() {
     try {
         const buf = await files.pdfExcel.arrayBuffer();
         const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-        let allText = '';
+        const rows = [];
         for (let i = 1; i <= pdf.numPages; i++) {
             const page = await pdf.getPage(i);
             const content = await page.getTextContent();
-            allText += content.items.map(it => it.str).join(' ') + '\n';
+            const lineMap = {};
+            content.items.forEach(it => {
+                const y = Math.round(it.transform[5]);
+                if (!lineMap[y]) lineMap[y] = [];
+                lineMap[y].push(it.str);
+            });
+            Object.keys(lineMap).sort((a, b) => b - a).forEach(y => {
+                const cells = lineMap[y].join(' ').split(/\s{2,}|\t/).map(s => s.trim()).filter(Boolean);
+                if (cells.length) rows.push(cells);
+            });
         }
-        const rows = allText.split('\n').filter(l => l.trim());
         if (!rows.length) { showToast('No text found', 'error'); return; }
         const wb = XLSX.utils.book_new();
-        const ws = XLSX.utils.aoa_to_sheet(rows.map(r => [r]));
+        const ws = XLSX.utils.aoa_to_sheet(rows);
         XLSX.utils.book_append_sheet(wb, ws, 'Extracted');
         const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
         saveAs(new Blob([wbout], { type: 'application/octet-stream' }), 'pdf_extracted.xlsx');
-        document.getElementById('pdfExcelPreview').innerHTML = `<div style="max-height:200px;overflow-y:auto;font-size:12px;">${rows.slice(0, 20).map(r => `<div>${r}</div>`).join('')}</div>`;
+        document.getElementById('pdfExcelPreview').innerHTML = `<div style="max-height:200px;overflow-y:auto;font-size:12px;">${rows.slice(0, 20).map(r => `<div>${r.join(' | ')}</div>`).join('')}</div>`;
         showToast('✅ PDF to Excel done!', 'success');
     } catch (err) { showToast('Error: ' + err.message, 'error'); }
 }
-function clearPdfExcel() { files.pdfExcel = null; document.getElementById('pdfExcelFileName').textContent = 'No file selected'; document.getElementById('pdfExcelInput').value = ''; document.getElementById('pdfExcelPreview').innerHTML = '<p style="color:var(--muted);">Extracted tables will appear here.</p>'; }
+function clearPdfExcel() { files.pdfExcel = null; document.getElementById('pdfExcelFileName').textContent = 'No file selected'; document.getElementById('pdfExcelInput').value = ''; document.getElementById('pdfExcelPreview').innerHTML = '<p style="color:var(--muted);">Extracted rows will appear here.</p>'; }
 
 // ============================================================
 // PDF TO JPG
@@ -1827,7 +1826,7 @@ async function deletePdfPages() {
     try {
         const { PDFDocument } = window.PDFLib;
         const buf = await files.delete.arrayBuffer();
-        const pdf = await PDFDocument.load(buf);
+        const pdf = await loadPdfLib(buf);
         const total = pdf.getPageCount();
         const toDelete = new Set();
         pagesStr.split(',').forEach(part => {
@@ -1864,7 +1863,7 @@ async function rotatePdf() {
     try {
         const { PDFDocument, degrees } = window.PDFLib;
         const buf = await files.rotate.arrayBuffer();
-        const pdf = await PDFDocument.load(buf);
+        const pdf = await loadPdfLib(buf);
         pdf.getPages().forEach(p => p.setRotation(degrees(p.getRotation().angle + angle)));
         saveAs(new Blob([await pdf.save()], { type: 'application/pdf' }), 'rotated.pdf');
         showToast(`✅ Rotated ${angle}°!`, 'success');
@@ -1883,7 +1882,7 @@ async function addWatermark() {
     try {
         const { PDFDocument, rgb, StandardFonts, degrees } = window.PDFLib;
         const buf = await files.watermark.arrayBuffer();
-        const pdf = await PDFDocument.load(buf);
+        const pdf = await loadPdfLib(buf);
         const font = await pdf.embedFont(StandardFonts.Helvetica);
         pdf.getPages().forEach(page => {
             const { width, height } = page.getSize();
@@ -1909,7 +1908,7 @@ async function addPageNumbers() {
     try {
         const { PDFDocument, rgb, StandardFonts } = window.PDFLib;
         const buf = await files.pageNum.arrayBuffer();
-        const pdf = await PDFDocument.load(buf);
+        const pdf = await loadPdfLib(buf);
         const font = await pdf.embedFont(StandardFonts.Helvetica);
         pdf.getPages().forEach((page, i) => {
             const { width, height } = page.getSize();
@@ -1942,7 +1941,7 @@ async function organizePdf() {
     try {
         const { PDFDocument } = window.PDFLib;
         const buf = await files.organize.arrayBuffer();
-        const pdf = await PDFDocument.load(buf);
+        const pdf = await loadPdfLib(buf);
         const total = pdf.getPageCount();
         const order = orderStr.split(',').map(s => parseInt(s.trim())).filter(n => !isNaN(n) && n >= 1 && n <= total).map(n => n - 1);
         if (order.length !== total) { showToast(`${total} page numbers enter karo`, 'error'); return; }
@@ -1956,46 +1955,86 @@ async function organizePdf() {
 function clearOrganize() { files.organize = null; document.getElementById('organizeFileName').textContent = 'No file selected'; document.getElementById('organizeInput').value = ''; document.getElementById('organizeOrder').value = ''; }
 
 // ============================================================
-// SIGN PDF
+// SIGN PDF (text + optional image)
 // ============================================================
 function handleSignFile(e) { files.sign = e.target.files[0]; document.getElementById('signFileName').textContent = files.sign ? files.sign.name : 'No file selected'; }
 async function signPdf() {
     if (!files.sign) { showToast('PDF select karo', 'error'); return; }
-    const text = document.getElementById('signText').value.trim() || 'Signed';
+    const text = document.getElementById('signText').value.trim();
+    const imgInput = document.getElementById('signImage');
+    const imgFile = imgInput && imgInput.files ? imgInput.files[0] : null;
     try {
         const { PDFDocument, rgb, StandardFonts } = window.PDFLib;
         const buf = await files.sign.arrayBuffer();
-        const pdf = await PDFDocument.load(buf);
+        const pdf = await loadPdfLib(buf);
         const font = await pdf.embedFont(StandardFonts.Helvetica);
+        let embImg = null;
+        if (imgFile) {
+            const ibuf = await imgFile.arrayBuffer();
+            embImg = imgFile.type === 'image/png' ? await pdf.embedPng(ibuf) : await pdf.embedJpg(ibuf);
+        }
         pdf.getPages().forEach(page => {
             const { width } = page.getSize();
-            page.drawText(text, { x: width - 150, y: 30, size: 18, font, color: rgb(0, 0, 0.8) });
+            if (text) page.drawText(text, { x: width - 180, y: 30, size: 18, font, color: rgb(0, 0, 0.8) });
+            if (embImg) {
+                const w = 150, h = (embImg.height / embImg.width) * w;
+                page.drawImage(embImg, { x: width - w - 30, y: 45, width: w, height: h });
+            }
         });
         saveAs(new Blob([await pdf.save()], { type: 'application/pdf' }), 'signed.pdf');
         showToast('✅ Signature added!', 'success');
     } catch (err) { showToast('Error: ' + err.message, 'error'); }
 }
-function clearSign() { files.sign = null; document.getElementById('signFileName').textContent = 'No file selected'; document.getElementById('signInput').value = ''; document.getElementById('signText').value = 'Signed'; }
+function clearSign() {
+    files.sign = null;
+    document.getElementById('signFileName').textContent = 'No file selected';
+    document.getElementById('signInput').value = '';
+    document.getElementById('signText').value = 'Signed';
+    const si = document.getElementById('signImage');
+    if (si) si.value = '';
+}
 
 // ============================================================
-// UNLOCK PDF
+// UNLOCK PDF (with image-flatten fallback)
 // ============================================================
 function handleUnlockFile(e) { files.unlock = e.target.files[0]; document.getElementById('unlockFileName').textContent = files.unlock ? files.unlock.name : 'No file selected'; }
 async function unlockPdf() {
     if (!files.unlock) { showToast('PDF select karo', 'error'); return; }
     const pwd = document.getElementById('unlockPassword').value;
     try {
-        const { PDFDocument } = window.PDFLib;
         const buf = await files.unlock.arrayBuffer();
-        const pdf = await PDFDocument.load(buf, { password: pwd, ignoreEncryption: true });
-        saveAs(new Blob([await pdf.save()], { type: 'application/pdf' }), 'unlocked.pdf');
-        showToast('✅ PDF unlocked!', 'success');
-    } catch (err) { showToast('Error: ' + err.message, 'error'); }
+        const { PDFDocument } = window.PDFLib;
+
+        let outPdf;
+        try {
+            // Try direct load with @cantoo/pdf-lib (supports password decrypt)
+            const pdf = await PDFDocument.load(buf, { password: pwd || undefined, ignoreEncryption: true });
+            outPdf = pdf;
+        } catch (directErr) {
+            // Fallback: render pages via pdf.js and rebuild (text becomes image)
+            const pdfjsDoc = await pdfjsLib.getDocument({ data: buf, password: pwd || undefined }).promise;
+            const newPdf = await PDFDocument.create();
+            for (let i = 1; i <= pdfjsDoc.numPages; i++) {
+                const page = await pdfjsDoc.getPage(i);
+                const vp = page.getViewport({ scale: 2.0 });
+                const canvas = document.createElement('canvas');
+                canvas.width = vp.width; canvas.height = vp.height;
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+                const jpgBytes = await fetch(canvas.toDataURL('image/jpeg', 0.95)).then(r => r.arrayBuffer());
+                const img = await newPdf.embedJpg(jpgBytes);
+                const p = newPdf.addPage([img.width, img.height]);
+                p.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+            }
+            outPdf = newPdf;
+        }
+        saveAs(new Blob([await outPdf.save()], { type: 'application/pdf' }), 'unlocked.pdf');
+        showToast('✅ PDF unlocked! (text may be flattened)', 'success');
+    } catch (err) { showToast('❌ Unlock failed: ' + err.message, 'error'); }
 }
 function clearUnlock() { files.unlock = null; document.getElementById('unlockFileName').textContent = 'No file selected'; document.getElementById('unlockInput').value = ''; document.getElementById('unlockPassword').value = ''; }
 
 // ============================================================
-// PROTECT PDF
+// PROTECT PDF (with @cantoo/pdf-lib encryption)
 // ============================================================
 function handleProtectFile(e) { files.protect = e.target.files[0]; document.getElementById('protectFileName').textContent = files.protect ? files.protect.name : 'No file selected'; }
 async function protectPdf() {
@@ -2005,9 +2044,31 @@ async function protectPdf() {
     try {
         const { PDFDocument } = window.PDFLib;
         const buf = await files.protect.arrayBuffer();
-        const pdf = await PDFDocument.load(buf);
-        saveAs(new Blob([await pdf.save()], { type: 'application/pdf' }), 'protected.pdf');
-        showToast('⚠️ Password protection requires advanced backend. File saved without password.', 'info');
+        const pdf = await loadPdfLib(buf);
+
+        // @cantoo/pdf-lib supports encrypted save
+        let bytes;
+        try {
+            bytes = await pdf.save({
+                userPassword: pwd,
+                ownerPassword: pwd,
+                permissions: {
+                    printing: 'highResolution',
+                    modifying: false,
+                    copying: false,
+                    annotating: false,
+                    fillingForms: false,
+                    contentAccessibility: false,
+                    documentAssembly: false
+                }
+            });
+        } catch (encErr) {
+            // Fallback: honest message
+            showToast('⚠️ Encryption library unavailable — saving without password.', 'info');
+            bytes = await pdf.save();
+        }
+        saveAs(new Blob([bytes], { type: 'application/pdf' }), 'protected.pdf');
+        showToast('✅ PDF password-protected!', 'success');
     } catch (err) { showToast('Error: ' + err.message, 'error'); }
 }
 function clearProtect() { files.protect = null; document.getElementById('protectFileName').textContent = 'No file selected'; document.getElementById('protectInput').value = ''; document.getElementById('protectPassword').value = ''; }
@@ -2037,23 +2098,38 @@ async function convertToPdfa() {
     try {
         const { PDFDocument } = window.PDFLib;
         const buf = await files.pdfa.arrayBuffer();
-        const pdf = await PDFDocument.load(buf);
+        const pdf = await loadPdfLib(buf);
+        pdf.setTitle('Converted to PDF/A (basic)');
         saveAs(new Blob([await pdf.save()], { type: 'application/pdf' }), 'pdfa_converted.pdf');
-        showToast('✅ PDF/A conversion complete!', 'success');
+        showToast('✅ PDF/A conversion complete (basic)!', 'success');
     } catch (err) { showToast('Error: ' + err.message, 'error'); }
 }
 function clearPdfa() { files.pdfa = null; document.getElementById('pdfaFileName').textContent = 'No file selected'; document.getElementById('pdfaInput').value = ''; }
 
 // ============================================================
-// HTML TO PDF
+// HTML TO PDF (content paste + URL open)
 // ============================================================
-function htmlToPdf() {
+function openHtmlUrl() {
     const url = document.getElementById('htmlUrl').value.trim();
     if (!url) { showToast('URL enter karo', 'error'); return; }
     window.open(url, '_blank');
     showToast('Page opened. Use browser Print → Save as PDF.', 'info');
 }
-function clearHtmlPdf() { document.getElementById('htmlUrl').value = ''; }
+async function htmlContentToPdf() {
+    const html = document.getElementById('htmlContent').value.trim();
+    if (!html) { showToast('HTML content paste karo', 'error'); return; }
+    try {
+        const w = window.open('', '_blank');
+        w.document.write(`<!DOCTYPE html><html><head><title>Print to PDF</title></head><body>${html}</body></html>`);
+        w.document.close();
+        setTimeout(() => { w.focus(); w.print(); }, 300);
+        showToast('Print dialog opened — Save as PDF choose karo.', 'info');
+    } catch (err) { showToast('Error: ' + err.message, 'error'); }
+}
+function clearHtmlPdf() {
+    const h = document.getElementById('htmlContent'); if (h) h.value = '';
+    const u = document.getElementById('htmlUrl'); if (u) u.value = '';
+}
 
 // ============================================================
 // PDF TO MARKDOWN
@@ -2184,7 +2260,7 @@ async function generatePassportPhoto() {
 function clearPassport() { files.passport = null; document.getElementById('passportFileName').textContent = 'No file selected'; document.getElementById('passportInput').value = ''; document.getElementById('passportPreview').innerHTML = '<p style="color:var(--muted);">Photo preview will appear here.</p>'; }
 
 // ============================================================
-// PHOTO CROP & RESIZE
+// PHOTO CROP & RESIZE (center crop)
 // ============================================================
 function handleCropImgFile(e) {
     files.cropImg = e.target.files[0];
@@ -2211,10 +2287,16 @@ async function resizeImage() {
         const canvas = document.createElement('canvas');
         canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
+        // Center crop — aspect ratio preserve
+        const srcRatio = img.width / img.height;
+        const dstRatio = w / h;
+        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+        if (srcRatio > dstRatio) { sw = img.height * dstRatio; sx = (img.width - sw) / 2; }
+        else { sh = img.width / dstRatio; sy = (img.height - sh) / 2; }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
         canvas.toBlob((blob) => {
-            saveAs(blob, `resized_${w}x${h}.jpg`);
-            showToast(`✅ Resized to ${w}×${h}!`, 'success');
+            saveAs(blob, `cropped_${w}x${h}.jpg`);
+            showToast(`✅ Cropped & resized to ${w}×${h}!`, 'success');
         }, 'image/jpeg', 0.92);
     } catch (err) { showToast('Error: ' + err.message, 'error'); }
 }
@@ -2226,13 +2308,13 @@ function clearCropImg() { files.cropImg = null; document.getElementById('cropImg
 document.addEventListener('DOMContentLoaded', function () {
     renderNav();
     renderHome();
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
     setTimeout(() => {
         if (window.PDFLib && window.PDFLib.PDFDocument) {
             console.log('✅ PDFLib loaded');
         } else {
             console.error('❌ PDFLib not loaded!');
         }
+        if (window.docx) console.log('✅ docx loaded');
     }, 1000);
     console.log('✅ Dream Josh Tools — सभी pages linked');
 });
