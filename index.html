@@ -5,6 +5,7 @@
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
     <title>Home – Dream Josh</title>
     <meta name="description" content="Dream Josh – Govt Jobs, Study Notes, Career Guidance" />
+    <meta name="keywords" content="dream josh, govt jobs, rajasthan jobs, study notes, career guidance" />
     <meta name="theme-color" content="#123c9b" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/logo.png" />
@@ -14,6 +15,100 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+    <!-- ============================================================
+         🔍 AUTO SEO LOADER (Admin SEO Settings → apply on page load)
+         ============================================================ -->
+    <script>
+        (function () {
+            // 🔹 इस page का ID – admin में इसी ID से SEO save होती है
+            const PAGE_ID = 'index';
+
+            // 🔹 Fallback SEO (अगर Firestore/localStorage उपलब्ध न हो)
+            const FALLBACK = {
+                title: 'Dream Josh – Govt Jobs, Study Notes & Career Guidance',
+                description: 'Dream Josh – Central & Rajasthan Govt Jobs, Study Notes, Career Guidance. 150+ jobs की पूरी जानकारी। सही जानकारी, सही मार्गदर्शन।',
+                keywords: 'dream josh, govt jobs, rajasthan jobs, central govt jobs, study notes, career guidance, sarkari naukri'
+            };
+
+            function setMeta(attr, name, content) {
+                if (!content) return;
+                let m = document.querySelector(`meta[${attr}="${name}"]`);
+                if (!m) {
+                    m = document.createElement('meta');
+                    m.setAttribute(attr, name);
+                    document.head.appendChild(m);
+                }
+                m.setAttribute('content', content);
+            }
+
+            function applySeo(seo) {
+                if (!seo) return;
+                if (seo.title) {
+                    document.title = seo.title;
+                    setMeta('property', 'og:title', seo.title);
+                    setMeta('name', 'twitter:title', seo.title);
+                    setMeta('name', 'twitter:card', 'summary_large_image');
+                }
+                if (seo.description) {
+                    setMeta('name', 'description', seo.description);
+                    setMeta('property', 'og:description', seo.description);
+                    setMeta('name', 'twitter:description', seo.description);
+                }
+                if (seo.keywords) setMeta('name', 'keywords', seo.keywords);
+                if (seo.canonical) {
+                    let link = document.querySelector('link[rel="canonical"]');
+                    if (!link) {
+                        link = document.createElement('link');
+                        link.rel = 'canonical';
+                        document.head.appendChild(link);
+                    }
+                    link.href = seo.canonical;
+                    setMeta('property', 'og:url', seo.canonical);
+                }
+            }
+
+            // 1️⃣ तुरंत fallback apply करें (no flicker)
+            applySeo(FALLBACK);
+
+            // 2️⃣ localStorage cache से apply करें
+            try {
+                const cached = JSON.parse(localStorage.getItem('dreamjosh_seo_settings') || '{}');
+                if (cached[PAGE_ID]) applySeo(cached[PAGE_ID]);
+            } catch (e) {}
+
+            // 3️⃣ Firestore से latest SEO fetch करें (online होने पर)
+            function fetchSeoFromFirestore() {
+                if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) return;
+                try {
+                    const db = firebase.firestore();
+                    db.collection('dreamjosh').doc('seoSettings').get()
+                        .then(doc => {
+                            if (doc.exists && doc.data().pages && doc.data().pages[PAGE_ID]) {
+                                const seo = doc.data().pages[PAGE_ID];
+                                applySeo(seo);
+                                // localStorage cache update
+                                try {
+                                    const all = JSON.parse(localStorage.getItem('dreamjosh_seo_settings') || '{}');
+                                    all[PAGE_ID] = seo;
+                                    localStorage.setItem('dreamjosh_seo_settings', JSON.stringify(all));
+                                } catch (e) {}
+                            }
+                        })
+                        .catch(() => {});
+                } catch (e) {}
+            }
+
+            // Firebase init होने के बाद fetch करें
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', fetchSeoFromFirestore);
+            } else {
+                fetchSeoFromFirestore();
+            }
+            // Safety: 1s बाद भी try करें (अगर firebase देर से init हो)
+            setTimeout(fetchSeoFromFirestore, 1000);
+        })();
+    </script>
 
     <style>
         :root {
@@ -575,7 +670,6 @@
                     <h2><i class="fas fa-address-book"></i> Contact Us</h2>
                 </div>
                 <div class="contact-grid" id="contactGrid">
-                    <!-- Default contact cards (will be replaced by dynamic data) -->
                     <a href="tel:+919999999999" class="contact-card">
                         <div class="contact-icon"><i class="fas fa-phone"></i></div>
                         <div class="contact-label">📞 Phone</div>
@@ -720,7 +814,6 @@
             { label: '🛂 Passport', url: '#' }
         ];
 
-        // Default contact data – used as fallback and for initial render
         const DEFAULT_CONTACT = {
             phone: '+919999999999',
             email: 'info@dreamjosh.com',
@@ -728,7 +821,6 @@
             address: 'Jaipur, Rajasthan'
         };
 
-        // Default social links
         const DEFAULT_SOCIAL = {
             whatsapp: 'https://wa.me/919999999999',
             telegram: 'https://t.me/dreamjosh',
@@ -762,7 +854,6 @@
                 else banner.classList.remove('show');
             }
 
-            // हेडर में स्थिति संकेतक जोड़ें
             const existing = document.getElementById('netStatusIndicator');
             if (existing) existing.remove();
 
@@ -846,21 +937,16 @@
         }
 
         // ============================================================
-        // CONTACT RENDERING (dynamic)
+        // CONTACT RENDERING
         // ============================================================
         function renderContactInfo(contact) {
             const grid = document.getElementById('contactGrid');
             if (!grid) return;
 
-            // Merge with defaults
             const c = { ...DEFAULT_CONTACT, ...(contact || {}) };
-
-            // Clean phone numbers
             const phoneDigits = (c.phone || '').replace(/\D/g, '');
             const whatsappDigits = (c.whatsapp || c.phone || '').replace(/\D/g, '');
-            const waLink = whatsappDigits
-                ? `https://wa.me/${whatsappDigits}`
-                : '#';
+            const waLink = whatsappDigits ? `https://wa.me/${whatsappDigits}` : '#';
             const telLink = phoneDigits ? `tel:+${phoneDigits}` : '#';
             const mailLink = c.email ? `mailto:${c.email}` : '#';
 
@@ -889,7 +975,6 @@
                 </div>
             `;
 
-            // Update floating WhatsApp button
             const floatBtn = document.getElementById('floatingWhatsapp');
             if (floatBtn && whatsappDigits) {
                 floatBtn.href = `https://wa.me/${whatsappDigits}?text=Hi%20Dream%20Josh%2C%20mujhe%20help%20chahiye`;
@@ -897,14 +982,13 @@
         }
 
         // ============================================================
-        // CONTACT DATA LOADING (from Firestore / localStorage)
+        // CONTACT DATA LOADING
         // ============================================================
         function loadContactFromLocal() {
             try {
                 const raw = localStorage.getItem('dreamjosh_settings');
                 if (!raw) return null;
                 const data = JSON.parse(raw);
-                // Contact may be stored under 'contact' or directly as fields
                 return data.contact || data;
             } catch (e) { return null; }
         }
@@ -931,9 +1015,7 @@
                         if (!snap.exists) return;
                         const data = snap.data() || {};
                         const contact = data.contact || data;
-                        try {
-                            localStorage.setItem('dreamjosh_settings', JSON.stringify(data));
-                        } catch (e) {}
+                        try { localStorage.setItem('dreamjosh_settings', JSON.stringify(data)); } catch (e) {}
                         if (contact && (contact.phone || contact.email || contact.whatsapp || contact.address)) {
                             renderContactInfo(contact);
                         }
@@ -942,7 +1024,6 @@
         }
 
         async function initContactInfo() {
-            // First render from localStorage or defaults
             const local = loadContactFromLocal();
             if (local && (local.phone || local.email || local.whatsapp || local.address)) {
                 renderContactInfo(local);
@@ -950,12 +1031,10 @@
                 renderContactInfo(DEFAULT_CONTACT);
             }
 
-            // Then try Firestore if online
             if (navigator.onLine) {
                 const remote = await fetchContactFromFirestore();
                 if (remote && (remote.phone || remote.email || remote.whatsapp || remote.address)) {
                     renderContactInfo(remote);
-                    // Persist to localStorage
                     try {
                         const settingsRaw = localStorage.getItem('dreamjosh_settings');
                         const settings = settingsRaw ? JSON.parse(settingsRaw) : {};
@@ -1026,7 +1105,6 @@
                         try { localStorage.setItem('dreamjosh_settings', JSON.stringify(data)); } catch (e) {}
                         if (Array.isArray(data.importantForms)) renderImportantForms(data.importantForms);
                         if (Array.isArray(data.sidebarLinks)) renderOps(data.sidebarLinks);
-                        // Also update contact if present
                         const contact = data.contact || data;
                         if (contact && (contact.phone || contact.email || contact.whatsapp || contact.address)) {
                             renderContactInfo(contact);
@@ -1040,7 +1118,6 @@
             renderImportantForms((local && local.importantForms) || DEFAULT_IMPORTANT_FORMS);
             renderOps((local && local.sidebarLinks) || DEFAULT_SIDEBAR_LINKS);
 
-            // नेटवर्क उपलब्ध होने पर ही Firestore से लाएं
             if (navigator.onLine) {
                 const remote = await fetchSettingsFromFirestore();
                 if (remote) {
@@ -1405,12 +1482,11 @@
         }
 
         // ============================================================
-        // FIREBASE JOBS (ऑफ़लाइन फ़ॉलबैक सहित)
+        // FIREBASE JOBS
         // ============================================================
         async function loadJobsFromFirebase() {
             const tj = document.getElementById('totalJobsSidebar');
 
-            // पहले localStorage से लोड करें (ऑफ़लाइन के लिए)
             try {
                 const cached = localStorage.getItem('dreamjosh_jobs_cache');
                 if (cached) {
@@ -1481,7 +1557,6 @@
             renderSlidesCarousel();
             getOpsEls();
             bindOpsDrag();
-            // Load contact info BEFORE settings, so default shows immediately
             await initContactInfo();
             await initSettingsDrivenBoxes();
             await loadJobsFromFirebase();
