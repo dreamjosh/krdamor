@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Josh – Smart Document Scanner</title>
+<meta name="description" content="Dream Josh – Smart document scanner with filters, auto crop, multi-page PDF.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{
+    --brand:#ff6a00; --brand-dark:#e65c00; --brand-light:#fff3e8;
+    --bg:#f4f6fb; --card:#fff; --text:#111827; --muted:#6b7280;
+    --border:#e5e7eb; --radius:18px; --ok:#16a34a; --err:#dc2626;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;}
+
+  header{background:linear-gradient(135deg,#ff6a00,#ffb347);color:#fff;padding:30px 16px 74px;text-align:center;position:relative;overflow:hidden;}
+  header::before{content:"";position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:rgba(255,255,255,.15);border-radius:50%;}
+  .logo{font-size:27px;font-weight:900;position:relative;z-index:2;}
+  .logo span{background:#fff;color:var(--brand);padding:3px 12px;border-radius:10px;margin-left:4px;}
+  header p{margin-top:10px;font-size:15px;opacity:.96;position:relative;z-index:2;}
+  .badges{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2;}
+  .badge{background:rgba(255,255,255,.22);padding:6px 15px;border-radius:20px;font-size:13px;font-weight:700;}
+
+  .container{max-width:900px;margin:0 auto;padding:0 16px;}
+
+  .scan-hero{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.08);margin-top:-46px;padding:26px;position:relative;z-index:5;border:1px solid var(--border);text-align:center;}
+  .scan-hero h2{font-size:23px;font-weight:900;}
+  .scan-hero p{color:var(--muted);font-size:14.5px;margin-top:6px;}
+  .scan-btn{background:linear-gradient(135deg,var(--brand),#ff9a3c);color:#fff;border:none;padding:15px 30px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.25s;font-family:inherit;box-shadow:0 8px 20px rgba(255,106,0,.35);margin-top:18px;}
+  .scan-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,106,0,.45);}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:28px 0 40px;}
+  .feat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;transition:.25s;}
+  .feat:hover{border-color:var(--brand);box-shadow:0 8px 20px rgba(255,106,0,.12);transform:translateY(-3px);}
+  .feat .fi{font-size:26px;margin-bottom:8px;}
+  .feat h4{font-size:14px;font-weight:800;}
+  .feat p{font-size:12.5px;color:var(--muted);margin-top:4px;}
+
+  /* ============ SCANNER ============ */
+  .scanner{position:fixed;inset:0;background:#0f172a;z-index:2000;display:none;flex-direction:column;}
+  .scanner.open{display:flex;}
+  .scan-top{background:#111827;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+  .scan-top h3{font-size:16px;font-weight:800;}
+  .scan-top .actions{display:flex;gap:8px;}
+  .scan-top button{background:rgba(255,255,255,.12);border:none;color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .scan-top button:hover{background:rgba(255,255,255,.25);}
+  .scan-top button.primary{background:var(--brand);}
+  .scan-top button.primary:hover{background:var(--brand-dark);}
+
+  .scan-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;position:relative;min-height:0;}
+  .scan-stage canvas{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5);display:block;}
+  .scan-empty{text-align:center;color:#9ca3af;}
+  .scan-empty input{display:none;}
+  .scan-empty .upload-btn{display:inline-flex;align-items:center;gap:10px;background:var(--brand);color:#fff;padding:16px 30px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px;border:none;font-family:inherit;}
+  .scan-empty .upload-btn:hover{background:var(--brand-dark);}
+  .scan-empty h4{font-size:20px;color:#fff;margin-bottom:8px;}
+  .scan-empty p{font-size:14px;}
+
+  .scan-filters{background:#111827;padding:14px 16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex-shrink:0;border-top:1px solid #1f2937;}
+  .filter-btn{background:#1f2937;border:2px solid transparent;color:#9ca3af;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:80px;transition:.2s;}
+  .filter-btn:hover{color:#fff;border-color:#374151;}
+  .filter-btn.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+  .filter-btn .f-emoji{font-size:18px;}
+
+  .scan-pages{background:#111827;padding:12px 16px;display:flex;gap:10px;overflow-x:auto;flex-shrink:0;border-top:1px solid #1f2937;min-height:90px;align-items:center;}
+  .page-thumb{position:relative;flex-shrink:0;width:64px;height:80px;border-radius:8px;overflow:hidden;border:2px solid #374151;cursor:pointer;background:#1f2937;}
+  .page-thumb.active{border-color:var(--brand);}
+  .page-thumb img{width:100%;height:100%;object-fit:cover;}
+  .page-thumb .del{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.7);color:#fff;border:none;width:18px;height:18px;border-radius:50%;font-size:12px;cursor:pointer;line-height:1;}
+  .page-thumb .num{position:absolute;bottom:2px;left:2px;background:rgba(0,0,0,.7);color:#fff;font-size:10px;padding:1px 5px;border-radius:4px;font-weight:700;}
+  .page-add{flex-shrink:0;width:64px;height:80px;border-radius:8px;border:2px dashed #4b5563;display:flex;align-items:center;justify-content:center;color:#6b7280;font-size:24px;cursor:pointer;background:#1f2937;font-weight:700;}
+  .page-add:hover{border-color:var(--brand);color:var(--brand);}
+
+  .scan-bottom{background:#111827;padding:16px;display:flex;gap:10px;justify-content:space-around;flex-shrink:0;border-top:1px solid #1f2937;}
+  .scan-bottom button{background:#1f2937;border:none;color:#fff;padding:12px 18px;border-radius:12px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;max-width:120px;}
+  .scan-bottom button:hover{background:#374151;}
+  .scan-bottom button.primary{background:var(--brand);}
+  .scan-bottom button.primary:hover{background:var(--brand-dark);}
+  .scan-bottom button .b-emoji{font-size:18px;}
+
+  footer{background:#111827;color:#9ca3af;text-align:center;padding:28px 16px;font-size:14px;}
+  footer strong{color:#fff;}
+
+  @media(max-width:600px){
+    .logo{font-size:23px;}
+    .scan-hero h2{font-size:19px;}
+    .scan-filters{gap:6px;padding:10px;}
+    .filter-btn{padding:8px 10px;min-width:64px;font-size:11px;}
+    .scan-bottom button{padding:10px 8px;font-size:12px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Dream <span>Josh</span></div>
+  <p>Smart Document Scanner — Scan • Filter • Save PDF</p>
+  <div class="badges">
+    <div class="badge">🤖 Smart Scan</div>
+    <div class="badge">📄 Multi-Page PDF</div>
+    <div class="badge">✨ Magic Filters</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="scan-hero">
+    <h2>📷 Scan Documents Instantly</h2>
+    <p>Auto crop • Perspective fix • Magic filters • Multi-page PDF</p>
+    <button class="scan-btn" onclick="openScanner()">📷 Start Scanning</button>
+  </div>
+
+  <div class="features">
+    <div class="feat"><div class="fi">✂️</div><h4>Auto Crop</h4><p>Smart border detection</p></div>
+    <div class="feat"><div class="fi">✨</div><h4>Magic Filter</h4><p>Crystal clear documents</p></div>
+    <div class="feat"><div class="fi">🔄</div><h4>Rotate</h4><p>Fix orientation easily</p></div>
+    <div class="feat"><div class="fi">📄</div><h4>Multi-Page PDF</h4><p>Combine all pages</p></div>
+    <div class="feat"><div class="fi">✍️</div><h4>Signature</h4><p>Add sign to documents</p></div>
+    <div class="feat"><div class="fi">💾</div><h4>Download</h4><p>Save as PDF instantly</p></div>
+  </div>
+</div>
+
+<footer>© 2026 <strong>Dream Josh</strong> — Smart Document Scanner.</footer>
+
+<!-- ================= SCANNER ================= -->
+<div class="scanner" id="scanner">
+  <div class="scan-top">
+    <h3>📷 Dream Josh Scanner</h3>
+    <div class="actions">
+      <button onclick="closeScanner()">✕ Close</button>
+      <button class="primary" onclick="saveAllPages()">💾 Save PDF</button>
+    </div>
+  </div>
+
+  <div class="scan-stage" id="scanStage">
+    <div class="scan-empty" id="scanEmpty">
+      <div style="font-size:60px;">📄</div>
+      <h4>Upload Document Photo</h4>
+      <p>Or take a photo with your camera</p>
+      <label class="upload-btn">
+        📁 Choose File
+        <input type="file" id="scanFile" accept="image/*" capture="environment" onchange="handleScanFile(event)">
+      </label>
+    </div>
+    <canvas id="scanCanvas" style="display:none;"></canvas>
+  </div>
+
+  <div class="scan-filters" id="scanFilters" style="display:none;">
+    <button class="filter-btn active" data-filter="original" onclick="applyFilter('original',this)">
+      <span class="f-emoji">🖼️</span>Original
+    </button>
+    <button class="filter-btn" data-filter="magic" onclick="applyFilter('magic',this)">
+      <span class="f-emoji">✨</span>Magic Color
+    </button>
+    <button class="filter-btn" data-filter="gray" onclick="applyFilter('gray',this)">
+      <span class="f-emoji">⚫</span>Grayscale
+    </button>
+    <button class="filter-btn" data-filter="bw" onclick="applyFilter('bw',this)">
+      <span class="f-emoji">📄</span>B&amp;W
+    </button>
+    <button class="filter-btn" data-filter="enhance" onclick="applyFilter('enhance',this)">
+      <span class="f-emoji">🌟</span>Enhance
+    </button>
+  </div>
+
+  <div class="scan-pages" id="scanPages" style="display:none;">
+    <div class="page-add" onclick="addMorePage()">+</div>
+  </div>
+
+  <div class="scan-bottom" id="scanBottom" style="display:none;">
+    <button onclick="rotatePage(-90)"><span class="b-emoji">↺</span>Rotate L</button>
+    <button onclick="rotatePage(90)"><span class="b-emoji">↻</span>Rotate R</button>
+    <button onclick="autoCrop()"><span class="b-emoji">✂️</span>Auto Crop</button>
+    <button onclick="addSignatureToPage()"><span class="b-emoji">✍️</span>Sign</button>
+    <button class="primary" onclick="saveCurrentPage()"><span class="b-emoji">💾</span>Save Page</button>
+  </div>
+</div>
+
+<script>
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+function readFile(file){
+  return new Promise((res,rej)=>{
+    const fr = new FileReader();
+    fr.onload = e => res(e.target.result);
+    fr.onerror = rej;
+    fr.readAsDataURL(file);
+  });
+}
+function loadImage(src){
+  return new Promise((res,rej)=>{
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = rej;
+    img.src = src;
+  });
+}
+
+/* ================= SCANNER STATE ================= */
+let scan = {
+  originalImg: null,
+  workCanvas: null,
+  pages: [],
+  activeIdx: -1,
+  filter: 'original',
+  rotation: 0
+};
+
+function openScanner(){
+  $('#scanner').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeScanner(){
+  $('#scanner').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ---------- LOAD FILE ---------- */
+async function handleScanFile(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  try{
+    const dataUrl = await readFile(file);
+    const img = await loadImage(dataUrl);
+    const maxDim = 2000;
+    let w = img.width, h = img.height;
+    if(w > maxDim || h > maxDim){
+      const r = Math.min(maxDim/w, maxDim/h);
+      w = Math.round(w*r); h = Math.round(h*r);
+    }
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+
+    scan.originalImg = img;
+    scan.workCanvas = c;
+    scan.filter = 'original';
+    scan.rotation = 0;
+
+    $('#scanEmpty').style.display='none';
+    $('#scanCanvas').style.display='block';
+    $('#scanFilters').style.display='flex';
+    $('#scanPages').style.display='flex';
+    $('#scanBottom').style.display='flex';
+
+    $$('.filter-btn').forEach(b=>b.classList.remove('active'));
+    $$('.filter-btn')[0].classList.add('active');
+
+    drawPreview();
+    flash('📄 Image loaded!');
+  }catch(err){
+    console.error(err);
+    flash('❌ Failed to load image');
+  }
+  e.target.value = '';
+}
+
+/* ---------- DRAW PREVIEW ---------- */
+function drawPreview(){
+  if(!scan.workCanvas) return;
+  const src = scan.workCanvas;
+
+  const fc = document.createElement('canvas');
+  fc.width = src.width; fc.height = src.height;
+  const fctx = fc.getContext('2d');
+  fctx.drawImage(src, 0, 0);
+  applyFilterToCanvas(fc, scan.filter);
+
+  let out = fc;
+  if(scan.rotation !== 0){
+    const rad = scan.rotation * Math.PI/180;
+    const cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+    const rc = document.createElement('canvas');
+    rc.width = Math.round(fc.width*cos + fc.height*sin);
+    rc.height = Math.round(fc.width*sin + fc.height*cos);
+    const rctx = rc.getContext('2d');
+    rctx.translate(rc.width/2, rc.height/2);
+    rctx.rotate(rad);
+    rctx.drawImage(fc, -fc.width/2, -fc.height/2);
+    out = rc;
+  }
+
+  const vis = $('#scanCanvas');
+  vis.width = out.width;
+  vis.height = out.height;
+  vis.getContext('2d').drawImage(out, 0, 0);
+}
+
+/* ---------- FILTERS ---------- */
+function applyFilterToCanvas(canvas, filter){
+  if(filter === 'original') return;
+  const ctx = canvas.getContext('2d');
+  const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const d = imgData.data;
+
+  if(filter === 'gray'){
+    for(let i=0;i<d.length;i+=4){
+      const g = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+      d[i]=d[i+1]=d[i+2]=g;
+    }
+  }
+  else if(filter === 'bw'){
+    for(let i=0;i<d.length;i+=4){
+      const g = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+      const v = g > 130 ? 255 : 0;
+      d[i]=d[i+1]=d[i+2]=v;
+    }
+  }
+  else if(filter === 'magic'){
+    for(let i=0;i<d.length;i+=4){
+      let r=d[i], g=d[i+1], b=d[i+2];
+      const c = 1.4;
+      r=((r-128)*c)+128+18;
+      g=((g-128)*c)+128+18;
+      b=((b-128)*c)+128+18;
+      d[i]  = Math.max(0,Math.min(255,r));
+      d[i+1]= Math.max(0,Math.min(255,g));
+      d[i+2]= Math.max(0,Math.min(255,b));
+    }
+  }
+  else if(filter === 'enhance'){
+    const copy = new Uint8ClampedArray(d);
+    const w = canvas.width, h = canvas.height;
+    for(let y=1;y<h-1;y++){
+      for(let x=1;x<w-1;x++){
+        for(let ch=0;ch<3;ch++){
+          const i = (y*w+x)*4+ch;
+          const v = copy[i]*5
+                  - copy[i-4] - copy[i+4]
+                  - copy[i-w*4] - copy[i+w*4];
+          d[i] = Math.max(0,Math.min(255,v+12));
+        }
+      }
+    }
+  }
+  ctx.putImageData(imgData, 0, 0);
+}
+
+function applyFilter(filter, btn){
+  scan.filter = filter;
+  $$('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  drawPreview();
+}
+
+/* ---------- ROTATE ---------- */
+function rotatePage(deg){
+  if(!scan.workCanvas){ flash('❌ Load a page first'); return; }
+  scan.rotation = (scan.rotation + deg) % 360;
+  drawPreview();
+  flash('🔄 Rotated');
+}
+
+/* ---------- AUTO CROP ---------- */
+function autoCrop(){
+  if(!scan.workCanvas){ flash('❌ Load a page first'); return; }
+
+  const src = scan.workCanvas;
+  const c = document.createElement('canvas');
+  c.width = src.width; c.height = src.height;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(src, 0, 0);
+  applyFilterToCanvas(c, scan.filter);
+
+  const data = ctx.getImageData(0,0,c.width,c.height).data;
+  let minX=c.width, minY=c.height, maxX=0, maxY=0;
+  const th = 235;
+  for(let y=0;y<c.height;y+=2){
+    for(let x=0;x<c.width;x+=2){
+      const i=(y*c.width+x)*4;
+      const r=data[i], g=data[i+1], b=data[i+2];
+      if(r<th || g<th || b<th){
+        if(x<minX) minX=x;
+        if(x>maxX) maxX=x;
+        if(y<minY) minY=y;
+        if(y>maxY) maxY=y;
+      }
+    }
+  }
+
+  if(maxX<=minX || maxY<=minY){
+    flash('⚠️ Nothing to crop (page is blank)');
+    return;
+  }
+
+  const pad = 10;
+  minX = Math.max(0, minX-pad);
+  minY = Math.max(0, minY-pad);
+  maxX = Math.min(c.width, maxX+pad);
+  maxY = Math.min(c.height, maxY+pad);
+
+  const cw = maxX-minX, ch = maxY-minY;
+  if(cw < 20 || ch < 20){ flash('⚠️ Crop area too small'); return; }
+
+  const nc = document.createElement('canvas');
+  nc.width = cw; nc.height = ch;
+  nc.getContext('2d').drawImage(c, minX, minY, cw, ch, 0, 0, cw, ch);
+  scan.workCanvas = nc;
+  scan.rotation = 0;
+
+  drawPreview();
+  flash(`✂️ Auto-cropped to ${cw}×${ch}`);
+}
+
+/* ---------- SAVE PAGE ---------- */
+function saveCurrentPage(){
+  if(!scan.workCanvas){ flash('❌ Load a page first'); return; }
+
+  const fc = document.createElement('canvas');
+  fc.width = scan.workCanvas.width; fc.height = scan.workCanvas.height;
+  const fctx = fc.getContext('2d');
+  fctx.drawImage(scan.workCanvas, 0, 0);
+  applyFilterToCanvas(fc, scan.filter);
+
+  let out = fc;
+  if(scan.rotation !== 0){
+    const rad = scan.rotation * Math.PI/180;
+    const cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+    const rc = document.createElement('canvas');
+    rc.width = Math.round(fc.width*cos + fc.height*sin);
+    rc.height = Math.round(fc.width*sin + fc.height*cos);
+    const rctx = rc.getContext('2d');
+    rctx.translate(rc.width/2, rc.height/2);
+    rctx.rotate(rad);
+    rctx.drawImage(fc, -fc.width/2, -fc.height/2);
+    out = rc;
+  }
+
+  scan.pages.push({ canvas: out });
+  scan.activeIdx = scan.pages.length - 1;
+  renderPageStrip();
+  flash(`✅ Page ${scan.pages.length} saved!`);
+}
+
+/* ---------- PAGE STRIP ---------- */
+function renderPageStrip(){
+  const strip = $('#scanPages');
+  strip.innerHTML = '<div class="page-add" onclick="addMorePage()">+</div>';
+  scan.pages.forEach((p, idx)=>{
+    const div = document.createElement('div');
+    div.className = 'page-thumb' + (idx===scan.activeIdx?' active':'');
+    const img = document.createElement('img');
+    img.src = p.canvas.toDataURL('image/jpeg', 0.6);
+    div.appendChild(img);
+    const num = document.createElement('div');
+    num.className='num'; num.textContent = idx+1;
+    div.appendChild(num);
+    const del = document.createElement('button');
+    del.className='del'; del.textContent='×';
+    del.onclick = (e)=>{
+      e.stopPropagation();
+      scan.pages.splice(idx,1);
+      if(scan.activeIdx >= scan.pages.length) scan.activeIdx = scan.pages.length-1;
+      renderPageStrip();
+      flash('🗑️ Page deleted');
+    };
+    div.appendChild(del);
+    div.onclick = ()=>{
+      const pc = scan.pages[idx].canvas;
+      const c = document.createElement('canvas');
+      c.width = pc.width; c.height = pc.height;
+      c.getContext('2d').drawImage(pc, 0, 0);
+      scan.workCanvas = c;
+      scan.filter = 'original';
+      scan.rotation = 0;
+      scan.activeIdx = idx;
+      $$('.filter-btn').forEach(b=>b.classList.remove('active'));
+      $$('.filter-btn')[0].classList.add('active');
+      drawPreview();
+      renderPageStrip();
+    };
+    strip.appendChild(div);
+  });
+}
+
+function addMorePage(){
+  $('#scanFile').click();
+}
+
+/* ---------- SIGNATURE ---------- */
+function addSignatureToPage(){
+  if(!scan.workCanvas){ flash('❌ Load a page first'); return; }
+  const input = document.createElement('input');
+  input.type='file'; input.accept='image/*';
+  input.onchange = async e=>{
+    const file = e.target.files[0]; if(!file) return;
+    try{
+      const sigImg = await loadImage(await readFile(file));
+      const c = scan.workCanvas;
+      const ctx = c.getContext('2d');
+      const sw = c.width * 0.28;
+      const sh = sigImg.height * (sw / sigImg.width);
+      ctx.drawImage(sigImg, c.width - sw - 20, c.height - sh - 20, sw, sh);
+      drawPreview();
+      flash('✍️ Signature added!');
+    }catch(err){ flash('❌ Signature failed'); }
+  };
+  input.click();
+}
+
+/* ---------- SAVE ALL PAGES AS PDF ---------- */
+function saveAllPages(){
+  if(scan.pages.length === 0){
+    flash('❌ Save at least one page first');
+    return;
+  }
+  try{
+    const { jsPDF } = window.jspdf;
+    const first = scan.pages[0].canvas;
+    const pdf = new jsPDF('p','px',[first.width, first.height]);
+    scan.pages.forEach((p, idx)=>{
+      if(idx > 0){
+        pdf.addPage([p.canvas.width, p.canvas.height]);
+      }
+      pdf.addImage(p.canvas.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, p.canvas.width, p.canvas.height);
+    });
+    pdf.save('dream-josh-scan.pdf');
+    flash(`📄 PDF saved (${scan.pages.length} pages)`);
+  }catch(err){
+    console.error(err);
+    flash('❌ PDF failed: ' + err.message);
+  }
+}
+
+/* ---------- TOAST ---------- */
+function flash(msg){
+  const el = document.createElement('div');
+  el.textContent = msg;
+  el.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:12px 24px;border-radius:30px;font-weight:700;z-index:3000;box-shadow:0 8px 20px rgba(0,0,0,.4);font-size:14px;';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 2000);
+}
+</script>
+</body>
+</html>
