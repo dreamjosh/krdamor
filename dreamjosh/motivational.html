@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Josh - दैनिक प्रेरणा</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+  body {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    min-height: 100vh;
+    color:#fff;
+    overflow-x:hidden;
+  }
+
+  /* ===== Header ===== */
+  header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 30px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    position:sticky; top:0; z-index:100;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .logo {
+    font-size:26px; font-weight:800;
+    background: linear-gradient(90deg,#f093fb,#f5576c,#feca57);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    letter-spacing:1px;
+  }
+  .logo span { font-size:14px; display:block; -webkit-text-fill-color:#aaa; font-weight:400; }
+  nav a {
+    color:#ddd; text-decoration:none; margin-left:22px; font-size:15px;
+    transition:0.3s; cursor:pointer;
+  }
+  nav a:hover { color:#f5576c; }
+
+  /* ===== Moving Motivation Lines ===== */
+  .ticker-wrap {
+    background: linear-gradient(90deg,#f5576c,#764ba2);
+    overflow:hidden; padding:10px 0; white-space:nowrap;
+    border-bottom:2px solid rgba(255,255,255,0.2);
+  }
+  .ticker {
+    display:inline-block;
+    animation: scrollLeft 30s linear infinite;
+    font-size:16px; font-weight:600; color:#fff;
+  }
+  .ticker span { margin:0 40px; }
+  @keyframes scrollLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-wrap:nth-child(2) .ticker { animation-duration: 35s; }
+  .ticker-wrap:nth-child(3) .ticker { animation-duration: 40s; }
+
+  /* ===== Hero Slider ===== */
+  .hero {
+    position:relative; height:420px; overflow:hidden;
+  }
+  .slides {
+    display:flex; height:100%;
+    transition: transform 0.8s ease-in-out;
+  }
+  .slide {
+    min-width:100%; height:100%;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:20px;
+    background-size:cover; background-position:center;
+    position:relative;
+  }
+  .slide:nth-child(1) { background: linear-gradient(135deg,#667eea,#764ba2); }
+  .slide:nth-child(2) { background: linear-gradient(135deg,#f093fb,#f5576c); }
+  .slide:nth-child(3) { background: linear-gradient(135deg,#43e97b,#38f9d7); color:#003; }
+  .slide:nth-child(4) { background: linear-gradient(135deg,#fa709a,#fee140); color:#003; }
+  .slide h2 { font-size:38px; margin-bottom:12px; text-shadow:0 4px 15px rgba(0,0,0,0.3); }
+  .slide p { font-size:18px; max-width:600px; opacity:0.95; }
+
+  /* ===== Corner Photo ===== */
+  .slide .corner-photo {
+    position:absolute;
+    bottom:18px;
+    width:110px; height:110px;
+    border-radius:14px;
+    object-fit:cover;
+    border:3px solid rgba(255,255,255,0.85);
+    box-shadow:0 8px 20px rgba(0,0,0,0.35);
+    z-index:5;
+  }
+  .slide .corner-photo.right { right:18px; }
+  .slide .corner-photo.left { left:18px; }
+
+  .dots {
+    position:absolute; bottom:15px; left:50%; transform:translateX(-50%);
+    display:flex; gap:10px; z-index:10;
+  }
+  .dot {
+    width:12px; height:12px; border-radius:50%;
+    background:rgba(255,255,255,0.5); cursor:pointer; transition:0.3s;
+  }
+  .dot.active { background:#fff; transform:scale(1.3); }
+
+  /* ===== Image Columns / Cards ===== */
+  .section-title {
+    text-align:center; font-size:28px; margin:40px 0 25px;
+    background: linear-gradient(90deg,#f093fb,#f5576c);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap:20px; padding:0 30px 40px;
+    max-width:1200px; margin:0 auto;
+  }
+  .card {
+    background: rgba(255,255,255,0.08);
+    border-radius:16px; overflow:hidden;
+    border:1px solid rgba(255,255,255,0.12);
+    transition:0.3s;
+  }
+  .card:hover { transform:translateY(-8px); box-shadow:0 20px 40px rgba(0,0,0,0.4); }
+  .card-img {
+    height:150px; display:flex; justify-content:center; align-items:center;
+    font-size:50px;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+  }
+  .card:nth-child(2) .card-img { background: linear-gradient(135deg,#f093fb,#f5576c); }
+  .card:nth-child(3) .card-img { background: linear-gradient(135deg,#43e97b,#38f9d7); }
+  .card:nth-child(4) .card-img { background: linear-gradient(135deg,#fa709a,#fee140); }
+  .card:nth-child(5) .card-img { background: linear-gradient(135deg,#30cfd0,#330867); }
+  .card:nth-child(6) .card-img { background: linear-gradient(135deg,#ff9966,#ff5e62); }
+  .card-body { padding:18px; }
+  .card-body h3 { font-size:18px; margin-bottom:8px; color:#fff; }
+  .card-body p { font-size:14px; color:#ccc; line-height:1.5; }
+
+  /* ===== Daily Quote Section ===== */
+  .quote-section {
+    max-width:700px; margin:0 auto 50px; padding:0 20px;
+  }
+  .quote-card {
+    background: linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+    color:#fff; padding:30px 25px; border-radius:20px;
+    box-shadow:0 15px 35px rgba(245,87,108,0.4);
+    text-align:center;
+  }
+  .date-badge {
+    display:inline-block; background:rgba(255,255,255,0.3);
+    padding:6px 14px; border-radius:20px; font-size:12px; margin-bottom:15px;
+  }
+  .quote-text {
+    font-size:22px; font-weight:600; line-height:1.6; margin-bottom:15px;
+  }
+  .quote-author { font-size:14px; opacity:0.9; }
+  .refresh-btn {
+    background:#fff; color:#764ba2; border:2px solid #764ba2;
+    margin-top:18px; padding:12px 25px; border-radius:12px;
+    font-weight:bold; cursor:pointer; font-size:15px; transition:0.3s;
+  }
+  .refresh-btn:hover { background:#764ba2; color:#fff; }
+
+  /* ===== Footer ===== */
+  footer {
+    text-align:center; padding:25px; font-size:14px;
+    color:#aaa; border-top:1px solid rgba(255,255,255,0.1);
+  }
+  footer span { color:#f5576c; font-weight:bold; }
+
+  /* ===== Admin Panel ===== */
+  .admin-overlay {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    display:none; justify-content:center; align-items:center; z-index:1000;
+    padding:20px;
+  }
+  .admin-overlay.show { display:flex; }
+  .admin-panel {
+    background: #1a1a2e;
+    border-radius:20px; width:100%; max-width:900px;
+    max-height:90vh; overflow-y:auto;
+    padding:25px; border:1px solid rgba(255,255,255,0.15);
+  }
+  .admin-header {
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:20px; padding-bottom:15px;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+  }
+  .admin-header h2 { color:#f5576c; font-size:22px; }
+  .close-btn {
+    background:#f5576c; color:#fff; border:none; padding:8px 16px;
+    border-radius:8px; cursor:pointer; font-weight:bold;
+  }
+  .admin-tabs {
+    display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;
+  }
+  .admin-tab {
+    padding:10px 18px; border-radius:10px; cursor:pointer;
+    background: rgba(255,255,255,0.08); color:#ddd; border:none;
+    font-size:14px; transition:0.3s;
+  }
+  .admin-tab.active { background: linear-gradient(135deg,#f093fb,#f5576c); color:#fff; font-weight:bold; }
+  .admin-section { display:none; }
+  .admin-section.active { display:block; }
+  .form-group { margin-bottom:15px; }
+  .form-group label { display:block; color:#aaa; font-size:13px; margin-bottom:6px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width:100%; padding:12px; border-radius:10px;
+    border:1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08); color:#fff;
+    font-size:14px; outline:none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:#f5576c; }
+  .form-group textarea { min-height:80px; resize:vertical; }
+  .form-group select option { background:#1a1a2e; color:#fff; }
+  .admin-btn {
+    padding:12px 25px; border:none; border-radius:10px;
+    background: linear-gradient(135deg,#f093fb,#f5576c);
+    color:#fff; font-weight:bold; cursor:pointer; font-size:14px;
+    margin:5px 5px 5px 0; transition:0.3s;
+  }
+  .admin-btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(245,87,108,0.4); }
+  .admin-btn.delete { background:#e74c3c; }
+  .admin-btn.edit { background:#3498db; }
+  .admin-list { margin-top:15px; }
+  .admin-item {
+    background: rgba(255,255,255,0.06); padding:12px 15px;
+    border-radius:10px; margin-bottom:10px;
+    display:flex; justify-content:space-between; align-items:center;
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .admin-item-text { flex:1; font-size:14px; }
+  .admin-item-text small { color:#888; display:block; margin-top:4px; }
+  .admin-item-actions { display:flex; gap:8px; }
+  .admin-item-actions button {
+    padding:6px 12px; border:none; border-radius:6px;
+    cursor:pointer; font-size:12px; color:#fff;
+  }
+  .small-note { color:#888; font-size:12px; margin-top:5px; }
+  .thumb-preview {
+    width:40px; height:40px; border-radius:6px; object-fit:cover;
+    border:1px solid rgba(255,255,255,0.3); margin-right:8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="logo">Dream Josh <span>हर दिन एक नया जोश</span></div>
+  <nav>
+    <a href="#">होम</a>
+    <a href="#">प्रेरणा</a>
+    <a href="#">कहानियाँ</a>
+    <a href="#">संपर्क</a>
+    <a onclick="openAdmin()">Admin</a>
+  </nav>
+</header>
+
+<!-- ===== Moving Motivation Lines (same as original) ===== -->
+<div id="tickerContainer">
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>🔥 सपने वो नहीं जो सोते हुए देखते हैं, सपने वो हैं जो सोने नहीं देते।</span>
+      <span>🚀 मेहनत इतनी खामोशी से करो कि सफलता शोर मचा दे।</span>
+      <span>💪 गिरना भी जरूरी है, तभी उठने की ताकत आती है।</span>
+      <span>🌟 अपने डर का सामना करो, वहीं तुम्हारी जीत छिपी है।</span>
+      <span>✨ कोशिश करने वालों की कभी हार नहीं होती।</span>
+      <span>🔥 सपने वो नहीं जो सोते हुए देखते हैं, सपने वो हैं जो सोने नहीं देते।</span>
+      <span>🚀 मेहनत इतनी खामोशी से करो कि सफलता शोर मचा दे।</span>
+      <span>💪 गिरना भी जरूरी है, तभी उठने की ताकत आती है।</span>
+      <span>🌟 अपने डर का सामना करो, वहीं तुम्हारी जीत छिपी है।</span>
+      <span>✨ कोशिश करने वालों की कभी हार नहीं होती।</span>
+    </div>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>💡 बड़ा सोचो, बड़ा करो, और कभी पीछे मत देखो।</span>
+      <span>⏰ आज का काम कल पर मत छोड़ो, वक्त किसी का इंतजार नहीं करता।</span>
+      <span>🌅 हर सुबह एक नया अवसर है, उसे बर्बाद मत करो।</span>
+      <span>🦁 मन के हारे हार है, मन के जीते जीत।</span>
+      <span>🏆 जहाँ चाह वहाँ राह।</span>
+      <span>💡 बड़ा सोचो, बड़ा करो, और कभी पीछे मत देखो।</span>
+      <span>⏰ आज का काम कल पर मत छोड़ो, वक्त किसी का इंतजार नहीं करता।</span>
+      <span>🌅 हर सुबह एक नया अवसर है, उसे बर्बाद मत करो।</span>
+      <span>🦁 मन के हारे हार है, मन के जीते जीत।</span>
+      <span>🏆 जहाँ चाह वहाँ राह।</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Hero Slider ===== -->
+<section class="hero">
+  <div class="slides" id="slides">
+    <div class="slide">
+      <h2>🌟 Dream Josh में आपका स्वागत है</h2>
+      <p>हर दिन एक नई सोच, एक नई ऊर्जा — बिना किसी लॉगिन के, सीधे प्रेरणा पाएं।</p>
+    </div>
+    <div class="slide">
+      <h2>🔥 जोश ही जीवन है</h2>
+      <p>अपने सपनों को हकीकत बनाने का साहस रखो, रास्ते खुद बन जाएंगे।</p>
+    </div>
+    <div class="slide">
+      <h2>🚀 मेहनत का फल मीठा होता है</h2>
+      <p>छोटी-छोटी कोशिशें ही बड़ी सफलता बनती हैं।</p>
+    </div>
+    <div class="slide">
+      <h2>💪 कभी हार मत मानो</h2>
+      <p>हार कर भी उठना ही असली जीत है।</p>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<!-- ===== Image Columns / Cards ===== -->
+<h2 class="section-title">✨ प्रेरणा के स्तंभ</h2>
+<div class="grid" id="cardsGrid">
+  <div class="card">
+    <div class="card-img">🌱</div>
+    <div class="card-body">
+      <h3>नई शुरुआत</h3>
+      <p>हर दिन एक नया मौका है, खुद को बेहतर बनाने का।</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-img">🔥</div>
+    <div class="card-body">
+      <h3>जोश और जुनून</h3>
+      <p>अंदर की आग को जलाए रखो, सफलता खुद आएगी।</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-img">🧠</div>
+    <div class="card-body">
+      <h3>सकारात्मक सोच</h3>
+      <p>जो सोचते हो वही बन जाते हो — अच्छा सोचो।</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-img">🏆</div>
+    <div class="card-body">
+      <h3>सफलता</h3>
+      <p>मेहनत और धैर्य से हर मंजिल पाई जा सकती है।</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-img">🌙</div>
+    <div class="card-body">
+      <h3>धैर्य</h3>
+      <p>सब्र रखो, सही समय पर सब कुछ मिलेगा।</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-img">🚀</div>
+    <div class="card-body">
+      <h3>आगे बढ़ो</h3>
+      <p>कभी पीछे मत देखो, बस आगे बढ़ते रहो।</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Daily Quote Section ===== -->
+<h2 class="section-title">📅 आज का Quote</h2>
+<div class="quote-section">
+  <div class="quote-card">
+    <div class="date-badge" id="dateBadge"></div>
+    <div class="quote-text" id="quoteText">लोड हो रहा है...</div>
+    <div class="quote-author" id="quoteAuthor"></div>
+    <button class="refresh-btn" onclick="getNewQuote()">🔄 नया Quote लाएं</button>
+  </div>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer>
+  © 2025 <span>Dream Josh</span> — हर दिन एक नया जोश 🌟
+</footer>
+
+<!-- ===== Admin Panel Overlay ===== -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <h2>🔐 Admin Panel</h2>
+      <button class="close-btn" onclick="closeAdmin()">✕ बंद करें</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="showAdminTab('ticker', this)">📢 Ticker Lines</button>
+      <button class="admin-tab" onclick="showAdminTab('slides', this)">🖼️ Hero Slides</button>
+      <button class="admin-tab" onclick="showAdminTab('cards', this)">🧩 Cards</button>
+      <button class="admin-tab" onclick="showAdminTab('quotes', this)">💬 Quotes</button>
+    </div>
+
+    <div class="admin-section active" id="admin-ticker">
+      <h3 style="margin-bottom:15px; color:#f093fb;">📢 चलती हुई मोटिवेशनल लाइनें</h3>
+      <div class="form-group">
+        <label>नई लाइन जोड़ें</label>
+        <input type="text" id="newTickerLine" placeholder="यहाँ मोटिवेशनल लाइन लिखें...">
+      </div>
+      <button class="admin-btn" onclick="addTickerLine()">➕ लाइन जोड़ें</button>
+      <div class="admin-list" id="tickerList"></div>
+    </div>
+
+    <div class="admin-section" id="admin-slides">
+      <h3 style="margin-bottom:15px; color:#f093fb;">🖼️ Hero Slides</h3>
+      <div class="form-group">
+        <label>Slide Title</label>
+        <input type="text" id="newSlideTitle" placeholder="Slide Title">
+      </div>
+      <div class="form-group">
+        <label>Slide Description</label>
+        <textarea id="newSlideDesc" placeholder="Slide का विवरण..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Background Gradient (CSS) या Image URL</label>
+        <input type="text" id="newSlideBg" placeholder="linear-gradient(135deg,#667eea,#764ba2) या image URL">
+      </div>
+      <div class="form-group">
+        <label>📷 Corner Photo Image URL (नीचे कोने में दिखेगी)</label>
+        <input type="text" id="newSlidePhoto" placeholder="https://example.com/photo.jpg (खाली छोड़ें तो फोटो नहीं दिखेगी)">
+      </div>
+      <div class="form-group">
+        <label>Photo Corner Position</label>
+        <select id="newSlidePhotoPos">
+          <option value="right">नीचे-दाएँ (Bottom Right)</option>
+          <option value="left">नीचे-बाएँ (Bottom Left)</option>
+        </select>
+      </div>
+      <button class="admin-btn" onclick="addSlide()">➕ Slide जोड़ें</button>
+      <div class="admin-list" id="slidesList"></div>
+    </div>
+
+    <div class="admin-section" id="admin-cards">
+      <h3 style="margin-bottom:15px; color:#f093fb;">🧩 प्रेरणा कार्ड्स</h3>
+      <div class="form-group">
+        <label>Emoji / Icon</label>
+        <input type="text" id="newCardEmoji" placeholder="🌱" maxlength="4">
+      </div>
+      <div class="form-group">
+        <label>Card Title</label>
+        <input type="text" id="newCardTitle" placeholder="कार्ड का शीर्षक">
+      </div>
+      <div class="form-group">
+        <label>Card Description</label>
+        <textarea id="newCardDesc" placeholder="कार्ड का विवरण..."></textarea>
+      </div>
+      <button class="admin-btn" onclick="addCard()">➕ कार्ड जोड़ें</button>
+      <div class="admin-list" id="cardsList"></div>
+    </div>
+
+    <div class="admin-section" id="admin-quotes">
+      <h3 style="margin-bottom:15px; color:#f093fb;">💬 Quotes Database</h3>
+      <div class="form-group">
+        <label>Quote Text</label>
+        <textarea id="newQuoteText" placeholder="Quote का टेक्स्ट..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Author</label>
+        <input type="text" id="newQuoteAuthor" placeholder="लेखक का नाम">
+      </div>
+      <button class="admin-btn" onclick="addQuote()">➕ Quote जोड़ें</button>
+      <div class="admin-list" id="quotesList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ====== Default Data ======
+const DEFAULT_DATA = {
+  tickerLines: [
+    "🔥 सपने वो नहीं जो सोते हुए देखते हैं, सपने वो हैं जो सोने नहीं देते।",
+    "🚀 मेहनत इतनी खामोशी से करो कि सफलता शोर मचा दे।",
+    "💪 गिरना भी जरूरी है, तभी उठने की ताकत आती है।",
+    "🌟 अपने डर का सामना करो, वहीं तुम्हारी जीत छिपी है।",
+    "✨ कोशिश करने वालों की कभी हार नहीं होती।",
+    "💡 बड़ा सोचो, बड़ा करो, और कभी पीछे मत देखो।",
+    "⏰ आज का काम कल पर मत छोड़ो, वक्त किसी का इंतजार नहीं करता।",
+    "🌅 हर सुबह एक नया अवसर है, उसे बर्बाद मत करो।",
+    "🦁 मन के हारे हार है, मन के जीते जीत।",
+    "🏆 जहाँ चाह वहाँ राह।"
+  ],
+  slides: [
+    { title: "🌟 Dream Josh में आपका स्वागत है", desc: "हर दिन एक नई सोच, एक नई ऊर्जा — बिना किसी लॉगिन के, सीधे प्रेरणा पाएं।", bg: "linear-gradient(135deg,#667eea,#764ba2)", photo: "", photoPos: "right" },
+    { title: "🔥 जोश ही जीवन है", desc: "अपने सपनों को हकीकत बनाने का साहस रखो, रास्ते खुद बन जाएंगे।", bg: "linear-gradient(135deg,#f093fb,#f5576c)", photo: "", photoPos: "right" },
+    { title: "🚀 मेहनत का फल मीठा होता है", desc: "छोटी-छोटी कोशिशें ही बड़ी सफलता बनती हैं।", bg: "linear-gradient(135deg,#43e97b,#38f9d7)", photo: "", photoPos: "right" },
+    { title: "💪 कभी हार मत मानो", desc: "हार कर भी उठना ही असली जीत है।", bg: "linear-gradient(135deg,#fa709a,#fee140)", photo: "", photoPos: "right" }
+  ],
+  cards: [
+    { emoji: "🌱", title: "नई शुरुआत", desc: "हर दिन एक नया मौका है, खुद को बेहतर बनाने का।" },
+    { emoji: "🔥", title: "जोश और जुनून", desc: "अंदर की आग को जलाए रखो, सफलता खुद आएगी।" },
+    { emoji: "🧠", title: "सकारात्मक सोच", desc: "जो सोचते हो वही बन जाते हो — अच्छा सोचो।" },
+    { emoji: "🏆", title: "सफलता", desc: "मेहनत और धैर्य से हर मंजिल पाई जा सकती है।" },
+    { emoji: "🌙", title: "धैर्य", desc: "सब्र रखो, सही समय पर सब कुछ मिलेगा।" },
+    { emoji: "🚀", title: "आगे बढ़ो", desc: "कभी पीछे मत देखो, बस आगे बढ़ते रहो।" }
+  ],
+  quotes: [
+    { text: "सपने वो नहीं जो हम सोते हुए देखते हैं, सपने वो हैं जो हमें सोने नहीं देते।", author: "डॉ. ए.पी.जे. अब्दुल कलाम" },
+    { text: "सफलता का कोई शॉर्टकट नहीं होता, मेहनत ही एकमात्र रास्ता है।", author: "अज्ञात" },
+    { text: "जो आप सोचते हैं, वही बन जाते हैं।", author: "बुद्ध" },
+    { text: "अपने डर का सामना करो, वहीं तुम्हारी जीत छिपी है।", author: "अज्ञात" },
+    { text: "छोटी-छोटी कोशिशें ही बड़ी सफलता बनती हैं।", author: "अज्ञात" },
+    { text: "हार मान लेना ही असली हार है, हार कर भी उठना ही असली जीत है।", author: "अज्ञात" },
+    { text: "आज का काम कल पर मत छोड़ो, वक्त किसी का इंतजार नहीं करता।", author: "अज्ञात" },
+    { text: "मंजिल मिले न मिले, ये मेरे हौसले तो कम नहीं होंगे।", author: "अज्ञात" },
+    { text: "बड़ा सोचो, बड़ा करो, और कभी पीछे मत देखो।", author: "अज्ञात" },
+    { text: "मेहनत इतनी खामोशी से करो कि सफलता शोर मचा दे।", author: "अज्ञात" },
+    { text: "जीवन में जो मिला है उसका आभार मानो, जो चाहिए उसके लिए मेहनत करो।", author: "अज्ञात" },
+    { text: "गिरना भी जरूरी है, तभी उठने की ताकत आती है।", author: "अज्ञात" },
+    { text: "अपने आप पर विश्वास रखो, तुम सब कुछ कर सकते हो।", author: "अज्ञात" },
+    { text: "समय की कदर करो, क्योंकि बीता हुआ समय वापस नहीं आता।", author: "अज्ञात" },
+    { text: "हर सुबह एक नया अवसर है, उसे बर्बाद मत करो।", author: "अज्ञात" },
+    { text: "कोशिश करने वालों की कभी हार नहीं होती।", author: "हरिवंश राय बच्चन" },
+    { text: "जहाँ चाह वहाँ राह।", author: "अज्ञात" },
+    { text: "मन के हारे हार है, मन के जीते जीत।", author: "अज्ञात" },
+    { text: "सफल लोग असफलता से सीखते हैं, हारते नहीं।", author: "अज्ञात" },
+    { text: "आज का दिन तुम्हारे जीवन का सबसे अच्छा दिन बनाओ।", author: "अज्ञात" }
+  ]
+};
+
+// ====== Load Data ======
+let DATA;
+try {
+  const saved = JSON.parse(localStorage.getItem('dreamJoshData'));
+  if (saved && Array.isArray(saved.tickerLines) && saved.tickerLines.length > 0 &&
+      Array.isArray(saved.slides) && saved.slides.length > 0 &&
+      Array.isArray(saved.cards) && saved.cards.length > 0 &&
+      Array.isArray(saved.quotes) && saved.quotes.length > 0) {
+    DATA = saved;
+  } else {
+    DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+} catch(e) {
+  DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function saveData() {
+  localStorage.setItem('dreamJoshData', JSON.stringify(DATA));
+}
+
+// ====== Render Tickers ======
+function renderTickers() {
+  const container = document.getElementById('tickerContainer');
+  container.innerHTML = '';
+  const lines = DATA.tickerLines;
+  const rows = 3;
+  for (let r = 0; r < rows; r++) {
+    const wrap = document.createElement('div');
+    wrap.className = 'ticker-wrap';
+    const ticker = document.createElement('div');
+    ticker.className = 'ticker';
+    const subset = lines.filter((_, i) => i % rows === r);
+    const doubled = [...subset, ...subset];
+    ticker.innerHTML = doubled.map(l => `<span>${l}</span>`).join('');
+    wrap.appendChild(ticker);
+    container.appendChild(wrap);
+  }
+}
+
+// ====== Render Slides ======
+let currentSlide = 0;
+function renderSlides() {
+  const slidesEl = document.getElementById('slides');
+  const dotsEl = document.getElementById('dots');
+  slidesEl.innerHTML = '';
+  dotsEl.innerHTML = '';
+  DATA.slides.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'slide';
+    div.style.background = s.bg.startsWith('http') ? `url(${s.bg}) center/cover` : s.bg;
+    div.innerHTML = `<h2>${s.title}</h2><p>${s.desc}</p>`;
+    if (s.photo && s.photo.trim()) {
+      const img = document.createElement('img');
+      img.className = 'corner-photo ' + (s.photoPos === 'left' ? 'left' : 'right');
+      img.src = s.photo.trim();
+      img.alt = 'corner photo';
+      img.onerror = () => { img.style.display = 'none'; };
+      div.appendChild(img);
+    }
+    slidesEl.appendChild(div);
+
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goToSlide(i);
+    dotsEl.appendChild(d);
+  });
+  currentSlide = 0;
+  goToSlide(0);
+}
+
+function goToSlide(i) {
+  currentSlide = i;
+  document.getElementById('slides').style.transform = `translateX(-${i * 100}%)`;
+  document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+}
+
+// Auto-slide (HTML के slides पर काम करे)
+function initSliderDots() {
+  const slidesEl = document.getElementById('slides');
+  const dotsEl = document.getElementById('dots');
+  const total = slidesEl.children.length;
+  dotsEl.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goToSlide(i);
+    dotsEl.appendChild(d);
+  }
+  currentSlide = 0;
+  goToSlide(0);
+  setInterval(() => {
+    const totalNow = document.getElementById('slides').children.length;
+    if (totalNow === 0) return;
+    currentSlide = (currentSlide + 1) % totalNow;
+    goToSlide(currentSlide);
+  }, 4000);
+}
+
+// ====== Render Cards ======
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = '';
+  const grads = [
+    'linear-gradient(135deg,#667eea,#764ba2)',
+    'linear-gradient(135deg,#f093fb,#f5576c)',
+    'linear-gradient(135deg,#43e97b,#38f9d7)',
+    'linear-gradient(135deg,#fa709a,#fee140)',
+    'linear-gradient(135deg,#30cfd0,#330867)',
+    'linear-gradient(135deg,#ff9966,#ff5e62)'
+  ];
+  DATA.cards.forEach((c, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const bg = grads[i % grads.length];
+    card.innerHTML = `
+      <div class="card-img" style="background:${bg}">${c.emoji}</div>
+      <div class="card-body">
+        <h3>${c.title}</h3>
+        <p>${c.desc}</p>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+// ====== Daily Quote ======
+function getDailyQuote() {
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('hi-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  document.getElementById('dateBadge').textContent = '📅 ' + dateStr;
+  if (DATA.quotes.length === 0) {
+    document.getElementById('quoteText').textContent = 'कोई Quote नहीं है।';
+    document.getElementById('quoteAuthor').textContent = '';
+    return;
+  }
+  const seed = today.getFullYear()*10000 + (today.getMonth()+1)*100 + today.getDate();
+  const index = seed % DATA.quotes.length;
+  const q = DATA.quotes[index];
+  document.getElementById('quoteText').textContent = '"' + q.text + '"';
+  document.getElementById('quoteAuthor').textContent = '— ' + q.author;
+}
+
+function getNewQuote() {
+  if (DATA.quotes.length === 0) return;
+  const index = Math.floor(Math.random() * DATA.quotes.length);
+  const q = DATA.quotes[index];
+  document.getElementById('quoteText').textContent = '"' + q.text + '"';
+  document.getElementById('quoteAuthor').textContent = '— ' + q.author;
+}
+
+// ====== Admin Functions ======
+function openAdmin() {
+  document.getElementById('adminOverlay').classList.add('show');
+  renderAdminLists();
+}
+function closeAdmin() {
+  document.getElementById('adminOverlay').classList.remove('show');
+}
+function showAdminTab(tab, btn) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('admin-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderAdminLists() {
+  const tList = document.getElementById('tickerList');
+  tList.innerHTML = DATA.tickerLines.map((l, i) => `
+    <div class="admin-item">
+      <div class="admin-item-text">${l}</div>
+      <div class="admin-item-actions">
+        <button class="edit" onclick="editTicker(${i})">✏️</button>
+        <button class="delete" onclick="deleteTicker(${i})">🗑️</button>
+      </div>
+    </div>`).join('') || '<div class="small-note">कोई लाइन नहीं है।</div>';
+
+  const sList = document.getElementById('slidesList');
+  sList.innerHTML = DATA.slides.map((s, i) => `
+    <div class="admin-item">
+      <div class="admin-item-text">
+        <strong>${s.title}</strong>
+        <small>${s.desc}</small>
+        ${s.photo ? `<small>📷 Corner photo: ${s.photoPos === 'left' ? 'नीचे-बाएँ' : 'नीचे-दाएँ'}</small>` : ''}
+      </div>
+      <div class="admin-item-actions">
+        <button class="edit" onclick="editSlide(${i})">✏️</button>
+        <button class="delete" onclick="deleteSlide(${i})">🗑️</button>
+      </div>
+    </div>`).join('') || '<div class="small-note">कोई slide नहीं है।</div>';
+
+  const cList = document.getElementById('cardsList');
+  cList.innerHTML = DATA.cards.map((c, i) => `
+    <div class="admin-item">
+      <div class="admin-item-text"><strong>${c.emoji} ${c.title}</strong><small>${c.desc}</small></div>
+      <div class="admin-item-actions">
+        <button class="edit" onclick="editCard(${i})">✏️</button>
+        <button class="delete" onclick="deleteCard(${i})">🗑️</button>
+      </div>
+    </div>`).join('') || '<div class="small-note">कोई कार्ड नहीं है।</div>';
+
+  const qList = document.getElementById('quotesList');
+  qList.innerHTML = DATA.quotes.map((q, i) => `
+    <div class="admin-item">
+      <div class="admin-item-text">"${q.text}"<small>— ${q.author}</small></div>
+      <div class="admin-item-actions">
+        <button class="edit" onclick="editQuote(${i})">✏️</button>
+        <button class="delete" onclick="deleteQuote(${i})">🗑️</button>
+      </div>
+    </div>`).join('') || '<div class="small-note">कोई quote नहीं है।</div>';
+}
+
+// Ticker CRUD
+function addTickerLine() {
+  const val = document.getElementById('newTickerLine').value.trim();
+  if (!val) return alert('लाइन लिखें।');
+  DATA.tickerLines.push(val);
+  saveData(); renderTickers(); renderAdminLists();
+  document.getElementById('newTickerLine').value = '';
+}
+function editTicker(i) {
+  const val = prompt('लाइन एडिट करें:', DATA.tickerLines[i]);
+  if (val !== null && val.trim()) {
+    DATA.tickerLines[i] = val.trim();
+    saveData(); renderTickers(); renderAdminLists();
+  }
+}
+function deleteTicker(i) {
+  if (confirm('इस लाइन को हटाएं?')) {
+    DATA.tickerLines.splice(i, 1);
+    saveData(); renderTickers(); renderAdminLists();
+  }
+}
+
+// Slides CRUD
+function addSlide() {
+  const title = document.getElementById('newSlideTitle').value.trim();
+  const desc = document.getElementById('newSlideDesc').value.trim();
+  const bg = document.getElementById('newSlideBg').value.trim() || 'linear-gradient(135deg,#667eea,#764ba2)';
+  const photo = document.getElementById('newSlidePhoto').value.trim();
+  const photoPos = document.getElementById('newSlidePhotoPos').value;
+  if (!title) return alert('Title लिखें।');
+  DATA.slides.push({ title, desc, bg, photo, photoPos });
+  saveData(); renderSlides(); renderAdminLists();
+  document.getElementById('newSlideTitle').value = '';
+  document.getElementById('newSlideDesc').value = '';
+  document.getElementById('newSlideBg').value = '';
+  document.getElementById('newSlidePhoto').value = '';
+}
+function editSlide(i) {
+  const s = DATA.slides[i];
+  const title = prompt('Slide Title:', s.title);
+  if (title === null) return;
+  const desc = prompt('Slide Description:', s.desc);
+  if (desc === null) return;
+  const bg = prompt('Background (gradient या URL):', s.bg);
+  if (bg === null) return;
+  const photo = prompt('📷 Corner Photo Image URL (खाली छोड़ें तो फोटो हट जाएगी):', s.photo || '');
+  if (photo === null) return;
+  const photoPos = prompt('Photo Corner Position (right / left):', s.photoPos || 'right');
+  if (photoPos === null) return;
+  DATA.slides[i] = {
+    title: title.trim() || s.title,
+    desc: desc.trim() || s.desc,
+    bg: bg.trim() || s.bg,
+    photo: photo.trim(),
+    photoPos: (photoPos.trim() === 'left') ? 'left' : 'right'
+  };
+  saveData(); renderSlides(); renderAdminLists();
+}
+function deleteSlide(i) {
+  if (confirm('इस slide को हटाएं?')) {
+    DATA.slides.splice(i, 1);
+    saveData(); renderSlides(); renderAdminLists();
+  }
+}
+
+// Cards CRUD
+function addCard() {
+  const emoji = document.getElementById('newCardEmoji').value.trim() || '✨';
+  const title = document.getElementById('newCardTitle').value.trim();
+  const desc = document.getElementById('newCardDesc').value.trim();
+  if (!title) return alert('Title लिखें।');
+  DATA.cards.push({ emoji, title, desc });
+  saveData(); renderCards(); renderAdminLists();
+  document.getElementById('newCardEmoji').value = '';
+  document.getElementById('newCardTitle').value = '';
+  document.getElementById('newCardDesc').value = '';
+}
+function editCard(i) {
+  const c = DATA.cards[i];
+  const emoji = prompt('Emoji:', c.emoji);
+  if (emoji === null) return;
+  const title = prompt('Title:', c.title);
+  if (title === null) return;
+  const desc = prompt('Description:', c.desc);
+  if (desc === null) return;
+  DATA.cards[i] = { emoji: emoji.trim() || c.emoji, title: title.trim() || c.title, desc: desc.trim() || c.desc };
+  saveData(); renderCards(); renderAdminLists();
+}
+function deleteCard(i) {
+  if (confirm('इस कार्ड को हटाएं?')) {
+    DATA.cards.splice(i, 1);
+    saveData(); renderCards(); renderAdminLists();
+  }
+}
+
+// Quotes CRUD
+function addQuote() {
+  const text = document.getElementById('newQuoteText').value.trim();
+  const author = document.getElementById('newQuoteAuthor').value.trim() || 'अज्ञात';
+  if (!text) return alert('Quote लिखें।');
+  DATA.quotes.push({ text, author });
+  saveData(); getDailyQuote(); renderAdminLists();
+  document.getElementById('newQuoteText').value = '';
+  document.getElementById('newQuoteAuthor').value = '';
+}
+function editQuote(i) {
+  const q = DATA.quotes[i];
+  const text = prompt('Quote Text:', q.text);
+  if (text === null) return;
+  const author = prompt('Author:', q.author);
+  if (author === null) return;
+  DATA.quotes[i] = { text: text.trim() || q.text, author: author.trim() || q.author };
+  saveData(); getDailyQuote(); renderAdminLists();
+}
+function deleteQuote(i) {
+  if (confirm('इस quote को हटाएं?')) {
+    DATA.quotes.splice(i, 1);
+    saveData(); getDailyQuote(); renderAdminLists();
+  }
+}
+
+// ====== Init ======
+window.onload = function() {
+  initSliderDots();
+  getDailyQuote();
+};
+</script>
+</body>
+</html>
