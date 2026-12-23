@@ -1,52 +1,65 @@
-/* Dream Josh Smart Scan – Service Worker */
-const CACHE_NAME = 'dreamjosh-smartscan-v2';
+const CACHE_NAME = 'dreamjosh-scan-v1';
 const ASSETS = [
-  '/smartscan/index.html',
-  '/smartscan/manifest.json',
-  '/smartscan/admin-config.js',
-  '/smartscan/logo.png',
-  '/smartscan/icons/icon-192.png',
-  '/smartscan/icons/icon-512.png'
+  './',
+  './index.html',
+  './admin-config.js',
+  './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap',
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+  'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',
+  'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+  'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js'
 ];
 
-self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).catch(() => {})
+// Install → cache assets
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(ASSETS).catch(err => console.warn('Partial cache:', err)))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.filter(k => k !== CACHE_NAME && k.startsWith('dreamjosh-smartscan'))
-            .map(k => caches.delete(k))
-      )
-    )
+// Activate → clean old caches
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  const url = new URL(e.request.url);
-  const isHTML = e.request.destination === 'document' || url.pathname.endsWith('.html');
-  if (isHTML) {
-    e.respondWith(
-      fetch(e.request).then(r => {
-        const copy = r.clone();
-        caches.open(CACHE_NAME).then(c => c.put(e.request, copy)).catch(() => {});
-        return r;
-      }).catch(() => caches.match(e.request).then(res => res || caches.match('/smartscan/index.html')))
-    );
-    return;
-  }
-  e.respondWith(
-    caches.match(e.request).then(res => res || fetch(e.request).then(r => {
-      const copy = r.clone();
-      caches.open(CACHE_NAME).then(c => c.put(e.request, copy)).catch(() => {});
-      return r;
-    }).catch(() => caches.match('/smartscan/index.html')))
+// Fetch → cache first, network fallback
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then(cached => {
+      if (cached) return cached;
+      return fetch(event.request).then(resp => {
+        if (resp && resp.status === 200) {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
+        }
+        return resp;
+      }).catch(() => {
+        if (event.request.mode === 'navigate') {
+          return caches.match('./index.html');
+        }
+      });
+    })
   );
+});
+
+// Push notification support (optional)
+self.addEventListener('push', event => {
+  const data = event.data ? event.data.json() : {};
+  self.registration.showNotification(data.title || 'Dream Josh Smart Scan', {
+    body: data.body || 'New update available',
+    icon: './icons/icon-192.png',
+    badge: './icons/icon-192.png'
+  });
 });
