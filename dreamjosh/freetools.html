@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Josh – Free Tools (All Working)</title>
+<meta name="description" content="Dream Josh Free Tools – 20 Working Online Photo, Signature, PDF & Job Tools.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#ff6a00; --brand-dark:#e65c00; --brand-light:#fff3e8;
+    --bg:#f4f6fb; --card:#fff; --text:#111827; --muted:#6b7280;
+    --border:#e5e7eb; --radius:18px;
+    --ok:#16a34a; --err:#dc2626;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;}
+
+  /* HEADER */
+  header{background:linear-gradient(135deg,#ff6a00,#ffb347);color:#fff;padding:30px 16px 74px;text-align:center;position:relative;overflow:hidden;}
+  header::before{content:"";position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:rgba(255,255,255,.15);border-radius:50%;}
+  .logo{font-size:27px;font-weight:900;position:relative;z-index:2;}
+  .logo span{background:#fff;color:var(--brand);padding:3px 12px;border-radius:10px;margin-left:4px;}
+  header p{margin-top:10px;font-size:15px;opacity:.96;position:relative;z-index:2;}
+  .badges{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2;}
+  .badge{background:rgba(255,255,255,.22);padding:6px 15px;border-radius:20px;font-size:13px;font-weight:700;}
+
+  .container{max-width:1150px;margin:0 auto;padding:0 16px;}
+
+  /* CONTROLS */
+  .controls{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.08);margin-top:-46px;padding:20px;position:relative;z-index:5;border:1px solid var(--border);}
+  .search-box{display:flex;align-items:center;gap:12px;border:2px solid var(--border);border-radius:14px;padding:12px 16px;background:#fafbfc;transition:.25s;}
+  .search-box:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(255,106,0,.10);}
+  .search-box svg{width:20px;height:20px;fill:var(--muted);}
+  .search-box input{border:none;outline:none;flex:1;font-size:15px;background:transparent;font-family:inherit;}
+  .tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+  .tab{border:1.5px solid var(--border);background:#fff;padding:9px 20px;border-radius:30px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;transition:.2s;font-family:inherit;}
+  .tab:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-light);}
+  .tab.active{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 4px 12px rgba(255,106,0,.30);}
+
+  .section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 18px;flex-wrap:wrap;gap:10px;}
+  .section-head h2{font-size:22px;font-weight:800;}
+  .count{font-size:13.5px;color:var(--brand);font-weight:800;background:var(--brand-light);padding:6px 14px;border-radius:20px;}
+
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-bottom:50px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:.28s;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--brand),#ffb347);transform:scaleX(0);transform-origin:left;transition:.3s;}
+  .card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(255,106,0,.18);border-color:var(--brand);}
+  .card:hover::before{transform:scaleX(1);}
+  .icon{width:48px;height:48px;border-radius:14px;background:var(--brand-light);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;transition:.25s;}
+  .card:hover .icon{background:var(--brand);color:#fff;transform:scale(1.08) rotate(-4deg);}
+  .card h3{font-size:16.5px;font-weight:800;}
+  .card p{font-size:13.5px;color:var(--muted);flex:1;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--brand);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:11px;border-radius:12px;margin-top:8px;transition:.22s;border:none;cursor:pointer;font-family:inherit;width:100%;}
+  .btn:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 6px 16px rgba(255,106,0,.35);}
+  .btn.secondary{background:#fff;color:var(--brand);border:2px solid var(--brand);}
+  .btn.secondary:hover{background:var(--brand-light);}
+  .no-result{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted);font-weight:600;background:var(--card);border-radius:var(--radius);border:1px dashed var(--border);}
+
+  /* MODAL / TOOL PANEL */
+  .overlay{position:fixed;inset:0;background:rgba(17,24,39,.65);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;}
+  .overlay.open{display:flex;}
+  .modal{background:#fff;border-radius:20px;max-width:680px;width:100%;margin:20px auto;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:pop .25s ease;}
+  @keyframes pop{from{transform:scale(.95);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .modal-head{background:linear-gradient(135deg,var(--brand),#ffb347);color:#fff;padding:18px 22px;border-radius:20px 20px 0 0;display:flex;justify-content:space-between;align-items:center;}
+  .modal-head h3{font-size:18px;font-weight:800;}
+  .close{background:rgba(255,255,255,.25);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;font-weight:700;}
+  .close:hover{background:rgba(255,255,255,.4);}
+  .modal-body{padding:22px;}
+  .modal-body label{display:block;font-weight:700;font-size:13.5px;margin:14px 0 6px;color:#374151;}
+  .modal-body input[type=file],.modal-body input[type=text],.modal-body input[type=number],.modal-body select{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;outline:none;}
+  .modal-body input:focus,.modal-body select:focus{border-color:var(--brand);}
+  .modal-body input[type=range]{width:100%;accent-color:var(--brand);}
+  .modal-body .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .preview{margin-top:16px;padding:14px;border:2px dashed var(--border);border-radius:12px;text-align:center;min-height:100px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;background:#fafafa;font-size:13.5px;color:var(--muted);}
+  .preview img,.preview canvas{max-width:100%;max-height:280px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.1);}
+  .status{font-size:14px;font-weight:700;margin-top:12px;text-align:center;min-height:20px;}
+  .status.ok{color:var(--ok);}
+  .status.err{color:var(--err);}
+  .info{background:#fff7ed;border-left:4px solid var(--brand);padding:10px 14px;border-radius:8px;font-size:13px;color:#7c2d12;margin-top:12px;}
+
+  footer{background:#111827;color:#9ca3af;text-align:center;padding:28px 16px;font-size:14px;}
+  footer strong{color:#fff;}
+
+  @media(max-width:600px){
+    .logo{font-size:23px;}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}
+    .card{padding:16px;}
+    .card h3{font-size:14.5px;}
+    .card p{font-size:12.5px;}
+    .modal-body .row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Dream <span>Josh</span></div>
+  <p>All Smart Utilities in One Place — Easy • Fast • Free</p>
+  <div class="badges">
+    <div class="badge">20 Working Tools</div>
+    <div class="badge">100% Free</div>
+    <div class="badge">No Sign-Up</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
+      <input type="text" id="searchInput" placeholder="Search tool... (e.g. Photo, PDF, Signature)">
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-filter="all">All Tools</button>
+      <button class="tab" data-filter="photo">Photo Tools</button>
+      <button class="tab" data-filter="signature">Signature</button>
+      <button class="tab" data-filter="pdf">PDF Tools</button>
+      <button class="tab" data-filter="job">Job Tools</button>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>Choose a Tool to Get Started</h2>
+    <div class="count" id="toolCount">Showing 20 Tools</div>
+  </div>
+
+  <div class="grid" id="toolsGrid">
+    <div class="card" data-cat="signature" data-name="attest signature" data-tool="attest-signature">
+      <div class="icon">✍️</div><h3>Attest Signature</h3><p>Add your signature to photos.</p>
+      <button class="btn" onclick="openTool('attest-signature')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="attest name date" data-tool="attest-name-date">
+      <div class="icon">📝</div><h3>Attest Name &amp; Date</h3><p>Add your name and date to photos.</p>
+      <button class="btn" onclick="openTool('attest-name-date')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="passport photo resizer" data-tool="passport-photo">
+      <div class="icon">🪪</div><h3>Passport Photo Resizer</h3><p>Resize photo to 240 × 320 px.</p>
+      <button class="btn" onclick="openTool('passport-photo')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="resize image in kb" data-tool="resize-image-kb">
+      <div class="icon">📦</div><h3>Resize Image in KB</h3><p>Adjust image size in kilobytes.</p>
+      <button class="btn" onclick="openTool('resize-image-kb')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="photo resizer 3.5 x 4.5" data-tool="photo-3.5x4.5">
+      <div class="icon">🖼️</div><h3>Photo Resizer 3.5 × 4.5</h3><p>Standard passport photo dimensions.</p>
+      <button class="btn" onclick="openTool('photo-3.5x4.5')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="postcard image resizer" data-tool="postcard-resizer">
+      <div class="icon">📮</div><h3>Postcard Image Resizer</h3><p>Resize images to 4 × 6 inches.</p>
+      <button class="btn" onclick="openTool('postcard-resizer')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="signature" data-name="resize signature" data-tool="resize-signature">
+      <div class="icon">✒️</div><h3>Resize Signature</h3><p>Resize signature to 140 × 60 px.</p>
+      <button class="btn" onclick="openTool('resize-signature')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="signature" data-name="signature editor" data-tool="signature-editor">
+      <div class="icon">🖊️</div><h3>Signature Editor</h3><p>Prepare a 6 × 2 cm signature.</p>
+      <button class="btn" onclick="openTool('signature-editor')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="agniveer photo resizer" data-tool="agniveer-photo">
+      <div class="icon">🎖️</div><h3>Agniveer Photo Resizer</h3><p>Prepare photos for Agniveer forms.</p>
+      <button class="btn" onclick="openTool('agniveer-photo')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="signature" data-name="agniveer signature" data-tool="agniveer-signature">
+      <div class="icon">🎖️</div><h3>Agniveer Signature</h3><p>Resize signature for Agniveer forms.</p>
+      <button class="btn" onclick="openTool('agniveer-signature')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="signature" data-name="ssc signature resizer" data-tool="ssc-signature">
+      <div class="icon">📋</div><h3>SSC Signature Resizer</h3><p>Prepare a signature for SSC forms.</p>
+      <button class="btn" onclick="openTool('ssc-signature')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="pdf" data-name="merge aadhaar cards" data-tool="merge-aadhaar">
+      <div class="icon">🪪</div><h3>Merge Aadhaar Cards</h3><p>Combine both sides into one PDF.</p>
+      <button class="btn" onclick="openTool('merge-aadhaar')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="image compressor" data-tool="image-compressor">
+      <div class="icon">🗜️</div><h3>Image Compressor</h3><p>Compress images to your desired size.</p>
+      <button class="btn" onclick="openTool('image-compressor')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="crop image in cm" data-tool="crop-image-cm">
+      <div class="icon">✂️</div><h3>Crop Image in CM</h3><p>Crop photos by pixels or centimeters.</p>
+      <button class="btn" onclick="openTool('crop-image-cm')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="universal image cropper" data-tool="universal-cropper">
+      <div class="icon">🔲</div><h3>Universal Image Cropper</h3><p>Crop images to custom dimensions.</p>
+      <button class="btn" onclick="openTool('universal-cropper')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="ai document crop" data-tool="ai-document-crop">
+      <div class="icon">🤖</div><h3>AI Document Crop</h3><p>Manual Document Crop with smart AI.</p>
+      <button class="btn" onclick="openTool('ai-document-crop')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="pdf" data-name="pdf to image" data-tool="pdf-to-image">
+      <div class="icon">📄</div><h3>PDF to Image</h3><p>Convert PDF pages into images.</p>
+      <button class="btn" onclick="openTool('pdf-to-image')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="job" data-name="sarkari resume maker" data-tool="resume-maker">
+      <div class="icon">📑</div><h3>Sarkari Resume Maker</h3><p>Create a professional job resume.</p>
+      <button class="btn" onclick="openTool('resume-maker')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="pan card photo resizer" data-tool="pan-photo">
+      <div class="icon">🪪</div><h3>PAN Card Photo Resizer</h3><p>Resize photos for PAN applications.</p>
+      <button class="btn" onclick="openTool('pan-photo')">Open Tool ↗</button>
+    </div>
+    <div class="card" data-cat="photo" data-name="india post gds resizer" data-tool="india-post-gds">
+      <div class="icon">📬</div><h3>India Post GDS Resizer</h3><p>Prepare photos for GDS applications.</p>
+      <button class="btn" onclick="openTool('india-post-gds')">Open Tool ↗</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 <strong>Dream Josh</strong> — Free Online Tools. All Rights Reserved.
+</footer>
+
+<!-- ================= TOOL MODAL ================= -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Tool</h3>
+      <button class="close" onclick="closeTool()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+function readFile(file){
+  return new Promise((res,rej)=>{
+    const fr = new FileReader();
+    fr.onload = e => res(e.target.result);
+    fr.onerror = rej;
+    fr.readAsDataURL(file);
+  });
+}
+function loadImage(src){
+  return new Promise((res,rej)=>{
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = rej;
+    img.src = src;
+  });
+}
+function downloadCanvas(canvas, filename, type='image/jpeg', quality=0.92){
+  canvas.toBlob(blob=>{
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 1500);
+  }, type, quality);
+}
+function resizeImage(img, w, h, mode='cover'){
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  if(mode === 'cover'){
+    const ratio = Math.max(w/img.width, h/img.height);
+    const nw = img.width*ratio, nh = img.height*ratio;
+    ctx.drawImage(img,(w-nw)/2,(h-nh)/2,nw,nh);
+  } else {
+    const ratio = Math.min(w/img.width, h/img.height);
+    const nw = img.width*ratio, nh = img.height*ratio;
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h);
+    ctx.drawImage(img,(w-nw)/2,(h-nh)/2,nw,nh);
+  }
+  return c;
+}
+function status(el, msg, ok=true){
+  el.textContent = msg;
+  el.className = 'status ' + (ok ? 'ok':'err');
+}
+
+/* ================= TOOL TEMPLATES ================= */
+const TOOLS = {
+  'attest-signature': {
+    title:'✍️ Attest Signature',
+    html:`
+      <label>Upload Photo</label><input type="file" id="photo" accept="image/*">
+      <label>Upload Signature (PNG best)</label><input type="file" id="sign" accept="image/*">
+      <div class="row">
+        <div><label>Signature Width %: <span id="wv">30</span></label><input type="range" id="sw" min="10" max="60" value="30"></div>
+        <div><label>Bottom Margin (px)</label><input type="number" id="bm" value="20" min="0"></div>
+      </div>
+      <label>Right Margin (px)</label><input type="number" id="rm" value="20" min="0">
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Photo</button>`,
+    init(){
+      let pImg=null, sImg=null;
+      const render = ()=>{
+        if(!pImg||!sImg) return;
+        const c=document.createElement('canvas'); c.width=pImg.width; c.height=pImg.height;
+        const ctx=c.getContext('2d'); ctx.drawImage(pImg,0,0);
+        const sw=c.width*(+$('#sw').value/100);
+        const sh=sImg.height*(sw/sImg.width);
+        ctx.drawImage(sImg, c.width-sw-(+$('#rm').value), c.height-sh-(+$('#bm').value), sw, sh);
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready! Click download.');
+        $('#download').onclick=()=>downloadCanvas(c,'attested-photo.jpg');
+      };
+      $('#photo').onchange=async e=>{pImg=await loadImage(await readFile(e.target.files[0])); render();};
+      $('#sign').onchange=async e=>{sImg=await loadImage(await readFile(e.target.files[0])); render();};
+      $('#sw').oninput=e=>{$('#wv').textContent=e.target.value; render();};
+      $('#bm').oninput=render; $('#rm').oninput=render;
+    }
+  },
+
+  'attest-name-date': {
+    title:'📝 Attest Name & Date',
+    html:`
+      <label>Upload Photo</label><input type="file" id="photo" accept="image/*">
+      <label>Your Name</label><input type="text" id="name" placeholder="e.g. Rahul Kumar">
+      <label>Date</label><input type="text" id="date">
+      <div class="row">
+        <div><label>Position</label><select id="pos"><option value="br">Bottom Right</option><option value="bl">Bottom Left</option></select></div>
+        <div><label>Font Size (px)</label><input type="number" id="fs" value="28" min="10"></div>
+      </div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Photo</button>`,
+    init(){
+      $('#date').value = new Date().toLocaleDateString('en-GB');
+      let img=null;
+      const render = ()=>{
+        if(!img) return;
+        const c=document.createElement('canvas'); c.width=img.width; c.height=img.height;
+        const ctx=c.getContext('2d'); ctx.drawImage(img,0,0);
+        const fs=+$('#fs').value;
+        ctx.font=`bold ${fs}px Inter, sans-serif`;
+        ctx.fillStyle='#000'; ctx.strokeStyle='#fff'; ctx.lineWidth=3;
+        const t1=$('#name').value, t2=$('#date').value, pad=20;
+        const right=$('#pos').value==='br';
+        const x=right?c.width-pad:pad;
+        const y=c.height-pad-fs;
+        ctx.textAlign=right?'right':'left';
+        ctx.strokeText(t1,x,y); ctx.fillText(t1,x,y);
+        ctx.strokeText(t2,x,y+fs+6); ctx.fillText(t2,x,y+fs+6);
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready!');
+        $('#download').onclick=()=>downloadCanvas(c,'attested-name-date.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+      ['name','date','fs'].forEach(id=>$('#'+id).oninput=render);
+      $('#pos').onchange=render;
+    }
+  },
+
+  'passport-photo': {
+    title:'🪪 Passport Photo Resizer (240×320)',
+    html:`
+      <label>Upload Photo</label><input type="file" id="photo" accept="image/*">
+      <label>Mode</label><select id="mode"><option value="cover">Cover (crop)</option><option value="contain">Contain (white bg)</option></select>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download 240×320</button>`,
+    init(){
+      let img=null, lastCanvas=null;
+      const render=()=>{
+        if(!img) return;
+        lastCanvas = resizeImage(img,240,320,$('#mode').value);
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(lastCanvas);
+        $('#download').disabled=false; status($('#status'),'✅ Ready!');
+        $('#download').onclick=()=>downloadCanvas(lastCanvas,'passport-240x320.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+      $('#mode').onchange=render;
+    }
+  },
+
+  'resize-image-kb': {
+    title:'📦 Resize Image in KB',
+    html:`
+      <label>Upload Photo</label><input type="file" id="photo" accept="image/*">
+      <label>Target Size (KB)</label><input type="number" id="kb" value="50" min="5">
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Compressed</button>`,
+    init(){
+      let img=null;
+      const compress = async (targetKB)=>{
+        const c=document.createElement('canvas'); c.width=img.width; c.height=img.height;
+        c.getContext('2d').drawImage(img,0,0);
+        let q=0.92, blob=null;
+        for(let i=0;i<12;i++){
+          blob = await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+          if(blob.size/1024 <= targetKB) break;
+          q -= 0.08;
+          if(q<0.1) break;
+        }
+        return blob;
+      };
+      const render = async ()=>{
+        if(!img) return;
+        const kb=+$('#kb').value;
+        const blob = await compress(kb);
+        const url=URL.createObjectURL(blob);
+        const p=$('#preview'); p.innerHTML='';
+        const im=document.createElement('img'); im.src=url; p.appendChild(im);
+        const size = (blob.size/1024).toFixed(1);
+        status($('#status'),`✅ Compressed to ${size} KB (target ${kb} KB)`);
+        $('#download').disabled=false;
+        $('#download').onclick=()=>{
+          const a=document.createElement('a'); a.href=url; a.download='compressed.jpg'; a.click();
+        };
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+      $('#kb').oninput=render;
+    }
+  },
+
+  'photo-3.5x4.5': {
+    title:'🖼️ Photo Resizer 3.5 × 4.5 cm',
+    html:`
+      <label>Upload Photo</label><input type="file" id="photo" accept="image/*">
+      <div class="info">At 300 DPI → 3.5cm × 4.5cm = 413 × 531 px</div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Photo</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        c = resizeImage(img,413,531,'cover');
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready! 413×531 px');
+        $('#download').onclick=()=>downloadCanvas(c,'photo-3.5x4.5.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+    }
+  },
+
+  'postcard-resizer': {
+    title:'📮 Postcard Image Resizer (4×6 inch)',
+    html:`
+      <label>Upload Photo</label><input type="file" id="photo" accept="image/*">
+      <div class="info">At 300 DPI → 4×6 inch = 1200 × 1800 px</div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Postcard</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        c = resizeImage(img,1200,1800,'cover');
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready! 1200×1800 px');
+        $('#download').onclick=()=>downloadCanvas(c,'postcard-4x6.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+    }
+  },
+
+  'resize-signature': {
+    title:'✒️ Resize Signature (140×60 px)',
+    html:`
+      <label>Upload Signature</label><input type="file" id="photo" accept="image/*">
+      <label>Background</label><select id="bg"><option value="white">White</option><option value="transparent">Transparent</option></select>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Signature</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        c = resizeImage(img,140,60,'contain');
+        if($('#bg').value==='transparent'){
+          const ctx=c.getContext('2d');
+          // re-draw with transparent bg
+          const c2=document.createElement('canvas'); c2.width=140; c2.height=60;
+          const ctx2=c2.getContext('2d');
+          const ratio=Math.min(140/img.width,60/img.height);
+          const nw=img.width*ratio, nh=img.height*ratio;
+          ctx2.drawImage(img,(140-nw)/2,(60-nh)/2,nw,nh);
+          c=c2;
+        }
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready! 140×60 px');
+        $('#download').onclick=()=>{
+          const type = $('#bg').value==='transparent' ? 'image/png' : 'image/jpeg';
+          downloadCanvas(c,'signature-140x60.'+(type==='image/png'?'png':'jpg'),type);
+        };
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+      $('#bg').onchange=render;
+    }
+  },
+
+  'signature-editor': {
+    title:'🖊️ Signature Editor (6×2 cm)',
+    html:`
+      <label>Upload Signature</label><input type="file" id="photo" accept="image/*">
+      <div class="info">At 300 DPI → 6cm × 2cm = 709 × 236 px</div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Signature</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        c = resizeImage(img,709,236,'contain');
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready! 709×236 px');
+        $('#download').onclick=()=>downloadCanvas(c,'signature-6x2cm.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+    }
+  },
+
+  'agniveer-photo': {
+    title:'🎖️ Agniveer Photo Resizer',
+    html:`
+      <label>Upload Photo</label><input type="file" id="photo" accept="image/*">
+      <div class="info">Standard Agniveer: 200×230 px (approx)</div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Photo</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        c = resizeImage(img,200,230,'cover');
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready! 200×230 px');
+        $('#download').onclick=()=>downloadCanvas(c,'agniveer-photo.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+    }
+  },
+
+  'agniveer-signature': {
+    title:'🎖️ Agniveer Signature Resizer',
+    html:`
+      <label>Upload Signature</label><input type="file" id="photo" accept="image/*">
+      <div class="info">Agniveer signature: 140×60 px</div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Signature</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        c = resizeImage(img,140,60,'contain');
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready! 140×60 px');
+        $('#download').onclick=()=>downloadCanvas(c,'agniveer-signature.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+    }
+  },
+
+  'ssc-signature': {
+    title:'📋 SSC Signature Resizer',
+    html:`
+      <label>Upload Signature</label><input type="file" id="photo" accept="image/*">
+      <div class="info">SSC signature: 140×60 px, 10–20 KB</div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Signature</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        c = resizeImage(img,140,60,'contain');
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready! 140×60 px');
+        $('#download').onclick=()=>downloadCanvas(c,'ssc-signature.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+    }
+  },
+
+  'merge-aadhaar': {
+    title:'🪪 Merge Aadhaar Cards',
+    html:`
+      <label>Front Side</label><input type="file" id="front" accept="image/*">
+      <label>Back Side</label><input type="file" id="back" accept="image/*">
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Merged PDF</button>`,
+    init(){
+      let fImg=null, bImg=null;
+      const render=()=>{
+        if(!fImg||!bImg) return;
+        const w=Math.max(fImg.width,bImg.width);
+        const h=fImg.height+bImg.height+40;
+        const c=document.createElement('canvas'); c.width=w; c.height=h;
+        const ctx=c.getContext('2d');
+        ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h);
+        ctx.drawImage(fImg,(w-fImg.width)/2,10);
+        ctx.drawImage(bImg,(w-bImg.width)/2,fImg.height+30);
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready! Click download.');
+        $('#download').onclick=()=>downloadCanvas(c,'aadhaar-merged.pdf','application/pdf');
+      };
+      $('#front').onchange=async e=>{fImg=await loadImage(await readFile(e.target.files[0])); render();};
+      $('#back').onchange=async e=>{bImg=await loadImage(await readFile(e.target.files[0])); render();};
+    }
+  },
+
+  'image-compressor': {
+    title:'🗜️ Image Compressor',
+    html:`
+      <label>Upload Image</label><input type="file" id="photo" accept="image/*">
+      <label>Quality: <span id="qv">70</span>%</label><input type="range" id="q" min="10" max="100" value="70">
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Compressed</button>`,
+    init(){
+      let img=null, blob=null;
+      const render=async ()=>{
+        if(!img) return;
+        const c=document.createElement('canvas'); c.width=img.width; c.height=img.height;
+        c.getContext('2d').drawImage(img,0,0);
+        const q=+$('#q').value/100;
+        blob = await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+        const url=URL.createObjectURL(blob);
+        const p=$('#preview'); p.innerHTML='';
+        const im=document.createElement('img'); im.src=url; p.appendChild(im);
+        status($('#status'),`✅ Size: ${(blob.size/1024).toFixed(1)} KB (Quality ${$('#q').value}%)`);
+        $('#download').disabled=false;
+        $('#download').onclick=()=>{
+          const a=document.createElement('a'); a.href=url; a.download='compressed.jpg'; a.click();
+        };
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+      $('#q').oninput=e=>{$('#qv').textContent=e.target.value; render();};
+    }
+  },
+
+  'crop-image-cm': {
+    title:'✂️ Crop Image in CM',
+    html:`
+      <label>Upload Image</label><input type="file" id="photo" accept="image/*">
+      <div class="row">
+        <div><label>Width (cm)</label><input type="number" id="w" value="4" step="0.1"></div>
+        <div><label>Height (cm)</label><input type="number" id="h" value="3" step="0.1"></div>
+      </div>
+      <label>DPI</label><input type="number" id="dpi" value="300">
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Cropped</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        const dpi=+$('#dpi').value || 300;
+        const pxW=Math.round((+$('#w').value/2.54)*dpi);
+        const pxH=Math.round((+$('#h').value/2.54)*dpi);
+        c = resizeImage(img,pxW,pxH,'cover');
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),`✅ ${pxW}×${pxH} px`);
+        $('#download').onclick=()=>downloadCanvas(c,'cropped.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+      ['w','h','dpi'].forEach(id=>$('#'+id).oninput=render);
+    }
+  },
+
+  'universal-cropper': {
+    title:'🔲 Universal Image Cropper',
+    html:`
+      <label>Upload Image</label><input type="file" id="photo" accept="image/*">
+      <div class="row">
+        <div><label>Width (px)</label><input type="number" id="w" value="500"></div>
+        <div><label>Height (px)</label><input type="number" id="h" value="500"></div>
+      </div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Cropped</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        c = resizeImage(img,+$('#w').value,+$('#h').value,'cover');
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),`✅ ${c.width}×${c.height} px`);
+        $('#download').onclick=()=>downloadCanvas(c,'cropped.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+      ['w','h'].forEach(id=>$('#'+id).oninput=render);
+    }
+  },
+
+  'ai-document-crop': {
+    title:'🤖 AI Document Crop',
+    html:`
+      <label>Upload Document Image</label><input type="file" id="photo" accept="image/*">
+      <div class="info">Auto-trim white borders (smart document crop).</div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Cropped Document</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        c=document.createElement('canvas'); c.width=img.width; c.height=img.height;
+        const ctx=c.getContext('2d'); ctx.drawImage(img,0,0);
+        // Simple auto-crop: scan for non-white pixels
+        const data=ctx.getImageData(0,0,c.width,c.height).data;
+        let minX=c.width, minY=c.height, maxX=0, maxY=0;
+        const th=240;
+        for(let y=0;y<c.height;y+=2){
+          for(let x=0;x<c.width;x+=2){
+            const i=(y*c.width+x)*4;
+            if(data[i]<th||data[i+1]<th||data[i+2]<th){
+              if(x<minX) minX=x; if(x>maxX) maxX=x;
+              if(y<minY) minY=y; if(y>maxY) maxY=y;
+            }
+          }
+        }
+        if(maxX<=minX||maxY<=minY){minX=0;minY=0;maxX=c.width;maxY=c.height;}
+        const pad=10;
+        minX=Math.max(0,minX-pad); minY=Math.max(0,minY-pad);
+        maxX=Math.min(c.width,maxX+pad); maxY=Math.min(c.height,maxY+pad);
+        const c2=document.createElement('canvas');
+        c2.width=maxX-minX; c2.height=maxY-minY;
+        c2.getContext('2d').drawImage(c,minX,minY,c2.width,c2.height,0,0,c2.width,c2.height);
+        c=c2;
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),`✅ Cropped to ${c.width}×${c.height} px`);
+        $('#download').onclick=()=>downloadCanvas(c,'document-cropped.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+    }
+  },
+
+  'pdf-to-image': {
+    title:'📄 PDF to Image',
+    html:`
+      <label>Upload PDF</label><input type="file" id="pdf" accept="application/pdf">
+      <div class="info">Converts first page to JPG using browser built-in PDF renderer.</div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Image</button>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>`,
+    init(){
+      // Load pdf.js dynamically if not present
+      if(!window.pdfjsLib){
+        const s=document.createElement('script');
+        s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        s.onload=()=>{ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; };
+        document.body.appendChild(s);
+      }
+      let canvas=null;
+      $('#pdf').onchange=async e=>{
+        const file=e.target.files[0];
+        if(!file) return;
+        try{
+          if(!window.pdfjsLib) throw new Error('PDF.js loading... please retry');
+          const data=await file.arrayBuffer();
+          const pdf=await pdfjsLib.getDocument({data}).promise;
+          const page=await pdf.getPage(1);
+          const vp=page.getViewport({scale:2});
+          canvas=document.createElement('canvas');
+          canvas.width=vp.width; canvas.height=vp.height;
+          await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+          const p=$('#preview'); p.innerHTML=''; p.appendChild(canvas);
+          $('#download').disabled=false; status($('#status'),'✅ PDF page converted!');
+          $('#download').onclick=()=>downloadCanvas(canvas,'pdf-page-1.jpg');
+        }catch(err){
+          status($('#status'),'❌ '+err.message, false);
+        }
+      };
+    }
+  },
+
+  'resume-maker': {
+    title:'📑 Sarkari Resume Maker',
+    html:`
+      <label>Full Name</label><input type="text" id="name" placeholder="Rahul Kumar">
+      <label>Email</label><input type="text" id="email" placeholder="rahul@example.com">
+      <label>Phone</label><input type="text" id="phone" placeholder="+91 98765 43210">
+      <label>Address</label><input type="text" id="addr" placeholder="City, State">
+      <label>Education</label><input type="text" id="edu" placeholder="B.A. from XYZ University">
+      <label>Experience</label><input type="text" id="exp" placeholder="2 years in ...">
+      <label>Skills</label><input type="text" id="skills" placeholder="MS Office, Hindi, English">
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download Resume (JPG)</button>`,
+    init(){
+      const render=()=>{
+        const c=document.createElement('canvas'); c.width=800; c.height=1000;
+        const ctx=c.getContext('2d');
+        ctx.fillStyle='#fff'; ctx.fillRect(0,0,800,1000);
+        ctx.fillStyle='#ff6a00'; ctx.fillRect(0,0,800,90);
+        ctx.fillStyle='#fff'; ctx.font='bold 32px Inter, sans-serif';
+        ctx.fillText($('#name').value||'Your Name', 40, 58);
+        ctx.fillStyle='#111'; ctx.font='16px Inter, sans-serif';
+        let y=130;
+        const lines=[
+          ['Email', $('#email').value],
+          ['Phone', $('#phone').value],
+          ['Address', $('#addr').value],
+          ['Education', $('#edu').value],
+          ['Experience', $('#exp').value],
+          ['Skills', $('#skills').value]
+        ];
+        lines.forEach(([k,v])=>{
+          ctx.font='bold 16px Inter'; ctx.fillStyle='#ff6a00';
+          ctx.fillText(k+':', 40, y);
+          ctx.font='16px Inter'; ctx.fillStyle='#111';
+          ctx.fillText(v||'-', 160, y);
+          y+=42;
+        });
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Resume ready!');
+        $('#download').onclick=()=>downloadCanvas(c,'resume.jpg');
+      };
+      ['name','email','phone','addr','edu','exp','skills'].forEach(id=>$('#'+id).oninput=render);
+      render();
+    }
+  },
+
+  'pan-photo': {
+    title:'🪪 PAN Card Photo Resizer',
+    html:`
+      <label>Upload Photo</label><input type="file" id="photo" accept="image/*">
+      <div class="info">PAN photo: 213×213 px (approx)</div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download PAN Photo</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        c = resizeImage(img,213,213,'cover');
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready! 213×213 px');
+        $('#download').onclick=()=>downloadCanvas(c,'pan-photo.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+    }
+  },
+
+  'india-post-gds': {
+    title:'📬 India Post GDS Resizer',
+    html:`
+      <label>Upload Photo</label><input type="file" id="photo" accept="image/*">
+      <div class="info">GDS photo: 200×230 px, 20–50 KB</div>
+      <div class="preview" id="preview">Preview will appear here</div>
+      <div class="status" id="status"></div>
+      <button class="btn" id="download" disabled>Download GDS Photo</button>`,
+    init(){
+      let img=null, c=null;
+      const render=()=>{
+        if(!img) return;
+        c = resizeImage(img,200,230,'cover');
+        const p=$('#preview'); p.innerHTML=''; p.appendChild(c);
+        $('#download').disabled=false; status($('#status'),'✅ Ready! 200×230 px');
+        $('#download').onclick=()=>downloadCanvas(c,'gds-photo.jpg');
+      };
+      $('#photo').onchange=async e=>{img=await loadImage(await readFile(e.target.files[0])); render();};
+    }
+  }
+};
+
+/* ================= OPEN / CLOSE TOOL ================= */
+function openTool(id){
+  const t = TOOLS[id];
+  if(!t) return;
+  $('#modalTitle').textContent = t.title;
+  $('#modalBody').innerHTML = t.html;
+  $('#overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  // Wait for DOM, then init
+  setTimeout(()=>{ if(t.init) t.init(); }, 30);
+}
+function closeTool(){
+  $('#overlay').classList.remove('open');
+  document.body.style.overflow='';
+  $('#modalBody').innerHTML='';
+}
+$('#overlay').addEventListener('click', e=>{
+  if(e.target.id==='overlay') closeTool();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') closeTool();
+});
+
+/* ================= FILTERS ================= */
+const cards = $$('.card');
+const tabs = $$('.tab');
+const searchInput = $('#searchInput');
+const toolCount = $('#toolCount');
+const grid = $('#toolsGrid');
+let activeFilter = 'all';
+
+function applyFilters(){
+  const q = searchInput.value.toLowerCase().trim();
+  let visible = 0;
+  cards.forEach(c=>{
+    const ok = (activeFilter==='all' || c.dataset.cat===activeFilter) && c.dataset.name.includes(q);
+    c.style.display = ok ? 'flex' : 'none';
+    if(ok) visible++;
+  });
+  toolCount.textContent = visible ? `Showing ${visible} Tool${visible>1?'s':''}` : 'No tools found';
+  const old = grid.querySelector('.no-result'); if(old) old.remove();
+  if(!visible){
+    const d=document.createElement('div');
+    d.className='no-result';
+    d.textContent='😕 No tools found. Try another keyword.';
+    grid.appendChild(d);
+  }
+}
+tabs.forEach(t=>t.onclick=()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  activeFilter = t.dataset.filter;
+  applyFilters();
+});
+searchInput.oninput = applyFilters;
+</script>
+
+</body>
+</html>
