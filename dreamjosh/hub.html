@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKPRINTHUB – Shop Promotion & Poster Maker (Fixed)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+body { background:#f5f7fc; display:flex; justify-content:center; padding:1.5rem 1rem; }
+.container { max-width:1400px; width:100%; background:#fff; border-radius:2rem; box-shadow:0 20px 40px rgba(0,0,0,.04); padding:2rem; }
+.header h1 { font-size:2rem; font-weight:700; color:#0b1a33; margin-bottom:.35rem; }
+.subhead { font-size:1rem; color:#5c6b8a; margin-bottom:1.5rem; border-left:4px solid #2d5cff; padding:.75rem 1.2rem; background:#f0f4ff; border-radius:0 12px 12px 0; display:inline-block; }
+.ai-bar { background:linear-gradient(105deg,#eef3ff,#dfe8ff); border-radius:60px; display:flex; align-items:center; flex-wrap:wrap; gap:1rem; padding:.6rem .6rem .6rem 1.8rem; margin-bottom:2.5rem; box-shadow:0 4px 12px rgba(45,92,255,.08); }
+.ai-icon { font-size:1.4rem; color:#2d5cff; }
+.ai-text { font-weight:600; color:#0b1a33; }
+.ai-text span { font-weight:400; color:#3e4c6b; }
+.ai-input-group { display:flex; flex:1; min-width:250px; gap:.5rem; }
+.ai-input-group input { flex:1; border:none; padding:.85rem 1.5rem; border-radius:40px; font-size:.95rem; outline:1px solid transparent; transition:.2s; }
+.ai-input-group input:focus { outline:1px solid #2d5cff; box-shadow:0 0 0 3px rgba(45,92,255,.15); }
+.btn-magic { background:#0b1a33; color:#fff; border:none; font-weight:600; padding:.85rem 1.8rem; border-radius:40px; display:flex; align-items:center; gap:.6rem; cursor:pointer; white-space:nowrap; }
+.btn-magic:hover { background:#1f2f4c; }
+.gallery-header { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1.5rem; flex-wrap:wrap; gap:.5rem; }
+.gallery-header h2 { font-size:1.5rem; color:#0b1a33; }
+.toolbar { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; }
+.toolbar input, .toolbar select { padding:.5rem 1rem; border-radius:30px; border:1px solid #d7e0f0; outline:none; font-size:.9rem; background:#fff; }
+.toolbar input:focus, .toolbar select:focus { border-color:#2d5cff; }
+.pagination-info { color:#62748e; font-size:.9rem; background:#eef2f9; padding:.35rem 1.2rem; border-radius:40px; font-weight:500; }
+.template-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:1.5rem; margin-bottom:2.5rem; }
+.card { background:#fff; border-radius:1.25rem; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.03); border:1px solid #e9eef5; transition:.15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-4px); border-color:#b8ccff; box-shadow:0 18px 30px -8px rgba(45,92,255,.15); }
+.card.selected { border:2px solid #2d5cff; box-shadow:0 0 0 3px rgba(45,92,255,.2); }
+.card-preview { height:140px; background:linear-gradient(145deg,#eef3ff,#d9e3fc); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; border-bottom:1px solid #dfe7f5; }
+.card-preview i { font-size:2rem; color:#2d5cff; }
+.card-preview span { background:rgba(255,255,255,.75); padding:.2rem .7rem; border-radius:40px; font-size:.7rem; font-weight:700; color:#0b1a33; letter-spacing:.03em; }
+.card-body { padding:.9rem; }
+.start-btn { width:100%; font-size:.8rem; font-weight:700; color:#2d5cff; background:#f0f4ff; padding:.55rem; border-radius:40px; border:none; cursor:pointer; transition:.15s; }
+.start-btn:hover { background:#2d5cff; color:#fff; }
+.bottom-bar { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e9f3; padding-top:1.5rem; flex-wrap:wrap; gap:1rem; }
+.page-btn { background:#fff; border:1px solid #d7e0f0; border-radius:30px; padding:.4rem 1rem; cursor:pointer; font-weight:600; color:#3e4c6b; }
+.page-btn:hover:not(:disabled) { border-color:#2d5cff; color:#2d5cff; }
+.page-btn:disabled { opacity:.4; cursor:not-allowed; }
+.showing { color:#65748e; font-size:.9rem; background:#f3f7fd; padding:.4rem 1.2rem; border-radius:40px; }
+
+/* ===== MODAL ===== */
+.modal-bg { display:none; position:fixed; inset:0; background:rgba(11,26,51,.6); backdrop-filter:blur(5px); z-index:1000; align-items:flex-start; justify-content:center; padding:1rem; overflow-y:auto; }
+.modal-bg.open { display:flex; }
+.editor { background:#fff; border-radius:1.5rem; width:100%; max-width:1200px; padding:1.5rem; display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin:auto; }
+.editor h3 { grid-column:1/-1; color:#0b1a33; display:flex; justify-content:space-between; align-items:center; }
+.close-x { background:none; border:none; font-size:1.5rem; cursor:pointer; color:#7a89a5; }
+.close-x:hover { color:#0b1a33; }
+.form-section { border:1px solid #e2e9f3; border-radius:1rem; padding:1rem; margin-bottom:1rem; background:#fbfcff; }
+.form-section h4 { font-size:.85rem; text-transform:uppercase; letter-spacing:.08em; color:#2d5cff; margin-bottom:.7rem; display:flex; align-items:center; gap:.4rem; }
+.form-group { margin-bottom:.75rem; }
+.form-group label { display:block; font-size:.78rem; font-weight:600; color:#3e4c6b; margin-bottom:.25rem; }
+.form-group input, .form-group select, .form-group textarea { width:100%; padding:.55rem .8rem; border:1px solid #d7e0f0; border-radius:8px; font-size:.85rem; outline:none; background:#fff; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:#2d5cff; box-shadow:0 0 0 2px rgba(45,92,255,.12); }
+.row-2 { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+.row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.6rem; }
+
+/* ===== POSTER PREVIEW (for non-letterpad) ===== */
+.preview-wrap { position:sticky; top:1rem; align-self:start; }
+.preview-label { font-size:.75rem; font-weight:700; color:#7a89a5; text-transform:uppercase; letter-spacing:.1em; margin-bottom:.5rem; text-align:center; }
+.poster-preview { width:100%; max-width:380px; margin:0 auto; background:#fff; box-shadow:0 10px 40px rgba(0,0,0,.15); border-radius:16px; overflow:hidden; aspect-ratio:3/4; display:flex; flex-direction:column; }
+.poster-preview .pp-top { padding:1.2rem 1rem .8rem; text-align:center; }
+.poster-preview .pp-icon { font-size:2.4rem; margin-bottom:.4rem; }
+.poster-preview .pp-badge { font-size:.65rem; letter-spacing:.15em; font-weight:700; text-transform:uppercase; margin-bottom:.4rem; }
+.poster-preview .pp-title { font-size:1.4rem; font-weight:800; color:#0b1a33; line-height:1.2; margin-bottom:.3rem; word-break:break-word; }
+.poster-preview .pp-sub { font-size:.8rem; color:#5c6b8a; margin-bottom:.8rem; }
+.poster-preview .pp-offer { font-size:1.2rem; font-weight:800; padding:.6rem 1rem; border-radius:12px; margin-bottom:.8rem; display:inline-block; }
+.poster-preview .pp-msg { font-size:.75rem; color:#3e4c6b; line-height:1.5; padding:0 1rem; }
+.poster-preview .pp-bottom { margin-top:auto; padding:1rem; background:#fbfcff; border-top:1px solid #e2e9f3; text-align:center; }
+.poster-preview .pp-bottom .pp-contact { font-size:.7rem; color:#3e4c6b; line-height:1.6; white-space:pre-line; }
+
+/* ===== A4 LETTERPAD PREVIEW ===== */
+.a4-preview { width:100%; max-width:400px; margin:0 auto; background:#fff; box-shadow:0 10px 40px rgba(0,0,0,.15); border-radius:4px; overflow:hidden; aspect-ratio:210/297; border:1px solid #e2e9f3; display:flex; flex-direction:column; }
+.a4-preview .pad-header { padding:6% 6% 3%; display:flex; align-items:center; gap:.5rem; border-bottom:2px solid #2d5cff; }
+.a4-preview .pad-header .logo-box { width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; flex-shrink:0; }
+.a4-preview .pad-header .brand { flex:1; min-width:0; }
+.a4-preview .pad-header .brand .brand-name { font-size:1rem; font-weight:800; color:#0b1a33; line-height:1.15; word-break:break-word; }
+.a4-preview .pad-header .brand .brand-tag { font-size:.6rem; color:#7a89a5; }
+.a4-preview .pad-header .header-contact { text-align:right; font-size:.5rem; color:#3e4c6b; line-height:1.5; flex-shrink:0; }
+.a4-preview .pad-body { flex:1; padding:4% 6%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.a4-preview .pad-body .body-icon { font-size:1.6rem; margin-bottom:.4rem; }
+.a4-preview .pad-body .body-badge { font-size:.55rem; letter-spacing:.15em; font-weight:700; text-transform:uppercase; margin-bottom:.3rem; }
+.a4-preview .pad-body .body-title { font-size:1.15rem; font-weight:800; color:#0b1a33; line-height:1.2; margin-bottom:.2rem; word-break:break-word; }
+.a4-preview .pad-body .body-sub { font-size:.7rem; color:#5c6b8a; margin-bottom:.6rem; }
+.a4-preview .pad-body .body-offer { font-size:.95rem; font-weight:800; padding:.4rem .9rem; border-radius:8px; margin-bottom:.5rem; }
+.a4-preview .pad-body .body-msg { font-size:.6rem; color:#3e4c6b; line-height:1.4; max-width:90%; }
+.a4-preview .pad-footer { padding:3% 6%; border-top:1px solid #e2e9f3; background:#fbfcff; display:flex; justify-content:space-between; align-items:flex-end; gap:.4rem; }
+.a4-preview .pad-footer .f-left { flex:1; min-width:0; }
+.a4-preview .pad-footer .f-line { font-size:.45rem; color:#3e4c6b; line-height:1.6; display:flex; align-items:center; gap:.25rem; word-break:break-word; }
+.a4-preview .pad-footer .f-line i { color:#2d5cff; width:8px; flex-shrink:0; font-size:.45rem; }
+.a4-preview .pad-footer .f-social { display:flex; gap:.35rem; flex-shrink:0; align-self:flex-end; }
+.a4-preview .pad-footer .f-social i { font-size:.55rem; color:#2d5cff; }
+
+.action-row { grid-column:1/-1; display:flex; gap:.8rem; justify-content:flex-end; flex-wrap:wrap; border-top:1px solid #eef2f9; padding-top:1rem; }
+.btn-primary { background:#2d5cff; color:#fff; border:none; padding:.75rem 1.8rem; border-radius:40px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:.5rem; }
+.btn-primary:hover { background:#1a44d6; }
+.btn-secondary { background:#eef2f9; color:#0b1a33; border:none; padding:.75rem 1.5rem; border-radius:40px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:.5rem; }
+.btn-secondary:hover { background:#dde5f5; }
+.toast { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(100px); background:#0b1a33; color:#fff; padding:.9rem 1.6rem; border-radius:40px; font-size:.9rem; font-weight:600; opacity:0; transition:.3s; z-index:2000; box-shadow:0 10px 30px rgba(0,0,0,.2); }
+.toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+.hidden { display:none !important; }
+
+@media (max-width:900px) { .editor { grid-template-columns:1fr; } .preview-wrap { position:static; } }
+@media (max-width:700px) {
+  .container { padding:1.2rem; }
+  .ai-bar { border-radius:30px; padding:1rem; flex-direction:column; align-items:stretch; }
+  .ai-input-group { flex-direction:column; }
+  .btn-magic { justify-content:center; }
+  .template-grid { grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:1rem; }
+  .row-2, .row-3 { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Shop Poster & Promotion Banner Maker</h1>
+    <div class="subhead"><i class="fas fa-bolt" style="color:#2d5cff;margin-right:6px;"></i>Shop promotion, cyber cafe, service list, letter pad, aur banner templates yahin se load honge.</div>
+  </div>
+
+  <!-- AI BAR -->
+  <div class="ai-bar">
+    <div class="ai-icon"><i class="fas fa-robot"></i></div>
+    <div class="ai-text">AI Smart Design <span>— type a prompt and let AI build your poster</span></div>
+    <div class="ai-input-group">
+      <input id="aiPrompt" type="text" placeholder="e.g. 'Diwali 50% off mobile shop' ya 'Letter pad for cyber cafe'">
+      <button class="btn-magic" onclick="tryMagic()"><i class="fas fa-magic"></i> Try Magic</button>
+    </div>
+  </div>
+
+  <!-- GALLERY HEADER -->
+  <div class="gallery-header">
+    <h2>Free Promotion Builder · Templates</h2>
+    <div class="toolbar">
+      <input id="searchBox" type="text" placeholder="🔍 Search templates..." oninput="renderTemplates()">
+      <select id="filterCat" onchange="renderTemplates()">
+        <option value="all">All Categories</option>
+        <option value="shop">Shop</option>
+        <option value="cyber">Cyber Cafe</option>
+        <option value="service">Service List</option>
+        <option value="letter">Letter Pad</option>
+        <option value="banner">Banner</option>
+      </select>
+      <div class="pagination-info" id="pageInfo">Page 1 of 2</div>
+    </div>
+  </div>
+
+  <div class="template-grid" id="templateGrid"></div>
+
+  <div class="bottom-bar">
+    <div class="page-indicator">
+      <button class="page-btn" id="prevBtn" onclick="changePage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
+      <span id="pageLabel" style="margin:0 .6rem;font-weight:600;color:#3e4c6b;">Page 1</span>
+      <button class="page-btn" id="nextBtn" onclick="changePage(1)">Next <i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="showing" id="showingInfo"></div>
+  </div>
+</div>
+
+<!-- ===== EDITOR MODAL ===== -->
+<div class="modal-bg" id="modalBg">
+  <div class="editor">
+    <h3><span id="editorTitle"><i class="fas fa-pen-fancy" style="color:#2d5cff;margin-right:8px;"></i>Design Editor</span><button class="close-x" onclick="closeEditor()">✕</button></h3>
+
+    <!-- LEFT: FORM -->
+    <div>
+      <!-- COMMON FIELDS (for all templates) -->
+      <div class="form-section" id="commonSection">
+        <h4><i class="fas fa-palette"></i> Basic Info</h4>
+        <div class="form-group"><label>Business / Shop Name</label><input id="fName" value="AK Print Hub" oninput="updatePreview()"></div>
+        <div class="form-group"><label>Tagline / Subtitle</label><input id="fTagline" value="Quality & Trust" oninput="updatePreview()"></div>
+        <div class="row-2">
+          <div class="form-group"><label>Icon</label>
+            <select id="fIcon" onchange="updatePreview()">
+              <option value="fa-store">🏪 Store</option>
+              <option value="fa-wifi">📶 Cyber Cafe</option>
+              <option value="fa-print">🖨️ Printing</option>
+              <option value="fa-cut">💇 Salon</option>
+              <option value="fa-utensils">🍽️ Restaurant</option>
+              <option value="fa-mobile-alt">📱 Mobile</option>
+              <option value="fa-bullhorn">📢 Promotion</option>
+              <option value="fa-tags">🏷️ Offer</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Theme Color</label>
+            <select id="fColor" onchange="updatePreview()">
+              <option value="#2d5cff">Blue</option>
+              <option value="#e63946">Red</option>
+              <option value="#2a9d8f">Teal</option>
+              <option value="#7b2cbf">Purple</option>
+              <option value="#ff7b00">Orange</option>
+              <option value="#111111">Black</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- POSTER BODY (for non-letterpad) -->
+      <div class="form-section" id="posterSection">
+        <h4><i class="fas fa-image"></i> Poster Content</h4>
+        <div class="form-group"><label>Badge / Category</label><input id="fBadge" value="PROMOTION" oninput="updatePreview()"></div>
+        <div class="form-group"><label>Main Title</label><input id="fTitle" value="Grand Sale Offer" oninput="updatePreview()"></div>
+        <div class="form-group"><label>Subtitle</label><input id="fSub" value="Limited period offer" oninput="updatePreview()"></div>
+        <div class="form-group"><label>Offer / Highlight</label><input id="fOffer" value="50% OFF" oninput="updatePreview()"></div>
+        <div class="form-group"><label>Message</label><textarea id="fMsg" rows="2" oninput="updatePreview()">Visit our shop for best deals on all products.</textarea></div>
+      </div>
+
+      <!-- CONTACT (common footer/body) -->
+      <div class="form-section" id="contactSection">
+        <h4><i class="fas fa-address-card"></i> Contact Details</h4>
+        <div class="form-group"><label>Address</label><input id="fAddress" value="Shop No. 12, Main Market, Delhi" oninput="updatePreview()"></div>
+        <div class="row-2">
+          <div class="form-group"><label>Phone</label><input id="fPhone" value="+91 98765 43210" oninput="updatePreview()"></div>
+          <div class="form-group"><label>Email</label><input id="fEmail" value="info@akprinthub.com" oninput="updatePreview()"></div>
+        </div>
+      </div>
+
+      <!-- LETTERPAD ONLY FOOTER FIELDS -->
+      <div class="form-section" id="letterFooterSection">
+        <h4><i class="fas fa-shoe-prints"></i> Letter Pad Footer (Custom)</h4>
+        <div class="row-2">
+          <div class="form-group"><label>Website</label><input id="fWebsite" value="www.akprinthub.com" oninput="updatePreview()"></div>
+          <div class="form-group"><label>GST / Reg. No.</label><input id="fGst" value="GST: 07ABCDE1234F1Z5" oninput="updatePreview()"></div>
+        </div>
+        <div class="form-group"><label>Custom Footer Text</label><input id="fCustom" placeholder="e.g. Follow us on Instagram" oninput="updatePreview()"></div>
+        <div class="row-3">
+          <div class="form-group"><label>Facebook</label><input id="fFb" placeholder="fb.com/yourpage" oninput="updatePreview()"></div>
+          <div class="form-group"><label>Instagram</label><input id="fIg" placeholder="@yourhandle" oninput="updatePreview()"></div>
+          <div class="form-group"><label>WhatsApp</label><input id="fWa" placeholder="+91 98765 43210" oninput="updatePreview()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: LIVE PREVIEW -->
+    <div class="preview-wrap">
+      <!-- POSTER PREVIEW (non-letterpad) -->
+      <div id="posterPreviewWrap">
+        <div class="preview-label"><i class="fas fa-image"></i> Poster Live Preview</div>
+        <div class="poster-preview" id="posterPreview">
+          <div class="pp-top">
+            <div class="pp-icon" id="ppIcon"><i class="fas fa-store"></i></div>
+            <div class="pp-badge" id="ppBadge">PROMOTION</div>
+            <div class="pp-title" id="ppTitle">AK Print Hub</div>
+            <div class="pp-sub" id="ppSub">Grand Sale Offer</div>
+            <div class="pp-offer" id="ppOffer">50% OFF</div>
+            <div class="pp-msg" id="ppMsg">Visit our shop for best deals.</div>
+          </div>
+          <div class="pp-bottom">
+            <div class="pp-contact" id="ppContact">Call: 98765 43210</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A4 LETTERPAD PREVIEW (letterpad only) -->
+      <div id="a4PreviewWrap" class="hidden">
+        <div class="preview-label"><i class="fas fa-file-alt"></i> A4 Live Preview (210 × 297 mm)</div>
+        <div class="a4-preview" id="a4Preview">
+          <div class="pad-header" id="pvHeader">
+            <div class="logo-box" id="pvLogo"><i class="fas fa-store" id="pvIcon"></i></div>
+            <div class="brand">
+              <div class="brand-name" id="pvName">AK Print Hub</div>
+              <div class="brand-tag" id="pvTagline">Printing & Design</div>
+            </div>
+            <div class="header-contact" id="pvHeaderContact"></div>
+          </div>
+          <div class="pad-body">
+            <div class="body-icon" id="pvBodyIcon"><i class="fas fa-envelope-open-text"></i></div>
+            <div class="body-badge" id="pvBadge">LETTER PAD</div>
+            <div class="body-title" id="pvTitle">Official Letterhead</div>
+            <div class="body-sub" id="pvSub">Business correspondence</div>
+            <div class="body-offer" id="pvOffer">PROFESSIONAL</div>
+            <div class="body-msg" id="pvMsg">Use this letter pad for official communication.</div>
+          </div>
+          <div class="pad-footer" id="pvFooter">
+            <div class="f-left" id="pvFooterLeft"></div>
+            <div class="f-social" id="pvFooterSocial"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-secondary" id="downloadBtn" onclick="downloadDesign()"><i class="fas fa-download"></i> Download</button>
+      <button class="btn-secondary" onclick="closeEditor()">Cancel</button>
+      <button class="btn-primary" onclick="saveDesign()"><i class="fas fa-check"></i> Save Design</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Saved!</div>
+
+<script>
+/* ================= DATA ================= */
+const ALL_TEMPLATES = [
+  {id:1,  name:'Shop Promo',      cat:'shop',    icon:'fa-store',          type:'poster'},
+  {id:2,  name:'Cyber Cafe',      cat:'cyber',   icon:'fa-wifi',           type:'poster'},
+  {id:3,  name:'Service List',    cat:'service', icon:'fa-list-ul',        type:'poster'},
+  {id:4,  name:'Letter Pad',      cat:'letter',  icon:'fa-envelope-open-text', type:'letterpad'},
+  {id:5,  name:'Banner',          cat:'banner',  icon:'fa-image',          type:'poster'},
+  {id:6,  name:'Offer Banner',    cat:'banner',  icon:'fa-tags',           type:'poster'},
+  {id:7,  name:'Discount',        cat:'shop',    icon:'fa-percent',        type:'poster'},
+  {id:8,  name:'Mobile Shop',     cat:'shop',    icon:'fa-mobile-alt',     type:'poster'},
+  {id:9,  name:'Restaurant',      cat:'shop',    icon:'fa-utensils',       type:'poster'},
+  {id:10, name:'Salon',           cat:'shop',    icon:'fa-cut',            type:'poster'},
+  {id:11, name:'Grocery',         cat:'shop',    icon:'fa-cart-plus',      type:'poster'},
+  {id:12, name:'Cyber Zone',      cat:'cyber',   icon:'fa-laptop',         type:'poster'},
+  {id:13, name:'Printing',        cat:'service', icon:'fa-print',          type:'poster'},
+  {id:14, name:'Visiting Card',   cat:'letter',  icon:'fa-id-card',        type:'poster'},
+  {id:15, name:'Letterhead',      cat:'letter',  icon:'fa-file-alt',       type:'letterpad'},
+  {id:16, name:'Event Poster',    cat:'banner',  icon:'fa-calendar-alt',   type:'poster'},
+  {id:17, name:'Offer Flyer',     cat:'banner',  icon:'fa-bullhorn',       type:'poster'},
+  {id:18, name:'Loan Offer',      cat:'shop',    icon:'fa-hand-holding-usd',type:'poster'},
+  {id:19, name:'Coaching',        cat:'service', icon:'fa-chalkboard-teacher', type:'poster'},
+  {id:20, name:'Celebration',     cat:'banner',  icon:'fa-birthday-cake',  type:'poster'},
+  {id:21, name:'Festival Sale',   cat:'shop',    icon:'fa-gift',           type:'poster'},
+  {id:22, name:'Cafe Menu',       cat:'cyber',   icon:'fa-coffee',         type:'poster'},
+  {id:23, name:'Price List',      cat:'service', icon:'fa-rupee-sign',     type:'poster'},
+  {id:24, name:'Business Card',   cat:'letter',  icon:'fa-address-card',   type:'poster'},
+  {id:25, name:'Standee Banner',  cat:'banner',  icon:'fa-scroll',         type:'poster'},
+  {id:26, name:'Grand Opening',   cat:'shop',    icon:'fa-door-open',      type:'poster'},
+  {id:27, name:'Repair Service',  cat:'service', icon:'fa-tools',          type:'poster'},
+  {id:28, name:'New Arrival',     cat:'shop',    icon:'fa-star',           type:'poster'}
+];
+
+const PAGE_SIZE = 20;
+let currentPage = 1;
+let selectedTemplate = null;
+let activeFilter = 'all';
+let searchTerm = '';
+
+/* ================= RENDER ================= */
+function getFiltered() {
+  return ALL_TEMPLATES.filter(t => {
+    const matchCat = activeFilter === 'all' || t.cat === activeFilter;
+    const matchSearch = searchTerm === '' || t.name.toLowerCase().includes(searchTerm) || t.cat.toLowerCase().includes(searchTerm);
+    return matchCat && matchSearch;
+  });
+}
+
+function renderTemplates() {
+  activeFilter = document.getElementById('filterCat').value;
+  searchTerm = document.getElementById('searchBox').value.trim().toLowerCase();
+
+  const filtered = getFiltered();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+  const grid = document.getElementById('templateGrid');
+  grid.innerHTML = '';
+
+  if (pageItems.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:#7a89a5;">😕 No templates found.</div>';
+  } else {
+    pageItems.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'card' + (selectedTemplate && selectedTemplate.id === t.id ? ' selected' : '');
+      card.innerHTML = `
+        <div class="card-preview">
+          <i class="fas ${t.icon}"></i>
+          <span>${t.name.toUpperCase()}</span>
+        </div>
+        <div class="card-body">
+          <button class="start-btn" onclick="openEditor(${t.id})">START DESIGN</button>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages}`;
+  document.getElementById('pageLabel').textContent = `Page ${currentPage}`;
+  document.getElementById('showingInfo').innerHTML = `<i class="fas fa-eye" style="margin-right:5px;"></i>Showing ${filtered.length === 0 ? 0 : start+1}-${Math.min(start+PAGE_SIZE, filtered.length)} of ${filtered.length} templates`;
+  document.getElementById('prevBtn').disabled = currentPage <= 1;
+  document.getElementById('nextBtn').disabled = currentPage >= totalPages;
+}
+
+function changePage(dir) {
+  const filtered = getFiltered();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const newPage = currentPage + dir;
+  if (newPage < 1 || newPage > totalPages) return;
+  currentPage = newPage;
+  renderTemplates();
+  window.scrollTo({top: 300, behavior: 'smooth'});
+}
+
+/* ================= EDITOR ================= */
+const PRESET_POSTER = {
+  shop:    {badge:'SHOP PROMOTION', title:'Grand Sale Offer', offer:'50% OFF', icon:'fa-store', color:'#2d5cff', sub:'Best prices in town', msg:'Visit our shop for best deals on all products.'},
+  cyber:   {badge:'CYBER CAFE', title:'High-Speed Internet', offer:'₹20 / HOUR', icon:'fa-wifi', color:'#2a9d8f', sub:'Printing & browsing', msg:'Fast internet, printing, scanning and more.'},
+  service: {badge:'SERVICE LIST', title:'All Services', offer:'STARTING ₹99', icon:'fa-list-ul', color:'#e63946', sub:'One-stop solution', msg:'Professional services at affordable prices.'},
+  banner:  {badge:'BANNER', title:'Mega Sale', offer:'GRAND SALE', icon:'fa-image', color:'#ff7b00', sub:'Eye-catching banner', msg:'Grab the biggest discounts of the season.'}
+};
+
+const PRESET_LETTERPAD = {
+  badge:'LETTER PAD', title:'Official Letterhead', offer:'PROFESSIONAL',
+  sub:'Business correspondence', msg:'Use this letter pad for official communication.',
+  icon:'fa-envelope-open-text', color:'#7b2cbf'
+};
+
+function openEditor(templateId) {
+  const t = ALL_TEMPLATES.find(x => x.id === templateId);
+  if (!t) return;
+  selectedTemplate = t;
+  const isLetterPad = t.type === 'letterpad';
+
+  // Toggle sections
+  document.getElementById('posterSection').classList.toggle('hidden', isLetterPad);
+  document.getElementById('letterFooterSection').classList.toggle('hidden', !isLetterPad);
+  document.getElementById('posterPreviewWrap').classList.toggle('hidden', isLetterPad);
+  document.getElementById('a4PreviewWrap').classList.toggle('hidden', !isLetterPad);
+
+  if (isLetterPad) {
+    // Letterpad preset
+    const p = PRESET_LETTERPAD;
+    document.getElementById('fName').value = 'AK Print Hub';
+    document.getElementById('fTagline').value = 'Printing & Design Solutions';
+    document.getElementById('fIcon').value = p.icon;
+    document.getElementById('fColor').value = p.color;
+    document.getElementById('fBadge').value = p.badge;
+    document.getElementById('fTitle').value = p.title;
+    document.getElementById('fSub').value = p.sub;
+    document.getElementById('fOffer').value = p.offer;
+    document.getElementById('fMsg').value = p.msg;
+    document.getElementById('fAddress').value = 'Shop No. 12, Main Market, Delhi';
+    document.getElementById('fPhone').value = '+91 98765 43210';
+    document.getElementById('fEmail').value = 'info@akprinthub.com';
+    document.getElementById('fWebsite').value = 'www.akprinthub.com';
+    document.getElementById('fGst').value = 'GST: 07ABCDE1234F1Z5';
+    document.getElementById('fCustom').value = '';
+    document.getElementById('fFb').value = 'fb.com/akprinthub';
+    document.getElementById('fIg').value = '@akprinthub';
+    document.getElementById('fWa').value = '+91 98765 43210';
+    document.getElementById('downloadBtn').innerHTML = '<i class="fas fa-download"></i> Download A4';
+    document.getElementById('editorTitle').innerHTML = `<i class="fas ${t.icon}" style="color:#2d5cff;margin-right:8px;"></i>A4 Letter Pad Editor: ${t.name}`;
+  } else {
+    // Poster preset
+    const p = PRESET_POSTER[t.type] || PRESET_POSTER.shop;
+    document.getElementById('fName').value = t.name + ' Store';
+    document.getElementById('fTagline').value = 'Quality & Trust Since 2015';
+    document.getElementById('fIcon').value = p.icon;
+    document.getElementById('fColor').value = p.color;
+    document.getElementById('fBadge').value = p.badge;
+    document.getElementById('fTitle').value = p.title;
+    document.getElementById('fSub').value = p.sub;
+    document.getElementById('fOffer').value = p.offer;
+    document.getElementById('fMsg').value = p.msg;
+    document.getElementById('fAddress').value = 'Shop No. 12, Main Market, Delhi';
+    document.getElementById('fPhone').value = '+91 98765 43210';
+    document.getElementById('fEmail').value = 'info@akprinthub.com';
+    document.getElementById('downloadBtn').innerHTML = '<i class="fas fa-download"></i> Download Poster';
+    document.getElementById('editorTitle').innerHTML = `<i class="fas ${t.icon}" style="color:#2d5cff;margin-right:8px;"></i>Poster Editor: ${t.name}`;
+  }
+
+  updatePreview();
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderTemplates();
+}
+
+function closeEditor() {
+  document.getElementById('modalBg').classList.remove('open');
+  document.body.style.overflow = '';
+  selectedTemplate = null;
+  renderTemplates();
+}
+
+/* ================= LIVE PREVIEW ================= */
+function updatePreview() {
+  const name = document.getElementById('fName').value || 'Your Business';
+  const tagline = document.getElementById('fTagline').value || '';
+  const icon = document.getElementById('fIcon').value;
+  const color = document.getElementById('fColor').value;
+  const badge = document.getElementById('fBadge').value || 'PROMOTION';
+  const title = document.getElementById('fTitle').value || 'Your Title';
+  const sub = document.getElementById('fSub').value || '';
+  const offer = document.getElementById('fOffer').value || '';
+  const msg = document.getElementById('fMsg').value || '';
+  const address = document.getElementById('fAddress').value || '';
+  const phone = document.getElementById('fPhone').value || '';
+  const email = document.getElementById('fEmail').value || '';
+
+  const isLetterPad = selectedTemplate && selectedTemplate.type === 'letterpad';
+
+  if (isLetterPad) {
+    // A4 preview
+    const website = document.getElementById('fWebsite').value || '';
+    const gst = document.getElementById('fGst').value || '';
+    const custom = document.getElementById('fCustom').value || '';
+    const fb = document.getElementById('fFb').value || '';
+    const ig = document.getElementById('fIg').value || '';
+    const wa = document.getElementById('fWa').value || '';
+
+    document.getElementById('pvIcon').className = 'fas ' + icon;
+    document.getElementById('pvName').textContent = name;
+    document.getElementById('pvTagline').textContent = tagline;
+    document.getElementById('pvLogo').style.background = color;
+    document.getElementById('pvHeader').style.borderBottomColor = color;
+
+    const hc = [];
+    if (phone) hc.push(phone);
+    if (email) hc.push(email);
+    document.getElementById('pvHeaderContact').innerHTML = hc.join('<br>');
+
+    document.getElementById('pvBodyIcon').innerHTML = `<i class="fas ${icon}" style="color:${color}"></i>`;
+    document.getElementById('pvBadge').textContent = badge.toUpperCase();
+    document.getElementById('pvBadge').style.color = color;
+    document.getElementById('pvTitle').textContent = title;
+    document.getElementById('pvSub').textContent = sub;
+    document.getElementById('pvOffer').textContent = offer;
+    document.getElementById('pvOffer').style.background = color + '22';
+    document.getElementById('pvOffer').style.color = color;
+    document.getElementById('pvMsg').textContent = msg;
+
+    const fl = [];
+    if (address) fl.push(`<div class="f-line"><i class="fas fa-map-marker-alt"></i>${escapeHtml(address)}</div>`);
+    if (phone) fl.push(`<div class="f-line"><i class="fas fa-phone"></i>${escapeHtml(phone)}</div>`);
+    if (email) fl.push(`<div class="f-line"><i class="fas fa-envelope"></i>${escapeHtml(email)}</div>`);
+    if (website) fl.push(`<div class="f-line"><i class="fas fa-globe"></i>${escapeHtml(website)}</div>`);
+    if (gst) fl.push(`<div class="f-line"><i class="fas fa-id-badge"></i>${escapeHtml(gst)}</div>`);
+    if (custom) fl.push(`<div class="f-line"><i class="fas fa-star"></i>${escapeHtml(custom)}</div>`);
+    document.getElementById('pvFooterLeft').innerHTML = fl.join('');
+    document.getElementById('pvFooter').style.borderTopColor = color + '33';
+
+    let soc = '';
+    if (fb) soc += '<i class="fab fa-facebook-f"></i>';
+    if (ig) soc += '<i class="fab fa-instagram"></i>';
+    if (wa) soc += '<i class="fab fa-whatsapp"></i>';
+    document.getElementById('pvFooterSocial').innerHTML = soc;
+    document.getElementById('pvFooterSocial').querySelectorAll('i').forEach(i => i.style.color = color);
+
+  } else {
+    // Poster preview
+    document.getElementById('ppIcon').innerHTML = `<i class="fas ${icon}" style="color:${color}"></i>`;
+    document.getElementById('ppBadge').textContent = badge.toUpperCase();
+    document.getElementById('ppBadge').style.color = color;
+    document.getElementById('ppTitle').textContent = name;
+    document.getElementById('ppSub').textContent = title;
+    document.getElementById('ppOffer').textContent = offer;
+    document.getElementById('ppOffer').style.background = color + '22';
+    document.getElementById('ppOffer').style.color = color;
+    document.getElementById('ppMsg').textContent = msg;
+    let contact = '';
+    if (phone) contact += phone;
+    if (address) contact += (contact ? ' | ' : '') + address;
+    if (email) contact += (contact ? ' | ' : '') + email;
+    document.getElementById('ppContact').textContent = contact;
+    document.getElementById('posterPreview').style.borderTop = `4px solid ${color}`;
+  }
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+/* ================= AI MAGIC ================= */
+function tryMagic() {
+  const prompt = document.getElementById('aiPrompt').value.trim();
+  if (!prompt) { showToast('⚠️ Pehle prompt likhein'); return; }
+  const lower = prompt.toLowerCase();
+
+  // Detect if letterpad request
+  const isLetterPadRequest = lower.includes('letter pad') || lower.includes('letterpad') || lower.includes('letterhead') || lower.includes('official letter');
+
+  if (isLetterPadRequest) {
+    // Open letterpad template with AI content
+    const lpTemplate = ALL_TEMPLATES.find(t => t.type === 'letterpad') || ALL_TEMPLATES[3];
+    openEditor(lpTemplate.id);
+    document.getElementById('fName').value = prompt.replace(/letter\s*pad|letterhead|for|ka|ki/gi, '').trim() || 'My Business';
+    if (document.getElementById('fName').value.length < 3) document.getElementById('fName').value = 'My Business';
+    document.getElementById('fTagline').value = 'AI Generated Letter Pad ✨';
+    document.getElementById('fMsg').value = prompt;
+    updatePreview();
+    showToast('🤖 AI Letter Pad ready! Customize footer and download A4.');
+    return;
+  }
+
+  // Poster AI
+  let type = 'shop';
+  if (lower.includes('cyber') || lower.includes('cafe') || lower.includes('internet')) type = 'cyber';
+  else if (lower.includes('service') || lower.includes('repair') || lower.includes('list')) type = 'service';
+  else if (lower.includes('banner') || lower.includes('sale') || lower.includes('offer')) type = 'banner';
+
+  let offer = PRESET_POSTER[type].offer;
+  const pctMatch = prompt.match(/(\d{1,2})\s*%/);
+  if (pctMatch) offer = pctMatch[1] + '% OFF';
+  const rsMatch = prompt.match(/₹\s*(\d+)/);
+  if (rsMatch) offer = '₹' + rsMatch[1] + ' ONLY';
+
+  const match = ALL_TEMPLATES.find(t => t.type === 'poster' && t.cat === type) || ALL_TEMPLATES.find(t => t.type === 'poster') || ALL_TEMPLATES[0];
+  openEditor(match.id);
+
+  document.getElementById('fOffer').value = offer;
+  const shopName = prompt.length > 25 ? prompt.substring(0, 25) + '...' : prompt;
+  document.getElementById('fName').value = shopName;
+  document.getElementById('fTagline').value = 'AI Generated Design ✨';
+  document.getElementById('fTitle').value = offer + ' Offer';
+  document.getElementById('fMsg').value = prompt;
+  updatePreview();
+  showToast('🤖 AI poster ready! Customize and download.');
+}
+
+/* ================= SAVE / DOWNLOAD ================= */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function saveDesign() {
+  showToast('✅ Design saved successfully!');
+  setTimeout(closeEditor, 1200);
+}
+
+function downloadDesign() {
+  const isLetterPad = selectedTemplate && selectedTemplate.type === 'letterpad';
+  if (isLetterPad) downloadA4();
+  else downloadPoster();
+}
+
+/* ===== A4 LETTERPAD DOWNLOAD (210×297mm) ===== */
+function downloadA4() {
+  const name = document.getElementById('fName').value || 'business';
+  const tagline = document.getElementById('fTagline').value || '';
+  const color = document.getElementById('fColor').value;
+  const badge = document.getElementById('fBadge').value || 'LETTER PAD';
+  const title = document.getElementById('fTitle').value || '';
+  const sub = document.getElementById('fSub').value || '';
+  const offer = document.getElementById('fOffer').value || '';
+  const msg = document.getElementById('fMsg').value || '';
+  const address = document.getElementById('fAddress').value || '';
+  const phone = document.getElementById('fPhone').value || '';
+  const email = document.getElementById('fEmail').value || '';
+  const website = document.getElementById('fWebsite').value || '';
+  const gst = document.getElementById('fGst').value || '';
+  const custom = document.getElementById('fCustom').value || '';
+  const fb = document.getElementById('fFb').value || '';
+  const ig = document.getElementById('fIg').value || '';
+  const wa = document.getElementById('fWa').value || '';
+
+  // A4 at 96 DPI: 794 x 1123 px
+  const W = 794, H = 1123;
+  const margin = 50;
+  const contentW = W - margin * 2;
+  const headerH = 130;
+  const footerH = 150;
+  const bodyTop = margin + headerH + 20;
+  const bodyBottom = H - margin - footerH - 20;
+  const font = 'Arial, Helvetica, sans-serif';
+
+  function wrapText(text, maxWidth, fontSize) {
+    if (!text) return [];
+    const words = text.split(/\s+/);
+    const lines = [];
+    let line = '';
+    const avgCharW = fontSize * 0.55;
+    for (const w of words) {
+      const test = line ? line + ' ' + w : w;
+      if (test.length * avgCharW > maxWidth && line) {
+        lines.push(line);
+        line = w;
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  let headerSvg = `
+    <rect x="${margin}" y="${margin}" width="70" height="70" rx="14" fill="${color}"/>
+    <text x="${margin+35}" y="${margin+48}" text-anchor="middle" font-family="${font}" font-size="34" fill="#ffffff" font-weight="bold">${escapeXml(name.charAt(0).toUpperCase())}</text>
+    <text x="${margin+90}" y="${margin+35}" font-family="${font}" font-size="26" fill="#0b1a33" font-weight="bold">${escapeXml(name)}</text>
+    <text x="${margin+90}" y="${margin+60}" font-family="${font}" font-size="14" fill="#7a89a5">${escapeXml(tagline)}</text>
+  `;
+  const hcLines = [];
+  if (phone) hcLines.push(phone);
+  if (email) hcLines.push(email);
+  hcLines.forEach((line, i) => {
+    headerSvg += `<text x="${W-margin}" y="${margin+30+i*20}" text-anchor="end" font-family="${font}" font-size="12" fill="#3e4c6b">${escapeXml(line)}</text>`;
+  });
+  headerSvg += `<line x1="${margin}" y1="${margin+headerH-10}" x2="${W-margin}" y2="${margin+headerH-10}" stroke="${color}" stroke-width="2"/>`;
+
+  const bodyCenterY = (bodyTop + bodyBottom) / 2;
+  let bodySvg = '';
+  let cy = bodyCenterY - 160;
+  bodySvg += `<text x="${W/2}" y="${cy}" text-anchor="middle" font-family="${font}" font-size="16" fill="${color}" font-weight="bold" letter-spacing="4">${escapeXml(badge.toUpperCase())}</text>`;
+  cy += 50;
+
+  const titleLines = wrapText(title, contentW, 40);
+  titleLines.forEach(l => {
+    bodySvg += `<text x="${W/2}" y="${cy}" text-anchor="middle" font-family="${font}" font-size="40" fill="#0b1a33" font-weight="bold">${escapeXml(l)}</text>`;
+    cy += 48;
+  });
+  if (sub) {
+    bodySvg += `<text x="${W/2}" y="${cy}" text-anchor="middle" font-family="${font}" font-size="20" fill="#5c6b8a">${escapeXml(sub)}</text>`;
+    cy += 40;
+  }
+  if (offer) {
+    const offerW = Math.min(contentW - 100, Math.max(300, offer.length * 28));
+    const offerX = (W - offerW) / 2;
+    bodySvg += `<rect x="${offerX}" y="${cy}" width="${offerW}" height="60" rx="14" fill="${color}22" stroke="${color}" stroke-width="2"/>`;
+    bodySvg += `<text x="${W/2}" y="${cy+42}" text-anchor="middle" font-family="${font}" font-size="34" fill="${color}" font-weight="bold">${escapeXml(offer)}</text>`;
+    cy += 90;
+  }
+  if (msg) {
+    const msgLines = wrapText(msg, contentW - 100, 16);
+    msgLines.slice(0, 4).forEach(l => {
+      bodySvg += `<text x="${W/2}" y="${cy}" text-anchor="middle" font-family="${font}" font-size="16" fill="#3e4c6b">${escapeXml(l)}</text>`;
+      cy += 24;
+    });
+  }
+
+  const footerTop = H - margin - footerH;
+  let footerSvg = `<line x1="${margin}" y1="${footerTop}" x2="${W-margin}" y2="${footerTop}" stroke="${color}44" stroke-width="1.5"/>`;
+  const footerItems = [];
+  if (address) footerItems.push({icon:'📍', text: address});
+  if (phone) footerItems.push({icon:'📞', text: phone});
+  if (email) footerItems.push({icon:'✉️', text: email});
+  if (website) footerItems.push({icon:'🌐', text: website});
+  if (gst) footerItems.push({icon:'🆔', text: gst});
+  if (custom) footerItems.push({icon:'⭐', text: custom});
+
+  const colW = (contentW - 150) / 2;
+  footerItems.forEach((item, i) => {
+    if (i < 6) {
+      const col = i < 3 ? 0 : 1;
+      const row = i % 3;
+      const x = margin + col * (colW + 20);
+      const y = footerTop + 28 + row * 22;
+      footerSvg += `<text x="${x}" y="${y}" font-family="${font}" font-size="11" fill="#3e4c6b">${item.icon} ${escapeXml(item.text)}</text>`;
+    }
+  });
+
+  let socialY = footerTop + 35;
+  const socialX = W - margin - 10;
+  if (fb) { footerSvg += `<text x="${socialX}" y="${socialY}" text-anchor="end" font-family="${font}" font-size="11" fill="${color}">f  ${escapeXml(fb)}</text>`; socialY += 18; }
+  if (ig) { footerSvg += `<text x="${socialX}" y="${socialY}" text-anchor="end" font-family="${font}" font-size="11" fill="${color}">ig  ${escapeXml(ig)}</text>`; socialY += 18; }
+  if (wa) { footerSvg += `<text x="${socialX}" y="${socialY}" text-anchor="end" font-family="${font}" font-size="11" fill="${color}">wa  ${escapeXml(wa)}</text>`; socialY += 18; }
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <rect width="${W}" height="${H}" fill="#ffffff"/>
+  ${headerSvg}
+  ${bodySvg}
+  ${footerSvg}
+</svg>`;
+
+  const blob = new Blob([svg], {type: 'image/svg+xml;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (name.replace(/\s+/g, '_') || 'letterpad') + '_A4.svg';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('⬇️ A4 Letter Pad downloaded! (210 × 297 mm)');
+}
+
+/* ===== POSTER DOWNLOAD (original poster style) ===== */
+function downloadPoster() {
+  const name = document.getElementById('fName').value || 'poster';
+  const tagline = document.getElementById('fTagline').value || '';
+  const color = document.getElementById('fColor').value;
+  const badge = document.getElementById('fBadge').value || 'PROMOTION';
+  const title = document.getElementById('fTitle').value || '';
+  const sub = document.getElementById('fSub').value || '';
+  const offer = document.getElementById('fOffer').value || '';
+  const msg = document.getElementById('fMsg').value || '';
+  const address = document.getElementById('fAddress').value || '';
+  const phone = document.getElementById('fPhone').value || '';
+  const email = document.getElementById('fEmail').value || '';
+
+  // Square-ish poster 600x800
+  const W = 600, H = 800;
+  const font = 'Arial, Helvetica, sans-serif';
+
+  function wrapText(text, maxWidth, fontSize) {
+    if (!text) return [];
+    const words = text.split(/\s+/);
+    const lines = [];
+    let line = '';
+    const avgCharW = fontSize * 0.55;
+    for (const w of words) {
+      const test = line ? line + ' ' + w : w;
+      if (test.length * avgCharW > maxWidth && line) {
+        lines.push(line);
+        line = w;
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    <rect width="${W}" height="${H}" fill="#ffffff"/>
+    <rect x="0" y="0" width="${W}" height="8" fill="${color}"/>
+    <text x="${W/2}" y="80" text-anchor="middle" font-family="${font}" font-size="16" fill="${color}" font-weight="bold" letter-spacing="3">${escapeXml(badge.toUpperCase())}</text>
+    <text x="${W/2}" y="150" text-anchor="middle" font-family="${font}" font-size="42" fill="#0b1a33" font-weight="bold">${escapeXml(name)}</text>
+    <text x="${W/2}" y="185" text-anchor="middle" font-family="${font}" font-size="16" fill="#7a89a5">${escapeXml(tagline)}</text>
+  `;
+
+  // title & offer
+  let cy = 260;
+  const titleLines = wrapText(title, W - 100, 32);
+  titleLines.forEach(l => {
+    svg += `<text x="${W/2}" y="${cy}" text-anchor="middle" font-family="${font}" font-size="32" fill="#0b1a33" font-weight="bold">${escapeXml(l)}</text>`;
+    cy += 40;
+  });
+  if (sub) {
+    svg += `<text x="${W/2}" y="${cy}" text-anchor="middle" font-family="${font}" font-size="18" fill="#5c6b8a">${escapeXml(sub)}</text>`;
+    cy += 35;
+  }
+  if (offer) {
+    const offerW = Math.min(W - 120, Math.max(240, offer.length * 26));
+    const offerX = (W - offerW) / 2;
+    svg += `<rect x="${offerX}" y="${cy}" width="${offerW}" height="66" rx="16" fill="${color}22" stroke="${color}" stroke-width="2"/>`;
+    svg += `<text x="${W/2}" y="${cy+46}" text-anchor="middle" font-family="${font}" font-size="36" fill="${color}" font-weight="bold">${escapeXml(offer)}</text>`;
+    cy += 100;
+  }
+  if (msg) {
+    const msgLines = wrapText(msg, W - 120, 16);
+    msgLines.slice(0, 3).forEach(l => {
+      svg += `<text x="${W/2}" y="${cy}" text-anchor="middle" font-family="${font}" font-size="16" fill="#3e4c6b">${escapeXml(l)}</text>`;
+      cy += 24;
+    });
+  }
+
+  // bottom contact
+  let contact = [];
+  if (phone) contact.push('📞 ' + phone);
+  if (email) contact.push('✉️ ' + email);
+  if (address) contact.push('📍 ' + address);
+  let bottomY = H - 80;
+  contact.forEach((c, i) => {
+    svg += `<text x="${W/2}" y="${bottomY + i*22}" text-anchor="middle" font-family="${font}" font-size="13" fill="#3e4c6b">${escapeXml(c)}</text>`;
+  });
+
+  svg += `</svg>`;
+
+  const blob = new Blob([svg], {type: 'image/svg+xml;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (name.replace(/\s+/g, '_') || 'poster') + '.svg';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('⬇️ Poster downloaded!');
+}
+
+function escapeXml(str) {
+  return String(str).replace(/[<>&'"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c]));
+}
+
+/* ================= INIT ================= */
+document.addEventListener('DOMContentLoaded', () => {
+  renderTemplates();
+
+  document.getElementById('modalBg').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('modalBg')) closeEditor();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.getElementById('modalBg').classList.contains('open')) closeEditor();
+  });
+
+  document.getElementById('aiPrompt').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') tryMagic();
+  });
+});
+</script>
+</body>
+</html>
