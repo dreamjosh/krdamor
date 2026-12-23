@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Josh Pro – 50 AI Motivational Templates</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Dream Josh Pro","short_name":"DreamJosh","start_url":".","display":"standalone","background_color":"#1e1b4b","theme_color":"#6d28d9"}'>
+<link rel="icon" id="faviconLink" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23fde047'>👑</text></svg>">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;900&family=Poppins:wght@300;400;600;800&family=Tiro+Devanagari+Hindi&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&family=Oswald:wght@700&family=Noto+Sans+Devanagari:wght@700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+
+<style>
+:root{
+  --bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--border:#e2e8f0;
+  --primary:#6d28d9;--primary-2:#ec4899;--text:#1e293b;--muted:#64748b;
+  --success:#10b981;--danger:#ef4444;--warning:#f59e0b;
+  --gold:#fbbf24;--gold-2:#f59e0b;
+  --header-grad-1:#1e1b4b;--header-grad-2:#4c1d95;--header-grad-3:#831843;
+  --hero-grad-1:#0b0a1f;--hero-grad-2:#1e1b4b;--hero-grad-3:#4c1d95;--hero-grad-4:#831843;
+  --shadow:0 6px 22px rgba(30,27,75,.08);
+}
+body.dark{--bg:#0f172a;--surface:#1e293b;--surface-2:#0b1220;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins','Inter','Tiro Devanagari Hindi',sans-serif;}
+body{background:var(--bg);color:var(--text);transition:background .3s;}
+
+/* HEADER */
+.dj-header{position:sticky;top:0;z-index:200;background:linear-gradient(135deg,var(--header-grad-1) 0%,var(--header-grad-2) 55%,var(--header-grad-3) 100%);color:#fff;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 4px 20px rgba(30,27,75,.25);}
+.dj-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;cursor:pointer;flex-shrink:0;}
+.logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#fde047,#ec4899);color:#1e1b4b;display:flex;align-items:center;justify-content:center;font-size:1.15rem;overflow:hidden;position:relative;box-shadow:0 4px 14px rgba(253,224,71,.4);border:2px solid rgba(255,255,255,.35);flex-shrink:0;}
+.logo-icon img{width:100%;height:100%;object-fit:cover;display:block;}
+.logo-icon .logo-emoji{font-size:1.35rem;line-height:1;display:flex;align-items:center;justify-content:center;}
+.brand-text{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;max-width:190px;}
+#headerBrandName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pro-badge{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1e1b4b;font-size:.58rem;font-weight:800;padding:2px 7px;border-radius:20px;flex-shrink:0;}
+
+.header-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;}
+.nav-link{background:transparent;border:none;color:rgba(255,255,255,.85);font-weight:600;font-size:.78rem;padding:7px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.18);color:#fff;}
+.nav-link.nav-ai{background:linear-gradient(135deg,#22c55e,#0ea5e9);color:#fff;font-weight:800;margin-left:4px;}
+.nav-link.nav-admin{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1e1b4b;font-weight:800;margin-left:4px;}
+
+.header-actions{display:flex;gap:6px;align-items:center;flex-shrink:0;}
+.icon-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:.92rem;display:flex;align-items:center;justify-content:center;}
+.icon-btn:hover{background:rgba(255,255,255,.3);}
+@media(max-width:1100px){.nav-link span{display:none;}.nav-link{padding:7px 9px;}}
+@media(max-width:720px){.header-nav{display:none;}.brand-text{max-width:140px;font-size:.92rem;}}
+
+/* MAIN */
+.main-container{max-width:1500px;margin:14px auto;padding:0 14px;min-height:60vh;}
+.page-view{display:none;}
+.page-view.active{display:block;}
+
+/* HERO */
+.vip-hero{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,var(--hero-grad-1),var(--hero-grad-2) 35%,var(--hero-grad-3) 70%,var(--hero-grad-4));color:#fff;padding:56px 28px 46px;text-align:center;margin-bottom:22px;box-shadow:0 24px 70px rgba(30,27,75,.45);}
+.vip-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(251,191,36,.22),transparent 42%),radial-gradient(circle at 85% 15%,rgba(236,72,153,.25),transparent 45%),radial-gradient(circle at 50% 110%,rgba(14,165,233,.22),transparent 55%);}
+.vip-hero>*{position:relative;z-index:2;}
+.vip-crown{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(236,72,153,.18));border:1px solid rgba(251,191,36,.45);color:#fde047;font-size:.7rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:7px 16px;border-radius:40px;margin-bottom:18px;}
+.vip-hero h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:2.6rem;line-height:1.08;letter-spacing:-1px;margin-bottom:14px;}
+@media(max-width:600px){.vip-hero h1{font-size:1.75rem;}}
+.vip-hero h1 .gold{background:linear-gradient(135deg,#fde047,var(--gold),var(--primary-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.vip-hero p{font-size:.95rem;opacity:.92;max-width:660px;margin:0 auto 26px;line-height:1.65;}
+.vip-hero .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.hero-btn{padding:13px 26px;border-radius:40px;border:none;font-weight:700;font-size:.86rem;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.hero-btn.primary{background:linear-gradient(135deg,var(--gold),var(--primary-2));color:#1e1b4b;box-shadow:0 8px 28px rgba(236,72,153,.45);}
+.hero-btn.primary:hover{transform:translateY(-3px);}
+.hero-btn.secondary{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);}
+.vip-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
+.vip-stat{background:rgba(255,255,255,.07);border:1px solid rgba(251,191,36,.25);border-radius:14px;padding:12px 20px;min-width:110px;}
+.vip-stat .num{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.25rem;color:#fde047;line-height:1;}
+.vip-stat .lbl{font-size:.64rem;letter-spacing:.6px;text-transform:uppercase;opacity:.75;margin-top:4px;}
+
+.vip-strip{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:linear-gradient(90deg,var(--header-grad-1),var(--header-grad-2),var(--header-grad-3),var(--header-grad-2),var(--header-grad-1));color:#fff;border-radius:18px;padding:16px 22px;margin-bottom:26px;}
+.vip-strip span{font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:8px;}
+.vip-strip i{color:#fde047;}
+
+.home-section{margin-bottom:26px;}
+.home-section h2{font-size:1.18rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.home-section h2 i{color:var(--primary);}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow);cursor:pointer;transition:.2s;}
+.feature-card:hover{transform:translateY(-5px);border-color:var(--primary);}
+.feature-card .fc-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;margin-bottom:12px;}
+.feature-card .fc-icon.purple{background:linear-gradient(135deg,var(--primary),var(--primary-2));}
+.feature-card .fc-icon.gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));}
+.feature-card .fc-icon.blue{background:linear-gradient(135deg,#0ea5e9,#0369a1);}
+.feature-card .fc-icon.green{background:linear-gradient(135deg,#10b981,#059669);}
+.feature-card h3{font-size:.96rem;font-weight:700;margin-bottom:6px;}
+.feature-card p{font-size:.78rem;color:var(--muted);line-height:1.55;}
+
+.quick-links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+.quick-link-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:14px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;cursor:pointer;transition:.2s;}
+.quick-link-card:hover{transform:translateY(-3px);border-color:var(--primary);}
+.quick-link-card .ql-icon{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#0369a1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0;}
+.quick-link-card .ql-info h4{font-size:.85rem;font-weight:700;margin-bottom:2px;}
+.quick-link-card .ql-info p{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.page-hero{background:linear-gradient(135deg,#0f172a,#1e3a8a,#0ea5e9);color:#fff;border-radius:20px;padding:36px 28px;text-align:center;margin-bottom:20px;}
+.page-hero h1{font-size:1.8rem;font-weight:900;margin-bottom:10px;}
+.page-hero p{font-size:.9rem;opacity:.92;max-width:680px;margin:0 auto;line-height:1.6;}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;}
+.info-card h3{font-size:1rem;font-weight:800;color:var(--primary);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.info-card p{font-size:.82rem;line-height:1.7;margin-bottom:8px;}
+.info-card ul{list-style:none;padding:0;}
+.info-card ul li{font-size:.82rem;padding:6px 0;display:flex;align-items:flex-start;gap:8px;}
+.info-card ul li i{color:var(--success);margin-top:3px;}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+
+/* PHOTO HUB */
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.hub-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:.2s;}
+.hub-card:hover{transform:translateY(-4px);border-color:var(--primary);}
+.hub-card .hc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;}
+.hub-card h3{font-size:1rem;font-weight:800;}
+.hub-card p{font-size:.78rem;color:var(--muted);line-height:1.55;}
+.hub-card button{margin-top:auto;}
+
+/* ADMIN */
+.admin-wrap{background:linear-gradient(135deg,#0f172a,#1e1b4b,#4c1d95);border-radius:22px;padding:26px;color:#fff;margin-bottom:20px;}
+.admin-wrap h1{font-size:1.5rem;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.admin-wrap h1 i{color:#fde047;}
+.admin-wrap p{font-size:.82rem;opacity:.85;margin-bottom:18px;}
+.admin-login{max-width:380px;margin:0 auto;text-align:center;}
+.admin-login .lock-icon{font-size:2.6rem;color:#fde047;margin-bottom:12px;}
+.admin-login input{width:100%;padding:11px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:.88rem;outline:none;margin-bottom:10px;text-align:center;letter-spacing:2px;}
+.admin-login button{width:100%;padding:11px;border:none;border-radius:11px;background:linear-gradient(135deg,#fbbf24,#ec4899);color:#1e1b4b;font-weight:800;font-size:.85rem;cursor:pointer;}
+.login-error{color:#fca5a5;font-size:.76rem;margin-top:8px;min-height:18px;}
+.admin-panel{display:none;}
+.admin-panel.open{display:block;}
+.admin-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.admin-tab{padding:9px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:.78rem;cursor:pointer;display:flex;align-items:center;gap:7px;}
+.admin-tab.active{background:linear-gradient(135deg,#fbbf24,#ec4899);color:#1e1b4b;}
+.admin-pane{display:none;}
+.admin-pane.active{display:block;}
+.admin-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px;margin-bottom:14px;}
+.admin-card h3{font-size:.9rem;font-weight:800;color:#fde047;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.admin-field{margin-bottom:12px;}
+.admin-field label{display:block;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.75);margin-bottom:5px;text-transform:uppercase;}
+.admin-field input,.admin-field select,.admin-field textarea{width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-size:.82rem;outline:none;}
+.admin-field select option{color:#1e1b4b;}
+.emoji-quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.emoji-quick button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);font-size:1.1rem;cursor:pointer;}
+.emoji-quick button:hover{background:rgba(255,255,255,.25);}
+.color-row{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center;margin-bottom:10px;}
+.color-row label{font-size:.74rem;font-weight:700;color:rgba(255,255,255,.82);}
+.color-row input[type="color"]{width:100%;height:36px;border:none;border-radius:9px;cursor:pointer;background:none;padding:0;}
+.admin-btn{padding:9px 16px;border-radius:10px;border:none;font-weight:700;font-size:.78rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
+.admin-btn.primary{background:linear-gradient(135deg,#10b981,#059669);color:#fff;}
+.admin-btn.gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1e1b4b;}
+.admin-btn.danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;}
+.admin-btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);}
+.admin-logo-preview{width:80px;height:80px;border-radius:16px;background:rgba(255,255,255,.1);border:2px solid rgba(251,191,36,.4);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;}
+.admin-logo-preview img{width:100%;height:100%;object-fit:cover;}
+.admin-logo-preview .logo-emoji{font-size:2.2rem;}
+.tpl-admin-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.tpl-admin-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px;}
+.tpl-admin-item .ta-title{font-weight:700;font-size:.84rem;margin-bottom:4px;}
+.tpl-admin-item .ta-meta{font-size:.68rem;color:rgba(255,255,255,.65);margin-bottom:8px;}
+.tpl-admin-item .ta-actions{display:flex;gap:6px;flex-wrap:wrap;}
+.tpl-admin-item .ta-actions button{padding:5px 10px;border-radius:8px;border:none;font-size:.68rem;font-weight:700;cursor:pointer;}
+.ta-edit{background:rgba(14,165,233,.25);color:#7dd3fc;}
+.ta-del{background:rgba(239,68,68,.25);color:#fca5a5;}
+.ta-priv{background:rgba(251,191,36,.25);color:#fde047;}
+.site-status-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:20px;font-size:.74rem;font-weight:800;}
+.site-status-badge.public{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.4);}
+.site-status-badge.private{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.4);}
+
+/* AI FACE BAR */
+.ai-face-bar{background:linear-gradient(135deg,#0f172a,#1e1b4b,#4c1d95);border-radius:18px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;color:#fff;box-shadow:0 10px 30px rgba(30,27,75,.3);}
+.ai-face-bar .fb-info{display:flex;align-items:center;gap:12px;}
+.ai-face-bar .fb-thumb{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid #fbbf24;background:#1e293b;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ai-face-bar .fb-thumb img{width:100%;height:100%;object-fit:cover;}
+.ai-face-bar .fb-text h4{font-size:.9rem;font-weight:800;color:#fde047;}
+.ai-face-bar .fb-text p{font-size:.72rem;opacity:.85;}
+.ai-face-bar .fb-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.ai-face-bar button{padding:9px 14px;border-radius:10px;border:none;font-weight:700;font-size:.76rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+.ai-face-bar .btn-face{background:linear-gradient(135deg,#fbbf24,#ec4899);color:#1e1b4b;}
+.ai-face-bar .btn-default{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25);}
+.ai-face-bar .btn-clear{background:rgba(239,68,68,.25);color:#fca5a5;}
+
+/* TEMPLATES */
+.category-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;}
+.cat-btn{padding:7px 13px;border-radius:30px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:.74rem;cursor:pointer;white-space:nowrap;}
+.cat-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.masonry-grid{columns:2 260px;column-gap:16px;}
+.poster-card{break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;box-shadow:0 8px 26px rgba(30,27,75,.12);transition:.25s;background:var(--surface);border:1px solid var(--border);}
+.poster-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(30,27,75,.22);}
+.poster-card .edit-badge{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,27,75,.2),rgba(30,27,75,.75));display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s;color:#fff;font-weight:700;font-size:.86rem;gap:8px;z-index:6;}
+.poster-card:hover .edit-badge{opacity:1;}
+.platform-tag{position:absolute;top:10px;left:10px;background:rgba(30,27,75,.85);color:#fde047;font-size:.6rem;font-weight:700;padding:4px 9px;border-radius:20px;z-index:5;}
+.poster-thumb{width:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:18px;}
+.ratio-yt{aspect-ratio:16/9;min-height:190px;padding:10px;}
+.ratio-square{aspect-ratio:1/1;min-height:260px;}
+.ratio-story{aspect-ratio:9/16;min-height:400px;}
+.ratio-fb{aspect-ratio:4/3;min-height:240px;}
+.ratio-poster{aspect-ratio:3/4;min-height:340px;}
+
+.poster-thumb.has-bg{background-size:cover;background-position:center;color:#fff;text-align:center;align-items:center;}
+.poster-thumb.has-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.75));z-index:1;}
+.poster-thumb.has-bg>*{position:relative;z-index:2;}
+.poster-thumb.plain{background:linear-gradient(135deg,#1e1b4b,#4c1d95,#831843);color:#fff;text-align:center;align-items:center;}
+.poster-thumb .ph-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.25rem;line-height:1.12;text-shadow:0 3px 12px rgba(0,0,0,.55);}
+.poster-thumb .ph-title.hi{font-family:'Noto Sans Devanagari','Tiro Devanagari Hindi',sans-serif;font-weight:900;}
+.poster-thumb .ph-title.gold{color:#fbbf24;}
+.poster-thumb .ph-sub{font-size:.8rem;font-weight:600;opacity:.96;text-shadow:0 2px 8px rgba(0,0,0,.55);}
+.poster-thumb .ph-author{font-size:.66rem;opacity:.85;letter-spacing:1px;text-transform:uppercase;}
+.poster-thumb .ph-footer{font-size:.6rem;opacity:.9;letter-spacing:.6px;text-transform:uppercase;}
+.poster-thumb .ph-photo-slot{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:.56rem;font-weight:700;padding:3px 8px;border-radius:20px;z-index:4;}
+.poster-thumb .ph-dj-mark{position:absolute;bottom:8px;left:10px;background:rgba(30,27,75,.65);color:#fff;font-size:.54rem;font-weight:800;padding:3px 8px;border-radius:20px;z-index:4;text-transform:uppercase;letter-spacing:.4px;}
+.poster-thumb .ph-dj-mark i{color:#fde047;margin-right:3px;}
+.poster-thumb .ph-ribbon{position:absolute;top:14px;right:-28px;background:linear-gradient(135deg,#ef4444,#f59e0b);color:#fff;font-size:.56rem;font-weight:800;padding:4px 32px;transform:rotate(35deg);z-index:3;letter-spacing:.5px;}
+
+/* FACE AI OVERLAY IN POSTER THUMB */
+.poster-thumb .ai-face-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;}
+.poster-thumb .ai-face-img.gray{filter:grayscale(1) contrast(1.3);}
+.poster-thumb .ai-face-img.sepia{filter:sepia(.8) contrast(1.1);}
+.poster-thumb .ai-face-img.dark{filter:brightness(.65) contrast(1.35) saturate(.9);}
+.poster-thumb .ai-face-img.neon{filter:contrast(1.2) saturate(1.5) hue-rotate(-15deg);}
+.poster-thumb .ai-face-img.warm{filter:sepia(.35) saturate(1.3) brightness(1.05);}
+.poster-thumb .ai-face-img.cool{filter:contrast(1.1) saturate(.85) hue-rotate(15deg);}
+.poster-thumb .ai-face-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.65));}
+.poster-thumb .ai-face-overlay.dark{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.85));}
+.poster-thumb .ai-face-overlay.rain{background:linear-gradient(180deg,rgba(15,30,60,.55),rgba(0,0,0,.8));}
+.poster-thumb .ai-face-overlay.warm{background:linear-gradient(180deg,rgba(251,191,36,.12),rgba(0,0,0,.6));}
+.poster-thumb .ai-face-overlay.neon{background:linear-gradient(180deg,rgba(236,72,153,.25),rgba(30,27,75,.85));}
+.poster-thumb .ai-face-overlay.cool{background:linear-gradient(180deg,rgba(14,165,233,.15),rgba(2,6,23,.85));}
+
+/* EDITOR */
+.editor-overlay{position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:550;display:none;}
+.editor-overlay.open{display:block;}
+.editor-panel{position:fixed;top:0;right:-640px;width:620px;max-width:96vw;height:100vh;background:var(--surface);z-index:600;padding:14px;box-shadow:-8px 0 30px rgba(30,27,75,.25);border-left:1px solid var(--border);overflow-y:auto;transition:right .35s cubic-bezier(.4,0,.2,1);}
+.editor-panel.open{right:0;}
+.editor-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.editor-header h2{font-size:1rem;color:var(--primary);display:flex;gap:6px;align-items:center;}
+.editor-close{border:none;background:var(--surface-2);color:var(--text);width:32px;height:32px;border-radius:9px;cursor:pointer;}
+#fabricCanvasWrap{width:100%;display:flex;justify-content:center;margin-bottom:10px;background:#0f172a;border-radius:12px;padding:8px;overflow:auto;min-height:320px;align-items:center;}
+#fabricCanvas{border-radius:8px;max-width:100%;box-shadow:0 8px 24px rgba(0,0,0,.35);}
+.tool-tabs{display:flex;gap:4px;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:6px;overflow-x:auto;}
+.tool-tab{padding:6px 10px;border-radius:8px;border:none;background:var(--surface-2);color:var(--text);font-weight:600;font-size:.68rem;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px;}
+.tool-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;}
+.tool-pane{display:none;}
+.tool-pane.active{display:block;}
+.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;}
+.tool-btn{padding:8px 4px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.6rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.tool-btn:hover{background:var(--primary);color:#fff;}
+.tool-btn i{font-size:.95rem;}
+.form-group{margin-bottom:8px;}
+.form-group label{display:block;font-size:.7rem;font-weight:600;color:var(--muted);margin-bottom:3px;}
+.form-group input[type="text"],.form-group input[type="file"],.form-group select,.form-group textarea,.form-group input[type="number"]{width:100%;padding:6px 9px;border:1px solid var(--border);border-radius:8px;font-size:.78rem;outline:none;background:var(--surface);color:var(--text);}
+input[type="color"]{width:100%;height:30px;border:none;border-radius:8px;cursor:pointer;background:none;}
+input[type="range"]{width:100%;accent-color:var(--primary);}
+.btn-download{background:linear-gradient(135deg,#10b981,#059669);color:#fff;width:100%;margin-top:6px;padding:10px;border:none;border-radius:10px;font-weight:600;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-secondary{background:var(--surface-2);color:var(--primary);border:1px solid var(--border);width:100%;margin-top:6px;padding:8px;border-radius:10px;font-weight:600;font-size:.78rem;cursor:pointer;}
+.export-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;}
+.export-btn{padding:8px 6px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:700;font-size:.74rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;}
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-height:140px;overflow-y:auto;padding:4px;border:1px solid var(--border);border-radius:8px;}
+.emoji-grid button{font-size:1.2rem;background:none;border:none;cursor:pointer;padding:4px;border-radius:6px;}
+.emoji-grid button:hover{background:var(--surface-2);}
+.shape-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+.shape-item{aspect-ratio:1;border-radius:8px;cursor:pointer;border:2px solid var(--border);background:var(--surface-2);}
+.shape-item:hover{border-color:var(--primary);}
+
+/* FOOTER */
+.dj-footer{background:linear-gradient(135deg,var(--header-grad-1),var(--header-grad-2),var(--header-grad-3));color:#fff;margin-top:30px;padding:28px 18px 16px;}
+.footer-inner{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.footer-col h4{font-size:.9rem;font-weight:800;margin-bottom:10px;color:#fde047;display:flex;align-items:center;gap:7px;}
+.footer-col p{font-size:.76rem;opacity:.85;line-height:1.6;}
+.footer-col a{display:block;color:rgba(255,255,255,.82);text-decoration:none;font-size:.76rem;padding:3px 0;cursor:pointer;}
+.footer-col a:hover{color:#fde047;}
+.footer-bottom{max-width:1500px;margin:18px auto 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);text-align:center;font-size:.7rem;opacity:.75;}
+</style>
+</head>
+<body>
+
+<header class="dj-header">
+  <div class="dj-brand" onclick="showPage('home')">
+    <div class="logo-icon" id="headerLogo"><i class="fas fa-crown"></i></div>
+    <div class="brand-text"><span id="headerBrandName">Dream Josh</span><span class="pro-badge">PRO</span></div>
+  </div>
+  <nav class="header-nav">
+    <button class="nav-link active" data-page="home" onclick="showPage('home')"><i class="fas fa-house"></i><span>Home</span></button>
+    <button class="nav-link" data-page="photo" onclick="showPage('photo')"><i class="fas fa-wand-magic-sparkles"></i><span>Photo Hub</span></button>
+    <button class="nav-link" data-page="templates" onclick="showPage('templates')"><i class="fas fa-layer-group"></i><span>Templates</span></button>
+    <button class="nav-link nav-ai" data-page="ai" onclick="showPage('ai')"><i class="fas fa-robot"></i><span>AI Face</span></button>
+    <button class="nav-link" data-page="about" onclick="showPage('about')"><i class="fas fa-circle-info"></i><span>About</span></button>
+    <button class="nav-link" data-page="links" onclick="showPage('links')"><i class="fas fa-link"></i><span>Links</span></button>
+    <button class="nav-link nav-admin" data-page="admin" onclick="showPage('admin')"><i class="fas fa-user-shield"></i><span>Admin</span></button>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="toggleDark()" title="Dark Mode"><i class="fas fa-moon"></i></button>
+  </div>
+</header>
+
+<main class="main-container">
+  <!-- HOME -->
+  <div id="page-home" class="page-view active">
+    <div class="vip-hero">
+      <div class="vip-crown"><i class="fas fa-crown"></i> VIP Photo Studio</div>
+      <h1 id="heroTitle">Edit Photos <span class="gold">Like a Pro</span><br>In Seconds</h1>
+      <p id="heroDesc">Free, instant, watermark-free. Upload your face & get 50 AI-styled motivational posts in seconds.</p>
+      <div class="hero-actions">
+        <button class="hero-btn primary" onclick="showPage('ai')"><i class="fas fa-robot"></i> AI Face Studio</button>
+        <button class="hero-btn secondary" onclick="showPage('templates')"><i class="fas fa-layer-group"></i> Browse 50 Templates</button>
+      </div>
+      <div class="vip-stats">
+        <div class="vip-stat"><div class="num">50</div><div class="lbl">Templates</div></div>
+        <div class="vip-stat"><div class="num">4K</div><div class="lbl">Export</div></div>
+        <div class="vip-stat"><div class="num">0₹</div><div class="lbl">Forever</div></div>
+        <div class="vip-stat"><div class="num">∞</div><div class="lbl">Edits</div></div>
+      </div>
+    </div>
+    <div class="vip-strip">
+      <span><i class="fas fa-bolt"></i> Instant Edit</span>
+      <span><i class="fas fa-crown"></i> No Watermark</span>
+      <span><i class="fas fa-image"></i> Custom Logo</span>
+      <span><i class="fas fa-rocket"></i> 4K Quality</span>
+    </div>
+    <div class="home-section">
+      <h2><i class="fas fa-star"></i> Why Dream Josh?</h2>
+      <div class="feature-grid">
+        <div class="feature-card" onclick="showPage('ai')"><div class="fc-icon purple"><i class="fas fa-robot"></i></div><h3>AI Face Studio</h3><p>Upload your face once, get 50 mood-based styled posts — Josh, Sad, Happy, Working Hard.</p></div>
+        <div class="feature-card" onclick="showPage('templates')"><div class="fc-icon gold"><i class="fas fa-layer-group"></i></div><h3>50 Templates</h3><p>Motivational, Political, Business, Wedding, Sale, Gaming, Vlog — all editable.</p></div>
+        <div class="feature-card" onclick="showPage('photo')"><div class="fc-icon blue"><i class="fas fa-font"></i></div><h3>Photo Editor</h3><p>Filters, brightness, contrast, saturation, flip, rotate, crop — all in one panel.</p></div>
+        <div class="feature-card" onclick="showPage('admin')"><div class="fc-icon green"><i class="fas fa-user-shield"></i></div><h3>Admin Control</h3><p>Edit every page, logo, favicon, colors, links and site mode from one place.</p></div>
+      </div>
+    </div>
+    <div class="home-section">
+      <h2><i class="fas fa-bolt"></i> Quick Links</h2>
+      <div class="quick-links-grid" id="quickLinksGrid"></div>
+    </div>
+  </div>
+
+  <!-- AI FACE STUDIO -->
+  <div id="page-ai" class="page-view">
+    <div class="page-hero" style="background:linear-gradient(135deg,#0f172a,#1e1b4b,#22c55e);">
+      <h1><i class="fas fa-robot"></i> AI Face Motivational Studio</h1>
+      <p>अपनी एक फोटो (चेहरा) अपलोड करें — हम उसी फेस से 50 अलग-अलग मूड (Josh, उदास, खुश, Working Hard) की motivational posts बना देंगे। हर पोस्ट अलग बैकग्राउंड, रंग और टेक्स्ट स्टाइल में!</p>
+    </div>
+
+    <div class="ai-face-bar">
+      <div class="fb-info">
+        <div class="fb-thumb" id="faceThumb"><i class="fas fa-user" style="color:#fbbf24;font-size:1.4rem;"></i></div>
+        <div class="fb-text">
+          <h4 id="faceStatus">No face uploaded</h4>
+          <p id="faceSub">Upload a face photo → auto-generate 50 stylized posts</p>
+        </div>
+      </div>
+      <div class="fb-actions">
+        <label class="btn-face" for="faceInput" style="display:inline-flex;"><i class="fas fa-camera"></i> Upload My Face</label>
+        <input type="file" id="faceInput" accept="image/*" style="display:none" onchange="uploadFace(event)">
+        <button class="btn-default" onclick="useDefaultJoshFace()"><i class="fas fa-magic"></i> Load My Default Face</button>
+        <button class="btn-clear" onclick="clearFace()"><i class="fas fa-trash"></i> Clear</button>
+      </div>
+    </div>
+
+    <div class="ai-face-bar" style="background:linear-gradient(135deg,#1e1b4b,#6d28d9,#ec4899);">
+      <div class="fb-info">
+        <div class="fb-thumb" style="border-radius:12px;"><i class="fas fa-palette" style="color:#fde047;font-size:1.2rem;"></i></div>
+        <div class="fb-text">
+          <h4>Quick AI Presets</h4>
+          <p>एक क्लिक में मूड बदलें — सभी 50 पोस्ट उसी मूड में रंग जाएँगी</p>
+        </div>
+      </div>
+      <div class="fb-actions" style="flex-wrap:wrap;">
+        <button class="btn-default" onclick="applyMoodPreset('josh')">🔥 Josh</button>
+        <button class="btn-default" onclick="applyMoodPreset('sad')">🌧️ उदास</button>
+        <button class="btn-default" onclick="applyMoodPreset('happy')">☀️ खुश</button>
+        <button class="btn-default" onclick="applyMoodPreset('work')">💪 Working Hard</button>
+        <button class="btn-default" onclick="applyMoodPreset('auto')">🎨 Auto Mix</button>
+      </div>
+    </div>
+
+    <div class="trending-banner" style="background:linear-gradient(90deg,#4c1d95,#831843,#4c1d95);color:#fff;padding:10px 14px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-size:.78rem;">
+      <span><i class="fas fa-robot"></i> AI Face Studio: जब भी आप फेस अपलोड करेंगे, सभी 50 टेम्पलेट्स के थंबनेल उसी फेस + अलग-अलग AI स्टाइल में अपडेट होंगे।</span>
+      <button class="refresh-btn" onclick="regenerateAllWithFace()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:6px 12px;border-radius:20px;font-weight:600;cursor:pointer;">Regenerate All</button>
+    </div>
+
+    <div class="masonry-grid" id="aiGrid"></div>
+  </div>
+
+  <!-- PHOTO HUB -->
+  <div id="page-photo" class="page-view">
+    <div class="page-hero" style="background:linear-gradient(135deg,#1e1b4b,#6d28d9,#ec4899);">
+      <h1 id="photoHubTitle"><i class="fas fa-wand-magic-sparkles"></i> Photo Editing Hub</h1>
+      <p id="photoHubDesc">अपनी फ़ोटो अपलोड करें और फ़िल्टर, क्रॉप, टेक्स्ट, स्टिकर सब कुछ एक जगह से करें।</p>
+    </div>
+    <div class="hub-grid">
+      <div class="hub-card"><div class="hc-icon" style="background:linear-gradient(135deg,#6d28d9,#ec4899);"><i class="fas fa-image"></i></div><h3>Edit Your Photo</h3><p>अपनी फ़ोटो चुनें और तुरंत एडिट करना शुरू करें — फ़िल्टर, ब्राइटनेस, कंट्रास्ट, रोटेट, फ्लिप, क्रॉप।</p><button class="hero-btn primary" onclick="startPhotoEdit()"><i class="fas fa-upload"></i> Upload Photo</button></div>
+      <div class="hub-card"><div class="hc-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444);"><i class="fas fa-layer-group"></i></div><h3>Use a Template</h3><p>तैयार टेम्पलेट्स में से कोई भी चुनें और अपना टेक्स्ट/फ़ोटो जोड़कर डाउनलोड करें।</p><button class="hero-btn primary" onclick="showPage('templates')"><i class="fas fa-arrow-right"></i> Browse Templates</button></div>
+      <div class="hub-card"><div class="hc-icon" style="background:linear-gradient(135deg,#0ea5e9,#0369a1);"><i class="fas fa-robot"></i></div><h3>AI Face Studio</h3><p>अपनी फोटो से 50 मूड-आधारित motivational posts बनाएँ।</p><button class="hero-btn primary" onclick="showPage('ai')"><i class="fas fa-magic"></i> Open AI Studio</button></div>
+    </div>
+  </div>
+
+  <!-- TEMPLATES -->
+  <div id="page-templates" class="page-view">
+    <div class="category-bar">
+      <button class="cat-btn active" onclick="filterTemplates('all', this)">All (50)</button>
+      <button class="cat-btn" onclick="filterTemplates('motivation', this)">Motivation</button>
+      <button class="cat-btn" onclick="filterTemplates('political', this)">Political</button>
+      <button class="cat-btn" onclick="filterTemplates('congrats', this)">Congrats</button>
+      <button class="cat-btn" onclick="filterTemplates('sale', this)">Sale</button>
+      <button class="cat-btn" onclick="filterTemplates('gaming', this)">Gaming</button>
+      <button class="cat-btn" onclick="filterTemplates('festival', this)">Festival</button>
+      <button class="cat-btn" onclick="filterTemplates('business', this)">Business</button>
+      <button class="cat-btn" onclick="filterTemplates('wedding', this)">Wedding</button>
+      <button class="cat-btn" onclick="filterTemplates('birthday', this)">Birthday</button>
+      <button class="cat-btn" onclick="filterTemplates('vlog', this)">Vlog/YouTube</button>
+      <button class="cat-btn" onclick="filterTemplates('instagram', this)">Instagram</button>
+    </div>
+    <div class="masonry-grid" id="templateGrid"></div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="page-about" class="page-view">
+    <div class="page-hero"><h1 id="aboutTitle">Dream Josh Pro</h1><p id="aboutDesc">Your free 4K photo studio for social media graphics. Built for creators, by creators.</p></div>
+    <div class="info-grid" id="aboutCards"></div>
+  </div>
+
+  <!-- LINKS -->
+  <div id="page-links" class="page-view">
+    <div class="page-hero" style="background:linear-gradient(135deg,#1e1b4b,#6d28d9,#ec4899);">
+      <h1 id="linksTitle"><i class="fas fa-link"></i> Important Links</h1>
+      <p id="linksDesc">Admin द्वारा जोड़े गए सभी important links यहाँ दिखेंगे।</p>
+    </div>
+    <div class="quick-links-grid" id="linksGrid"></div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="page-admin" class="page-view">
+    <div class="admin-wrap">
+      <h1><i class="fas fa-user-shield"></i> Admin Panel</h1>
+      <p>पूरी website को update / edit / delete करने की power सिर्फ़ Admin के पास है — Logo, Favicon, Brand, Colors, Pages, Templates, Links, Public/Private mode.</p>
+      <div class="admin-login" id="adminLogin">
+        <div class="lock-icon"><i class="fas fa-lock"></i></div>
+        <input type="password" id="adminPasswordInput" placeholder="Enter Admin Password" onkeydown="if(event.key==='Enter')adminLogin()">
+        <button onclick="adminLogin()"><i class="fas fa-sign-in-alt"></i> Login as Admin</button>
+        <div class="login-error" id="loginError"></div>
+        <p style="font-size:.7rem;opacity:.6;margin-top:10px;">Default password: <b>admin123</b></p>
+      </div>
+      <div class="admin-panel" id="adminPanel">
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="adminTab('brand', this)"><i class="fas fa-palette"></i> Brand</button>
+          <button class="admin-tab" onclick="adminTab('pages', this)"><i class="fas fa-file-lines"></i> Pages</button>
+          <button class="admin-tab" onclick="adminTab('colors', this)"><i class="fas fa-droplet"></i> Colors</button>
+          <button class="admin-tab" onclick="adminTab('templates', this)"><i class="fas fa-layer-group"></i> Templates</button>
+          <button class="admin-tab" onclick="adminTab('links', this)"><i class="fas fa-link"></i> Links</button>
+          <button class="admin-tab" onclick="adminTab('site', this)"><i class="fas fa-globe"></i> Site Mode</button>
+          <button class="admin-tab" onclick="adminTab('security', this)"><i class="fas fa-key"></i> Security</button>
+        </div>
+        <div class="admin-pane active" id="pane-brand">
+          <div class="admin-card">
+            <h3><i class="fas fa-image"></i> Website Logo & Favicon</h3>
+            <div class="admin-logo-preview" id="adminLogoPreview"><i class="fas fa-crown"></i></div>
+            <label class="admin-btn gold" for="adminLogoInput" style="display:inline-flex;"><i class="fas fa-upload"></i> Upload Logo</label>
+            <input type="file" id="adminLogoInput" accept="image/*" style="display:none" onchange="adminLogoUpload(event)">
+            <button class="admin-btn ghost" onclick="adminEditLogo()" style="margin-left:6px;"><i class="fas fa-pen"></i> Edit</button>
+            <button class="admin-btn danger" onclick="adminRemoveLogo()" style="margin-left:6px;"><i class="fas fa-trash"></i> Remove</button>
+            <hr style="border-color:rgba(255,255,255,.15);margin:14px 0;">
+            <h3><i class="fas fa-star"></i> Browser Favicon</h3>
+            <div class="admin-logo-preview" id="adminFaviconPreview" style="width:48px;height:48px;"><i class="fas fa-crown"></i></div>
+            <label class="admin-btn gold" for="adminFaviconInput" style="display:inline-flex;"><i class="fas fa-upload"></i> Upload Favicon</label>
+            <input type="file" id="adminFaviconInput" accept="image/*" style="display:none" onchange="adminFaviconUpload(event)">
+            <button class="admin-btn ghost" onclick="adminEditFavicon()" style="margin-left:6px;"><i class="fas fa-pen"></i> Edit</button>
+            <button class="admin-btn danger" onclick="adminRemoveFavicon()" style="margin-left:6px;"><i class="fas fa-trash"></i> Remove</button>
+          </div>
+          <div class="admin-card">
+            <h3><i class="fas fa-font"></i> Brand Name</h3>
+            <div class="admin-field"><label>Header Brand Name</label><input type="text" id="adminBrandInput" placeholder="Dream Josh" maxlength="24"></div>
+            <button class="admin-btn primary" onclick="adminSaveBrand()"><i class="fas fa-check"></i> Save Brand Name</button>
+          </div>
+          <div class="admin-card">
+            <h3><i class="fas fa-smile"></i> Logo Emoji</h3>
+            <div class="admin-field"><label>Logo Emoji (default: 👑)</label><input type="text" id="adminEmojiInput" placeholder="👑" maxlength="4" style="font-size:1.4rem;text-align:center;"></div>
+            <div class="emoji-quick">
+              <button type="button" onclick="setLogoEmoji('👑')">👑</button>
+              <button type="button" onclick="setLogoEmoji('🔥')">🔥</button>
+              <button type="button" onclick="setLogoEmoji('⭐')">⭐</button>
+              <button type="button" onclick="setLogoEmoji('🚀')">🚀</button>
+              <button type="button" onclick="setLogoEmoji('💎')">💎</button>
+              <button type="button" onclick="setLogoEmoji('🎯')">🎯</button>
+              <button type="button" onclick="setLogoEmoji('✨')">✨</button>
+              <button type="button" onclick="setLogoEmoji('🏆')">🏆</button>
+            </div>
+            <button class="admin-btn primary" onclick="adminSaveEmoji()"><i class="fas fa-check"></i> Save Emoji</button>
+            <button class="admin-btn ghost" onclick="adminResetEmoji()" style="margin-left:6px;"><i class="fas fa-rotate-left"></i> Reset</button>
+          </div>
+        </div>
+        <div class="admin-pane" id="pane-pages">
+          <div class="admin-card"><h3><i class="fas fa-house"></i> Home Page Text</h3><div class="admin-field"><label>Hero Title</label><input type="text" id="pageHeroTitle"></div><div class="admin-field"><label>Hero Description</label><textarea id="pageHeroDesc" rows="2"></textarea></div><button class="admin-btn primary" onclick="savePageText('home')"><i class="fas fa-check"></i> Save</button></div>
+          <div class="admin-card"><h3><i class="fas fa-wand-magic-sparkles"></i> Photo Hub Page</h3><div class="admin-field"><label>Hub Title</label><input type="text" id="photoHubTitleInput"></div><div class="admin-field"><label>Hub Description</label><textarea id="photoHubDescInput" rows="2"></textarea></div><button class="admin-btn primary" onclick="savePageText('photo')"><i class="fas fa-check"></i> Save</button></div>
+          <div class="admin-card"><h3><i class="fas fa-circle-info"></i> About Page</h3><div class="admin-field"><label>About Title</label><input type="text" id="aboutTitleInput"></div><div class="admin-field"><label>About Description</label><textarea id="aboutDescInput" rows="2"></textarea></div><button class="admin-btn primary" onclick="savePageText('about')"><i class="fas fa-check"></i> Save</button></div>
+          <div class="admin-card"><h3><i class="fas fa-link"></i> Links Page</h3><div class="admin-field"><label>Links Title</label><input type="text" id="linksTitleInput"></div><div class="admin-field"><label>Links Description</label><textarea id="linksDescInput" rows="2"></textarea></div><button class="admin-btn primary" onclick="savePageText('links')"><i class="fas fa-check"></i> Save</button></div>
+        </div>
+        <div class="admin-pane" id="pane-colors">
+          <div class="admin-card">
+            <h3><i class="fas fa-droplet"></i> Website Color Theme</h3>
+            <div class="color-row"><label>Primary Color</label><input type="color" id="col-primary" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Secondary Color</label><input type="color" id="col-primary2" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Gold Color</label><input type="color" id="col-gold" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Gold-2</label><input type="color" id="col-gold2" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Page Background</label><input type="color" id="col-bg" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Surface (Cards)</label><input type="color" id="col-surface" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Text Color</label><input type="color" id="col-text" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Muted Text</label><input type="color" id="col-muted" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Border Color</label><input type="color" id="col-border" oninput="applyColorsLive()"></div>
+            <hr style="border-color:rgba(255,255,255,.15);margin:14px 0;">
+            <div class="color-row"><label>Header 1</label><input type="color" id="col-header1" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Header 2</label><input type="color" id="col-header2" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Header 3</label><input type="color" id="col-header3" oninput="applyColorsLive()"></div>
+            <hr style="border-color:rgba(255,255,255,.15);margin:14px 0;">
+            <div class="color-row"><label>Hero 1</label><input type="color" id="col-hero1" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Hero 2</label><input type="color" id="col-hero2" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Hero 3</label><input type="color" id="col-hero3" oninput="applyColorsLive()"></div>
+            <div class="color-row"><label>Hero 4</label><input type="color" id="col-hero4" oninput="applyColorsLive()"></div>
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="admin-btn primary" onclick="saveColors()"><i class="fas fa-check"></i> Save Colors</button>
+              <button class="admin-btn ghost" onclick="resetColors()"><i class="fas fa-rotate-left"></i> Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="admin-pane" id="pane-templates">
+          <div class="admin-card">
+            <h3><i class="fas fa-plus-circle"></i> Add New Template</h3>
+            <div class="admin-field"><label>Title</label><input type="text" id="tplTitle" placeholder="e.g. BIG SALE"></div>
+            <div class="admin-field"><label>Subtitle</label><input type="text" id="tplSub" placeholder="e.g. 50% OFF"></div>
+            <div class="admin-field"><label>Footer</label><input type="text" id="tplFooter" placeholder="e.g. Dream Josh"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="admin-field"><label>Category</label><select id="tplCat"><option value="motivation">Motivation</option><option value="political">Political</option><option value="congrats">Congrats</option><option value="sale">Sale</option><option value="gaming">Gaming</option><option value="festival">Festival</option><option value="business">Business</option><option value="wedding">Wedding</option><option value="birthday">Birthday</option><option value="vlog">Vlog/YouTube</option><option value="instagram">Instagram</option></select></div>
+              <div class="admin-field"><label>Platform</label><select id="tplPlatform"><option value="IG">IG</option><option value="FB">FB</option><option value="YT">YT</option><option value="Story">Story</option></select></div>
+            </div>
+            <div class="admin-field"><label>Visibility</label><select id="tplVisibility"><option value="public">Public</option><option value="private">Private (Admin only)</option></select></div>
+            <button class="admin-btn primary" onclick="adminAddTemplate()"><i class="fas fa-plus"></i> Add Template</button>
+          </div>
+          <div class="admin-card"><h3><i class="fas fa-list"></i> Manage Templates</h3><div class="tpl-admin-list" id="adminTplList"></div></div>
+        </div>
+        <div class="admin-pane" id="pane-links">
+          <div class="admin-card">
+            <h3><i class="fas fa-plus-circle"></i> Add New Link</h3>
+            <div class="admin-field"><label>Link Title</label><input type="text" id="linkTitle" placeholder="e.g. YouTube Channel"></div>
+            <div class="admin-field"><label>Link URL</label><input type="url" id="linkUrl" placeholder="https://youtube.com/@yourchannel"></div>
+            <div class="admin-field"><label>Description</label><input type="text" id="linkDesc" placeholder="e.g. Subscribe for more videos"></div>
+            <div class="admin-field"><label>Icon (Font Awesome class)</label><input type="text" id="linkIcon" placeholder="fa-brands fa-youtube" value="fa-solid fa-globe"></div>
+            <button class="admin-btn primary" onclick="adminAddLink()"><i class="fas fa-plus"></i> Add Link</button>
+          </div>
+          <div class="admin-card"><h3><i class="fas fa-list"></i> Manage Links</h3><div class="tpl-admin-list" id="adminLinksList"></div></div>
+        </div>
+        <div class="admin-pane" id="pane-site">
+          <div class="admin-card">
+            <h3><i class="fas fa-globe"></i> Website Mode</h3>
+            <p style="font-size:.8rem;opacity:.85;margin-bottom:12px;">जब website <b>Private</b> हो, तो public users को content नहीं दिखेगा।</p>
+            <div id="siteStatusWrap" style="margin-bottom:14px;"></div>
+            <button class="admin-btn gold" onclick="setSiteMode('public')"><i class="fas fa-eye"></i> Make Public</button>
+            <button class="admin-btn danger" onclick="setSiteMode('private')" style="margin-left:6px;"><i class="fas fa-eye-slash"></i> Make Private</button>
+          </div>
+        </div>
+        <div class="admin-pane" id="pane-security">
+          <div class="admin-card">
+            <h3><i class="fas fa-key"></i> Change Admin Password</h3>
+            <div class="admin-field"><label>Current Password</label><input type="password" id="curPass" placeholder="Current password"></div>
+            <div class="admin-field"><label>New Password</label><input type="password" id="newPass" placeholder="New password"></div>
+            <button class="admin-btn primary" onclick="changePassword()"><i class="fas fa-check"></i> Update Password</button>
+            <p id="passMsg" style="font-size:.76rem;margin-top:10px;"></p>
+          </div>
+          <div class="admin-card"><h3><i class="fas fa-sign-out-alt"></i> Session</h3><button class="admin-btn ghost" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="dj-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h4><i class="fas fa-crown"></i> <span id="footerBrand">Dream Josh Pro</span></h4><p id="footerDesc">Free 4K photo studio for creators. Edit, filter, crop and design — directly in your browser.</p></div>
+    <div class="footer-col"><h4><i class="fas fa-compass"></i> Pages</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('photo')">Photo Hub</a><a onclick="showPage('templates')">Templates</a><a onclick="showPage('ai')">AI Face</a><a onclick="showPage('about')">About</a><a onclick="showPage('links')">Links</a><a onclick="showPage('admin')">Admin</a></div>
+    <div class="footer-col"><h4><i class="fas fa-bolt"></i> Tools</h4><a onclick="startPhotoEdit()">Upload & Edit Photo</a><a onclick="showPage('ai')">AI Face Studio</a><a onclick="showPage('templates')">Poster Templates</a></div>
+    <div class="footer-col"><h4><i class="fas fa-shield-alt"></i> Privacy</h4><p>Everything runs locally in your browser. Your photos never leave your device.</p></div>
+  </div>
+  <div class="footer-bottom" id="footerBottom">© <span id="footerYear"></span> Dream Josh Pro — All rights reserved.</div>
+</footer>
+
+<div class="editor-overlay" id="editorOverlay" onclick="closeEditor()"></div>
+<div class="editor-panel" id="editorPanel">
+  <div class="editor-header">
+    <h2><i class="fas fa-pen"></i> Photo Editor <span id="editorMode" style="font-size:.7rem;font-weight:600;color:var(--muted);margin-left:6px;"></span></h2>
+    <button class="editor-close" onclick="closeEditor()"><i class="fas fa-times"></i></button>
+  </div>
+  <div id="fabricCanvasWrap"><canvas id="fabricCanvas" width="600" height="600"></canvas></div>
+  <div class="tool-tabs">
+    <button class="tool-tab active" onclick="switchTab('text', this)"><i class="fas fa-font"></i> Text</button>
+    <button class="tool-tab" onclick="switchTab('shape', this)"><i class="fas fa-shapes"></i> Shape</button>
+    <button class="tool-tab" onclick="switchTab('emoji', this)"><i class="fas fa-face-smile"></i> Emoji</button>
+    <button class="tool-tab" onclick="switchTab('image', this)"><i class="fas fa-image"></i> Photo</button>
+    <button class="tool-tab" onclick="switchTab('filter', this)"><i class="fas fa-sliders"></i> Filter</button>
+    <button class="tool-tab" onclick="switchTab('adjust', this)"><i class="fas fa-crop"></i> Adjust</button>
+    <button class="tool-tab" onclick="switchTab('export', this)"><i class="fas fa-download"></i> Export</button>
+  </div>
+  <div class="tool-pane active" id="pane-text">
+    <div class="form-group">
+      <label>✏️ Edit Selected Text (Canva Style)</label>
+      <input type="text" id="quickEditText" placeholder="Select any text on canvas → type new text here..." oninput="updateSelectedText(this.value)">
+    </div>
+    <div class="tool-grid">
+      <button class="tool-btn" onclick="addText('headline')"><i class="fas fa-heading"></i> Headline</button>
+      <button class="tool-btn" onclick="addText('sub')"><i class="fas fa-text-width"></i> Subtitle</button>
+      <button class="tool-btn" onclick="addText('body')"><i class="fas fa-align-left"></i> Body</button>
+    </div>
+    <div class="form-group"><label>Text Color</label><input type="color" value="#ffffff" onchange="applyTextColor(this.value)"></div>
+    <div class="form-group"><label>Font Size</label><input type="range" min="12" max="180" value="48" oninput="applyFontSize(this.value)"></div>
+    <div class="form-group"><label>Font Family</label>
+      <select onchange="applyFontFamily(this.value)">
+        <option value="Montserrat">Montserrat</option>
+        <option value="Poppins">Poppins</option>
+        <option value="Inter">Inter</option>
+        <option value="Playfair Display">Playfair Display</option>
+        <option value="Dancing Script">Dancing Script</option>
+        <option value="Oswald">Oswald</option>
+        <option value="Noto Sans Devanagari">Noto Sans Devanagari</option>
+        <option value="Tiro Devanagari Hindi">Tiro Devanagari</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Text Alignment</label>
+      <select onchange="applyTextAlign(this.value)">
+        <option value="center">Center</option>
+        <option value="left">Left</option>
+        <option value="right">Right</option>
+      </select>
+    </div>
+  </div>
+  <div class="tool-pane" id="pane-shape">
+    <div class="shape-grid">
+      <div class="shape-item" style="background:#ef4444" onclick="addShape('rect', '#ef4444')"></div>
+      <div class="shape-item" style="background:#f59e0b" onclick="addShape('rect', '#f59e0b')"></div>
+      <div class="shape-item" style="background:#10b981" onclick="addShape('rect', '#10b981')"></div>
+      <div class="shape-item" style="background:#0ea5e9" onclick="addShape('rect', '#0ea5e9')"></div>
+      <div class="shape-item" style="background:#6d28d9" onclick="addShape('rect', '#6d28d9')"></div>
+      <div class="shape-item" style="background:#ec4899" onclick="addShape('circle', '#ec4899')"></div>
+      <div class="shape-item" style="background:#fde047" onclick="addShape('circle', '#fde047')"></div>
+      <div class="shape-item" style="background:#22c55e" onclick="addShape('circle', '#22c55e')"></div>
+      <div class="shape-item" style="background:#1e3a8a" onclick="addShape('rect', '#1e3a8a')"></div>
+      <div class="shape-item" style="background:#831843" onclick="addShape('circle', '#831843')"></div>
+    </div>
+  </div>
+  <div class="tool-pane" id="pane-emoji">
+    <div class="emoji-grid">
+      <button onclick="addEmoji('🔥')">🔥</button><button onclick="addEmoji('❤️')">❤️</button><button onclick="addEmoji('😍')">😍</button><button onclick="addEmoji('🎉')">🎉</button>
+      <button onclick="addEmoji('👑')">👑</button><button onclick="addEmoji('⭐')">⭐</button><button onclick="addEmoji('💯')">💯</button><button onclick="addEmoji('🚀')">🚀</button>
+      <button onclick="addEmoji('🎁')">🎁</button><button onclick="addEmoji('🏆')">🏆</button><button onclick="addEmoji('✨')">✨</button><button onclick="addEmoji('💎')">💎</button>
+      <button onclick="addEmoji('🇮🇳')">🇮🇳</button><button onclick="addEmoji('⚡')">⚡</button><button onclick="addEmoji('🌟')">🌟</button><button onclick="addEmoji('🎯')">🎯</button>
+    </div>
+  </div>
+  <div class="tool-pane" id="pane-image">
+    <div class="form-group"><label>Add / Replace Photo</label><input type="file" id="photoInput" accept="image/*" onchange="addImage(event)"></div>
+    <div class="form-group"><label>Canvas Background Color</label><input type="color" value="#0f172a" onchange="setCanvasBg(this.value)"></div>
+    <button class="btn-secondary" onclick="addImageAsBackground()"><i class="fas fa-image"></i> Set as Background</button>
+  </div>
+  <div class="tool-pane" id="pane-filter">
+    <div class="tool-grid">
+      <button class="tool-btn" onclick="applyFilter('grayscale')"><i class="fas fa-circle-half-stroke"></i> B&W</button>
+      <button class="tool-btn" onclick="applyFilter('sepia')"><i class="fas fa-mug-hot"></i> Sepia</button>
+      <button class="tool-btn" onclick="applyFilter('invert')"><i class="fas fa-adjust"></i> Invert</button>
+      <button class="tool-btn" onclick="applyFilter('blur')"><i class="fas fa-water"></i> Blur</button>
+      <button class="tool-btn" onclick="clearFilters()"><i class="fas fa-rotate-left"></i> Reset</button>
+    </div>
+    <div class="form-group"><label>Brightness <span id="brVal">0</span></label><input type="range" min="-100" max="100" value="0" oninput="setFilterVal('brightness', this.value)"></div>
+    <div class="form-group"><label>Contrast <span id="ctVal">0</span></label><input type="range" min="-100" max="100" value="0" oninput="setFilterVal('contrast', this.value)"></div>
+    <div class="form-group"><label>Saturation <span id="stVal">0</span></label><input type="range" min="-100" max="100" value="0" oninput="setFilterVal('saturation', this.value)"></div>
+  </div>
+  <div class="tool-pane" id="pane-adjust">
+    <div class="tool-grid">
+      <button class="tool-btn" onclick="flipObject('x')"><i class="fas fa-arrows-left-right"></i> Flip H</button>
+      <button class="tool-btn" onclick="flipObject('y')"><i class="fas fa-arrows-up-down"></i> Flip V</button>
+      <button class="tool-btn" onclick="dupObject()"><i class="fas fa-copy"></i> Duplicate</button>
+      <button class="tool-btn" onclick="delObject()"><i class="fas fa-trash"></i> Delete</button>
+      <button class="tool-btn" onclick="bringFront()"><i class="fas fa-arrow-up"></i> Front</button>
+      <button class="tool-btn" onclick="sendBack()"><i class="fas fa-arrow-down"></i> Back</button>
+      <button class="tool-btn" onclick="undo()"><i class="fas fa-rotate-left"></i> Undo</button>
+      <button class="tool-btn" onclick="redo()"><i class="fas fa-rotate-right"></i> Redo</button>
+    </div>
+    <div class="form-group"><label>Opacity <span id="opVal">100</span>%</label><input type="range" min="0" max="100" value="100" oninput="setOpacity(this.value)"></div>
+    <div class="form-group"><label>Rotate <span id="rotVal">0</span>°</label><input type="range" min="-180" max="180" value="0" oninput="setRotation(this.value)"></div>
+    <div class="form-group"><label>Crop Preset</label>
+      <select onchange="cropPreset(this.value)">
+        <option value="">-- None --</option>
+        <option value="1:1">Square 1:1</option>
+        <option value="9:16">Story 9:16</option>
+        <option value="16:9">YouTube 16:9</option>
+        <option value="4:3">Facebook 4:3</option>
+        <option value="3:4">Poster 3:4</option>
+      </select>
+    </div>
+  </div>
+  <div class="tool-pane" id="pane-export">
+    <button class="btn-download" onclick="exportPNG()"><i class="fas fa-download"></i> Download PNG (HD)</button>
+    <div class="export-grid">
+      <button class="export-btn" onclick="exportPNG(2)">4K PNG</button>
+      <button class="export-btn" onclick="exportPNG(1)">HD PNG</button>
+    </div>
+    <button class="btn-secondary" onclick="clearCanvas()"><i class="fas fa-trash"></i> Clear Canvas</button>
+  </div>
+</div>
+
+<script>
+/* ================= KEYS ================= */
+const LOGO_KEY='dj-custom-logo', FAVICON_KEY='dj-custom-favicon', BRAND_KEY='dj-brand-name', DEFAULT_BRAND='Dream Josh', EMOJI_KEY='dj-logo-emoji', DEFAULT_EMOJI='👑', SITE_MODE_KEY='dj-site-mode', ADMIN_PASS_KEY='dj-admin-pass', DEFAULT_PASS='admin123', TEMPLATES_KEY='dj-templates-v7', LINKS_KEY='dj-links', COLORS_KEY='dj-colors', PAGES_KEY='dj-pages-text', ADMIN_SESSION_KEY='dj-admin-session';
+const FACE_KEY='dj-user-face';
+const FACE_MOOD_KEY='dj-face-mood';
+
+/* ================= NAV ================= */
+function showPage(name){
+  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+name); if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.toggle('active', l.dataset.page===name));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='admin'){ renderAdminTemplates(); renderAdminLinks(); renderSiteStatus(); loadColors(); loadPageTextInputs(); loadBrand(); }
+  if(name==='links') renderLinksPage();
+  if(name==='home') renderQuickLinks();
+  if(name==='templates') renderTemplates();
+  if(name==='ai'){ renderAIGrid(); updateFaceBar(); }
+}
+
+/* ================= DARK ================= */
+function toggleDark(){ document.body.classList.toggle('dark'); localStorage.setItem('dj-dark', document.body.classList.contains('dark')); }
+if(localStorage.getItem('dj-dark')==='true') document.body.classList.add('dark');
+
+/* ================= LOGO/BRAND/EMOJI ================= */
+function getLogoEmoji(){ return localStorage.getItem(EMOJI_KEY) || DEFAULT_EMOJI; }
+function loadLogo(){
+  const data=localStorage.getItem(LOGO_KEY), emoji=getLogoEmoji();
+  const box=document.getElementById('headerLogo'), prev=document.getElementById('adminLogoPreview');
+  if(data){ box.innerHTML=`<img src="${data}" alt="logo">`; if(prev) prev.innerHTML=`<img src="${data}" alt="logo">`; }
+  else{ box.innerHTML=`<span class="logo-emoji">${emoji}</span>`; if(prev) prev.innerHTML=`<span class="logo-emoji">${emoji}</span>`; }
+  const fav=localStorage.getItem(FAVICON_KEY), favPrev=document.getElementById('adminFaviconPreview');
+  if(fav){ setFavicon(fav); if(favPrev) favPrev.innerHTML=`<img src="${fav}" alt="favicon">`; }
+  else{ setFavicon(data); if(favPrev) favPrev.innerHTML = data?`<img src="${data}" alt="favicon">`:`<span class="logo-emoji">${emoji}</span>`; }
+}
+function setFavicon(dataUrl){
+  const old=document.getElementById('faviconLink'), emoji=getLogoEmoji();
+  const base = dataUrl || `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23fde047'>${emoji}</text></svg>`;
+  const fresh=document.createElement('link'); fresh.rel='icon'; fresh.id='faviconLink'; fresh.type=dataUrl?'image/png':'image/svg+xml'; fresh.href=base;
+  if(old && old.parentNode) old.parentNode.replaceChild(fresh, old); else document.head.appendChild(fresh);
+}
+function loadBrand(){
+  const name=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
+  const nameEl=document.getElementById('headerBrandName'); if(nameEl) nameEl.textContent=name;
+  document.title = name + ' Pro – AI Motivational Studio';
+  const inp=document.getElementById('adminBrandInput'); if(inp) inp.value=name;
+  const fb=document.getElementById('footerBrand'); if(fb) fb.textContent=name+' Pro';
+  const emojiInp=document.getElementById('adminEmojiInput'); if(emojiInp) emojiInp.value=getLogoEmoji();
+}
+function setLogoEmoji(e){ const inp=document.getElementById('adminEmojiInput'); if(inp) inp.value=e; }
+function adminSaveEmoji(){
+  const inp=document.getElementById('adminEmojiInput'); if(!inp) return;
+  const val=inp.value.trim();
+  if(val) localStorage.setItem(EMOJI_KEY, val); else localStorage.removeItem(EMOJI_KEY);
+  loadLogo(); loadBrand(); alert('✅ Logo emoji saved!');
+}
+function adminResetEmoji(){ localStorage.removeItem(EMOJI_KEY); const inp=document.getElementById('adminEmojiInput'); if(inp) inp.value=DEFAULT_EMOJI; loadLogo(); alert('✅ Emoji reset 👑'); }
+
+/* ================= FACE AI ENGINE ================= */
+// default face = provided photo (base64 thumbnail placeholder via URL if uploaded; else user must upload)
+function getUserFace(){ return localStorage.getItem(FACE_KEY) || ''; }
+function setUserFace(dataUrl){
+  localStorage.setItem(FACE_KEY, dataUrl);
+  updateFaceBar(); renderAIGrid(); renderTemplates();
+}
+function clearFace(){
+  localStorage.removeItem(FACE_KEY);
+  updateFaceBar(); renderAIGrid(); renderTemplates();
+  alert('🗑️ Face cleared. Upload new face.');
+}
+function uploadFace(e){
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{ setUserFace(ev.target.result); alert('✅ Face uploaded! सभी 50 templates आपके चेहरे के साथ तैयार!'); };
+  reader.readAsDataURL(file); e.target.value='';
+}
+function useDefaultJoshFace(){
+  // uses current uploaded face if none exists, else prompt
+  const existing=getUserFace();
+  if(existing){ alert('✅ आपका अपलोड किया हुआ face पहले से loaded है!'); return; }
+  document.getElementById('faceInput').click();
+}
+function updateFaceBar(){
+  const face=getUserFace();
+  const thumb=document.getElementById('faceThumb');
+  const status=document.getElementById('faceStatus');
+  const sub=document.getElementById('faceSub');
+  if(face){
+    thumb.innerHTML=`<img src="${face}" alt="face">`;
+    status.textContent='✅ Face loaded';
+    sub.textContent='सभी 50 templates आपके चेहरे + अलग-अलग AI स्टाइल में सेट हैं';
+  }else{
+    thumb.innerHTML='<i class="fas fa-user" style="color:#fbbf24;font-size:1.4rem;"></i>';
+    status.textContent='No face uploaded';
+    sub.textContent='Upload a face photo → auto-generate 50 stylized posts';
+  }
+}
+
+/* AI Mood / Filter per template */
+const AI_MOODS = {
+  josh:  ['gray','dark','neon','warm','dark'],
+  sad:   ['cool','rain','dark','gray','cool'],
+  happy: ['warm','bright','warm','sepia','warm'],
+  work:  ['gray','dark','cool','warm','dark']
+};
+let currentMood='auto';
+
+function applyMoodPreset(mood){
+  currentMood=mood;
+  localStorage.setItem(FACE_MOOD_KEY, mood);
+  renderAIGrid(); renderTemplates();
+  alert('🎨 Mood preset applied: ' + mood.toUpperCase());
+}
+
+/* 50 AI-generated motivational template definitions (each with unique mood style, quote, layout) */
+const AI_TEMPLATES = [
+  // 10 Josh / Attitude
+  {id:'a1', mood:'josh', ratio:'ratio-story', platform:'IG', title:'मुझे और बुरे हालात चाहिए ,', sub:'मुझे देखना है कौन बाकी है जो अभी तक बे नकाब नहीं हुआ।', author:'', footer:'Dream Josh', photoSlot:true, goldTitle:true, hindiTitle:true, filter:'gray', overlay:'dark'},
+  {id:'a2', mood:'josh', ratio:'ratio-story', platform:'IG', title:'रुकना मत, थकना मत...', sub:'जब तक तुम्हारी मेहनत तुम्हारी पहचान न बन जाए!', author:'', footer:'Dream Josh', photoSlot:true, goldTitle:true, hindiTitle:true, filter:'dark', overlay:'dark'},
+  {id:'a3', mood:'josh', ratio:'ratio-story', platform:'IG', title:'सपने तब तक काम नहीं करते', sub:'जब तक आप काम नहीं करते', author:'— जॉन सी. मैक्सवेल', footer:'Dream Josh', photoSlot:true, hindiTitle:true, filter:'sepia', overlay:'warm'},
+  {id:'a4', mood:'josh', ratio:'ratio-story', platform:'IG', title:'मंज़िल पाने की उम्मीद कभी मत छोड़िए', sub:'सूरज हर दिन नई उम्मीद लाता है', author:'हिंदी मोटिवेशन', footer:'Dream Josh', photoSlot:true, goldTitle:true, hindiTitle:true, filter:'warm', overlay:'warm'},
+  {id:'a5', mood:'josh', ratio:'ratio-yt', platform:'YT', title:'5 SIGNS OF MENTAL STRENGTH', sub:'echo podcast', author:'Mindset', footer:'Dream Josh', photoSlot:true, filter:'gray', overlay:'dark'},
+  {id:'a6', mood:'josh', ratio:'ratio-yt', platform:'YT', title:'THIS changed MY LIFE', sub:'insecure → confident', author:'Podcast', footer:'Dream Josh', photoSlot:true, filter:'neon', overlay:'neon'},
+  {id:'a7', mood:'josh', ratio:'ratio-square', platform:'IG', title:'AN EAGLE IS SILENT', sub:'The strongest are quiet', author:'Discipline', footer:'Dream Josh', photoSlot:true, filter:'dark', overlay:'dark'},
+  {id:'a8', mood:'josh', ratio:'ratio-poster', platform:'FB', title:'DISCIPLINE WILL TAKE YOU PLACES', sub:'Motivation won\'t', author:'Success Mindset', footer:'Dream Josh', photoSlot:true, filter:'gray', overlay:'dark'},
+  {id:'a9', mood:'josh', ratio:'ratio-square', platform:'IG', title:'Believe in yourself & you will be Unstoppable', sub:'Keep going', author:'Daily Quotes', footer:'Dream Josh', photoSlot:true, filter:'cool', overlay:'cool'},
+  {id:'a10', mood:'josh', ratio:'ratio-story', platform:'Story', title:'THINK BIG. TRUST YOURSELF', sub:'Make it happen', author:'Daily Motivation', footer:'Dream Josh', photoSlot:true, filter:'dark', overlay:'dark'},
+
+  // 8 Sad / Alone
+  {id:'s1', mood:'sad', ratio:'ratio-story', platform:'IG', title:'अकेलापन भी एक ताकत है', sub:'जो खुद को समझता है, वो कभी नहीं टूटता', author:'', footer:'Dream Josh', photoSlot:true, hindiTitle:true, filter:'cool', overlay:'rain'},
+  {id:'s2', mood:'sad', ratio:'ratio-square', platform:'IG', title:'कुछ दर्द अनकहे ही अच्छे लगते हैं', sub:'Silence is strength', author:'Heartfelt', footer:'Dream Josh', photoSlot:true, hindiTitle:true, filter:'gray', overlay:'rain'},
+  {id:'s3', mood:'sad', ratio:'ratio-story', platform:'Story', title:'THE STRONGEST PEOPLE CRY ALONE', sub:'But they never give up', author:'Real Life', footer:'Dream Josh', photoSlot:true, filter:'dark', overlay:'rain'},
+  {id:'s4', mood:'sad', ratio:'ratio-square', platform:'IG', title:'खुद से लड़ना सबसे बड़ी जंग है', sub:'जीत उसी की होती है जो हार नहीं मानता', author:'', footer:'Dream Josh', photoSlot:true, hindiTitle:true, filter:'cool', overlay:'rain'},
+  {id:'s5', mood:'sad', ratio:'ratio-story', platform:'Story', title:'GOOD THINGS TAKE TIME', sub:'Be patient, trust process', author:'Life Lessons', footer:'Dream Josh', photoSlot:true, filter:'gray', overlay:'dark'},
+  {id:'s6', mood:'sad', ratio:'ratio-square', platform:'IG', title:'STOP STRESSING', sub:'Everything will be okay', author:'Peaceful Mind', footer:'Dream Josh', photoSlot:true, filter:'cool', overlay:'rain'},
+  {id:'s7', mood:'sad', ratio:'ratio-story', platform:'Story', title:'इंतज़ार मत करो, खुद बनो', sub:'अपनी राह खुद चुनो', author:'', footer:'Dream Josh', photoSlot:true, hindiTitle:true, filter:'sepia', overlay:'rain'},
+  {id:'s8', mood:'sad', ratio:'ratio-yt', platform:'YT', title:'THE SILENT BATTLE', sub:'Nobody knows the story behind the smile', author:'Real Talk', footer:'Dream Josh', photoSlot:true, filter:'dark', overlay:'rain'},
+
+  // 8 Happy / Success
+  {id:'h1', mood:'happy', ratio:'ratio-square', platform:'IG', title:'CONGRATULATIONS!', sub:'You Did It! 🎉', author:'Proud Moment', footer:'Dream Josh', photoSlot:true, filter:'warm', overlay:'warm'},
+  {id:'h2', mood:'happy', ratio:'ratio-story', platform:'Story', title:'HAPPY BIRTHDAY', sub:'Wishing You Joy & Success', author:'Special Day', footer:'Dream Josh', photoSlot:true, filter:'warm', overlay:'warm'},
+  {id:'h3', mood:'happy', ratio:'ratio-square', platform:'IG', title:'Success is a journey', sub:'Enjoy every step', author:'Happy Life', footer:'Dream Josh', photoSlot:true, filter:'bright', overlay:'warm'},
+  {id:'h4', mood:'happy', ratio:'ratio-story', platform:'Story', title:'Good Morning', sub:'Enjoy the morning with a cup of coffee', author:'Daily Motivation', footer:'Dream Josh', photoSlot:true, filter:'warm', overlay:'warm'},
+  {id:'h5', mood:'happy', ratio:'ratio-square', platform:'IG', title:'शुभ विवाह', sub:'हार्दिक शुभकामनाएं', author:'Wedding Day', footer:'Dream Josh', photoSlot:true, hindiTitle:true, filter:'sepia', overlay:'warm'},
+  {id:'h6', mood:'happy', ratio:'ratio-story', platform:'Story', title:'Dream it. Do it.', sub:'Success is waiting', author:'Happy Mindset', footer:'Dream Josh', photoSlot:true, filter:'bright', overlay:'warm'},
+  {id:'h7', mood:'happy', ratio:'ratio-poster', platform:'FB', title:'बधाई हो!', sub:'आपकी मेहनत रंग लाई', author:'शुभकामनाएं', footer:'Dream Josh', photoSlot:true, hindiTitle:true, filter:'warm', overlay:'warm'},
+  {id:'h8', mood:'happy', ratio:'ratio-square', platform:'IG', title:'CELEBRATE TODAY', sub:'You deserve it', author:'Good Vibes', footer:'Dream Josh', photoSlot:true, filter:'bright', overlay:'warm'},
+
+  // 10 Working Hard / Hustle
+  {id:'w1', mood:'work', ratio:'ratio-story', platform:'IG', title:'WORK HARD IN SILENCE', sub:'Let success make the noise', author:'Hustle', footer:'Dream Josh', photoSlot:true, filter:'gray', overlay:'dark'},
+  {id:'w2', mood:'work', ratio:'ratio-square', platform:'IG', title:'मेहनत इतनी खामोशी से करो', sub:'कि सफलता शोर मचा दे', author:'', footer:'Dream Josh', photoSlot:true, hindiTitle:true, filter:'dark', overlay:'dark'},
+  {id:'w3', mood:'work', ratio:'ratio-yt', platform:'YT', title:'STUDY WITH ME', sub:'finals week', author:'Study Motivation', footer:'Dream Josh', photoSlot:true, filter:'cool', overlay:'cool'},
+  {id:'w4', mood:'work', ratio:'ratio-story', platform:'Story', title:'NO EXCUSES', sub:'Just results', author:'Discipline', footer:'Dream Josh', photoSlot:true, filter:'gray', overlay:'dark'},
+  {id:'w5', mood:'work', ratio:'ratio-square', platform:'IG', title:'PASSIVE INCOME', sub:'10 IDEAS MUST TRY IN 2026', author:'Business', footer:'Dream Josh', photoSlot:true, filter:'warm', overlay:'warm'},
+  {id:'w6', mood:'work', ratio:'ratio-yt', platform:'YT', title:'TOP 10 BEST AI TOOLS', sub:'Boost your productivity', author:'Tech Review', footer:'Dream Josh', photoSlot:true, filter:'cool', overlay:'cool'},
+  {id:'w7', mood:'work', ratio:'ratio-poster', platform:'FB', title:'EVERY DAY IS A NEW CHANCE', sub:'Keep grinding', author:'Work Hard', footer:'Dream Josh', photoSlot:true, filter:'dark', overlay:'dark'},
+  {id:'w8', mood:'work', ratio:'ratio-story', platform:'Story', title:'DREAMS DON\'T WORK', sub:'Unless you do', author:'Hustle', footer:'Dream Josh', photoSlot:true, filter:'gray', overlay:'dark'},
+  {id:'w9', mood:'work', ratio:'ratio-square', platform:'IG', title:'FOCUS ON YOUR GOALS', sub:'Not on the obstacles', author:'Mindset', footer:'Dream Josh', photoSlot:true, filter:'cool', overlay:'cool'},
+  {id:'w10', mood:'work', ratio:'ratio-yt', platform:'YT', title:'DAY IN MY LIFE', sub:'self-employed • productive', author:'Vlog', footer:'Dream Josh', photoSlot:true, filter:'warm', overlay:'warm'},
+
+  // 14 Regular templates (non-face or optional)
+  {id:'r1', cat:'political', ratio:'ratio-poster', platform:'FB', title:'वोट करें', sub:'आपका वोट आपकी आवाज़ है', author:'ग्रामीण विकास', footer:'Dream Josh', photoSlot:true, ribbon:'VOTE', hindiTitle:true},
+  {id:'r2', cat:'political', ratio:'ratio-square', platform:'IG', title:'विकास की नई उड़ान', sub:'अटल विश्वास • सशक्त भविष्य', author:'जन सेवा', footer:'Dream Josh', photoSlot:true, hindiTitle:true},
+  {id:'r3', cat:'political', ratio:'ratio-poster', platform:'FB', title:'किसान दिवस', sub:'किसान ही देश की रीढ़ है', author:'किसान सम्मान', footer:'Dream Josh', photoSlot:true, hindiTitle:true},
+  {id:'r4', cat:'congrats', ratio:'ratio-square', platform:'IG', title:'CONGRATULATIONS!', sub:'You Did It! 🎉', author:'Proud Moment', footer:'Dream Josh', photoSlot:true},
+  {id:'r5', cat:'congrats', ratio:'ratio-story', platform:'Story', title:'HAPPY BIRTHDAY', sub:'Wishing You Joy & Success', author:'Special Day', footer:'Dream Josh', photoSlot:true},
+  {id:'r6', cat:'sale', ratio:'ratio-story', platform:'Story', title:'MEGA SALE', sub:'UP TO 70% OFF', author:'Limited Time Only', footer:'Dream Josh', photoSlot:true, ribbon:'SALE'},
+  {id:'r7', cat:'sale', ratio:'ratio-square', platform:'IG', title:'SPECIAL OFFER', sub:'Buy 1 Get 1 Free', author:'Shop Now', footer:'Dream Josh', photoSlot:true},
+  {id:'r8', cat:'gaming', ratio:'ratio-yt', platform:'YT', title:'EPIC GAMEPLAY', sub:'New Video Out Now', author:'Subscribe', footer:'Dream Josh Gaming', photoSlot:true},
+  {id:'r9', cat:'gaming', ratio:'ratio-yt', platform:'YT', title:'LIVE STREAM', sub:'Join The Battle', author:'Dream Josh Gaming', footer:'Subscribe', photoSlot:true, ribbon:'LIVE'},
+  {id:'r10', cat:'festival', ratio:'ratio-story', platform:'Story', title:'दीपावली की शुभकामनाएं', sub:'रोशनी और खुशियों का त्योहार', author:'शुभ दीपावली', footer:'Dream Josh', photoSlot:true, hindiTitle:true},
+  {id:'r11', cat:'festival', ratio:'ratio-square', platform:'IG', title:'HAPPY DIWALI', sub:'Festival of Lights', author:'Shubh Deepavali', footer:'Dream Josh', photoSlot:true},
+  {id:'r12', cat:'business', ratio:'ratio-square', platform:'IG', title:'Your Personal Career Coach', sub:'Transform lifestyle with expert guidance', author:'Online Consultation', footer:'BOOK YOUR SESSION', photoSlot:true},
+  {id:'r13', cat:'wedding', ratio:'ratio-poster', platform:'IG', title:'Happy Anniversary', sub:'Wishing you a lifetime of happiness', author:'Fitzgerald & Mariana', footer:'Dream Josh', photoSlot:true},
+  {id:'r14', cat:'vlog', ratio:'ratio-yt', platform:'YT', title:'WATERFALL', sub:'THE HEARTBEAT OF NATURE', author:'CINEMATIC VLOG', footer:'WATCH NOW', photoSlot:true, ribbon:'WATCH NOW'}
+];
+
+function getTemplates(){
+  try{
+    const raw=localStorage.getItem(TEMPLATES_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return AI_TEMPLATES.slice();
+}
+function saveTemplates(list){ localStorage.setItem(TEMPLATES_KEY, JSON.stringify(list)); }
+
+/* Render AI grid (50 templates with face + AI styles) */
+function renderAIGrid(){
+  const grid=document.getElementById('aiGrid'); if(!grid) return;
+  const face=getUserFace();
+  const brand=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
+  const mood=currentMood==='auto' ? null : currentMood;
+  const list=AI_TEMPLATES.filter(t=>!mood || t.mood===mood);
+  if(list.length===0){ grid.innerHTML='<p style="padding:20px;color:var(--muted);">No AI templates for this mood.</p>'; return; }
+  grid.innerHTML=list.map(t=>{
+    const filter = t.filter || 'dark';
+    const overlay = t.overlay || 'dark';
+    return `
+    <div class="poster-card" onclick="openEditor('${t.id}')">
+      <span class="platform-tag">${t.platform} • ${t.mood.toUpperCase()}</span>
+      <div class="poster-thumb ${t.ratio}" style="background:#0f172a;color:#fff;text-align:center;align-items:center;">
+        ${face ? `<img src="${face}" class="ai-face-img ${filter}" alt="face"><div class="ai-face-overlay ${overlay}"></div>` : `<div class="ai-face-overlay ${overlay}"></div>`}
+        ${t.ribbon?`<div class="ph-ribbon">${t.ribbon}</div>`:''}
+        <div class="ph-title ${t.hindiTitle?'hi':''} ${t.goldTitle?'gold':''}" style="position:relative;z-index:2;">${t.title}</div>
+        <div class="ph-sub" style="position:relative;z-index:2;">${t.sub}</div>
+        ${t.author?`<div class="ph-author" style="position:relative;z-index:2;">— ${t.author}</div>`:''}
+        <div class="ph-footer" style="position:relative;z-index:2;">${t.footer}</div>
+        <div class="ph-dj-mark"><i class="fas fa-crown"></i>${brand}</div>
+        ${t.photoSlot && !face?`<div class="ph-photo-slot" onclick="event.stopPropagation();document.getElementById('faceInput').click()">📷 Add Face</div>`:''}
+      </div>
+      <div class="edit-badge"><i class="fas fa-pen"></i> Edit Poster</div>
+    </div>`;
+  }).join('');
+}
+
+/* Render main templates grid (all 50, with face applied to those that have mood) */
+function renderTemplates(filter='all'){
+  const grid=document.getElementById('templateGrid'); if(!grid) return;
+  const face=getUserFace();
+  const all=getTemplates(), mode=getSiteMode(), isAdmin=sessionStorage.getItem(ADMIN_SESSION_KEY)==='1';
+  let list=all.filter(t=>{ if(mode==='private' && !isAdmin) return false; if(t.visibility==='private' && !isAdmin) return false; return true; });
+  if(filter!=='all') list=list.filter(t=>t.cat===filter || t.mood===filter);
+  if(list.length===0){ grid.innerHTML=`<div style="padding:40px;text-align:center;color:var(--muted);font-size:.85rem;"><i class="fas fa-lock" style="font-size:1.5rem;display:block;margin-bottom:8px;"></i> कोई template उपलब्ध नहीं।</div>`; return; }
+  const brand=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
+  grid.innerHTML=list.map(t=>{
+    const filter=t.filter||'dark', overlay=t.overlay||'dark';
+    const hasFace = t.mood && face;
+    return `
+    <div class="poster-card" onclick="openEditor('${t.id}')">
+      <span class="platform-tag">${t.platform||''}${t.mood?' • '+t.mood.toUpperCase():''}</span>
+      <div class="poster-thumb ${hasFace?'': (t.bg?'has-bg':'plain')} ${t.ratio}" ${t.bg?`style="background-image:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.78)),url('${t.bg}')"`:''}>
+        ${t.ribbon?`<div class="ph-ribbon">${t.ribbon}</div>`:''}
+        ${hasFace ? `<img src="${face}" class="ai-face-img ${filter}" alt="face"><div class="ai-face-overlay ${overlay}"></div>` : ''}
+        <div class="ph-title ${t.hindiTitle?'hi':''} ${t.goldTitle?'gold':''}" style="position:relative;z-index:2;">${t.title}</div>
+        ${t.photoSlot && !hasFace?`<div class="ph-photo-slot" data-photo="${t.id}">📷 Add Photo</div>`:''}
+        <div class="ph-sub" style="position:relative;z-index:2;">${t.sub}</div>
+        ${t.author?`<div class="ph-author" style="position:relative;z-index:2;">— ${t.author}</div>`:''}
+        <div class="ph-footer" style="position:relative;z-index:2;">${t.footer}</div>
+        <div class="ph-dj-mark"><i class="fas fa-crown"></i>${brand}</div>
+      </div>
+      <div class="edit-badge"><i class="fas fa-pen"></i> Edit Poster</div>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.ph-photo-slot').forEach(slot=>{
+    slot.addEventListener('click', function(ev){ ev.stopPropagation(); openPhotoReplace(this.dataset.photo); });
+  });
+}
+
+function openPhotoReplace(tplId){
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
+  inp.onchange=function(e){
+    const file=e.target.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=ev=>{ localStorage.setItem('dj-tpl-photo-'+tplId, ev.target.result); renderTemplates(); };
+    reader.readAsDataURL(file);
+  };
+  inp.click();
+}
+function filterTemplates(cat, el){ renderTemplates(cat); document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active')); if(el && el.classList.contains('cat-btn')) el.classList.add('active'); }
+function regenerateAllWithFace(){ renderAIGrid(); renderTemplates(); alert('✅ सभी 50 templates आपके फेस + AI स्टाइल के साथ update हो गए!'); }
+
+/* ADMIN TEMPLATES */
+function renderAdminTemplates(){
+  const listEl=document.getElementById('adminTplList'); if(!listEl) return;
+  const list=getTemplates();
+  if(list.length===0){ listEl.innerHTML='<p style="opacity:.6;font-size:.8rem;">कोई template नहीं है।</p>'; return; }
+  listEl.innerHTML=list.map(t=>`
+    <div class="tpl-admin-item">
+      <div class="ta-title">${t.title}</div>
+      <div class="ta-meta">${t.cat||t.mood||'motivation'} • ${t.platform} • ${t.visibility||'public'}</div>
+      <div class="ta-actions">
+        <button class="ta-edit" onclick="adminEditTemplate('${t.id}')"><i class="fas fa-pen"></i> Edit</button>
+        <button class="ta-priv" onclick="adminToggleVisibility('${t.id}')"><i class="fas fa-eye"></i> ${(t.visibility||'public')==='public'?'Make Private':'Make Public'}</button>
+        <button class="ta-del" onclick="adminDeleteTemplate('${t.id}')"><i class="fas fa-trash"></i> Delete</button>
+      </div>
+    </div>`).join('');
+}
+function adminAddTemplate(){
+  const title=document.getElementById('tplTitle').value.trim();
+  const sub=document.getElementById('tplSub').value.trim();
+  const footer=document.getElementById('tplFooter').value.trim() || (localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND);
+  const cat=document.getElementById('tplCat').value, platform=document.getElementById('tplPlatform').value, visibility=document.getElementById('tplVisibility').value;
+  if(!title){ alert('Title ज़रूरी है!'); return; }
+  const ratioMap={motivation:'ratio-story', political:'ratio-poster', congrats:'ratio-square', sale:'ratio-story', gaming:'ratio-yt', festival:'ratio-story', business:'ratio-square', wedding:'ratio-poster', birthday:'ratio-story', vlog:'ratio-yt', instagram:'ratio-square'};
+  const list=getTemplates();
+  list.push({ id:'t'+Date.now(), cat, ratio:ratioMap[cat]||'ratio-square', platform, title, sub, author:'Dream Josh', footer, visibility, photoSlot:true });
+  saveTemplates(list);
+  document.getElementById('tplTitle').value=''; document.getElementById('tplSub').value=''; document.getElementById('tplFooter').value='';
+  renderAdminTemplates(); renderTemplates(); alert('✅ Template added!');
+}
+function adminDeleteTemplate(id){ if(!confirm('Delete this template?')) return; let list=getTemplates(); list=list.filter(t=>t.id!==id); saveTemplates(list); localStorage.removeItem('dj-tpl-photo-'+id); renderAdminTemplates(); renderTemplates(); }
+function adminToggleVisibility(id){ let list=getTemplates(); list=list.map(t=>{ if(t.id===id) t.visibility=(t.visibility||'public')==='public'?'private':'public'; return t; }); saveTemplates(list); renderAdminTemplates(); renderTemplates(); }
+function adminEditTemplate(id){
+  const list=getTemplates(), t=list.find(x=>x.id===id); if(!t) return;
+  const newTitle=prompt('New title:', t.title); if(newTitle===null) return;
+  const newSub=prompt('New subtitle:', t.sub); if(newSub===null) return;
+  t.title=newTitle.trim()||t.title; t.sub=newSub.trim()||t.sub;
+  saveTemplates(list); renderAdminTemplates(); renderTemplates();
+}
+
+/* LINKS */
+const DEFAULT_LINKS=[
+  {id:'l1', title:'YouTube Channel', url:'https://youtube.com', desc:'Subscribe for more videos', icon:'fa-brands fa-youtube'},
+  {id:'l2', title:'Instagram', url:'https://instagram.com', desc:'Follow for daily posts', icon:'fa-brands fa-instagram'},
+  {id:'l3', title:'Telegram', url:'https://telegram.org', desc:'Join our community', icon:'fa-brands fa-telegram'},
+  {id:'l4', title:'WhatsApp', url:'https://whatsapp.com', desc:'Chat with us', icon:'fa-brands fa-whatsapp'}
+];
+function getLinks(){ try{ const raw=localStorage.getItem(LINKS_KEY); if(raw) return JSON.parse(raw); }catch(e){} return DEFAULT_LINKS.slice(); }
+function saveLinks(list){ localStorage.setItem(LINKS_KEY, JSON.stringify(list)); }
+function renderLinksPage(){
+  const grid=document.getElementById('linksGrid'); if(!grid) return;
+  const list=getLinks();
+  if(list.length===0){ grid.innerHTML=`<div style="padding:40px;text-align:center;color:var(--muted);font-size:.85rem;"><i class="fas fa-link" style="font-size:1.5rem;display:block;margin-bottom:8px;"></i> कोई link नहीं।</div>`; return; }
+  grid.innerHTML=list.map(l=>`
+    <a class="link-card" href="${l.url}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;">
+      <div class="lc-icon" style="width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0;"><i class="${l.icon||'fa-solid fa-globe'}"></i></div>
+      <div class="lc-info"><h4 style="font-size:.88rem;font-weight:700;margin-bottom:2px;">${l.title}</h4><p style="font-size:.72rem;color:var(--muted);word-break:break-all;">${l.desc||l.url}</p></div>
+    </a>`).join('');
+}
+function renderQuickLinks(){
+  const grid=document.getElementById('quickLinksGrid'); if(!grid) return;
+  const list=getLinks().slice(0,5);
+  if(list.length===0){ grid.innerHTML=`<p style="color:var(--muted);font-size:.8rem;">Admin से links जोड़ें।</p>`; return; }
+  grid.innerHTML=list.map(l=>`<div class="quick-link-card" onclick="window.open('${l.url}','_blank')"><div class="ql-icon"><i class="${l.icon||'fa-solid fa-globe'}"></i></div><div class="ql-info"><h4>${l.title}</h4><p>${l.desc||l.url}</p></div></div>`).join('');
+}
+function renderAdminLinks(){
+  const listEl=document.getElementById('adminLinksList'); if(!listEl) return;
+  const list=getLinks();
+  if(list.length===0){ listEl.innerHTML='<p style="opacity:.6;font-size:.8rem;">कोई link नहीं।</p>'; return; }
+  listEl.innerHTML=list.map(l=>`<div class="tpl-admin-item"><div class="ta-title">${l.title}</div><div class="ta-meta">${l.url}</div><div class="ta-actions"><button class="ta-edit" onclick="adminEditLink('${l.id}')"><i class="fas fa-pen"></i> Edit</button><button class="ta-del" onclick="adminDeleteLink('${l.id}')"><i class="fas fa-trash"></i> Delete</button></div></div>`).join('');
+}
+function adminAddLink(){
+  const title=document.getElementById('linkTitle').value.trim(), url=document.getElementById('linkUrl').value.trim(), desc=document.getElementById('linkDesc').value.trim(), icon=document.getElementById('linkIcon').value.trim()||'fa-solid fa-globe';
+  if(!title || !url){ alert('Title और URL ज़रूरी हैं!'); return; }
+  const list=getLinks(); list.push({ id:'l'+Date.now(), title, url, desc, icon }); saveLinks(list);
+  document.getElementById('linkTitle').value=''; document.getElementById('linkUrl').value=''; document.getElementById('linkDesc').value=''; document.getElementById('linkIcon').value='fa-solid fa-globe';
+  renderAdminLinks(); renderLinksPage(); renderQuickLinks(); alert('✅ Link added!');
+}
+function adminDeleteLink(id){ if(!confirm('Delete this link?')) return; let list=getLinks(); list=list.filter(l=>l.id!==id); saveLinks(list); renderAdminLinks(); renderLinksPage(); renderQuickLinks(); }
+function adminEditLink(id){
+  const list=getLinks(), l=list.find(x=>x.id===id); if(!l) return;
+  const newTitle=prompt('New title:', l.title); if(newTitle===null) return;
+  const newUrl=prompt('New URL:', l.url); if(newUrl===null) return;
+  l.title=newTitle.trim()||l.title; l.url=newUrl.trim()||l.url; saveLinks(list); renderAdminLinks(); renderLinksPage(); renderQuickLinks();
+}
+
+/* SECURITY */
+function changePassword(){
+  const cur=document.getElementById('curPass').value, nw=document.getElementById('newPass').value, msg=document.getElementById('passMsg');
+  if(cur!==getAdminPass()){ msg.style.color='#fca5a5'; msg.textContent='❌ Current password गलत है।'; return; }
+  if(nw.length<4){ msg.style.color='#fca5a5'; msg.textContent='❌ New password कम से कम 4 अक्षर।'; return; }
+  localStorage.setItem(ADMIN_PASS_KEY, nw); msg.style.color='#6ee7b7'; msg.textContent='✅ Password updated!';
+  document.getElementById('curPass').value=''; document.getElementById('newPass').value='';
+}
+
+/* ================= EDITOR (Fabric) ================= */
+let canvas, history=[], histIndex=-1, currentEditingTplId=null;
+
+function initCanvas(){
+  if(canvas) return;
+  canvas = new fabric.Canvas('fabricCanvas', { backgroundColor:'#0f172a', preserveObjectStacking:true });
+  canvas.setWidth(600); canvas.setHeight(600);
+  canvas.on('selection:created', syncQuickEdit);
+  canvas.on('selection:updated', syncQuickEdit);
+  canvas.on('selection:cleared', ()=>{ const inp=document.getElementById('quickEditText'); if(inp) inp.value=''; });
+  canvas.on('text:changed', syncQuickEdit);
+  canvas.on('mouse:dblclick', (opt)=>{
+    if(opt.target && opt.target.text!==undefined){
+      const obj=opt.target;
+      const val=prompt('Edit text:', obj.text);
+      if(val!==null && val!==''){ obj.set('text', val); canvas.renderAll(); saveHistory(); }
+    }
+  });
+}
+function syncQuickEdit(){ const inp=document.getElementById('quickEditText'); if(!inp||!canvas) return; const obj=canvas.getActiveObject(); inp.value=(obj&&obj.text!==undefined)?obj.text:''; }
+function updateSelectedText(val){ if(!canvas) return; const obj=canvas.getActiveObject(); if(obj&&obj.text!==undefined){ obj.set('text', val); canvas.renderAll(); } }
+function saveHistory(){ if(!canvas) return; const state=JSON.stringify(canvas.toJSON()); history=history.slice(0, histIndex+1); history.push(state); histIndex=history.length-1; if(history.length>30){ history.shift(); histIndex--; } }
+function undo(){ if(histIndex<=0) return; histIndex--; canvas.loadFromJSON(history[histIndex], ()=>canvas.renderAll()); }
+function redo(){ if(histIndex>=history.length-1) return; histIndex++; canvas.loadFromJSON(history[histIndex], ()=>canvas.renderAll()); }
+
+function openEditor(id){
+  // find in AI_TEMPLATES first, else templates storage
+  let t = AI_TEMPLATES.find(x=>x.id===id);
+  if(!t) t = getTemplates().find(x=>x.id===id);
+  if(!t) return;
+  currentEditingTplId=id;
+  initCanvas();
+  canvas.clear();
+  canvas.setBackgroundColor('#0f172a', canvas.renderAll.bind(canvas));
+  const ratioSizes = { 'ratio-yt':{w:640,h:360}, 'ratio-square':{w:500,h:500}, 'ratio-story':{w:360,h:640}, 'ratio-fb':{w:520,h:390}, 'ratio-poster':{w:450,h:600} };
+  const size = ratioSizes[t.ratio] || {w:500,h:500};
+  canvas.setWidth(size.w); canvas.setHeight(size.h);
+  const cx=size.w/2, cy=size.h/2;
+
+  // Use user face if template has mood
+  const face=getUserFace();
+  const isAIMood = !!t.mood && !!face;
+  if(isAIMood){
+    fabric.Image.fromURL(face, function(bgImg){
+      const scale=Math.max(size.w/bgImg.width, size.h/bgImg.height);
+      bgImg.set({left:cx, top:cy, originX:'center', originY:'center', scaleX:scale, scaleY:scale});
+      canvas.setBackgroundImage(bgImg, canvas.renderAll.bind(canvas));
+      // dark/color overlay
+      const overlay=new fabric.Rect({ left:0, top:0, width:size.w, height:size.h, fill: overlayColor(t.overlay||'dark') });
+      overlay.set('selectable', false); overlay.set('evented', false);
+      canvas.add(overlay); canvas.sendToBack(overlay);
+      addTemplateObjects(t, size, cx, cy);
+    }, { crossOrigin:'anonymous' });
+  } else {
+    // fallback: bg if available
+    if(t.bg){
+      fabric.Image.fromURL(t.bg, function(bgImg){
+        const scale=Math.max(size.w/bgImg.width, size.h/bgImg.height);
+        bgImg.set({left:cx, top:cy, originX:'center', originY:'center', scaleX:scale, scaleY:scale});
+        canvas.setBackgroundImage(bgImg, canvas.renderAll.bind(canvas));
+        const overlay=new fabric.Rect({ left:0, top:0, width:size.w, height:size.h, fill:'rgba(0,0,0,0.45)' });
+        overlay.set('selectable', false); overlay.set('evented', false);
+        canvas.add(overlay); canvas.sendToBack(overlay);
+        addTemplateObjects(t, size, cx, cy);
+      }, { crossOrigin:'anonymous' });
+    } else {
+      addTemplateObjects(t, size, cx, cy);
+    }
+  }
+  document.getElementById('editorMode').textContent = '— Editing Template';
+  document.getElementById('editorPanel').classList.add('open');
+  document.getElementById('editorOverlay').classList.add('open');
+}
+function overlayColor(type){
+  switch(type){
+    case 'dark': return 'rgba(0,0,0,0.55)';
+    case 'rain': return 'rgba(15,30,60,0.6)';
+    case 'warm': return 'rgba(251,191,36,0.12)';
+    case 'neon': return 'rgba(236,72,153,0.2)';
+    case 'cool': return 'rgba(14,165,233,0.15)';
+    default: return 'rgba(0,0,0,0.45)';
+  }
+}
+function addTemplateObjects(t, size, cx, cy){
+  const titleFont = t.hindiTitle ? 'Noto Sans Devanagari' : 'Montserrat';
+  const titleColor = t.goldTitle ? '#fbbf24' : '#ffffff';
+  const title = new fabric.Text(t.title, { left:cx, top:size.h*0.22, originX:'center', originY:'center', fontFamily:titleFont, fontWeight:'900', fontSize:Math.round(size.w*0.07), fill:titleColor, textAlign:'center', shadow:new fabric.Shadow({color:'rgba(0,0,0,.7)', blur:14}) });
+  const subFont = t.hindiTitle ? 'Noto Sans Devanagari' : 'Poppins';
+  const sub = new fabric.Text(t.sub, { left:cx, top:size.h*0.48, originX:'center', originY:'center', fontFamily:subFont, fontWeight:'600', fontSize:Math.round(size.w*0.042), fill:t.hindiTitle?'#ffffff':'#fde047', textAlign:'center', shadow:new fabric.Shadow({color:'rgba(0,0,0,.6)', blur:8}) });
+  canvas.add(title, sub);
+  if(t.author){
+    const author = new fabric.Text('— ' + t.author, { left:cx, top:size.h*0.64, originX:'center', originY:'center', fontFamily:'Poppins', fontWeight:'500', fontSize:Math.round(size.w*0.03), fill:'#ffffff', opacity:0.9, textAlign:'center' });
+    canvas.add(author);
+  }
+  const brand=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
+  const footer = new fabric.Text('👑 ' + brand.toUpperCase(), { left:size.w-20, top:size.h-25, originX:'right', originY:'center', fontFamily:'Poppins', fontWeight:'800', fontSize:Math.round(size.w*0.028), fill:'#ffffff', opacity:0.9, charSpacing:40 });
+  canvas.add(footer);
+  if(t.ribbon){
+    const rb = new fabric.Text(t.ribbon, { left:size.w-30, top:30, originX:'right', originY:'center', fontFamily:'Oswald', fontWeight:'700', fontSize:Math.round(size.w*0.06), fill:'#fbbf24' });
+    canvas.add(rb);
+  }
+  canvas.renderAll(); saveHistory();
+}
+
+function startPhotoEdit(presets){
+  initCanvas(); currentEditingTplId=null;
+  if(presets){ canvas.clear(); canvas.setBackgroundColor('#0f172a', canvas.renderAll.bind(canvas)); saveHistory(); }
+  document.getElementById('editorMode').textContent = '— Free Edit';
+  document.getElementById('editorPanel').classList.add('open');
+  document.getElementById('editorOverlay').classList.add('open');
+  setTimeout(()=>{ document.getElementById('photoInput').click(); }, 350);
+}
+function closeEditor(){ document.getElementById('editorPanel').classList.remove('open'); document.getElementById('editorOverlay').classList.remove('open'); currentEditingTplId=null; }
+function switchTab(name, btn){ document.querySelectorAll('.tool-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.tool-pane').forEach(p=>p.classList.remove('active')); document.getElementById('pane-'+name).classList.add('active'); }
+
+function addText(kind){
+  initCanvas(); const w=canvas.getWidth();
+  const sizes={headline:Math.round(w*0.09), sub:Math.round(w*0.05), body:Math.round(w*0.035)};
+  const weights={headline:'900', sub:'700', body:'400'};
+  const t=new fabric.Text(kind==='headline'?'HEADLINE':kind==='sub'?'Subtitle':'Body text',{ left:w/2, top:canvas.getHeight()/2, originX:'center', originY:'center', fontFamily:'Poppins', fontWeight:weights[kind], fontSize:sizes[kind], fill:'#ffffff', textAlign:'center' });
+  canvas.add(t); canvas.setActiveObject(t); canvas.renderAll(); saveHistory(); syncQuickEdit();
+}
+function applyTextColor(color){ const obj=canvas&&canvas.getActiveObject(); if(obj&&obj.text!==undefined){ obj.set('fill',color); canvas.renderAll(); } }
+function applyFontSize(val){ const obj=canvas&&canvas.getActiveObject(); if(obj&&obj.text!==undefined){ obj.set('fontSize',parseInt(val)); canvas.renderAll(); } }
+function applyFontFamily(val){ const obj=canvas&&canvas.getActiveObject(); if(obj&&obj.text!==undefined){ obj.set('fontFamily',val); canvas.renderAll(); } }
+function applyTextAlign(val){ const obj=canvas&&canvas.getActiveObject(); if(obj&&obj.text!==undefined){ obj.set('textAlign',val); canvas.renderAll(); } }
+function addShape(type,color){ initCanvas(); const w=canvas.getWidth(), h=canvas.getHeight(); let shape; if(type==='rect') shape=new fabric.Rect({ left:w/2, top:h/2, width:Math.round(w*0.3), height:Math.round(h*0.2), fill:color, originX:'center', originY:'center', rx:12, ry:12 }); else shape=new fabric.Circle({ left:w/2, top:h/2, radius:Math.round(w*0.15), fill:color, originX:'center', originY:'center' }); canvas.add(shape); canvas.setActiveObject(shape); canvas.renderAll(); saveHistory(); }
+function addEmoji(emoji){ initCanvas(); const w=canvas.getWidth(); const t=new fabric.Text(emoji,{ left:w/2, top:canvas.getHeight()/2, originX:'center', originY:'center', fontSize:Math.round(w*0.15) }); canvas.add(t); canvas.setActiveObject(t); canvas.renderAll(); saveHistory(); }
+function addImage(e){ const file=e.target.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=function(ev){ initCanvas(); fabric.Image.fromURL(ev.target.result, function(img){ const w=canvas.getWidth(), h=canvas.getHeight(); const scale=Math.min((w*0.7)/img.width, (h*0.5)/img.height); img.set({ left:w/2, top:h/2, originX:'center', originY:'center', scaleX:scale, scaleY:scale }); canvas.add(img); canvas.setActiveObject(img); canvas.renderAll(); saveHistory(); }); }; reader.readAsDataURL(file); e.target.value=''; }
+function addImageAsBackground(){ const inp=document.getElementById('photoInput'); if(!inp.files[0]){ inp.click(); return; } const file=inp.files[0]; const reader=new FileReader(); reader.onload=function(ev){ initCanvas(); fabric.Image.fromURL(ev.target.result, function(img){ const w=canvas.getWidth(), h=canvas.getHeight(); const scale=Math.max(w/img.width, h/img.height); img.set({ left:w/2, top:h/2, originX:'center', originY:'center', scaleX:scale, scaleY:scale }); canvas.setBackgroundImage(img, canvas.renderAll.bind(canvas)); saveHistory(); }); }; reader.readAsDataURL(file); }
+function setCanvasBg(color){ if(!canvas) return; canvas.setBackgroundColor(color, canvas.renderAll.bind(canvas)); saveHistory(); }
+function clearCanvas(){ if(canvas){ canvas.clear(); canvas.setBackgroundColor('#0f172a', canvas.renderAll.bind(canvas)); saveHistory(); } }
+function exportPNG(scale=1){ if(!canvas) return; const dataURL=canvas.toDataURL({ format:'png', multiplier:scale||1 }); const a=document.createElement('a'); a.href=dataURL; a.download='dreamjosh-'+Date.now()+'.png'; a.click(); }
+
+/* FILTERS */
+function getActiveImage(){ if(!canvas) return null; const obj=canvas.getActiveObject(); if(obj&&obj.type==='image') return obj; const imgs=canvas.getObjects('image'); return imgs.length?imgs[imgs.length-1]:null; }
+function applyFilter(type){ const img=getActiveImage(); if(!img){ alert('पहले कोई फ़ोटो select करें (या जोड़ें)।'); return; } img.filters=img.filters||[]; if(type==='grayscale') img.filters.push(new fabric.Image.filters.Grayscale()); if(type==='sepia') img.filters.push(new fabric.Image.filters.Sepia()); if(type==='invert') img.filters.push(new fabric.Image.filters.Invert()); if(type==='blur') img.filters.push(new fabric.Image.filters.Blur({blur:0.3})); img.applyFilters(); canvas.renderAll(); saveHistory(); }
+function clearFilters(){ const img=getActiveImage(); if(!img) return; img.filters=[]; img.applyFilters(); canvas.renderAll(); saveHistory(); }
+function setFilterVal(kind, val){ const img=getActiveImage(); if(!img) return; const v=parseInt(val)/100; img.filters=img.filters||[]; const FilterMap={ brightness:fabric.Image.filters.Brightness, contrast:fabric.Image.filters.Contrast, saturation:fabric.Image.filters.Saturation }; const F=FilterMap[kind]; img.filters=img.filters.filter(f=>!(f instanceof F)); img.filters.push(new F({[kind]:v})); img.applyFilters(); canvas.renderAll(); document.getElementById(kind==='brightness'?'brVal':kind==='contrast'?'ctVal':'stVal').textContent=val; }
+
+/* ADJUST */
+function flipObject(axis){ const obj=canvas&&canvas.getActiveObject(); if(!obj) return; if(axis==='x') obj.set('flipX', !obj.flipX); else obj.set('flipY', !obj.flipY); canvas.renderAll(); saveHistory(); }
+function dupObject(){ const obj=canvas&&canvas.getActiveObject(); if(!obj) return; obj.clone(c=>{ c.set({left:obj.left+30, top:obj.top+30}); canvas.add(c); canvas.setActiveObject(c); canvas.renderAll(); saveHistory(); }); }
+function delObject(){ const obj=canvas&&canvas.getActiveObject(); if(!obj) return; canvas.remove(obj); canvas.renderAll(); saveHistory(); }
+function bringFront(){ const o=canvas&&canvas.getActiveObject(); if(o){ o.bringToFront(); canvas.renderAll(); saveHistory(); } }
+function sendBack(){ const o=canvas&&canvas.getActiveObject(); if(o){ o.sendToBack(); canvas.renderAll(); saveHistory(); } }
+function setOpacity(v){ const o=canvas&&canvas.getActiveObject(); if(o){ o.set('opacity', parseInt(v)/100); canvas.renderAll(); } document.getElementById('opVal').textContent=v; }
+function setRotation(v){ const o=canvas&&canvas.getActiveObject(); if(o){ o.set('angle', parseInt(v)); canvas.renderAll(); } document.getElementById('rotVal').textContent=v; }
+function cropPreset(ratio){ if(!canvas || !ratio) return; const [w,h]=ratio.split(':').map(Number); const base=600; let cw,ch; if(w>=h){ cw=base; ch=Math.round(base*h/w); } else { ch=base; cw=Math.round(base*w/h); } canvas.setWidth(cw); canvas.setHeight(ch); canvas.renderAll(); saveHistory(); }
+
+document.addEventListener('keydown', e=>{ if(!document.getElementById('editorPanel').classList.contains('open')) return; const tag=(e.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='textarea'||tag==='select') return; if(e.key==='Delete' || e.key==='Backspace'){ e.preventDefault(); delObject(); } if(e.ctrlKey && e.key.toLowerCase()==='z'){ e.preventDefault(); undo(); } if(e.ctrlKey && e.key.toLowerCase()==='y'){ e.preventDefault(); redo(); } if(e.ctrlKey && e.key.toLowerCase()==='d'){ e.preventDefault(); dupObject(); } });
+
+/* ABOUT */
+function renderAboutCards(){
+  const wrap=document.getElementById('aboutCards'); if(!wrap) return;
+  const brand=localStorage.getItem(BRAND_KEY) || DEFAULT_BRAND;
+  wrap.innerHTML=`
+    <div class="info-card"><h3><i class="fas fa-rocket"></i> What is ${brand}?</h3><p>${brand} Pro is a browser-based AI photo studio that helps you edit photos, create posters, stories, and thumbnails in seconds. No sign-up, no watermark, no cost.</p></div>
+    <div class="info-card"><h3><i class="fas fa-robot"></i> AI Face Studio</h3><p>Upload your face once — the site auto-generates 50 mood-based motivational posts (Josh, Sad, Happy, Working Hard) with different filters and layouts.</p></div>
+    <div class="info-card"><h3><i class="fas fa-check-circle"></i> Features</h3>
+      <ul>
+        <li><i class="fas fa-check"></i> AI Face Studio (50 mood-based templates)</li>
+        <li><i class="fas fa-check"></i> Canva-style editor with filters, crop, flip, rotate</li>
+        <li><i class="fas fa-check"></i> 4K PNG export</li>
+        <li><i class="fas fa-check"></i> Text, stickers, shapes, images</li>
+        <li><i class="fas fa-check"></i> Dark mode</li>
+        <li><i class="fas fa-check"></i> Admin-controlled logo, favicon & emoji</li>
+        <li><i class="fas fa-check"></i> Editable page text & colors</li>
+        <li><i class="fas fa-check"></i> Custom links manager</li>
+        <li><i class="fas fa-check"></i> Public / Private website mode</li>
+      </ul>
+    </div>
+    <div class="info-card"><h3><i class="fas fa-shield-alt"></i> Privacy</h3><p>Everything runs in your browser. Your photos, logo, brand name, colors, and designs are stored locally and never uploaded to any server.</p></div>`;
+}
+
+/* INIT */
+loadLogo(); loadBrand(); loadColors(); applyColors(getColors()); applyPageText();
+renderAboutCards(); renderTemplates(); renderLinksPage(); renderQuickLinks(); renderSiteStatus(); applySiteMode();
+updateFaceBar(); renderAIGrid();
+document.getElementById('footerYear').textContent=new Date().getFullYear();
+setTimeout(()=>{ loadBrand(); loadLogo(); }, 100);
+</script>
+</body>
+</html>
