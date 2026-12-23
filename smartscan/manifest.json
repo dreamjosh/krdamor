@@ -1,24 +1,26 @@
 {
   "name": "Dream Josh Smart Scan",
-  "short_name": "Smart Scan",
-  "description": "Dream Josh Smart Scan – Professional Offline Document Scanner with Auto Deskew, Color Clean, OCR, QR, Signature & PDF Tools.",
-  "start_url": "/smartscan/index.html",
-  "scope": "/smartscan/",
+  "short_name": "DJ Scan",
+  "description": "Professional Offline Document Scanner – Scan, OCR, PDF tools",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#1b3446",
   "theme_color": "#1b3446",
   "lang": "en",
-  "categories": ["productivity", "utilities"],
+  "dir": "ltr",
+  "categories": ["productivity", "utilities", "business"],
+  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/smartscan/icons/icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/smartscan/icons/icon-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -26,25 +28,25 @@
   ],
   "shortcuts": [
     {
-      "name": "Scan Now",
+      "name": "Scan Document",
       "short_name": "Scan",
-      "description": "Open live camera scanner",
-      "url": "/smartscan/index.html?action=scan",
-      "icons": [{ "src": "/smartscan/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "description": "Open camera to scan",
+      "url": "./index.html?action=scan",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Import PDF",
-      "short_name": "Import",
-      "description": "Import phone files / PDFs",
-      "url": "/smartscan/index.html?action=import",
-      "icons": [{ "src": "/smartscan/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "name": "PDF Tools",
+      "short_name": "Tools",
+      "description": "Open PDF tools",
+      "url": "./index.html?action=tools",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "OCR Extract",
-      "short_name": "OCR",
-      "description": "Open OCR text extract",
-      "url": "/smartscan/index.html?action=ocr",
-      "icons": [{ "src": "/smartscan/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "name": "QR Scanner",
+      "short_name": "QR",
+      "description": "Scan QR code",
+      "url": "./index.html?action=qr",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
