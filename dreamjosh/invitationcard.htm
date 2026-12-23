@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>शादी की पत्रिका — सभी प्रकार</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+  body{background:linear-gradient(135deg,#8e2de2,#4a00e0);min-height:100vh;padding:15px;}
+  .container{max-width:1400px;margin:auto;}
+  h1{text-align:center;color:#ffd700;margin-bottom:6px;font-size:2rem;text-shadow:2px 2px 6px rgba(0,0,0,.4);}
+  .subtitle{text-align:center;color:#fff;opacity:.9;margin-bottom:18px;font-size:.95rem;}
+
+  /* Type selector grid */
+  .type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:18px;}
+  .type-grid button{padding:12px 8px;border:none;border-radius:12px;cursor:pointer;
+    background:rgba(255,255,255,.15);color:#fff;font-size:.85rem;font-weight:600;
+    transition:.3s;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);
+    display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .type-grid button .ic{font-size:1.4rem;}
+  .type-grid button:hover,.type-grid button.active{background:#ffd700;color:#4a00e0;transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,215,0,.3);}
+
+  .layout{display:grid;grid-template-columns:420px 1fr;gap:18px;}
+  @media(max-width:950px){.layout{grid-template-columns:1fr;}}
+
+  .panel{background:#fff;border-radius:18px;padding:20px;box-shadow:0 15px 40px rgba(0,0,0,.3);}
+  .panel h2{color:#764ba2;margin-bottom:12px;font-size:1.15rem;border-bottom:2px solid #eee;padding-bottom:8px;}
+
+  .form-group{margin-bottom:11px;}
+  .form-group label{display:block;margin-bottom:4px;color:#333;font-weight:600;font-size:.82rem;}
+  .form-group input,.form-group textarea,.form-group select{
+    width:100%;padding:9px 12px;border:2px solid #e0e0e0;border-radius:9px;font-size:.92rem;transition:.2s;}
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+    border-color:#764ba2;outline:none;box-shadow:0 0 0 3px rgba(118,75,162,.1);}
+  .form-group textarea{resize:vertical;min-height:55px;}
+
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+  .btn-generate{width:100%;padding:13px;border:none;border-radius:11px;cursor:pointer;
+    background:linear-gradient(135deg,#8e2de2,#4a00e0);color:#fff;font-size:1rem;font-weight:700;transition:.3s;margin-top:5px;}
+  .btn-generate:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(142,45,226,.4);}
+
+  .preview-panel{display:flex;flex-direction:column;}
+  .preview-area{flex:1;min-height:600px;display:flex;align-items:center;justify-content:center;
+    background:#f0f0f0;border-radius:14px;padding:18px;overflow:auto;}
+  .placeholder{color:#aaa;text-align:center;font-size:.95rem;}
+
+  /* ===== CARD BASE ===== */
+  .card-output{width:100%;max-width:520px;min-height:560px;border-radius:16px;
+    padding:30px;position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.3);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;animation:popIn .35s ease;}
+  @keyframes popIn{from{transform:scale(.92);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .bg-layer{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0;}
+  .content-layer{position:relative;z-index:2;width:100%;}
+
+  /* Common elements */
+  .card-output .emoji{font-size:2.4rem;margin-bottom:6px;}
+  .card-output .title{font-size:1.7rem;font-weight:900;margin-bottom:8px;letter-spacing:1px;}
+  .card-output .subtitle-c{font-size:.95rem;opacity:.85;margin-bottom:10px;letter-spacing:2px;text-transform:uppercase;}
+  .card-output .name{font-size:1.5rem;font-weight:800;margin:6px 0;}
+  .card-output .amp{font-size:1.4rem;font-weight:700;color:#ffd700;margin:2px 0;}
+  .card-output .msg{font-size:.98rem;line-height:1.7;margin:10px 0;}
+  .card-output .date{font-size:1rem;font-weight:700;background:rgba(255,215,0,.25);padding:6px 16px;border-radius:20px;margin-top:8px;display:inline-block;}
+  .card-output .place{font-size:.92rem;margin-top:5px;}
+  .card-output .footer-note{margin-top:14px;font-size:.88rem;opacity:.9;font-style:italic;
+    border-top:1px solid rgba(255,255,255,.4);padding-top:8px;width:100%;}
+  .card-output .divider{width:80px;height:2px;background:currentColor;opacity:.5;margin:10px auto;}
+
+  /* ===== 12 MARRIAGE DESIGNS ===== */
+
+  /* 1. Royal Purple */
+  .style-royal{background:linear-gradient(135deg,#8e2de2,#4a00e0);color:#fff;border:3px solid #ffd700;}
+  .style-royal .title{color:#ffd700;}
+  .style-royal .name{color:#fff;}
+
+  /* 2. Floral Pink */
+  .style-floral{background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);color:#8e2de2;border:3px solid #fff;}
+  .style-floral .title{color:#c0392b;}
+  .style-floral .name{color:#764ba2;}
+  .style-floral .amp{color:#c0392b;}
+  .style-floral .date{background:rgba(192,57,43,.2);color:#c0392b;}
+  .style-floral .footer-note{border-top-color:rgba(142,45,226,.3);}
+
+  /* 3. Minimal White */
+  .style-minimal{background:#fff;color:#2c3e50;border:2px solid #2c3e50;}
+  .style-minimal .title{color:#2c3e50;letter-spacing:3px;}
+  .style-minimal .name{color:#2c3e50;}
+  .style-minimal .amp{color:#c0392b;}
+  .style-minimal .date{background:rgba(44,62,80,.12);color:#2c3e50;}
+  .style-minimal .footer-note{border-top-color:rgba(44,62,80,.3);}
+
+  /* 4. Gold Luxury */
+  .style-gold{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);color:#ffd700;border:3px double #ffd700;}
+  .style-gold .title{color:#ffd700;letter-spacing:2px;}
+  .style-gold .name{color:#fff;}
+  .style-gold .amp{color:#ffd700;}
+
+  /* 5. Starry Night */
+  .style-starry{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;border:2px solid #ffd700;}
+  .style-starry .title{color:#ffd700;}
+  .style-starry .name{color:#fff;}
+
+  /* 6. Traditional Red */
+  .style-traditional{background:linear-gradient(135deg,#c0392b,#8e2de2);color:#fff;border:4px double #ffd700;}
+  .style-traditional .title{color:#ffd700;}
+  .style-traditional .name{color:#fff;}
+
+  /* 7. Royal Blue */
+  .style-royalblue{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff;border:3px solid #ffd700;}
+  .style-royalblue .title{color:#ffd700;}
+  .style-royalblue .name{color:#fff;}
+
+  /* 8. Rose Gold */
+  .style-rosegold{background:linear-gradient(135deg,#f8b195,#f67280,#c06c84);color:#fff;border:3px solid #fff;}
+  .style-rosegold .title{color:#fff;text-shadow:1px 1px 4px rgba(0,0,0,.3);}
+  .style-rosegold .name{color:#fff;text-shadow:1px 1px 4px rgba(0,0,0,.3);}
+  .style-rosegold .amp{color:#ffd700;}
+
+  /* 9. Emerald Green */
+  .style-emerald{background:linear-gradient(135deg,#134e5e,#71b280);color:#fff;border:3px solid #ffd700;}
+  .style-emerald .title{color:#ffd700;}
+  .style-emerald .name{color:#fff;}
+
+  /* 10. Peacock */
+  .style-peacock{background:linear-gradient(135deg,#005c97,#363795);color:#fff;border:3px solid #00d2ff;}
+  .style-peacock .title{color:#00d2ff;}
+  .style-peacock .name{color:#fff;}
+  .style-peacock .amp{color:#00d2ff;}
+
+  /* 11. Maroon Classic */
+  .style-maroon{background:linear-gradient(135deg,#4a0000,#800020);color:#ffd700;border:3px double #ffd700;}
+  .style-maroon .title{color:#ffd700;}
+  .style-maroon .name{color:#fff;}
+
+  /* 12. Pastel Dream */
+  .style-pastel{background:linear-gradient(135deg,#a8edea,#fed6e3,#fbc2eb);color:#5b2c6f;border:3px solid #fff;}
+  .style-pastel .title{color:#5b2c6f;}
+  .style-pastel .name{color:#8e2de2;}
+  .style-pastel .amp{color:#c0392b;}
+  .style-pastel .date{background:rgba(91,44,111,.15);color:#5b2c6f;}
+  .style-pastel .footer-note{border-top-color:rgba(91,44,111,.3);}
+
+  /* Actions */
+  .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+  .actions button{flex:1;padding:11px;border:none;border-radius:9px;cursor:pointer;font-weight:700;font-size:.88rem;min-width:90px;}
+  .btn-copy{background:#3498db;color:#fff;}
+  .btn-copy:hover{background:#2980b9;}
+  .btn-download{background:#2ecc71;color:#fff;}
+  .btn-download:hover{background:#27ae60;}
+  .btn-print{background:#e67e22;color:#fff;}
+  .btn-print:hover{background:#d35400;}
+  .btn-demo{background:#9b59b6;color:#fff;padding:7px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600;}
+  .btn-demo:hover{background:#8e44ad;}
+
+  .hint{font-size:.75rem;color:#888;margin-top:3px;}
+
+  .print-area{display:none;}
+  @media print{
+    body *{visibility:hidden;}
+    #printTarget,#printTarget *{visibility:visible;}
+    #printTarget{position:absolute;left:0;top:0;width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>💍 शादी की पत्रिका</h1>
+  <p class="subtitle">12 प्रकार के मैरिज कार्ड • प्रिंट-रेडी • डेमो रेडी • इमेज कस्टमाइज़ेशन</p>
+
+  <!-- 12 Type Grid -->
+  <div class="type-grid" id="typeGrid">
+    <button data-type="royal" class="active"><span class="ic">👑</span>Royal Purple</button>
+    <button data-type="floral"><span class="ic">🌸</span>Floral Pink</button>
+    <button data-type="minimal"><span class="ic">◻️</span>Minimal White</button>
+    <button data-type="gold"><span class="ic">🏆</span>Gold Luxury</button>
+    <button data-type="starry"><span class="ic">⭐</span>Starry Night</button>
+    <button data-type="traditional"><span class="ic">🪔</span>Traditional</button>
+    <button data-type="royalblue"><span class="ic">💙</span>Royal Blue</button>
+    <button data-type="rosegold"><span class="ic">🌹</span>Rose Gold</button>
+    <button data-type="emerald"><span class="ic">💚</span>Emerald</button>
+    <button data-type="peacock"><span class="ic">🦚</span>Peacock</button>
+    <button data-type="maroon"><span class="ic">🍷</span>Maroon</button>
+    <button data-type="pastel"><span class="ic">🌈</span>Pastel Dream</button>
+  </div>
+
+  <div class="layout">
+    <!-- FORM -->
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;border:none;padding:0;">📝 पत्रिका फॉर्म</h2>
+        <button class="btn-demo" onclick="fillDemo()">🎲 डेमो भरें</button>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label>वर (Groom) का नाम *</label>
+          <input type="text" id="fGroom" placeholder="राहुल शर्मा">
+        </div>
+        <div class="form-group">
+          <label>वधू (Bride) का नाम *</label>
+          <input type="text" id="fBride" placeholder="प्रिया सिंह">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label>विवाह दिनांक *</label>
+          <input type="text" id="fDate" placeholder="25 दिसंबर 2025">
+        </div>
+        <div class="form-group">
+          <label>विवाह समय</label>
+          <input type="text" id="fTime" placeholder="शुभ मुहूर्त: सुबह 10:30">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>विवाह स्थान *</label>
+        <input type="text" id="fPlace" placeholder="होटल ग्रैंड, दिल्ली">
+      </div>
+
+      <div class="form-group">
+        <label>संदेश / निमंत्रण वाक्य</label>
+        <textarea id="fMsg" placeholder="विवाह के पावन अवसर पर आप सादर आमंत्रित हैं..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>आमंत्रक (Sender) *</label>
+        <input type="text" id="fSender" placeholder="शर्मा व सिंह परिवार">
+      </div>
+
+      <div class="form-group">
+        <label>विशेष आमंत्रण (वैकल्पिक)</label>
+        <input type="text" id="fSpecial" placeholder="सपरिवार सादर आमंत्रण">
+      </div>
+
+      <div class="form-group">
+        <label>RSVP (संपर्क)</label>
+        <input type="text" id="fRsvp" placeholder="+91 98765 43210">
+      </div>
+
+      <!-- Background image -->
+      <div class="form-group">
+        <label>🖼️ बैकग्राउंड इमेज (वैकल्पिक)</label>
+        <input type="file" id="bgImage" accept="image/*" onchange="handleBgImage(event)">
+      </div>
+      <div class="form-group" id="opacityGroup" style="display:none;">
+        <label>इमेज ओपेसिटी: <span id="opacityVal">40%</span></label>
+        <input type="range" id="bgOpacity" min="10" max="90" value="40" oninput="updateOpacity(this.value)">
+      </div>
+
+      <div class="form-group">
+        <label>📐 प्रिंट साइज़</label>
+        <select id="cardSize">
+          <option value="a4">A4 — प्रिंट (210×297mm)</option>
+          <option value="a5" selected>A5 — फोल्ड कार्ड (148×210mm)</option>
+          <option value="photo">4×6 इंच — फोटो कार्ड</option>
+          <option value="square">6×6 इंच — स्क्वायर</option>
+        </select>
+      </div>
+
+      <button class="btn-generate" onclick="generateCard()">✨ पत्रिका बनाएं</button>
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="panel preview-panel">
+      <h2>📄 पत्रिका प्रीव्यू</h2>
+      <div class="preview-area" id="previewArea">
+        <p class="placeholder">← फॉर्म भरें और "पत्रिका बनाएं" दबाएं<br><br>या 🎲 डेमो भरें बटन दबाएं</p>
+      </div>
+      <div class="actions">
+        <button class="btn-copy" onclick="copyCardText()">📋 कॉपी</button>
+        <button class="btn-download" onclick="downloadCard()">⬇️ PNG डाउनलोड</button>
+        <button class="btn-print" onclick="printCard()">🖨️ प्रिंट</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="printTarget" class="print-area"></div>
+
+<script>
+let currentType = 'royal';
+let bgImageData = null;
+let bgOpacityVal = 40;
+
+// Type selector
+document.querySelectorAll('#typeGrid button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#typeGrid button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentType = btn.dataset.type;
+    generateCard();
+  });
+});
+
+// Demo data per type
+const demos = {
+  royal:      {groom:'राहुल शर्मा', bride:'प्रिया सिंह', date:'25 दिसंबर 2025', time:'शुभ मुहूर्त: सुबह 10:30', place:'होटल ग्रैंड, दिल्ली', msg:'विवाह के पावन अवसर पर आप सादर आमंत्रित हैं।', sender:'शर्मा व सिंह परिवार', special:'सपरिवार सादर आमंत्रण', rsvp:'+91 98765 43210'},
+  floral:     {groom:'अमित वर्मा', bride:'नेहा गुप्ता', date:'14 फरवरी 2026', time:'शुभ मुहूर्त: दोपहर 12:00', place:'गार्डन वेडिंग, जयपुर', msg:'प्रेम के पवित्र बंधन में बंधने जा रहे हैं — आपका आशीर्वाद चाहिए।', sender:'वर्मा व गुप्ता परिवार', special:'आपकी उपस्थिति हमारा सौभाग्य', rsvp:'+91 91234 56789'},
+  minimal:    {groom:'विकास', bride:'अंजलि', date:'10 मार्च 2026', time:'शुभ मुहूर्त: सायं 6:00', place:'राधे पैलेस, मथुरा', msg:'हमारे विवाह के शुभ अवसर पर आप सादर आमंत्रित हैं।', sender:'विकास व अंजलि', special:'', rsvp:'+91 99887 76655'},
+  gold:       {groom:'सूर्यकांत', bride:'चाँदनी', date:'20 अप्रैल 2026', time:'शुभ मुहूर्त: प्रातः 8:00', place:'ताज होटल, मुंबई', msg:'सोने की तरह चमकता आपका आशीर्वाद हमें चाहिए।', sender:'परिवार', special:'सादर आमंत्रण', rsvp:'+91 90000 11111'},
+  starry:     {groom:'आकाश', bride:'तारा', date:'5 मई 2026', time:'शुभ मुहूर्त: रात्रि 8:00', place:'स्टार पैलेस, बैंगलोर', msg:'तारों की गवाही में हमारा विवाह — आप सादर आमंत्रित हैं।', sender:'आकाश व तारा', special:'', rsvp:'+91 88888 22222'},
+  traditional:{groom:'राम', bride:'सीता', date:'15 जून 2026', time:'शुभ मुहूर्त: प्रातः 6:00', place:'अयोध्या धाम', msg:'पारंपरिक विधि से विवाह — आपकी उपस्थिति अनिवार्य है।', sender:'रघुकुल परिवार', special:'सपरिवार', rsvp:'+91 77777 33333'},
+  royalblue:  {groom:'रॉयल', bride:'ब्लू', date:'25 जुलाई 2026', time:'शुभ मुहूर्त: दोपहर 1:00', place:'ब्लू पैलेस, उदयपुर', msg:'शाही अंदाज में विवाह — आप सादर आमंत्रित हैं।', sender:'रॉयल परिवार', special:'', rsvp:'+91 66666 44444'},
+  rosegold:   {groom:'गुलाब', bride:'गुल', date:'10 अगस्त 2026', time:'शुभ मुहूर्त: सायं 5:00', place:'रोज़ गार्डन, पुणे', msg:'गुलाबी सपनों का विवाह — आपका आशीर्वाद चाहिए।', sender:'गुलाब परिवार', special:'', rsvp:'+91 55555 55555'},
+  emerald:    {groom:'हरित', bride:'पन्ना', date:'20 सितंबर 2026', time:'शुभ मुहूर्त: प्रातः 9:00', place:'हिल्टन, गोवा', msg:'हरे-भरे सपनों का विवाह — आप सादर आमंत्रित हैं।', sender:'हरित परिवार', special:'', rsvp:'+91 44444 66666'},
+  peacock:    {groom:'मोर', bride:'मोरनी', date:'5 अक्टूबर 2026', time:'शुभ मुहूर्त: दोपहर 12:00', place:'पीकॉक हॉल, जोधपुर', msg:'मोर के पंखों सा रंगीन विवाह — आप सादर आमंत्रित हैं।', sender:'मोर परिवार', special:'', rsvp:'+91 33333 77777'},
+  maroon:     {groom:'मैरून', bride:'रानी', date:'10 नवंबर 2026', time:'शुभ मुहूर्त: सायं 7:00', place:'मैरून पैलेस, लखनऊ', msg:'गहरे प्रेम का विवाह — आपकी उपस्थिति चाहिए।', sender:'मैरून परिवार', special:'', rsvp:'+91 22222 88888'},
+  pastel:     {groom:'पेस्टल', bride:'रंग', date:'25 दिसंबर 2026', time:'शुभ मुहूर्त: प्रातः 10:00', place:'पेस्टल गार्डन, चंडीगढ़', msg:'कोमल रंगों का विवाह — आप सादर आमंत्रित हैं।', sender:'पेस्टल परिवार', special:'', rsvp:'+91 11111 99999'}
+};
+
+function fillDemo(){
+  const d = demos[currentType];
+  document.getElementById('fGroom').value = d.groom;
+  document.getElementById('fBride').value = d.bride;
+  document.getElementById('fDate').value = d.date;
+  document.getElementById('fTime').value = d.time;
+  document.getElementById('fPlace').value = d.place;
+  document.getElementById('fMsg').value = d.msg;
+  document.getElementById('fSender').value = d.sender;
+  document.getElementById('fSpecial').value = d.special || '';
+  document.getElementById('fRsvp').value = d.rsvp || '';
+  generateCard();
+}
+
+// Background image
+function handleBgImage(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    bgImageData = ev.target.result;
+    document.getElementById('opacityGroup').style.display='block';
+    generateCard();
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateOpacity(val){
+  bgOpacityVal = val;
+  document.getElementById('opacityVal').textContent = val+'%';
+  generateCard();
+}
+
+// Generate card
+function generateCard(){
+  const groom = document.getElementById('fGroom').value.trim() || 'वर';
+  const bride = document.getElementById('fBride').value.trim() || 'वधू';
+  const date = document.getElementById('fDate').value.trim() || 'शीघ्र';
+  const time = document.getElementById('fTime').value.trim();
+  const place = document.getElementById('fPlace').value.trim();
+  const msg = document.getElementById('fMsg').value.trim();
+  const sender = document.getElementById('fSender').value.trim() || 'परिवार';
+  const special = document.getElementById('fSpecial').value.trim();
+  const rsvp = document.getElementById('fRsvp').value.trim();
+
+  const area = document.getElementById('previewArea');
+  const styleClass = 'style-'+currentType;
+
+  const bgLayer = bgImageData
+    ? `<div class="bg-layer" style="background-image:url('${bgImageData}');opacity:${bgOpacityVal/100};"></div>`
+    : '';
+
+  const emojiMap = {
+    royal:'👑💍', floral:'🌸💐', minimal:'◻️💍', gold:'🏆💎',
+    starry:'⭐🌙', traditional:'🪔🌺', royalblue:'💙👑', rosegold:'🌹💍',
+    emerald:'💚🌿', peacock:'🦚💙', maroon:'🍷👑', pastel:'🌈🌸'
+  };
+
+  const contentHTML = `
+    <div class="emoji">${emojiMap[currentType] || '💍'}</div>
+    <div class="subtitle-c">शुभ विवाह</div>
+    <div class="title">विवाह आमंत्रण</div>
+    <div class="divider"></div>
+    <div class="name">${groom}</div>
+    <div class="amp">&</div>
+    <div class="name">${bride}</div>
+    <div class="divider"></div>
+    <div class="msg">${msg || 'विवाह के पावन अवसर पर आप सादर आमंत्रित हैं।'}</div>
+    <div class="date">📅 ${date}</div>
+    ${time?`<div class="place">🕐 ${time}</div>`:''}
+    ${place?`<div class="place">📍 ${place}</div>`:''}
+    ${special?`<div class="place" style="margin-top:8px;font-weight:600;">✨ ${special}</div>`:''}
+    ${rsvp?`<div class="place" style="margin-top:8px;">📞 RSVP: ${rsvp}</div>`:''}
+    <div class="footer-note">सादर — ${sender}</div>`;
+
+  area.innerHTML = `
+    <div class="card-output ${styleClass}" id="cardOutput">
+      ${bgLayer}
+      <div class="content-layer">${contentHTML}</div>
+    </div>`;
+}
+
+// Size pixels at 300 DPI
+function getSizePixels(){
+  const size = document.getElementById('cardSize').value;
+  const map = {
+    a4:    {w:210*11.81, h:297*11.81, label:'A4_210x297mm'},
+    a5:    {w:148*11.81, h:210*11.81
