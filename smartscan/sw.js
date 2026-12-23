@@ -2,8 +2,11 @@
 const CACHE_NAME = 'dreamjosh-smartscan-v1';
 const ASSETS = [
   './',
-  './SmartScan.html',
+  './Smartscan.html',
   './manifest.json'
+   '/logo.png',
+    '/icons/icon-192.png',
+    '/icons/icon-512.png'
 ];
 
 // Install – cache core assets
