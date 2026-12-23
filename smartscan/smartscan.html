@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#1b3446">
 <title>Dream Josh Smart Scan</title>
-<meta name="description" content="Dream Josh Smart Scan – Professional Offline Document Scanner with Auto Deskew, Perspective, Color Clean, OCR, Multi-Page, Share, PDF/JPG/PNG.">
+<meta name="description" content="Dream Josh Smart Scan – Professional Offline Document Scanner.">
 <link rel="manifest" href="./manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -13,23 +13,47 @@
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
   :root{
     --brand:#0b8ce8; --brand-dark:#026aa7; --brand-light:#e8f4fd;
     --navy:#1b3446; --bg:#f5f6f8; --card:#ffffff; --text:#1f2937;
     --muted:#6b7280; --border:#e5e7eb; --radius:16px;
     --camera-blue:#0b8ce8; --danger:#ef4444; --ok:#16a34a;
-    --glass: rgba(255,255,255,.72);
   }
   body.dark{
     --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --border:#334155;
-    --navy:#0b1622; --brand-light:#1e3a5f; --glass: rgba(30,41,59,.7);
+    --navy:#0b1622; --brand-light:#1e3a5f;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{width:100%;height:100%;}
   body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;overflow-x:hidden;transition:background .25s;padding-bottom:72px;}
   button{font-family:inherit;}
 
+  /* PC BLOCKER */
+  #pcBlocker{
+    position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#1b3446,#0b8ce8);
+    display:none;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center;
+  }
+  #pcBlocker .pc-card{
+    max-width:480px;width:100%;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.4);
+  }
+  #pcBlocker .pc-emoji{font-size:64px;margin-bottom:10px;}
+  #pcBlocker h1{font-size:22px;font-weight:900;margin-bottom:8px;}
+  #pcBlocker p{font-size:14px;opacity:.92;margin-bottom:18px;line-height:1.6;}
+  #pcBlocker .btn-install{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;background:#fff;color:#0b8ce8;font-weight:800;font-size:16px;
+    padding:14px 18px;border-radius:14px;border:none;cursor:pointer;margin-bottom:10px;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+  #pcBlocker .btn-install:active{transform:scale(.98);}
+  #pcBlocker .qr-box{background:#fff;padding:12px;border-radius:14px;display:inline-block;margin-top:10px;}
+  #pcBlocker .qr-box canvas,#pcBlocker .qr-box img{display:block;}
+  #pcBlocker .small{font-size:12px;opacity:.8;margin-top:10px;}
+
+  /* APP LAYOUT */
   @media (min-width:768px){
     .home-content{max-width:1200px;padding:20px 32px 130px;}
     .appbar{height:68px;padding:0 32px;}
@@ -48,10 +72,6 @@
     .doc-thumb-wrap{width:68px;height:86px;}
     .doc-title{font-size:18px;}
   }
-  body::-webkit-scrollbar{width:8px;}
-  body::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px;}
-
-  .glass{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25);}
 
   /* APP BAR */
   .appbar{position:sticky;top:0;z-index:120;background:var(--navy);color:#fff;height:58px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 16px rgba(0,0,0,.3);}
@@ -253,16 +273,22 @@
 
   .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:30px;font-weight:700;z-index:950;box-shadow:0 8px 22px rgba(0,0,0,.4);font-size:13px;max-width:90vw;text-align:center;display:flex;align-items:center;gap:10px;}
   .toast button{background:var(--brand);color:#fff;border:none;padding:4px 10px;border-radius:14px;font-weight:800;font-size:12px;cursor:pointer;}
-  .skeleton{background:linear-gradient(90deg,#e5e7eb 25%,#f3f4f6 50%,#e5e7eb 75%);background-size:200% 100%;animation:skel 1.2s infinite;border-radius:14px;height:72px;margin-bottom:10px;}
-  @keyframes skel{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
   #sigPad{width:100%;height:200px;border:1.5px dashed var(--border);border-radius:12px;background:#fff;touch-action:none;}
-  .onboard-step{text-align:center;padding:20px 10px;}
-  .onboard-step .emoji{font-size:54px;}
-  .onboard-step h4{font-size:18px;margin:12px 0 6px;}
-  .onboard-step p{font-size:13px;color:var(--muted);}
 </style>
 </head>
 <body>
+
+<!-- PC/LAPTOP BLOCKER -->
+<div id="pcBlocker">
+  <div class="pc-card">
+    <div class="pc-emoji">📱</div>
+    <h1>Android Only App</h1>
+    <p>Dream Josh Smart Scan works on Android phones. Scan the QR code with your Android phone to open & install, or tap below to install on Android.</p>
+    <button class="btn-install" onclick="tryInstallOnAndroid()">⬇️ Install This App on Android</button>
+    <div class="qr-box" id="qrBox"></div>
+    <div class="small">Or scan this QR with your phone camera</div>
+  </div>
+</div>
 
 <!-- TOP BAR -->
 <header class="appbar">
@@ -484,274 +510,52 @@
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal-box" id="modalBox"></div></div>
 
 <script>
-const $ = s => document.querySelector(s);
-const $$ = s => document.querySelectorAll(s);
-function haptic(){ if(navigator.vibrate) navigator.vibrate(10); }
-function toast(msg, undoFn){
-  const old = document.querySelector('.toast'); if(old) old.remove();
-  const el = document.createElement('div'); el.className='toast';
-  const span = document.createElement('span'); span.textContent = msg; el.appendChild(span);
-  if(undoFn){ const b=document.createElement('button'); b.textContent='UNDO'; b.onclick=()=>{ undoFn(); el.remove(); }; el.appendChild(b); }
-  document.body.appendChild(el); setTimeout(()=>el.remove(), undoFn?4000:2400);
-}
-function readFile(file){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=e=>res(e.target.result); fr.onerror=rej; fr.readAsDataURL(file); }); }
-function loadImage(src){ return new Promise((res,rej)=>{ const img=new Image(); img.onload=()=>res(img); img.onerror=rej; img.src=src; }); }
-
-/* Keep your existing fullscreen behaviour unchanged (no auto/forced changes) */
-
-/* DB */
-const DB_NAME='dreamjosh_db', STORE_NAME='docs'; let db=null;
-function openDB(){ return new Promise(resolve=>{ try{ const req=indexedDB.open(DB_NAME,1); req.onupgradeneeded=e=>{ const d=e.target.result; if(!d.objectStoreNames.contains(STORE_NAME)) d.createObjectStore(STORE_NAME,{keyPath:'id'}); }; req.onsuccess=e=>{ db=e.target.result; resolve(db); }; req.onerror=()=>resolve(null); }catch(_){ resolve(null); } }); }
-let savedDocs=[]; let folders=['DreamJosh Smart Scan','Personal','Bank','College','Office'];
-let appState={ filterMode:'all', tab:'home', sort:'new', view:'list', dark:false, lang:'en', addPageNumbers:true,
-  dateFormat:'DD/MM/YYYY', toolsShortcut:true, showTags:true, showFavHome:true, showRecentHome:true, recentDocCount:50,
-  pdfSettings:'A4 Portrait', newDocNameFormat:'DreamJosh_{DATE}_{TIME}', scanQuality:'High quality', defaultColorFilter:'Color',
-  cloudSync:false, protectDoc:false, autoSaveGallery:true, ocrLang:'Auto', analytics:true, emailAddress:'',
-  systemGallery:false, cameraAsHome:false, systemCamera:false, captureSound:true, volumeCapture:false, folderNavPath:true, pin:'',
-  autoCapture:false, onboardingDone:false };
-
-async function loadAppData(){
-  try{ const st=JSON.parse(localStorage.getItem('dj_state')||'{}'); Object.assign(appState, st); appState.cameraAsHome=false; }catch(_){}
-  try{ const fl=JSON.parse(localStorage.getItem('dj_folders')||'null'); if(Array.isArray(fl)&&fl.length) folders=fl; }catch(_){}
-  if(appState.dark) document.body.classList.add('dark');
-  await openDB();
-  if(db){ savedDocs=await new Promise(resolve=>{ const tx=db.transaction(STORE_NAME,'readonly'); const req=tx.objectStore(STORE_NAME).getAll(); req.onsuccess=()=>resolve(req.result||[]); req.onerror=()=>resolve([]); }); }
-  if(!savedDocs||savedDocs.length===0){ try{ savedDocs=JSON.parse(localStorage.getItem('dj_docs')||'[]'); }catch(_){ savedDocs=[]; } }
-  savedDocs.forEach(d=>{ if(!d.id) d.id='doc_'+Math.random().toString(36).slice(2); if(!d.folder) d.folder='DreamJosh Smart Scan'; if(typeof d.fav!=='boolean') d.fav=false; if(typeof d.trashed!=='boolean') d.trashed=false; if(!Array.isArray(d.tags)) d.tags=[]; });
-  renderHomeDocs(); renderFolders();
-}
-async function persistDocs(){ try{ localStorage.setItem('dj_docs', JSON.stringify(savedDocs)); }catch(_){} if(db){ await new Promise(resolve=>{ const tx=db.transaction(STORE_NAME,'readwrite'); const store=tx.objectStore(STORE_NAME); store.clear(); savedDocs.forEach(d=>store.put(d)); tx.oncomplete=resolve; tx.onerror=resolve; }); } }
-function saveState(){ try{ localStorage.setItem('dj_state', JSON.stringify(appState)); }catch(_){} try{ localStorage.setItem('dj_folders', JSON.stringify(folders)); }catch(_){} }
-
-function switchTab(name, el){
-  appState.tab=name; $$('.top-tab').forEach(t=>t.classList.remove('active')); if(el) el.classList.add('active');
-  $('#homeTab').style.display=name==='home'?'block':'none'; $('#pdfTab').style.display=name==='pdf'?'block':'none'; $('#idTab').style.display=name==='id'?'block':'none'; $('#qrTab').style.display=name==='qr'?'block':'none';
-}
-function toggleDarkMode(){ appState.dark=!appState.dark; document.body.classList.toggle('dark', appState.dark); saveState(); toast(appState.dark?'🌙 Dark ON':'☀️ Light ON'); }
-function setFilter(f, el){ appState.filterMode=f; $$('.f-chip').forEach(c=>c.classList.remove('active')); if(el) el.classList.add('active'); renderHomeDocs(); }
-function addFolderPrompt(){ const name=prompt('Enter new folder name:'); if(name&&name.trim()){ if(!folders.includes(name.trim())) folders.push(name.trim()); saveState(); renderFolders(); toast('📁 Folder added'); } }
-function renderFolders(){
-  const fl=$('#folderList'); $('#folderHeading').textContent=`Folders (${folders.length})`;
-  fl.innerHTML=folders.map(f=>{ const count=savedDocs.filter(d=>!d.trashed&&d.folder===f).length; return `<div class="folder-card" onclick="filterByFolder('${escapeHtml(f)}')"><div class="folder-icon"></div><div class="folder-info"><div class="folder-name">${escapeHtml(f)}</div><div class="folder-meta">${formatDate(Date.now())} <span class="pill">${count}</span></div></div><button class="doc-more" onclick="event.stopPropagation();renameFolder('${escapeHtml(f)}')">⋮</button></div>`; }).join('');
-}
-function renameFolder(oldName){ const nn=prompt('Rename folder:',oldName); if(nn&&nn.trim()&&nn.trim()!==oldName){ const idx=folders.indexOf(oldName); if(idx>=0) folders[idx]=nn.trim(); savedDocs.forEach(d=>{ if(d.folder===oldName) d.folder=nn.trim(); }); saveState(); persistDocs(); renderFolders(); renderHomeDocs(); toast('✏️ Renamed'); } }
-function filterByFolder(name){ appState.filterMode='folder:'+name; renderHomeDocs(); toast('📁 '+name); }
-function calcDocSizeKB(doc){ let bytes=0; (doc.pages||[]).forEach(p=>bytes+=(p?p.length:0)); return Math.max(1, Math.round(bytes/1024*0.75)); }
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-function formatDate(ts){ const d=new Date(ts); const dd=String(d.getDate()).padStart(2,'0'), mm=String(d.getMonth()+1).padStart(2,'0'), yyyy=d.getFullYear(), hh=String(d.getHours()).padStart(2,'0'), mi=String(d.getMinutes()).padStart(2,'0'); return `${dd}/${mm}/${yyyy} ${hh}:${mi}`; }
-function focusHomeSearch(){ toast('🔍 Search'); }
-function toggleViewMode(){ appState.view=appState.view==='list'?'grid':'list'; $('#viewToggleBtn').textContent=appState.view==='list'?'☰':'⊞'; saveState(); renderHomeDocs(); }
-function renderHomeDocs(){
-  const list=$('#docList'), heading=$('#docHeading'); list.className='doc-grid'+(appState.view==='grid'?' grid-view':'');
-  let docs=[...savedDocs];
-  if(appState.filterMode==='fav') docs=docs.filter(d=>d.fav&&!d.trashed);
-  else if(appState.filterMode==='recent') docs=docs.filter(d=>!d.trashed).slice(0,20);
-  else if(appState.filterMode==='business') docs=docs.filter(d=>!d.trashed&&(d.tags||[]).includes('Business'));
-  else if(appState.filterMode.startsWith('folder:')){ const f=appState.filterMode.slice(7); docs=docs.filter(d=>!d.trashed&&d.folder===f); }
-  else docs=docs.filter(d=>!d.trashed);
-  if(appState.sort==='new') docs.sort((a,b)=>b.time-a.time);
-  heading.textContent=`Documents (${docs.length})`; $('#recentBadge').textContent=savedDocs.filter(d=>!d.trashed).length;
-  if(docs.length===0){ list.innerHTML=`<div class="doc-card" onclick="openLiveCamera()"><div class="doc-thumb-wrap"><div class="placeholder">📷</div></div><div class="doc-info"><div class="doc-title">Tap to Scan First Document</div><div class="doc-time">Just now</div><div class="doc-badges"><span class="pill">1</span></div></div></div>`; return; }
-  list.innerHTML=docs.map(doc=>{ const firstThumb=doc.pages[0]||''; const thumbHtml=firstThumb?`<img src="${firstThumb}">`:`<div class="placeholder">📄</div>`; const sizeKB=calcDocSizeKB(doc); return `<div class="doc-card" onclick="openDoc('${doc.id}')">${doc.fav?'<span class="fav-star">⭐</span>':''}<div class="doc-thumb-wrap">${thumbHtml}</div><div class="doc-info"><div class="doc-title">${escapeHtml(doc.name)}</div><div class="doc-time">${formatDate(doc.time)} • ${sizeKB} kB • ${escapeHtml(doc.folder)}</div><div class="doc-badges"><span class="pill">${doc.pages.length}</span><span class="pill blue">PDF</span></div></div><button class="doc-more" onclick="event.stopPropagation();moveToTrash('${doc.id}')">⋮</button></div>`; }).join('');
-}
-function moveToTrash(id){ const doc=savedDocs.find(x=>x.id===id); if(!doc) return; const prev=doc.trashed; doc.trashed=true; persistDocs(); renderHomeDocs(); renderFolders(); haptic(); toast('🗑️ Deleted',()=>{ doc.trashed=prev; persistDocs(); renderHomeDocs(); renderFolders(); }); }
-
-/* CAMERA + Auto-Capture */
-let camStream=null, camFacing='environment', camFlashOn=false, camGridOn=false, camAutoOn=true, camMode='document';
-let autoCaptureTimer=null, lastCapturedHash=null;
-function playCaptureSound(){ if(!appState.captureSound) return; try{ const ctx=new (window.AudioContext||window.webkitAudioContext)(); const osc=ctx.createOscillator(), gain=ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value=880; gain.gain.setValueAtTime(0.1,ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.15); osc.start(); osc.stop(ctx.currentTime+0.15); }catch(_){} }
-async function openLiveCamera(){ haptic(); $('#cameraUI').classList.add('open'); document.body.style.overflow='hidden'; $$('.cam-mode').forEach(b=>b.classList.remove('active')); const docBtn=document.querySelector('.cam-mode[data-mode="document"]'); if(docBtn) docBtn.classList.add('active'); camMode='document'; await startCameraStream(); if(appState.autoCapture) startAutoCapture(); }
-async function startCameraStream(){ stopCameraStream(); try{ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ toast('📷 Camera unsupported'); return; } camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:camFacing},width:{ideal:1920},height:{ideal:1080}},audio:false}); const v=$('#camVideo'); v.srcObject=camStream; await v.play(); applyFlashState(); }catch(err){ toast('📷 Camera denied – use 🖼 Gallery'); } }
-function stopCameraStream(){ stopCameraStream(); if(autoCaptureTimer){ clearInterval(autoCaptureTimer); autoCaptureTimer=null; } }
-function stopCameraStream(){ if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; } if(autoCaptureTimer){ clearInterval(autoCaptureTimer); autoCaptureTimer=null; } }
-function closeLiveCamera(){ stopCameraStream(); $('#cameraUI').classList.remove('open'); document.body.style.overflow=''; }
-async function switchCameraFacing(){ camFacing=camFacing==='environment'?'user':'environment'; await startCameraStream(); toast(camFacing==='environment'?'📷 Back Camera':'🤳 Front Camera'); }
-function toggleFlash(){ camFlashOn=!camFlashOn; $('#flashBtn').classList.toggle('active',camFlashOn); applyFlashState(); toast(camFlashOn?'⚡ Flash ON':'⚡ Flash OFF'); }
-function applyFlashState(){ if(!camStream) return; const track=camStream.getVideoTracks()[0]; if(track&&track.getCapabilities&&track.getCapabilities().torch){ try{ track.applyConstraints({advanced:[{torch:camFlashOn}]}); }catch(_){} } }
-function toggleGrid(){ camGridOn=!camGridOn; $('#camGrid').classList.toggle('show',camGridOn); $('#gridBtn').classList.toggle('active',camGridOn); }
-function toggleAutoMode(){ camAutoOn=!camAutoOn; $('#autoToggle').classList.toggle('off',!camAutoOn); toast(camAutoOn?'Auto ON':'Auto OFF'); }
-function setCamMode(mode, btn){ camMode=mode; $$('.cam-mode').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
-document.addEventListener('keydown', e=>{ if(!$('#cameraUI').classList.contains('open')) return; if(appState.volumeCapture&&(e.key==='VolumeUp'||e.key==='VolumeDown')){ e.preventDefault(); captureCameraPhoto(); } });
-function startAutoCapture(){
-  if(autoCaptureTimer) clearInterval(autoCaptureTimer);
-  autoCaptureTimer = setInterval(()=>{
-    if(!$('#cameraUI').classList.contains('open')) return;
-    const video=$('#camVideo'); if(!video||!video.videoWidth) return;
-    // Simple frame difference detection to trigger capture
-    const c=document.createElement('canvas'); c.width=160; c.height=90; const ctx=c.getContext('2d'); ctx.drawImage(video,0,0,160,90);
-    const data=ctx.getImageData(0,0,160,90).data; let sum=0; for(let i=0;i<data.length;i+=4) sum += data[i]+data[i+1]+data[i+2];
-    const hash=sum;
-    if(lastCapturedHash===null){ lastCapturedHash=hash; return; }
-    if(Math.abs(hash-lastCapturedHash) > 5000){ lastCapturedHash=hash; captureCameraPhoto(); }
-  }, 1800);
-}
-async function captureCameraPhoto(){
-  haptic(); const video=$('#camVideo'); if(!video||!video.videoWidth){ $('#camGalleryInput').click(); return; } playCaptureSound();
-  const c=document.createElement('canvas'); c.width=video.videoWidth; c.height=video.videoHeight; const ctx=c.getContext('2d'); if(camFacing==='user'){ ctx.translate(c.width,0); ctx.scale(-1,1); } ctx.drawImage(video,0,0,c.width,c.height);
-  if(camMode==='idcard'){ const dataUrl=c.toDataURL('image/jpeg',0.92); closeLiveCamera(); openIDCardToolWithFront(dataUrl); return; }
-  if(camMode==='qr'){ closeLiveCamera(); scanQRFromDataUrl(c.toDataURL('image/jpeg',0.92)); return; }
-  closeLiveCamera(); const img=await loadImage(c.toDataURL('image/jpeg',0.95)); openScanner(); await setWorkImage(img, camAutoOn); toast('✨ Captured, straightened & colored!');
-}
-function handleGalleryFromCamera(e){ const file=e.target.files[0]; if(!file) return; closeLiveCamera(); openScanner(); handleScanFile({target:{files:[file],value:''}}); }
-
-/* SMART SCANNER */
-let scan={ originalImg:null, workCanvas:null, pages:[], activeIdx:-1, filter:'autoclean', rotation:0 };
-function openScanner(){ $('#scanner').classList.add('open'); document.body.style.overflow='hidden'; }
-function closeScanner(){ $('#scanner').classList.remove('open'); document.body.style.overflow=''; scan.pages=[]; scan.activeIdx=-1; scan.workCanvas=null; scan.originalImg=null; $('#scanEmpty').style.display='block'; $('#scanCanvas').style.display='none'; $('#scanFilters').style.display='none'; $('#scanPages').style.display='none'; $('#scanBottom').style.display='none'; renderPageStrip(); }
-async function handleScanFile(e){ const file=e.target.files[0]; if(!file) return; try{ if(file.type==='application/pdf') await loadPdfFile(file); else { const dataUrl=await readFile(file); const img=await loadImage(dataUrl); await setWorkImage(img,true); toast('✨ Auto straightened & cleaned!'); } }catch(err){ toast('❌ Failed to load'); } e.target.value=''; }
-async function loadPdfFile(file){ if(!window.pdfjsLib){ toast('❌ PDF engine missing'); return; } pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; const data=await file.arrayBuffer(); const pdf=await pdfjsLib.getDocument({data}).promise; for(let p=1;p<=pdf.numPages;p++){ const page=await pdf.getPage(p); const vp=page.getViewport({scale:2}); const c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height; await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise; if(p===1){ const img=await loadImage(c.toDataURL('image/png')); await setWorkImage(img,false); } else { scan.pages.push({canvas:c}); scan.activeIdx=scan.pages.length-1; renderPageStrip(); } } toast(`📄 ${pdf.numPages} pages loaded`); }
-function computeSkewAngle(canvas){ const w=canvas.width,h=canvas.height; const ctx=canvas.getContext('2d'); const data=ctx.getImageData(0,0,w,h).data; let sumSin=0,sumCos=0,count=0; const step=4; for(let y=0;y<h;y+=step){ let prevDark=false; for(let x=0;x<w;x+=step){ const i=(y*w+x)*4; const lum=0.299*data[i]+0.587*data[i+1]+0.114*data[i+2]; const dark=lum<120; if(dark&&!prevDark){ const ang=Math.atan2(y-h/2,x-w/2); sumSin+=Math.sin(2*ang); sumCos+=Math.cos(2*ang); count++; } prevDark=dark; } } if(count<20) return 0; let angle=Math.atan2(sumSin,sumCos)/2; let deg=angle*180/Math.PI; if(Math.abs(deg)>25) deg=0; return deg; }
-function rotateCanvasByDeg(src, deg){ const rad=deg*Math.PI/180; const cos=Math.abs(Math.cos(rad)), sin=Math.abs(Math.sin(rad)); const nw=Math.round(src.width*cos+src.height*sin), nh=Math.round(src.width*sin+src.height*cos); const c=document.createElement('canvas'); c.width=nw; c.height=nh; const ctx=c.getContext('2d'); ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,nw,nh); ctx.translate(nw/2,nh/2); ctx.rotate(rad); ctx.drawImage(src,-src.width/2,-src.height/2); return c; }
-function autoCropAndTrim(srcCanvas){ const w=srcCanvas.width,h=srcCanvas.height; const ctx=srcCanvas.getContext('2d'); const data=ctx.getImageData(0,0,w,h).data; let minX=w,minY=h,maxX=0,maxY=0; const th=200; for(let y=0;y<h;y+=2) for(let x=0;x<w;x+=2){ const i=(y*w+x)*4; const lum=0.299*data[i]+0.587*data[i+1]+0.114*data[i+2]; if(lum<th){ if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y; } } if(maxX<=minX+20||maxY<=minY+20) return srcCanvas; const pad=16; minX=Math.max(0,minX-pad); minY=Math.max(0,minY-pad); maxX=Math.min(w-1,maxX+pad); maxY=Math.min(h-1,maxY+pad); const cw=maxX-minX, ch=maxY-minY; if(cw<60||ch<60) return srcCanvas; const nc=document.createElement('canvas'); nc.width=cw; nc.height=ch; nc.getContext('2d').drawImage(srcCanvas,minX,minY,cw,ch,0,0,cw,ch); return nc; }
-function autoEnhanceColor(canvas){ const ctx=canvas.getContext('2d'); const imgData=ctx.getImageData(0,0,canvas.width,canvas.height); const d=imgData.data; const w=canvas.width,h=canvas.height; const ds=4, sw=Math.ceil(w/ds), sh=Math.ceil(h/ds); const small=new Float32Array(sw*sh); for(let y=0;y<sh;y++) for(let x=0;x<sw;x++){ let s=0,c=0; for(let dy=0;dy<ds;dy++) for(let dx=0;dx<ds;dx++){ const px=x*ds+dx, py=y*ds+dy; if(px<w&&py<h){ const i=(py*w+px)*4; s+=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]; c++; } } small[y*sw+x]=s/Math.max(1,c); } const blurred=new Float32Array(sw*sh); const rad=5; for(let y=0;y<sh;y++) for(let x=0;x<sw;x++){ let s=0,c=0; for(let ky=-rad;ky<=rad;ky++){ const yy=Math.min(sh-1,Math.max(0,y+ky)); for(let kx=-rad;kx<=rad;kx++){ const xx=Math.min(sw-1,Math.max(0,x+kx)); s+=small[yy*sw+xx]; c++; } } blurred[y*sw+x]=s/Math.max(1,c); } for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const i=y*w+x, o=i*4; const bg=blurred[Math.floor(y/ds)*sw+Math.floor(x/ds)]; const r=d[o], g=d[o+1], b=d[o+2]; const lum=0.299*r+0.587*g+0.114*b; let ratio=Math.min(1.45,255/Math.max(80,bg)); let nr=r*ratio, ng=g*ratio, nb=b*ratio; const contrast=1.18; nr=((nr-128)*contrast)+128; ng=((ng-128)*contrast)+128; nb=((nb-128)*contrast)+128; const avg=(nr+ng+nb)/3, sat=1.28; nr=avg+(nr-avg)*sat; ng=avg+(ng-avg)*sat; nb=avg+(nb-avg)*sat; if(lum>200&&Math.abs(r-g)<18&&Math.abs(g-b)<18){ nr=255; ng=255; nb=255; } d[o]=Math.max(0,Math.min(255,nr)); d[o+1]=Math.max(0,Math.min(255,ng)); d[o+2]=Math.max(0,Math.min(255,nb)); d[o+3]=255; } ctx.putImageData(imgData,0,0); return canvas; }
-
-async function setWorkImage(img, autoClean){
-  const maxDim=2200; let w=img.width,h=img.height; if(w>maxDim||h>maxDim){ const r=Math.min(maxDim/w,maxDim/h); w=Math.round(w*r); h=Math.round(h*r); }
-  let c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h);
-  if(autoClean){ const skew=computeSkewAngle(c); if(Math.abs(skew)>0.6) c=rotateCanvasByDeg(c,-skew); c=autoCropAndTrim(c); c=autoEnhanceColor(c); }
-  // Perspective correction (simple trapezoid detection) – optional enhancement
-  scan.originalImg=img; scan.workCanvas=c; scan.filter=autoClean?'autoclean':'color'; scan.rotation=0;
-  $('#scanEmpty').style.display='none'; $('#scanCanvas').style.display='block'; $('#scanFilters').style.display='flex'; $('#scanPages').style.display='flex'; $('#scanBottom').style.display='flex';
-  $$('.filter-btn').forEach(b=>b.classList.remove('active')); const idx=autoClean?0:1; if($$('.filter-btn')[idx]) $$('.filter-btn')[idx].classList.add('active');
-  drawPreview();
-}
-function autoStraightenCurrent(){ if(!scan.workCanvas){ toast('❌ Load a page first'); return; } const skew=computeSkewAngle(scan.workCanvas); if(Math.abs(skew)>0.4){ scan.workCanvas=rotateCanvasByDeg(scan.workCanvas,-skew); scan.rotation=0; drawPreview(); toast('📐 Straightened'); } else toast('✅ Already straight'); }
-function drawPreview(){ if(!scan.workCanvas) return; const src=scan.workCanvas; const fc=document.createElement('canvas'); fc.width=src.width; fc.height=src.height; const fctx=fc.getContext('2d'); fctx.drawImage(src,0,0); applyFilterToCanvas(fc, scan.filter); let out=fc; if(scan.rotation!==0) out=rotateCanvasByDeg(fc, scan.rotation); const vis=$('#scanCanvas'); vis.width=out.width; vis.height=out.height; vis.getContext('2d').drawImage(out,0,0); vis.style.display='block'; }
-function applyFilterToCanvas(canvas, filter){ if(filter==='original') return; const ctx=canvas.getContext('2d'); const imgData=ctx.getImageData(0,0,canvas.width,canvas.height); const d=imgData.data; if(filter==='autoclean'||filter==='color'){ const w=canvas.width,h=canvas.height,ds=4,sw=Math.ceil(w/ds),sh=Math.ceil(h/ds); const small=new Float32Array(sw*sh); for(let y=0;y<sh;y++) for(let x=0;x<sw;x++){ let s=0,c=0; for(let dy=0;dy<ds;dy++) for(let dx=0;dx<ds;dx++){ const px=x*ds+dx,py=y*ds+dy; if(px<w&&py<h){ const i=(py*w+px)*4; s+=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]; c++; } } small[y*sw+x]=s/Math.max(1,c); } const blurred=new Float32Array(sw*sh),rad=5; for(let y=0;y<sh;y++) for(let x=0;x<sw;x++){ let s=0,c=0; for(let ky=-rad;ky<=rad;ky++){ const yy=Math.min(sh-1,Math.max(0,y+ky)); for(let kx=-rad;kx<=rad;kx++){ const xx=Math.min(sw-1,Math.max(0,x+kx)); s+=small[yy*sw+xx]; c++; } } blurred[y*sw+x]=s/Math.max(1,c); } for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const i=y*w+x,o=i*4; const bg=blurred[Math.floor(y/ds)*sw+Math.floor(x/ds)]; const r=d[o],g=d[o+1],b=d[o+2]; const lum=0.299*r+0.587*g+0.114*b; let ratio=Math.min(1.45,255/Math.max(80,bg)); let nr=r*ratio,ng=g*ratio,nb=b*ratio; const contrast=1.18; nr=((nr-128)*contrast)+128; ng=((ng-128)*contrast)+128; nb=((nb-128)*contrast)+128; const avg=(nr+ng+nb)/3,sat=1.28; nr=avg+(nr-avg)*sat; ng=avg+(ng-avg)*sat; nb=avg+(nb-avg)*sat; if(lum>200&&Math.abs(r-g)<18&&Math.abs(g-b)<18){ nr=255;ng=255;nb=255; } d[o]=Math.max(0,Math.min(255,nr)); d[o+1]=Math.max(0,Math.min(255,ng)); d[o+2]=Math.max(0,Math.min(255,nb)); } } else if(filter==='magic'){ for(let i=0;i<d.length;i+=4){ const c=1.5; d[i]=Math.max(0,Math.min(255,((d[i]-128)*c)+128+18)); d[i+1]=Math.max(0,Math.min(255,((d[i+1]-128)*c)+128+18)); d[i+2]=Math.max(0,Math.min(255,((d[i+2]-128)*c)+128+18)); } } else if(filter==='bw'){ for(let i=0;i<d.length;i+=4){ let g=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]; g=((g-128)*1.5)+128; const v=g>140?255:0; d[i]=d[i+1]=d[i+2]=v; } } ctx.putImageData(imgData,0,0); }
-function applyFilter(filter, btn){ scan.filter=filter; $$('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); drawPreview(); }
-function rotatePage(deg){ if(!scan.workCanvas) return; scan.rotation=(scan.rotation+deg)%360; drawPreview(); }
-function addSignature(){ openSignPad(); }
-function saveCurrentPage(){ if(!scan.workCanvas){ toast('❌ Load a page first'); return; } const fc=document.createElement('canvas'); fc.width=scan.workCanvas.width; fc.height=scan.workCanvas.height; fc.getContext('2d').drawImage(scan.workCanvas,0,0); applyFilterToCanvas(fc, scan.filter); let out=fc; if(scan.rotation!==0) out=rotateCanvasByDeg(fc, scan.rotation); scan.pages.push({canvas:out}); scan.activeIdx=scan.pages.length-1; scan.rotation=0; renderPageStrip(); haptic(); toast(`✅ Page ${scan.pages.length} saved (Straight & Clean)`); }
-function saveCurrentPageAndNext(){ saveCurrentPage(); setTimeout(()=>{ openLiveCamera(); }, 300); }
-function renderPageStrip(){ const strip=$('#scanPages'); strip.innerHTML='<div class="page-add" onclick="addMorePage()">+</div>'; scan.pages.forEach((p,idx)=>{ const div=document.createElement('div'); div.className='page-thumb'+(idx===scan.activeIdx?' active':''); const img=document.createElement('img'); img.src=p.canvas.toDataURL('image/jpeg',0.6); div.appendChild(img); const num=document.createElement('div'); num.className='num'; num.textContent=idx+1; div.appendChild(num); const del=document.createElement('button'); del.className='del'; del.textContent='×'; del.onclick=e=>{ e.stopPropagation(); scan.pages.splice(idx,1); renderPageStrip(); }; div.appendChild(del); div.onclick=()=>{ const pc=scan.pages[idx].canvas; const c=document.createElement('canvas'); c.width=pc.width; c.height=pc.height; c.getContext('2d').drawImage(pc,0,0); scan.workCanvas=c; scan.filter='autoclean'; scan.rotation=0; scan.activeIdx=idx; drawPreview(); renderPageStrip(); }; strip.appendChild(div); }); }
-function addMorePage(){ $('#scanFile').click(); }
-
-/* OCR + Smart Naming + Excel/CSV */
-async function runOCRCurrentPage(){ if(!scan.workCanvas){ toast('❌ Load a page first'); return; } toast('🔤 Preparing OCR...'); try{ const c=scan.workCanvas; const oc=document.createElement('canvas'); oc.width=c.width; oc.height=c.height; const octx=oc.getContext('2d'); octx.drawImage(c,0,0); const imgData=octx.getImageData(0,0,oc.width,oc.height); const d=imgData.data; for(let i=0;i<d.length;i+=4){ let g=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]; g=((g-128)*1.4)+128+10; g=Math.max(0,Math.min(255,g)); d[i]=d[i+1]=d[i+2]=g; } octx.putImageData(imgData,0,0); const langCode=appState.ocrLang==='Hindi'?'hin+eng':'eng'; const {data:{text}}=await Tesseract.recognize(oc.toDataURL('image/jpeg'), langCode); openOCRResultModal((text||'').trim()||'(No text detected)'); }catch(err){ toast('❌ OCR failed'); } }
-function openOCRResultModal(text){ openModal(`<h3>🔤 OCR Result <button class="modal-close" onclick="closeModal()">×</button></h3><textarea id="ocrTextArea" rows="10">${escapeHtml(text)}</textarea><button class="m-btn" onclick="copyOCRText()">📋 Copy</button><button class="m-btn secondary" onclick="downloadOCRText()">💾 .txt</button><button class="m-btn secondary" onclick="exportOCRToExcel()">📊 Excel/CSV</button>`); }
-function copyOCRText(){ navigator.clipboard.writeText($('#ocrTextArea').value); toast('📋 Copied'); }
-function downloadOCRText(){ const blob=new Blob([$('#ocrTextArea').value],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ocr.txt'; a.click(); toast('💾 Saved'); }
-function openOCRModal(){ openModal(`<h3>🔤 OCR <button class="modal-close" onclick="closeModal()">×</button></h3><button class="m-btn" onclick="closeModal();openScanner()">📷 Go to Scanner</button>`); }
-function exportOCRToExcel(){ const text=$('#ocrTextArea').value; const rows=text.split('\n').map(l=>l.split(/\t|,/)); if(window.XLSX){ const ws=XLSX.utils.aoa_to_sheet(rows); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'OCR'); XLSX.writeFile(wb,'ocr.xlsx'); toast('📊 Excel saved'); } else { const csv=rows.map(r=>r.join(',')).join('\n'); const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ocr.csv'; a.click(); toast('📊 CSV saved'); } }
-function openExcelExportTool(){ toast('📊 Open any document → Edit → OCR → Excel/CSV'); }
-
-/* SAVE ALL */
-function saveAllPages(){
-  if(scan.pages.length===0){ toast('❌ Save at least one page'); return; }
-  const now=new Date(); let name=appState.newDocNameFormat.replace('{DATE}',now.toLocaleDateString('en-GB').replace(/\//g,'-')).replace('{TIME}',now.getHours()+'-'+String(now.getMinutes()).padStart(2,'0')); if(!name) name='DreamJosh '+now.toLocaleTimeString();
-  const quality=appState.scanQuality==='High quality'?0.92:appState.scanQuality==='Low quality'?0.65:0.8;
-  const doc={ id:'doc_'+Date.now(), name, time:Date.now(), folder:'DreamJosh Smart Scan', fav:false, trashed:false, tags:[], pages:scan.pages.map(p=>p.canvas.toDataURL('image/jpeg', quality)) };
-  savedDocs.unshift(doc); if(!folders.includes('DreamJosh Smart Scan')) folders.push('DreamJosh Smart Scan'); persistDocs(); renderHomeDocs(); renderFolders();
-  downloadDocAsPDF(doc); if(appState.autoSaveGallery) downloadDocAsJPG(doc); closeScanner(); haptic();
-  setTimeout(()=>{ openDoc(doc.id); toast('📄 Saved to DreamJosh Smart Scan'); }, 300);
-}
-
-/* VIEWER */
-let viewedDocId=null;
-function openDoc(id){ const doc=savedDocs.find(x=>x.id===id); if(!doc) return; viewedDocId=id; $('#viewerTopTitle').textContent=doc.name; $('#viewerFavBtn').textContent=doc.fav?'★':'☆'; const body=$('#viewerBody'); body.innerHTML=''; doc.pages.forEach(dataUrl=>{ const c=document.createElement('canvas'); const img=new Image(); img.onload=()=>{ c.width=img.width; c.height=img.height; c.getContext('2d').drawImage(img,0,0); }; img.src=dataUrl; body.appendChild(c); }); $('#sheetDocTitle').textContent=doc.name; const sizeKB=calcDocSizeKB(doc); $('#sheetDocMeta').textContent=`${doc.pages.length} File | ${sizeKB} kB | ${formatDate(doc.time)} • ${doc.folder}`; $('#sheetThumb').innerHTML=doc.pages[0]?`<img src="${doc.pages[0]}">`:'📄'; $('#viewer').classList.add('open'); document.body.style.overflow='hidden'; }
-function openSheetForCurrentDoc(){ $('#sheetBackdrop').classList.add('open'); }
-function closeViewer(){ $('#viewer').classList.remove('open'); $('#sheetBackdrop').classList.remove('open'); document.body.style.overflow=''; renderHomeDocs(); }
-function toggleFavouriteCurrent(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; doc.fav=!doc.fav; $('#viewerFavBtn').textContent=doc.fav?'★':'☆'; persistDocs(); haptic(); toast(doc.fav?'⭐ Added':'Removed'); }
-function exportViewedPdf(){ if(!viewedDocId) return; downloadDocAsPDF(savedDocs.find(x=>x.id===viewedDocId)); }
-async function downloadDocAsPDF(doc, password){
-  if(!doc||!doc.pages.length) return;
-  try{
-    const {jsPDF}=window.jspdf; const imgs=await Promise.all(doc.pages.map(src=>loadImage(src))); const first=imgs[0]; const pdf=new jsPDF('p','px',[first.width,first.height]);
-    imgs.forEach((img,idx)=>{ if(idx>0) pdf.addPage([img.width,img.height]); const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; c.getContext('2d').drawImage(img,0,0); pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',0,0,img.width,img.height); });
-    pdf.save('DreamJosh Smart Scan/'+(doc.name||'scan').replace(/[^a-z0-9\-]/gi,'_')+'.pdf');
-    if(password) toast('🔒 Password set (Demo)'); else toast('📄 PDF Saved in DreamJosh Smart Scan');
-  }catch(err){ toast('❌ PDF failed'); }
-}
-async function downloadDocAsJPG(doc){ if(!doc||!doc.pages.length) return; const img=await loadImage(doc.pages[0]); const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; c.getContext('2d').drawImage(img,0,0); const a=document.createElement('a'); a.href=c.toDataURL('image/jpeg',0.92); a.download='DreamJosh Smart Scan/'+(doc.name||'scan').replace(/[^a-z0-9\-]/gi,'_')+'.jpg'; a.click(); toast('🖼️ JPG Saved'); }
-async function exportViewedImage(type){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; const img=await loadImage(doc.pages[0]); const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; c.getContext('2d').drawImage(img,0,0); const a=document.createElement('a'); a.href=c.toDataURL(type==='png'?'image/png':'image/jpeg',0.92); a.download='DreamJosh Smart Scan/'+(doc.name||'scan').replace(/[^a-z0-9\-]/gi,'_')+'.'+type; a.click(); toast(`🖼️ ${type.toUpperCase()} Saved`); }
-async function shareCurrentDoc(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; try{ const blob=await (await fetch(doc.pages[0])).blob(); const file=new File([blob],(doc.name||'scan')+'.jpg',{type:'image/jpeg'}); if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:doc.name,text:'Scanned with Dream Josh Smart Scan'}); return; } }catch(_){} if(navigator.share) navigator.share({title:doc.name,text:'Scanned with Dream Josh Smart Scan'}); else toast('🔗 Share ready'); }
-function compressCurrentDoc(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; doc.pages=doc.pages.map(p=>{ const img=new Image(); img.src=p; const c=document.createElement('canvas'); c.width=img.width*0.7; c.height=img.height*0.7; c.getContext('2d').drawImage(img,0,0,c.width,c.height); return c.toDataURL('image/jpeg',0.55); }); persistDocs(); toast('🗜️ Compressed'); }
-function deleteViewedDoc(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; const prev=doc.trashed; doc.trashed=true; persistDocs(); renderHomeDocs(); closeViewer(); toast('🗑️ Deleted',()=>{ doc.trashed=prev; persistDocs(); renderHomeDocs(); }); }
-function renameCurrentDoc(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; const nn=prompt('Rename:',doc.name); if(nn&&nn.trim()){ doc.name=nn.trim(); persistDocs(); $('#sheetDocTitle').textContent=doc.name; $('#viewerTopTitle').textContent=doc.name; renderHomeDocs(); toast('✏️ Renamed'); } }
-function addTagsToCurrentDoc(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; const t=prompt('Tags (comma separated):',(doc.tags||[]).join(', ')); if(t!==null){ doc.tags=t.split(',').map(x=>x.trim()).filter(Boolean); persistDocs(); renderHomeDocs(); toast('🏷️ Tags updated'); } }
-function copyCurrentDoc(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; const cp=JSON.parse(JSON.stringify(doc)); cp.id='doc_'+Date.now(); cp.name=doc.name+' Copy'; cp.time=Date.now(); cp.trashed=false; savedDocs.unshift(cp); persistDocs(); renderHomeDocs(); toast('📋 Duplicated'); }
-function moveToFolderPrompt(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; const f=prompt('Folder name:',doc.folder||'DreamJosh Smart Scan'); if(f&&f.trim()){ doc.folder=f.trim(); if(!folders.includes(doc.folder)) folders.push(doc.folder); saveState(); persistDocs(); renderHomeDocs(); renderFolders(); toast('📁 Moved to '+doc.folder); } }
-function printCurrentDoc(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; const w=window.open('','_blank'); w.document.write(`<html><head><title>${escapeHtml(doc.name)}</title></head><body>${doc.pages.map(p=>`<img src="${p}" style="max-width:100%">`).join('')}</body></html>`); w.document.close(); w.focus(); setTimeout(()=>w.print(),400); }
-function importIntoCurrentDoc(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; const input=document.createElement('input'); input.type='file'; input.accept='image/*'; input.onchange=async e=>{ const file=e.target.files[0]; if(!file) return; const d=await readFile(file); doc.pages.push(d); persistDocs(); renderHomeDocs(); openDoc(viewedDocId); toast('➕ Page added'); }; input.click(); }
-function reverseCurrentDocPages(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc||doc.pages.length<2) return; doc.pages.reverse(); persistDocs(); openDoc(viewedDocId); toast('🔄 Reversed'); }
-async function rotateAllPagesCurrentDoc(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; const rot=[]; for(const p of doc.pages){ const img=await loadImage(p); const c=document.createElement('canvas'); c.width=img.height; c.height=img.width; const ctx=c.getContext('2d'); ctx.translate(c.width/2,c.height/2); ctx.rotate(Math.PI/2); ctx.drawImage(img,-img.width/2,-img.height/2); rot.push(c.toDataURL('image/jpeg',0.8)); } doc.pages=rot; persistDocs(); openDoc(viewedDocId); toast('↻ Rotated'); }
-function toggleMenuSub(id,row){ const sub=document.getElementById(id); if(!sub) return; const isOpen=sub.classList.toggle('open'); const chev=row.querySelector('.mchev'); if(chev) chev.textContent=isOpen?'⌃':'⌄'; }
-
-/* TOOLS */
-function openIDCardTool(){ openModal(`<h3>🪪 ID Card (Front + Back) <button class="modal-close" onclick="closeModal()">×</button></h3><label>Front Side</label><input type="file" id="idFront" accept="image/*"><label>Back Side</label><input type="file" id="idBack" accept="image/*"><div style="margin-top:12px;text-align:center;" id="idPreview"></div><button class="m-btn" onclick="buildIDCard()">🪪 Combine</button>`); }
-function openIDCardToolWithFront(frontDataUrl){ openIDCardTool(); setTimeout(()=>{ $('#idPreview').innerHTML=`<img src="${frontDataUrl}" style="max-width:100%;border-radius:8px;">`; window._idFrontData=frontDataUrl; },50); }
-async function buildIDCard(){ let fData=window._idFrontData; const fInput=$('#idFront'), bInput=$('#idBack'); if(fInput&&fInput.files[0]) fData=await readFile(fInput.files[0]); if(!fData){ toast('❌ Select front'); return; } if(!bInput||!bInput.files[0]){ toast('❌ Select back'); return; } const bData=await readFile(bInput.files[0]); const fImg=await loadImage(fData), bImg=await loadImage(bData); const w=Math.max(fImg.width,bImg.width)+40, h=fImg.height+bImg.height+60; const c=document.createElement('canvas'); c.width=w; c.height=h; const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(fImg,(w-fImg.width)/2,20); ctx.drawImage(bImg,(w-bImg.width)/2,fImg.height+40); const doc={ id:'doc_'+Date.now(), name:'ID Card '+new Date().toLocaleDateString(), time:Date.now(), folder:'DreamJosh Smart Scan', fav:false, trashed:false, tags:['ID'], pages:[c.toDataURL('image/jpeg',0.88)] }; savedDocs.unshift(doc); if(!folders.includes('DreamJosh Smart Scan')) folders.push('DreamJosh Smart Scan'); persistDocs(); renderHomeDocs(); renderFolders(); closeModal(); openDoc(doc.id); toast('🪪 ID Card created!'); }
-function openPassportTool(){ openModal(`<h3>🖼️ Passport / Photo Resizer <button class="modal-close" onclick="closeModal()">×</button></h3><label>Upload Photo</label><input type="file" id="ppFile" accept="image/*"><label>Preset</label><select id="ppPreset"><option value="413x531">3.5 × 4.5 cm (413×531)</option><option value="240x320">Passport 240×320</option><option value="200x230">Agniveer 200×230</option><option value="213x213">PAN 213×213</option></select><div style="margin-top:12px;text-align:center;" id="ppPreview"></div><button class="m-btn" onclick="resizePassport()">✂️ Resize</button>`); }
-async function resizePassport(){ const f=$('#ppFile').files[0]; if(!f){ toast('❌ Select photo'); return; } const [w,h]=$('#ppPreset').value.split('x').map(Number); const img=await loadImage(await readFile(f)); const c=document.createElement('canvas'); c.width=w; c.height=h; const ctx=c.getContext('2d'); const ratio=Math.max(w/img.width,h/img.height); const nw=img.width*ratio, nh=img.height*ratio; ctx.drawImage(img,(w-nw)/2,(h-nh)/2,nw,nh); $('#ppPreview').innerHTML=`<img src="${c.toDataURL('image/jpeg')}" style="border:1px solid #ccc;border-radius:8px;">`; toast('✅ Resized'); }
-function openSignatureTool(){ openModal(`<h3>✍️ Signature Resizer <button class="modal-close" onclick="closeModal()">×</button></h3><label>Upload Signature</label><input type="file" id="sigFile" accept="image/*"><div style="margin-top:12px;text-align:center;" id="sigPreview"></div><button class="m-btn" onclick="resizeSignatureTo140()">✂️ Resize 140×60</button>`); }
-async function resizeSignatureTo140(){ const f=$('#sigFile').files[0]; if(!f){ toast('❌ Select signature'); return; } const img=await loadImage(await readFile(f)); const c=document.createElement('canvas'); c.width=140; c.height=60; const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,140,60); const ratio=Math.min(140/img.width,60/img.height); const nw=img.width*ratio, nh=img.height*ratio; ctx.drawImage(img,(140-nw)/2,(60-nh)/2,nw,nh); $('#sigPreview').innerHTML=`<img src="${c.toDataURL('image/jpeg')}" style="border:1px solid #ccc;border-radius:6px;">`; const a=document.createElement('a'); a.href=c.toDataURL('image/jpeg',0.9); a.download='signature-140x60.jpg'; a.click(); toast('✍️ Ready'); }
-function openMergePdfTool(){ openModal(`<h3>📑 Merge PDFs <button class="modal-close" onclick="closeModal()">×</button></h3><label>Select 2+ PDFs</label><input type="file" id="mergePdfs" accept="application/pdf" multiple><button class="m-btn" onclick="mergePDFFiles()">📑 Merge & Download</button>`); }
-async function mergePDFFiles(){ const files=$('#mergePdfs').files; if(!files||files.length<2){ toast('❌ Select 2+ PDFs'); return; } toast('📑 Merging...'); try{ const {jsPDF}=window.jspdf; const merged=new jsPDF(); let first=true; for(const file of files){ const data=await file.arrayBuffer(); const pdf=await pdfjsLib.getDocument({data}).promise; for(let p=1;p<=pdf.numPages;p++){ const page=await pdf.getPage(p); const vp=page.getViewport({scale:1.5}); const c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height; await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise; if(first){ merged.deletePage(1); merged.addPage([c.width,c.height]); first=false; } else merged.addPage([c.width,c.height]); merged.addImage(c.toDataURL('image/jpeg',0.85),'JPEG',0,0,c.width,c.height); } } merged.save('DreamJosh Smart Scan/merged.pdf'); closeModal(); toast('📑 Merged'); }catch(err){ toast('❌ Merge failed'); } }
-function openImportFilesTool(){ const input=document.createElement('input'); input.type='file'; input.accept='image/*,application/pdf'; input.multiple=true; input.onchange=async e=>{ const files=e.target.files; if(!files||!files.length) return; toast(`📥 Importing ${files.length}...`); for(const file of files){ if(file.type==='application/pdf'){ await loadPdfFile(file); } else { const img=await loadImage(await readFile(file)); const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; c.getContext('2d').drawImage(img,0,0); const doc={ id:'doc_'+Date.now()+Math.random().toString(36).slice(2,6), name:file.name.replace(/\.[^.]+$/,''), time:Date.now(), folder:'DreamJosh Smart Scan', fav:false, trashed:false, tags:['Imported'], pages:[c.toDataURL('image/jpeg',0.85)] }; savedDocs.unshift(doc); } } if(!folders.includes('DreamJosh Smart Scan')) folders.push('DreamJosh Smart Scan'); persistDocs(); renderHomeDocs(); renderFolders(); toast('✅ Imported'); }; input.click(); }
-function redactCurrentDoc(){ if(!viewedDocId) return; toast('⬛ Redaction (Demo)'); }
-function openRedactionTool(){ openModal(`<h3>⬛ Redaction <button class="modal-close" onclick="closeModal()">×</button></h3><p>Open a document and tap Edit → Redaction.</p>`); }
-function openSplitPdfTool(){ openModal(`<h3>✂️ Split / Extract <button class="modal-close" onclick="closeModal()">×</button></h3><p>Open any document → Edit → Page Order</p>`); }
-function openQRTool(){ openModal(`<h3>🔳 QR / Barcode <button class="modal-close" onclick="closeModal()">×</button></h3><label>Upload QR Image</label><input type="file" id="qrFile" accept="image/*" onchange="scanQRFromFile(event)"><button class="m-btn" onclick="closeModal();openLiveCamera();setTimeout(()=>setCamMode('qr',document.querySelector('.cam-mode[data-mode="qr"]')),300)">📷 Scan with Camera</button>`); }
-function scanQRFromFile(e){ const file=e.target.files[0]; if(!file) return; readFile(file).then(dataUrl=>{ scanQRFromDataUrl(dataUrl); }); }
-function scanQRFromDataUrl(dataUrl){ loadImage(dataUrl).then(img=>{ const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; const ctx=c.getContext('2d'); ctx.drawImage(img,0,0); const imgData=ctx.getImageData(0,0,c.width,c.height); const code=window.jsQR?window.jsQR(imgData.data,c.width,c.height):null; if(code&&code.data) openModal(`<h3>🔳 QR Result <button class="modal-close" onclick="closeModal()">×</button></h3><p style="word-break:break-all;font-size:14px;">${escapeHtml(code.data)}</p><button class="m-btn" onclick="navigator.clipboard.writeText('${escapeHtml(code.data)}');toast('📋 Copied')">📋 Copy</button>`); else toast('❌ No QR detected'); }); }
-
-/* SIGNATURE PAD */
-function openSignPad(){ openModal(`<h3>✍️ Draw Signature <button class="modal-close" onclick="closeModal()">×</button></h3><canvas id="sigPad"></canvas><button class="m-btn" onclick="saveSignPad()">✅ Use Signature</button><button class="m-btn secondary" onclick="clearSignPad()">🗑 Clear</button>`); setTimeout(initSignPad,50); }
-let sigPadCtx=null, sigDrawing=false;
-function initSignPad(){ const c=$('#sigPad'); if(!c) return; c.width=c.offsetWidth; c.height=c.offsetHeight; sigPadCtx=c.getContext('2d'); sigPadCtx.lineWidth=3; sigPadCtx.lineCap='round'; sigPadCtx.strokeStyle='#111'; const pos=e=>{ const r=c.getBoundingClientRect(); return {x:(e.touches?e.touches[0].clientX:e.clientX)-r.left, y:(e.touches?e.touches[0].clientY:e.clientY)-r.top}; }; const start=e=>{ e.preventDefault(); sigDrawing=true; const p=pos(e); sigPadCtx.beginPath(); sigPadCtx.moveTo(p.x,p.y); }; const move=e=>{ if(!sigDrawing) return; e.preventDefault(); const p=pos(e); sigPadCtx.lineTo(p.x,p.y); sigPadCtx.stroke(); }; const end=e=>{ sigDrawing=false; }; c.addEventListener('mousedown',start); c.addEventListener('mousemove',move); c.addEventListener('mouseup',end); c.addEventListener('touchstart',start,{passive:false}); c.addEventListener('touchmove',move,{passive:false}); c.addEventListener('touchend',end); }
-function clearSignPad(){ if(sigPadCtx&&$('#sigPad')) sigPadCtx.clearRect(0,0,$('#sigPad').width,$('#sigPad').height); }
-function saveSignPad(){ const c=$('#sigPad'); if(!c) return; const dataUrl=c.toDataURL('image/png'); if(!scan.workCanvas){ closeModal(); toast('❌ Open scanner page first'); return; } loadImage(dataUrl).then(sigImg=>{ const wc=scan.workCanvas; const ctx=wc.getContext('2d'); const sw=wc.width*0.32; const sh=sigImg.height*(sw/sigImg.width); ctx.drawImage(sigImg,wc.width-sw-24,wc.height-sh-24,sw,sh); drawPreview(); closeModal(); toast('✍️ Signature added'); }); }
-function protectPdfPrompt(){ const pwd=prompt('Enter PDF password:'); if(pwd) downloadDocAsPDF(savedDocs.find(x=>x.id===viewedDocId),pwd); }
-
-/* TEXT OVERLAY */
-function overlayTextPrompt(){ if(!viewedDocId) return; const text=prompt('Enter text overlay:'); if(!text) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; loadImage(doc.pages[0]).then(img=>{ const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; const ctx=c.getContext('2d'); ctx.drawImage(img,0,0); ctx.font='bold 32px Inter'; ctx.fillStyle='rgba(11,140,232,.9)'; ctx.fillText(text,40,img.height-60); doc.pages[0]=c.toDataURL('image/jpeg',0.9); persistDocs(); openDoc(viewedDocId); toast('🖋 Overlay added'); }); }
-
-/* SWIPE ACTIONS */
-function attachSwipe(el, onLeft, onRight){
-  let startX=0, startY=0;
-  el.addEventListener('touchstart', e=>{ startX=e.touches[0].clientX; startY=e.touches[0].clientY; }, {passive:true});
-  el.addEventListener('touchend', e=>{ const dx=e.changedTouches[0].clientX-startX; const dy=e.changedTouches[0].clientY-startY; if(Math.abs(dx)>60 && Math.abs(dy)<40){ if(dx<0) onLeft(); else onRight(); } }, {passive:true});
-}
-function attachSwipeToCards(){
-  $$('.doc-card').forEach(card=>{
-    const id = card.getAttribute('data-id');
-    if(!id) return;
-    attachSwipe(card, ()=>moveToTrash(id), ()=>{ const doc=savedDocs.find(x=>x.id===id); if(doc){ doc.fav=!doc.fav; persistDocs(); renderHomeDocs(); } });
-  });
-}
-
-/* SETTINGS */
-function openSettingsScreen(){ buildSettingsScreen(); $('#settingsScreen').classList.add('open'); document.body.style.overflow='hidden'; }
-function closeSettingsScreen(){ $('#settingsScreen').classList.remove('open'); document.body.style.overflow=''; }
-function buildSettingsScreen(){ $('#settingsBody').innerHTML=`<div class="settings-section-title">APP UI AND DISPLAY SETTING</div><div class="settings-row" onclick="toggleDarkMode()"><div class="s-icon">🎨</div><div class="s-text"><div class="s-title">Theme</div><div class="s-sub">Light / Dark</div></div><div class="s-right"><span class="chip">${appState.dark?'Dark':'Light'}</span></div></div><div class="settings-row" onclick="promptDateFormat()"><div class="s-icon">📅</div><div class="s-text"><div class="s-title">Date and Time Display Format</div><div class="s-sub">${appState.dateFormat}</div></div></div><div class="settings-row" onclick="promptRecentCount()"><div class="s-icon">📄</div><div class="s-text"><div class="s-title">Recent Document on Home</div><div class="s-sub">${appState.recentDocCount}</div></div></div><div class="settings-section-title">DOCUMENT</div><div class="settings-row" onclick="openImportFilesTool()"><div class="s-icon">⇅</div><div class="s-text"><div class="s-title">Document import and export</div><div class="s-sub">Import/export local storage</div></div></div><div class="settings-row" onclick="promptScanQuality()"><div class="s-icon">HQ</div><div class="s-text"><div class="s-title">Scan Quality</div><div class="s-sub">${appState.scanQuality}</div></div></div><div class="settings-row"><div class="s-icon">💾</div><div class="s-text"><div class="s-title">Auto save into gallery</div><div class="s-sub">Auto save new scans</div></div><div class="s-right"><label class="switch"><input type="checkbox" ${appState.autoSaveGallery?'checked':''} onchange="setSetting('autoSaveGallery', this.checked)"><span class="slider"></span></label></div></div><div class="settings-row"><div class="s-icon">🔊</div><div class="s-text"><div class="s-title">Capture sound</div><div class="s-sub">Camera sound</div></div><div class="s-right"><label class="switch"><input type="checkbox" ${appState.captureSound?'checked':''} onchange="setSetting('captureSound', this.checked)"><span class="slider"></span></label></div></div><div class="settings-row"><div class="s-icon">🎚️</div><div class="s-text"><div class="s-title">Volume buttons to capture</div><div class="s-sub">Use volume keys</div></div><div class="s-right"><label class="switch"><input type="checkbox" ${appState.volumeCapture?'checked':''} onchange="setSetting('volumeCapture', this.checked)"><span class="slider"></span></label></div></div><div class="settings-row" onclick="resetAllSettings()"><div class="s-icon">↩️</div><div class="s-text"><div class="s-title">Reset Setting</div><div class="s-sub">Reset all settings</div></div></div><div class="settings-row" onclick="openBackupModal()"><div class="s-icon">⇅</div><div class="s-text"><div class="s-title">On-device backup</div><div class="s-sub">Backup & restore JSON</div></div></div><div style="text-align:center;color:var(--muted);font-size:13px;padding:20px;">Version : 6.9.16</div>`; }
-function setSetting(k,v){ appState[k]=v; saveState(); toast('✅ Saved'); }
-function filterSettings(){ toast('🔍 Search'); }
-function promptDateFormat(){ const v=prompt('Date Format:',appState.dateFormat); if(v){ appState.dateFormat=v.trim(); saveState(); buildSettingsScreen(); renderHomeDocs(); } }
-function promptRecentCount(){ const v=prompt('Recent count:',appState.recentDocCount); const n=parseInt(v,10); if(n>0){ appState.recentDocCount=n; saveState(); buildSettingsScreen(); renderHomeDocs(); } }
-function promptScanQuality(){ const v=prompt('Quality (High/Medium/Low):',appState.scanQuality); if(v){ appState.scanQuality=v.trim(); saveState(); buildSettingsScreen(); } }
-function resetAllSettings(){ if(confirm('Reset all settings?')){ localStorage.removeItem('dj_state'); location.reload(); } }
-function openModal(html){ $('#modalBox').innerHTML=html; $('#modalBackdrop').classList.add('open'); }
-function closeModal(){ $('#modalBackdrop').classList.remove('open'); $('#modalBox').innerHTML=''; }
-function openBackupModal(){ openModal(`<h3>💾 Backup / Restore <button class="modal-close" onclick="closeModal()">×</button></h3><button class="m-btn" onclick="exportBackupJSON()">⬇️ Export JSON</button><label style="margin-top:14px;">Import</label><input type="file" id="backupFile" accept="application/json"><button class="m-btn secondary" onclick="importBackupJSON()">⬆️ Restore</button>`); }
-function exportBackupJSON(){ const blob=new Blob([JSON.stringify({docs:savedDocs,folders,state:appState})],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='dream-josh-backup.json'; a.click(); toast('💾 Exported'); }
-async function importBackupJSON(){ const f=$('#backupFile').files[0]; if(!f){ toast('❌ Select file'); return; } try{ const p=JSON.parse(await f.text()); if(p.docs) savedDocs=p.docs; if(p.folders) folders=p.folders; if(p.state) Object.assign(appState,p.state); persistDocs(); saveState(); renderHomeDocs(); renderFolders(); closeModal(); toast('♻️ Restored'); }catch(e){ toast('❌ Invalid file'); } }
-function openPremiumModal(){ openModal(`<h3>👑 Dream Josh Premium <button class="modal-close" onclick="closeModal()">×</button></h3><p style="font-size:14px;color:var(--muted);">Unlock all features & ads-free!</p><button class="m-btn" onclick="closeModal();toast('🎉 Premium activated')">⭐ Upgrade Now</button>`); }
-
-/* ONBOARDING (first time) */
-function showOnboarding(){
-  if(appState.onboardingDone) return;
-  let step=0;
-  const steps=[{emoji:'📷',title:'Scan Documents',desc:'Capture or import documents. Auto straighten, color clean & crop.'},{emoji:'🔤',title:'OCR & Share',desc:'Extract text in Hindi/English, export PDF/JPG/PNG, share instantly.'},{emoji:'⚙️',title:'All-in-One Tools',desc:'ID Card, Signature, QR, PDF merge/split, backup & more.'}];
-  function render(){
-    const s=steps[step];
-    openModal(`<div class="onboard-step"><div class="emoji">${s.emoji}</div><h4>${s.title}</h4><p>${s.desc}</p><button class="m-btn" onclick="nextOnboard()">${step<steps.length-1?'Next →':'Start Now'}</button></div>`);
+/* ============== PC DETECTION & ANDROID INSTALL ============== */
+const APK_LINK = 'https://github.com/dreamjosh/dreamjosh-smart-scan/releases/latest/download/DreamJoshSmartScan.apk';
+function isAndroid(){ return /Android/i.test(navigator.userAgent); }
+function isDesktop(){ return !isAndroid() && !/iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent); }
+function showPCBlocker(){
+  if(isDesktop()){
+    document.getElementById('pcBlocker').style.display = 'flex';
+    setTimeout(()=>{
+      const box = document.getElementById('qrBox'); box.innerHTML='';
+      const url = window.location.href.split('?')[0];
+      try{
+        if(window.QRCode){ new QRCode(box, { text:url, width:180, height:180, colorDark:'#1b3446', colorLight:'#ffffff' }); }
+        else { const img=document.createElement('img'); img.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(url); box.appendChild(img); }
+      }catch(_){ box.innerHTML='<div style="font-size:12px;color:#333;">QR unavailable</div>'; }
+    }, 100);
   }
-  window.nextOnboard=()=>{ step++; if(step<steps.length) render(); else { appState.onboardingDone=true; saveState(); closeModal(); } };
-  render();
 }
+function tryInstallOnAndroid(){
+  if(isAndroid()){
+    // If PWA prompt available, use it. Otherwise go to APK link.
+    if(window.deferredPrompt){
+      window.deferredPrompt.prompt();
+      window.deferredPrompt.userChoice.then(()=>{ window.deferredPrompt = null; });
+    } else {
+      window.location.href = APK_LINK;
+    }
+  } else {
+    alert('Please scan the QR code with your Android phone to open and install the app.');
+  }
+}
+window.addEventListener('DOMContentLoaded', showPCBlocker);
 
-if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}); }); }
-(async function init(){ await loadAppData(); if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; switchTab('home', document.querySelector('.top-tab')); showOnboarding(); })();
+/* ============== PWA INSTALL PROMPT ============== */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault();
+  deferredPrompt = e;
+  if(isAndroid()){
+    setTimeout(()=>{
+      if(confirm('Install Dream Josh Smart Scan on your phone?')){
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(()=>{ deferredPrompt = null; });
+      }
+    }, 1500);
+  }
+});
 </script>
 </body>
 </html>
