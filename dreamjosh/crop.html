@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dream Josh – Smart ID Card, Bank & Affidavit Tools</title>
+  <!-- Cropper.js CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  
+  <style>
+    /* ==================== DREAM JOSH THEME ==================== */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-family), sans-serif; }
+    
+    :root {
+      --nav-bg: #0f172a;
+      --footer-bg: #0f172a;
+      --primary: #f59e0b; 
+      --primary-hover: #d97706;
+      --bg-body: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --text-heading: #0f172a;
+      --text-btn: #000000;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      
+      /* Text Size Variables */
+      --fs-heading: 2.5rem;
+      --fs-subheading: 1.4rem;
+      --fs-paragraph: 0.95rem;
+      --fs-btn: 0.95rem;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==================== HEADER ==================== */
+    .top-nav {
+      background: var(--nav-bg); color: white; padding: 0.75rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.9rem; position: sticky; top: 0; z-index: 100;
+      border-bottom: 3px solid var(--primary);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.3rem; cursor: pointer; letter-spacing: -0.5px; }
+    .brand-icon { background: var(--primary); color: var(--text-btn); width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.9rem; overflow: hidden; }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; transition: color 0.2s; cursor: pointer; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .admin-nav-btn { background: var(--primary); color: var(--text-btn) !important; padding: 0.4rem 1rem; border-radius: 6px; font-weight: 700; font-size: 0.8rem; }
+    .admin-nav-btn:hover { background: var(--primary-hover); color: var(--text-btn) !important; }
+    .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+    /* ==================== MAIN CONTAINER ==================== */
+    .page-container { flex: 1; display: flex; flex-direction: column; }
+    .page-section { display: none; flex: 1; flex-direction: column; }
+    .page-section.active { display: flex; }
+
+    /* ==================== HOME PAGE ==================== */
+    .hero { text-align: center; padding: 2rem 1rem 0.5rem; }
+    .hero h1 { font-size: var(--fs-heading); font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -1px; color: var(--text-heading); }
+    .hero h1 span { color: var(--primary); }
+    .hero p { max-width: 600px; margin: 0 auto 1rem; color: var(--text-muted); font-size: var(--fs-paragraph); }
+    .hero-features { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-main); font-weight: 600; }
+    .hero-features span::before { content: "✦"; color: var(--primary); margin-right: 0.4rem; font-size: 0.8rem; }
+
+    /* ==================== SCROLLING MARQUEE ==================== */
+    .marquee-container {
+      background: #fffbeb;
+      border-bottom: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+      padding: 0.5rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    .marquee-content {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .marquee-content span {
+      margin-right: 3rem;
+      display: inline-block;
+    }
+    .marquee-content span::before {
+      content: "✦";
+      color: var(--primary);
+      margin-right: 0.5rem;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .main-layout { display: grid; grid-template-columns: 250px 1fr 250px; gap: 1.5rem; max-width: 1200px; margin: 0 auto; padding: 1rem; align-items: start; flex: 1; }
+    .sidebar-title { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 0.75rem; text-transform: uppercase; }
+    .doc-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    
+    .doc-card { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem; display: flex; align-items: center; gap: 0.6rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+    .doc-card:hover, .doc-card.active { border-color: var(--primary); box-shadow: 0 4px 8px rgba(0,0,0,0.05); transform: translateY(-1px); }
+    .doc-icon { background: #f1f5f9; border-radius: 4px; width: 34px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 800; color: var(--text-muted); border-bottom: 2px solid var(--primary); flex-shrink: 0; }
+    .doc-info h4 { font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0; }
+    .doc-info p { font-size: 0.65rem; color: var(--text-muted); font-weight: 500; }
+
+    /* Workspace */
+    .workspace { background: white; border: 1px solid var(--border); border-radius: 12px; min-height: 450px; padding: 1.5rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+    
+    /* UNIQUE EMPTY STATE */
+    .workspace-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; text-align: center; padding: 2rem; }
+    .empty-illustration { margin-bottom: 1.5rem; width: 120px; height: 120px; }
+    .workspace-empty h2 { font-size: var(--fs-subheading); font-weight: 800; margin-bottom: 0.5rem; color: var(--text-heading); }
+    .workspace-empty p { font-size: var(--fs-paragraph); color: var(--text-muted); max-width: 320px; line-height: 1.6; }
+    
+    /* Tool Content */
+    .tool-content { display: none; flex-direction: column; gap: 1.2rem; width: 100%; }
+    .tool-content.active { display: flex; }
+    .tool-header h2 { font-size: var(--fs-subheading); font-weight: 800; color: var(--text-heading); margin-bottom: 0.2rem; }
+    .tool-header p { font-size: var(--fs-paragraph); color: var(--text-muted); margin-bottom: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0.5rem; }
+    .form-group label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input[type="file"], .form-group input[type="password"], .form-group select, .form-group input[type="text"], .form-group textarea {
+      padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; color: var(--text-main); background: #f8fafc; width: 100%; font-family: inherit;
+    }
+    
+    /* Drag & Drop Zone */
+    .drop-zone { border: 2px dashed var(--border); border-radius: 8px; padding: 2rem; text-align: center; background: #f8fafc; cursor: pointer; transition: 0.2s; }
+    .drop-zone.dragover { border-color: var(--primary); background: #fffbeb; }
+    .drop-zone input { display: none; }
+    .drop-zone p { font-weight: 600; color: var(--text-main); margin-bottom: 0.2rem; }
+    .drop-zone small { color: var(--text-muted); }
+
+    .format-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 0.5rem; }
+    .format-option { border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; text-align: center; cursor: pointer; transition: all 0.2s; background: #f8fafc; }
+    .format-option:hover { border-color: var(--primary); background: white; }
+    .format-option.active { border-color: var(--primary); background: #fffbeb; box-shadow: 0 0 0 1px var(--primary); }
+    .format-option h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--text-heading); }
+    .format-option p { font-size: 0.65rem; color: var(--text-muted); }
+
+    .btn-generate { background: var(--primary); color: var(--text-btn); border: none; padding: 0.8rem; border-radius: 6px; font-weight: 800; font-size: var(--fs-btn); cursor: pointer; transition: 0.2s; margin-top: 0.5rem; width: 100%; }
+    .btn-generate:hover { background: var(--primary-hover); }
+
+    /* Crop Area */
+    #imageToCrop { max-width: 100%; display: none; }
+    .crop-container { display: none; margin-top: 1rem; text-align: center; background: #f1f5f9; padding: 1rem; border-radius: 8px;}
+    .crop-container img { max-width: 100%; max-height: 300px; display: block; margin: 0 auto; }
+
+    /* ==================== FARMER & BANK & AFFIDAVIT PREVIEW ==================== */
+    .farmer-preview-section, .bank-preview-section, .affidavit-preview-section { margin-top: 1.5rem; background: #f8fafc; border: 1px dashed var(--border); border-radius: 8px; padding: 1rem; position: relative; }
+    .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 2rem; font-weight: 900; color: rgba(0,0,0,0.05); pointer-events: none; text-transform: uppercase; }
+    
+    /* FIXED ID CARD SIZE & LOGO CONTAINER */
+    .id-card { 
+      width: 340px; 
+      height: 214px; 
+      background: white; 
+      border: 1px solid #cbd5e1; 
+      border-radius: 10px; 
+      padding: 0.8rem; 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+      margin: 0 auto 1rem; 
+      position: relative; 
+      overflow: hidden; 
+    }
+    .card-front { display: flex; gap: 1rem; align-items: center; height: 100%; }
+    
+    /* Logo Box (Fixed Size, No Moving) */
+    .card-photo { 
+      width: 80px; 
+      height: 100px; 
+      background: #f1f5f9; 
+      border: 1px solid var(--border); 
+      border-radius: 4px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 0.7rem; 
+      color: var(--text-muted); 
+      overflow: hidden; 
+      flex-shrink: 0; 
+    }
+    .card-photo img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      object-position: center;
+    }
+    
+    .card-details { flex: 1; line-height: 1.3; }
+    .card-details p { margin-bottom: 0.2rem; color: var(--text-main); font-size: 0.7rem; }
+    .card-details strong { color: #64748b; font-weight: 600; display: inline-block; width: 55px; }
+    .qr-container { position: absolute; bottom: 10px; right: 10px; width: 40px; height: 40px; }
+    .card-back { font-size: 0.6rem; height: 100%; display: flex; flex-direction: column; }
+    .card-back h4 { text-align: center; margin-bottom: 0.5rem; color: var(--text-heading); }
+    .card-back table { width: 100%; border-collapse: collapse; font-size: 0.55rem; }
+    .card-back th, .card-back td { padding: 0.2rem 0.3rem; border-bottom: 1px solid #f1f5f9; text-align: left; color: var(--text-main); }
+
+    /* ==================== ALL TOOLS PAGE (SMARTCROPER STYLE) ==================== */
+    .tools-page-header { text-align: center; padding: 2rem 1rem; background: #f8fafc; border-bottom: 1px solid var(--border); }
+    .tools-page-header h1 { font-size: var(--fs-heading); font-weight: 800; color: var(--text-heading); margin-bottom: 0.5rem; }
+    .tools-page-header p { color: var(--text-muted); font-size: var(--fs-paragraph); }
+    .tools-page-header .features-list { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; font-size: 0.85rem; font-weight: 600; color: var(--success); }
+    .tools-page-header .features-list span::before { content: "✔"; margin-right: 0.4rem; }
+
+    .tools-search-container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    .tools-search { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; }
+    
+    .tools-categories { max-width: 900px; margin: 0 auto 2rem; padding: 0 1rem; }
+    .tools-category { margin-bottom: 2rem; }
+    .tools-category h2 { font-size: var(--fs-subheading); font-weight: 800; margin-bottom: 1rem; border-bottom: 2px solid var(--primary); display: inline-block; padding-bottom: 0.2rem; color: var(--text-heading); }
+    .tools-category .tool-count { font-size: 0.9rem; color: var(--text-muted); margin-left: 0.5rem; }
+    
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .tool-item { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; display: flex; align-items: center; gap: 0.8rem; cursor: pointer; transition: 0.2s; text-decoration: none; color: inherit; }
+    .tool-item:hover { border-color: var(--primary); box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+    .tool-item .icon { font-size: 1.5rem; }
+    .tool-item h4 { font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.1rem; }
+    .tool-item p { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ==================== ADMIN & LOGIN ==================== */
+    .sub-page-content { max-width: 900px; margin: 2rem auto; padding: 0 1rem; width: 100%; }
+    .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 2rem; border: 1px solid var(--border); }
+    .card h2 { font-size: var(--fs-subheading); font-weight: 800; margin-bottom: 1rem; color: var(--text-heading); }
+    
+    .login-box { background: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; margin: 4rem auto; border-top: 4px solid var(--primary); }
+    .login-box h2 { text-align: center; margin-bottom: 1.5rem; font-size: 1.5rem; color: var(--text-heading); }
+    .form-group-admin { margin-bottom: 1rem; }
+    .form-group-admin label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: #475569; }
+    .form-group-admin input, .form-group-admin textarea, .form-group-admin select { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; font-family: inherit; }
+    .form-group-admin input[type="color"] { height: 40px; padding: 0.2rem; cursor: pointer; }
+    .form-group-admin input[type="range"] { padding: 0; }
+    
+    .btn { padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 700; cursor: pointer; border: none; font-size: var(--fs-btn); transition: 0.2s; }
+    .btn-primary { background: var(--primary); color: var(--text-btn); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: white; border: 1px solid var(--border); color: var(--text-main); }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-danger:hover { background: #dc2626; }
+
+    .admin-container { display: none; max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; width: 100%; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .admin-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 2rem; border: 1px solid var(--border); }
+    .admin-card h3 { font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; color: var(--text-heading); }
+    .doc-row { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; align-items: center; background: #f8fafc; padding: 0.5rem; border-radius: 6px; }
+    .doc-row input { flex: 1; padding: 0.4rem; border: 1px solid var(--border); border-radius: 4px; font-size: 0.85rem; }
+    .actions-bar { display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1rem; }
+    
+    .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; flex-wrap: wrap; }
+    .admin-tab { padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.9rem; background: #e2e8f0; border: none; }
+    .admin-tab.active { background: var(--primary); color: var(--text-btn); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ==================== FOOTER ==================== */
+    .site-footer { background: var(--footer-bg); color: #cbd5e1; padding: 3rem 1rem; margin-top: auto; border-top: 4px solid var(--primary); }
+    .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+    .footer-col h4 { color: white; font-size: 1rem; margin-bottom: 1rem; }
+    .footer-col p { font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.5rem; }
+    .footer-col a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; display: block; margin-bottom: 0.4rem; }
+    .footer-col a:hover { color: var(--primary); }
+    .footer-bottom { text-align: center; border-top: 1px solid #334155; margin-top: 2rem; padding-top: 1.5rem; font-size: 0.8rem; color: #64748b; }
+
+    @media (max-width: 900px) {
+      .main-layout { grid-template-columns: 1fr; }
+      .sidebar-column { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+      .sidebar-title { grid-column: 1 / -1; }
+      .workspace { min-height: 350px; order: -1; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--nav-bg); padding: 1rem; border-bottom: 2px solid var(--primary); }
+      .nav-links.open { display: flex; }
+      .mobile-menu-btn { display: block; }
+      .admin-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .format-grid { grid-template-columns: 1fr; }
+      .card-front { flex-direction: column; align-items: center; }
+      .card-details { text-align: center; }
+      .id-card { width: 100%; height: auto; min-height: 214px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <nav class="top-nav">
+    <div class="nav-brand" onclick="navigate('home')">
+      <div class="brand-icon" id="navLogo">DJ</div> <span id="navBrandText">Dream Josh</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a onclick="navigate('home')" id="nav-home" class="active">ID Tools</a>
+      <a onclick="navigate('all-tools')" id="nav-all-tools">All Tools</a>
+      <a onclick="navigate('applications')" id="nav-applications">Applications</a>
+      <a onclick="navigate('print')" id="nav-print">Print Sizes</a>
+      <a onclick="navigate('how')" id="nav-how">How it works</a>
+      <a onclick="navigate('about')" id="nav-about">About Us</a>
+      <a onclick="navigate('contact')" id="nav-contact">Contact</a>
+      <a onclick="navigate('admin')" id="nav-admin" class="admin-nav-btn">🔒 Admin</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </nav>
+
+  <div class="page-container">
+
+    <!-- ==================== HOME PAGE (ID TOOLS) ==================== -->
+    <div id="page-home" class="page-section active">
+      <header class="hero">
+        <h1 id="heroTitle">Welcome to <span>Dream Josh</span></h1>
+        <p id="heroDesc">Pick your document, upload your Id Card PDF or a plain photo, choose 4x6 photo-paper or A4 sheet, and Ready to Print front-and-back layout.</p>
+        <div class="hero-features">
+          <span>Works on mobile & desktop</span>
+          <span>No sign-up required</span>
+          <span>Files never leave your device</span>
+          <span>Supports password-protected PDFs</span>
+        </div>
+      </header>
+
+      <!-- SCROLLING MARQUEE (Below Welcome) -->
+      <div class="marquee-container">
+        <div class="marquee-content" id="marqueeText"></div>
+      </div>
+
+      <main class="main-layout">
+        <div class="sidebar-column">
+          <div class="sidebar-title">Identity Documents</div>
+          <div class="doc-list" id="leftDocList"></div>
+        </div>
+
+        <div class="workspace" id="workspaceArea">
+          
+          <!-- ==================== UNIQUE EMPTY STATE ==================== -->
+          <div class="workspace-empty" id="workspaceEmpty">
+            <div class="empty-illustration" id="emptyIllustrationContainer"></div>
+            <h2 id="emptyStateTitle">Select a document to begin</h2>
+            <p id="emptyStateDesc">Choose any tool from the left or right — your workspace will appear right here.</p>
+          </div>
+
+          <!-- 1. GENERIC ID TOOL (PVC / A4) -->
+          <div class="tool-content" id="toolContent">
+            <div class="tool-header">
+              <h2 id="selectedDocTitle">Aadhaar Crop & Print</h2>
+              <p>Upload your PDF or Image, crop it, and download.</p>
+            </div>
+            
+            <div class="form-group">
+              <label>Upload File</label>
+              <div class="drop-zone" id="dropZone">
+                <input type="file" id="fileInput" accept="image/*">
+                <p>Drag & Drop File Here</p>
+                <small>or click to browse (JPG, PNG)</small>
+              </div>
+            </div>
+
+            <div class="crop-container" id="cropContainer">
+              <img id="imageToCrop" src="" alt="Image to crop">
+              <button class="btn btn-primary" style="margin-top:0.5rem;" onclick="cropImage()">✂️ Crop Image</button>
+            </div>
+
+            <div class="form-group">
+              <label>Output Format</label>
+              <div class="format-grid">
+                <div class="format-option active" onclick="selectFormat(this)">
+                  <h4>4x6 Photo (PVC)</h4>
+                  <p>Portrait · PVC print</p>
+                </div>
+                <div class="format-option" onclick="selectFormat(this)">
+                  <h4>A4 Sheet</h4>
+                  <p>Landscape · Office</p>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-generate" onclick="downloadImage()">⬇️ Download Cropped Image</button>
+          </div>
+
+          <!-- 2. FARMER ID TOOL -->
+          <div class="tool-content" id="farmerToolContent">
+            <div class="tool-header">
+              <h2>Farmer ID Card Print</h2>
+              <p>Apni Farmer Registry ki PDF yahan upload karein</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div>
+                <h3>Step 1: Upload Farmer Data</h3>
+                <div class="drop-zone" onclick="document.getElementById('pdfInput').click()">
+                  <div style="font-size: 2rem;">📄</div>
+                  <p>Choose PDF or Image</p>
+                  <input type="file" id="pdfInput" accept=".pdf,image/*" onchange="alert('File Uploaded!')">
+                </div>
+              </div>
+
+              <div>
+                <h3>Step 2: Select Farmer</h3>
+                <div class="form-group">
+                  <label>Select Farmer ID</label>
+                  <select id="farmerSelect" onchange="loadFarmerData(this.value)"></select>
+                </div>
+                <div style="max-height: 150px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px;">
+                  <table style="width:100%; border-collapse:collapse; font-size:0.75rem;">
+                    <thead style="background:#f8fafc; position:sticky; top:0;">
+                      <tr><th style="padding:0.4rem; color:var(--text-heading);">District</th><th style="padding:0.4rem; color:var(--text-heading);">Village</th><th style="padding:0.4rem; color:var(--text-heading);">Area</th></tr>
+                    </thead>
+                    <tbody id="landTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="farmer-preview-section" id="farmerPreviewSection">
+              <div class="watermark" id="cardWatermark">DREAM JOSH</div>
+              <h3 style="text-align:center; margin-bottom:0.5rem;">Live Preview</h3>
+              
+              <div class="id-card card-front" id="captureCardFront">
+                <div class="card-photo" id="previewPhoto"></div>
+                <div class="card-details">
+                  <p><strong>Name:</strong> <span id="previewName">--</span></p>
+                  <p><strong>Father:</strong> <span id="previewFather">--</span></p>
+                  <p><strong>DOB:</strong> <span id="previewDOB">--</span></p>
+                  <p><strong>Mobile:</strong> <span id="previewMobile">--</span></p>
+                  <p><strong>Farmer ID:</strong> <span id="previewFarmerID">--</span></p>
+                </div>
+                <div class="qr-container" id="qrcode"></div>
+              </div>
+
+              <div class="id-card card-back" id="captureCardBack">
+                <div class="watermark" id="cardWatermarkBack">DREAM JOSH</div>
+                <h4>Land Details</h4>
+                <table>
+                  <thead><tr><th>Dist</th><th>Village</th><th>S No</th><th>Area</th></tr></thead>
+                  <tbody id="previewLandBody"></tbody>
+                </table>
+              </div>
+            </div>
+            
+            <div style="display:flex; gap:0.5rem; justify-content:center; margin-top:0.5rem;">
+              <button class="btn btn-primary" onclick="downloadFarmerCard()">⬇️ Download Card (PNG)</button>
+              <button class="btn btn-secondary" onclick="window.print()">🖨️ Print</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="sidebar-column">
+          <div class="sidebar-title">Identity Documents</div>
+          <div class="doc-list" id="rightDocList"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ==================== ALL TOOLS PAGE ==================== -->
+    <div id="page-all-tools" class="page-section">
+      <div class="tools-page-header">
+        <p style="font-size:0.75rem; font-weight:700; letter-spacing:1px; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.5rem;">100% BROWSER-BASED · NO UPLOAD TO ANY SERVER</p>
+        <h1 id="toolsPageTitle">All Tools of Dream Josh</h1>
+        <div class="features-list">
+          <span>Mobile & desktop</span>
+          <span>No sign-up</span>
+          <span>Files stay on your device</span>
+          <span>Password-protected PDFs</span>
+        </div>
+      </div>
+
+      <div class="tools-search-container">
+        <input type="text" class="tools-search" id="toolSearchInput" placeholder="Search tools... (e.g. Aadhaar, PAN, PDF)" oninput="filterTools()">
+      </div>
+
+      <div class="tools-categories" id="toolsCategories">
+        <!-- Populated by JS -->
+      </div>
+
+      <div id="noToolsMessage" style="display:none; text-align:center; padding:2rem; color:var(--text-muted);">
+        <p style="font-size:1.1rem; font-weight:600;">Koi tool nahi mila. Doosra shabd try karein.</p>
+      </div>
+
+      <div class="sub-page-content" style="margin-top:3rem;">
+        <div class="card">
+          <h2>Kaise kaam karta hai?</h2>
+          <ul style="margin-left: 1.5rem; color: var(--text-muted); line-height: 2; margin-bottom: 1rem;">
+            <li>Upar se apna tool chuniye.</li>
+            <li>PDF ya photo select kijiye (password ho to daliye).</li>
+            <li>4x6 photo-paper ya A4 chuniye.</li>
+            <li>Front-back layout dekhkar print kijiye.</li>
+          </ul>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Poori process aapke device me hoti hai, isliye aapka data safe rehta hai.</p>
+        </div>
+
+        <div class="card">
+          <h2>Aksar pooche jaane wale sawal</h2>
+          <div class="faq-item" style="background: transparent; border: none; padding: 0.5rem 0;">
+            <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-heading);">Kya tools free hain?</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Haan, sabhi tools free hain aur sign-up ki zaroorat nahi.</p>
+          </div>
+          <div class="faq-item" style="background: transparent; border: none; padding: 0.5rem 0;">
+            <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-heading);">Kya meri file upload hoti hai?</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Nahi, sab kuch browser me chalta hai. File aapke device se bahar nahi jati.</p>
+          </div>
+          <div class="faq-item" style="background: transparent; border: none; padding: 0.5rem 0;">
+            <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-heading);">Password-protected e-Aadhaar chalega?</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Haan, password dalkar PDF open hota hai.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== APPLICATIONS PAGE (BANK & AFFIDAVIT) ==================== -->
+    <div id="page-applications" class="page-section">
+      <div class="tools-page-header">
+        <p style="font-size:0.75rem; font-weight:700; letter-spacing:1px; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.5rem;">100% BROWSER-BASED · NO UPLOAD TO ANY SERVER</p>
+        <h1 id="appsPageTitle">All Applications</h1>
+        <p style="color:var(--text-muted);">Generate professional Bank Applications and Affidavits instantly.</p>
+      </div>
+
+      <div class="main-layout" style="grid-template-columns: 250px 1fr;">
+        <div class="sidebar-column">
+          <div class="sidebar-title">Application Tools</div>
+          <div class="doc-list" id="appDocList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="workspace" id="appWorkspaceArea">
+          <div class="workspace-empty" id="appWorkspaceEmpty">
+            <div class="empty-illustration" id="appEmptyIllustration"></div>
+            <h2>Select an Application</h2>
+            <p>Choose Bank Application or Affidavit Generator from the left.</p>
+          </div>
+
+          <!-- BANK APPLICATION GENERATOR -->
+          <div class="tool-content" id="bankAppContent">
+            <div class="tool-header">
+              <h2>🏦 Bank Application Generator</h2>
+              <p>Hindi & English me professional bank application banaye instantly.</p>
+            </div>
+            
+            <div class="form-group">
+              <label>Language / भाषा</label>
+              <select id="bankLang">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Topic / विषय</label>
+              <select id="bankTopic">
+                <option value="kyc">KYC Update</option>
+                <option value="atm">ATM Card Issue</option>
+                <option value="passbook">Passbook Update</option>
+                <option value="custom">अन्य विषय (Custom Write)</option>
+              </select>
+            </div>
+
+            <div class="form-group"><label>Bank Name</label><input type="text" id="bankName" placeholder="State Bank of India"></div>
+            <div class="form-group"><label>Account Holder Name</label><input type="text" id="accName" placeholder="Enter full name"></div>
+            <div class="form-group"><label>Account Number</label><input type="text" id="accNo" placeholder="Enter account number"></div>
+            <div class="form-group"><label>Branch & Date</label><input type="text" id="bankBranch" placeholder="Main Branch, Delhi"></div>
+
+            <button class="btn-generate" onclick="generateBankApp()">Generate Application</button>
+
+            <div id="bankPreview" class="bank-preview-section" style="display:none;">
+              <div style="text-align:center; margin-bottom:1.5rem;">
+                <h2 id="pBankName" style="color:var(--text-heading); margin-bottom:0.2rem;">State Bank of India</h2>
+                <p id="pBankBranch" style="font-size:0.9rem; color:var(--text-muted);">Main Branch, Delhi</p>
+                <hr style="margin:1rem 0; border:0; border-top:1px solid var(--border);">
+              </div>
+              <p style="font-size:0.9rem; color:var(--text-main);"><strong>To,</strong><br>The Branch Manager,<br><span id="pBankName2">State Bank of India</span></p>
+              <p style="font-size:0.9rem; margin-top:1rem; color:var(--text-main);"><strong>Subject:</strong> <span id="pSubject">KYC Update</span></p>
+              <p style="font-size:0.9rem; margin-top:1rem; color:var(--text-main);"><strong>Respected Sir/Madam,</strong></p>
+              <p id="pBody" style="font-size:0.9rem; margin-top:0.5rem; line-height:1.8; color:var(--text-main);">I kindly request you...</p>
+              <div style="display:flex; justify-content:space-between; margin-top:2rem; font-size:0.9rem; color:var(--text-main);">
+                <div><strong>Name:</strong> <span id="pAccName">-</span></div>
+                <div><strong>Acc No:</strong> <span id="pAccNo">-</span></div>
+              </div>
+              <div style="margin-top:2rem; text-align:center; display:flex; gap:0.5rem; justify-content:center;">
+                <button class="btn btn-primary" onclick="window.print()">Print</button>
+                <button class="btn btn-secondary" onclick="alert('WhatsApp Share Demo')">Share</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AFFIDAVIT GENERATOR -->
+          <div class="tool-content" id="affidavitContent">
+            <div class="tool-header">
+              <h2>Affidavit Format Generator</h2>
+              <p>Generate professional affidavits for Name Change, Address Change, etc.</p>
+            </div>
+
+            <div class="form-group">
+              <label>Select Affidavit Type</label>
+              <select id="affidavitType">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Stamp Paper Value</label>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button class="btn btn-secondary active" onclick="selectStamp(this, '₹10')">₹10</button>
+                <button class="btn btn-secondary" onclick="selectStamp(this, '₹20')">₹20</button>
+                <button class="btn btn-secondary" onclick="selectStamp(this, '₹50')">₹50</button>
+                <button class="btn btn-secondary" onclick="selectStamp(this, '₹100')">₹100</button>
+              </div>
+            </div>
+
+            <div class="form-group"><label>Full Name</label><input type="text" id="affName" placeholder="Enter your name"></div>
+            <div class="form-group"><label>Father/Husband Name</label><input type="text" id="affFather" placeholder="Enter father/husband name"></div>
+            <div class="form-group"><label>Address</label><input type="text" id="affAddress" placeholder="Enter your address"></div>
+            <div class="form-group"><label>Place/City</label><input type="text" id="affPlace" placeholder="Enter place"></div>
+
+            <button class="btn-generate" onclick="generateAffidavit()">Generate Affidavit</button>
+
+            <div id="affidavitPreview" class="affidavit-preview-section" style="display:none;">
+              <div style="border: 2px solid #cbd5e1; padding: 1.5rem; background: #fffdf5;">
+                <div style="text-align:right; font-weight:700; color:#92400e; margin-bottom:1rem;" id="pStamp">₹10</div>
+                <h3 style="text-align:center; margin-bottom:1rem; text-decoration:underline;" id="pAffTitle">AFFIDAVIT FOR NAME CHANGE</h3>
+                <p style="margin-bottom:1rem; font-size:0.9rem; color:var(--text-main);">I, <strong id="pAffName">[Name]</strong>, son/daughter/wife of <strong id="pAffFather">[Father/Husband Name]</strong>, resident of <strong id="pAffAddress">[Address]</strong>, do hereby solemnly affirm and state on oath as under:</p>
+                <div id="pAffBody" style="margin-bottom:1rem; font-size:0.9rem; color:var(--text-main);">
+                  <!-- Dynamic body -->
+                </div>
+                <p style="margin-bottom:1rem; font-size:0.9rem; color:var(--text-main);">I, the above named deponent, do hereby verify that the contents of this affidavit are true and correct to the best of my knowledge and belief.</p>
+                <p style="margin-bottom:1rem; font-size:0.9rem; color:var(--text-main);">Verified at <strong id="pAffPlace">[Place]</strong> on this December 11, 2026.</p>
+                <div style="display:flex; justify-content:space-between; margin-top:2rem; font-size:0.9rem;">
+                  <div>Deponent Signature</div>
+                  <div>Notary / Oath Commissioner</div>
+                </div>
+                <div style="margin-top:1rem; font-size:0.8rem; color:var(--text-muted); display:flex; justify-content:space-between;">
+                  <span>Witness 1: __________________</span>
+                  <span>Witness 2: __________________</span>
+                </div>
+              </div>
+              <div style="margin-top:1rem; text-align:center;">
+                <button class="btn btn-primary" onclick="window.print()">Print / Download PDF</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PRINT SIZES PAGE ==================== -->
+    <div id="page-print" class="page-section">
+      <div class="sub-page-content">
+        <div class="card">
+          <h2 id="printTitle">Print Output Specifications</h2>
+          <p id="printDesc" style="color: var(--text-muted);">Every document on this site can be exported in either of these two print-ready layouts.</p>
+          <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+            <thead>
+              <tr style="background: #f8fafc; text-align: left;">
+                <th style="padding: 0.75rem; border-bottom: 1px solid var(--border); color: var(--text-heading);">Output</th>
+                <th style="padding: 0.75rem; border-bottom: 1px solid var(--border); color: var(--text-heading);">Pixels</th>
+                <th style="padding: 0.75rem; border-bottom: 1px solid var(--border); color: var(--text-heading);">Orientation</th>
+                <th style="padding: 0.75rem; border-bottom: 1px solid var(--border); color: var(--text-heading);">Best for</th>
+              </tr>
+            </thead>
+            <tbody id="printTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HOW IT WORKS PAGE ==================== -->
+    <div id="page-how" class="page-section">
+      <div class="sub-page-content">
+        <div class="card">
+          <h2 id="howTitle">How the crop & print tool works</h2>
+          <p id="howDesc" style="color: var(--text-muted);">Four simple steps, entirely inside your browser.</p>
+          <ol id="howList" style="margin-left: 1.5rem; color: var(--text-muted); line-height: 2;"></ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ABOUT PAGE ==================== -->
+    <div id="page-about" class="page-section">
+      <div class="sub-page-content">
+        <div class="card">
+          <h2 id="aboutTitle">About Dream Josh</h2>
+          <div id="aboutContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <div id="page-contact" class="page-section">
+      <div class="sub-page-content">
+        <div class="card">
+          <h2 id="contactTitle">Contact Us</h2>
+          <p id="contactDesc" style="color: var(--text-muted); margin-bottom:1.5rem;"></p>
+          <form onsubmit="event.preventDefault(); alert('Message sent successfully! (Demo)'); this.reset();">
+            <div class="form-group"><label>Name</label><input type="text" required></div>
+            <div class="form-group"><label>Email</label><input type="email" required></div>
+            <div class="form-group"><label>Message</label><input type="text" required style="height: 80px;"></div>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ADMIN PAGE ==================== -->
+    <div id="page-admin" class="page-section">
+      <div class="login-box" id="adminLoginBox">
+        <h2>🔒 Admin Login</h2>
+        <div class="form-group-admin"><label>Username</label><input type="text" id="adminUser" placeholder="admin"></div>
+        <div class="form-group-admin"><label>Password</label><input type="password" id="adminPass" placeholder="••••••••"></div>
+        <button class="btn btn-primary" style="width: 100%;" onclick="adminLogin()">Login</button>
+        <p style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin-top:1rem;">Demo: admin / admin123</p>
+      </div>
+
+      <div class="admin-container" id="adminDashboard">
+        <div class="admin-header">
+          <h1 style="color: var(--text-heading);">⚙️ Admin Panel</h1>
+          <div>
+            <button class="btn btn-secondary" onclick="navigate('home')">← Back</button>
+            <button class="btn btn-danger" onclick="adminLogout()">Logout</button>
+          </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchAdminTab('theme', this)">🎨 Theme & Colors</button>
+          <button class="admin-tab" onclick="switchAdminTab('marquee', this)">📢 Scrolling Text</button>
+          <button class="admin-tab" onclick="switchAdminTab('empty', this)">📝 Empty State</button>
+          <button class="admin-tab" onclick="switchAdminTab('pages', this)">📄 Page Content</button>
+          <button class="admin-tab" onclick="switchAdminTab('docs', this)">📂 ID Tools</button>
+          <button class="admin-tab" onclick="switchAdminTab('apps', this)">🏦 Applications</button>
+          <button class="admin-tab" onclick="switchAdminTab('farmer', this)">🧑‍🌾 Farmer & Card</button>
+        </div>
+
+        <!-- Tab: Theme -->
+        <div id="tab-theme" class="tab-content active">
+          <div class="admin-card">
+            <h3>Colors & Text Size</h3>
+            <div class="doc-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group-admin"><label>Primary Color</label><input type="color" id="colorPrimary" oninput="updateColor('primary', this.value)"></div>
+              <div class="form-group-admin"><label>Header Background</label><input type="color" id="colorNav" oninput="updateColor('navBg', this.value)"></div>
+              <div class="form-group-admin"><label>Footer Background</label><input type="color" id="colorFooter" oninput="updateColor('footerBg', this.value)"></div>
+              <div class="form-group-admin"><label>Heading Text Color</label><input type="color" id="colorTextHeading" oninput="updateColor('textHeading', this.value)"></div>
+              <div class="form-group-admin"><label>Main Text Color</label><input type="color" id="colorTextMain" oninput="updateColor('textMain', this.value)"></div>
+              <div class="form-group-admin"><label>Button Text Color</label><input type="color" id="colorTextBtn" oninput="updateColor('textBtn', this.value)"></div>
+            </div>
+            <div class="doc-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+              <div class="form-group-admin"><label>Heading Font Size (rem)</label><input type="number" step="0.1" id="editFsHeading" oninput="updateFontSize('fsHeading', this.value)"></div>
+              <div class="form-group-admin"><label>Subheading Font Size (rem)</label><input type="number" step="0.1" id="editFsSubheading" oninput="updateFontSize('fsSubheading', this.value)"></div>
+              <div class="form-group-admin"><label>Paragraph Font Size (rem)</label><input type="number" step="0.1" id="editFsParagraph" oninput="updateFontSize('fsParagraph', this.value)"></div>
+              <div class="form-group-admin"><label>Button Font Size (rem)</label><input type="number" step="0.1" id="editFsBtn" oninput="updateFontSize('fsBtn', this.value)"></div>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h3>Font Family</h3>
+            <div class="form-group-admin">
+              <select id="editFontFamily" onchange="updateFont(this.value)">
+                <option value="'Inter', sans-serif">Inter (Modern)</option>
+                <option value="'Roboto', sans-serif">Roboto (Clean)</option>
+                <option value="'Poppins', sans-serif">Poppins (Friendly)</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h3>Branding & Logo</h3>
+            <div class="form-group-admin"><label>Logo Text (or Image URL)</label><input type="text" id="editNavLogo" oninput="editContent('navLogo', this.value)"></div>
+            <div class="form-group-admin"><label>Brand Name</label><input type="text" id="editNavBrand" oninput="editContent('navBrandText', this.value)"></div>
+            <div class="form-group-admin"><label>Upload Logo Image</label><input type="file" accept="image/*" onchange="handleLogoUpload(event)"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Scrolling Text -->
+        <div id="tab-marquee" class="tab-content">
+          <div class="admin-card">
+            <h3>Scrolling Text (Marquee)</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Add up to 3 lines of text. They will scroll continuously below the Welcome heading.</p>
+            
+            <div class="form-group-admin">
+              <label>Line 1</label>
+              <input type="text" id="editMarquee1" oninput="editContent('marquee1', this.value)">
+            </div>
+            <div class="form-group-admin">
+              <label>Line 2</label>
+              <input type="text" id="editMarquee2" oninput="editContent('marquee2', this.value)">
+            </div>
+            <div class="form-group-admin">
+              <label>Line 3</label>
+              <input type="text" id="editMarquee3" oninput="editContent('marquee3', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Empty State -->
+        <div id="tab-empty" class="tab-content">
+          <div class="admin-card">
+            <h3>Empty State Configuration</h3>
+            <div class="form-group-admin"><label>Heading Text</label><input type="text" id="editEmptyTitle" oninput="editContent('emptyTitle', this.value)"></div>
+            <div class="form-group-admin"><label>Description Text</label><textarea id="editEmptyDesc" rows="2" oninput="editContent('emptyDesc', this.value)"></textarea></div>
+            
+            <div class="form-group-admin"><label>Image Size (px)</label><input type="number" id="editEmptyImgSize" oninput="editContent('emptyImgSize', parseInt(this.value))"></div>
+            <div class="form-group-admin">
+              <label>Upload Custom Image (Optional)</label>
+              <input type="file" accept="image/*" onchange="handleEmptyImageUpload(event)">
+            </div>
+            <button class="btn btn-secondary" onclick="resetEmptyImage()">Reset to Default SVG</button>
+          </div>
+        </div>
+
+        <!-- Tab: Pages Content -->
+        <div id="tab-pages" class="tab-content">
+          <div class="admin-card">
+            <h3>Home Page Hero</h3>
+            <div class="form-group-admin"><label>Hero Title</label><input type="text" id="editHeroTitle" oninput="editPageContent('home', 'heroTitle', this.value)"></div>
+            <div class="form-group-admin"><label>Hero Description</label><input type="text" id="editHeroDesc" oninput="editPageContent('home', 'heroDesc', this.value)"></div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Print Sizes Page</h3>
+            <div class="form-group-admin"><label>Title</label><input type="text" id="editPrintTitle" oninput="editPageContent('print', 'title', this.value)"></div>
+            <div class="form-group-admin"><label>Description</label><input type="text" id="editPrintDesc" oninput="editPageContent('print', 'desc', this.value)"></div>
+            <button class="btn btn-secondary" onclick="addPrintRow()">+ Add Table Row</button>
+            <div id="printRowsAdmin" style="margin-top:1rem;"></div>
+          </div>
+
+          <div class="admin-card">
+            <h3>How It Works Page</h3>
+            <div class="form-group-admin"><label>Title</label><input type="text" id="editHowTitle" oninput="editPageContent('how', 'title', this.value)"></div>
+            <div class="form-group-admin"><label>Description</label><input type="text" id="editHowDesc" oninput="editPageContent('how', 'desc', this.value)"></div>
+            <button class="btn btn-secondary" onclick="addHowStep()">+ Add Step</button>
+            <div id="howStepsAdmin" style="margin-top:1rem;"></div>
+          </div>
+
+          <div class="admin-card">
+            <h3>About Us Page</h3>
+            <div class="form-group-admin"><label>Title</label><input type="text" id="editAboutTitle" oninput="editPageContent('about', 'title', this.value)"></div>
+            <div class="form-group-admin"><label>Content</label><textarea id="editAboutContent" rows="4" oninput="editPageContent('about', 'content', this.value)"></textarea></div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Contact Page</h3>
+            <div class="form-group-admin"><label>Title</label><input type="text" id="editContactTitle" oninput="editPageContent('contact', 'title', this.value)"></div>
+            <div class="form-group-admin"><label>Description</label><input type="text" id="editContactDesc" oninput="editPageContent('contact', 'desc', this.value)"></div>
+          </div>
+        </div>
+
+        <!-- Tab: ID Tools -->
+        <div id="tab-docs" class="tab-content">
+          <div class="admin-card">
+            <h3>Left Sidebar Documents</h3>
+            <div id="leftDocsEdit"></div>
+          </div>
+          <div class="admin-card">
+            <h3>Right Sidebar Documents</h3>
+            <div id="rightDocsEdit"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Applications -->
+        <div id="tab-apps" class="tab-content">
+          <div class="admin-card">
+            <h3>Manage Affidavit Types</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Add or edit the affidavit templates available to users.</p>
+            <div id="affidavitAdminList"></div>
+            <button class="btn btn-secondary" style="margin-top: 1rem;" onclick="addAffidavitType()">+ Add New Affidavit Type</button>
+          </div>
+        </div>
+
+        <!-- Tab: Farmer Settings -->
+        <div id="tab-farmer" class="tab-content">
+          <div class="admin-card">
+            <h3>Farmer Card Logo</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Upload a PNG logo. It will fit perfectly inside the card's photo box.</p>
+            <div class="form-group-admin">
+              <label>Upload Card Logo</label>
+              <input type="file" accept="image/*" onchange="handleCardLogoUpload(event)">
+            </div>
+          </div>
+          <div class="admin-card">
+            <h3>Card Watermark</h3>
+            <div class="form-group-admin"><label>Watermark Text</label><input type="text" id="editWatermark" value="DREAM JOSH" oninput="editContent('watermark', this.value)"></div>
+          </div>
+          <div class="admin-card">
+            <h3>Manage Farmer IDs</h3>
+            <div id="farmerAdminList"></div>
+            <button class="btn btn-secondary" style="margin-top: 1rem;" onclick="addFarmer()">+ Add New Farmer</button>
+          </div>
+        </div>
+
+        <div class="actions-bar">
+          <button class="btn btn-primary" onclick="saveAdminData()">💾 Save All Changes</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>🚀 Dream Josh</h4>
+        <p>"पढ़ेंगे यहाँ, बढ़ेंगे जहाँ"</p>
+        <p>Motivation • Study • Govt. Jobs • Career Guide</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a onclick="navigate('home')">Home</a>
+        <a onclick="navigate('all-tools')">All Tools</a>
+        <a onclick="navigate('applications')">Applications</a>
+        <a onclick="navigate('print')">Print Sizes</a>
+        <a onclick="navigate('how')">How it works</a>
+        <a onclick="navigate('about')">About Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <a onclick="navigate('home')">Aadhaar Card</a>
+        <a onclick="navigate('home')">PAN Card</a>
+        <a onclick="navigate('home')">Farmer ID</a>
+        <a onclick="navigate('applications')">Bank Application</a>
+        <a onclick="navigate('applications')">Affidavit Format</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 <span id="footerBrand">Dream Josh</span> · 100% browser-based · Your files never leave your device.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    // ==================== DEFAULT DATA ====================
+    const defaultData = {
+      theme: { 
+        navBg: '#0f172a', primary: '#f59e0b', footerBg: '#0f172a',
+        textHeading: '#0f172a', textMain: '#1e293b', textBtn: '#000000',
+        fsHeading: '2.5', fsSubheading: '1.4', fsParagraph: '0.95', fsBtn: '0.95'
+      },
+      content: { 
+        navLogo: 'DJ', navBrandText: 'Dream Josh', 
+        heroTitle: 'Welcome to <span>Dream Josh</span>', 
+        heroDesc: 'Pick your document, upload your Id Card PDF, choose format, and Ready to Print.',
+        watermark: 'DREAM JOSH', fontFamily: "'Inter', sans-serif",
+        logoImage: '',
+        cardLogoImage: '',
+        emptyTitle: 'Select a document to begin',
+        emptyDesc: 'Choose any tool from the left or right — your workspace will appear right here.',
+        emptyImg: '', emptyImgSize: 120,
+        marquee1: 'नमस्ते! स्वागत है Dream Josh पर।',
+        marquee2: 'यहाँ आप अपने सभी दस्तावेज़ (आधार, पैन, फार्मर आईडी) को फ्री में क्रॉप और प्रिंट कर सकते हैं।',
+        marquee3: '100% सुरक्षित, कोई लॉगिन जरूरी नहीं।'
+      },
+      pages: {
+        print: { 
+          title: 'Print Output Specifications', 
+          desc: 'Every document on this site can be exported in either of these two print-ready layouts.',
+          rows: [
+            { output: '4x6 Photo Paper', pixels: '1200 × 1800 px', orientation: 'Portrait', bestFor: 'PVC card printing' },
+            { output: 'A4 Sheet', pixels: '3508 × 2480 px', orientation: 'Landscape', bestFor: 'Multiple cards on a printer' }
+          ]
+        },
+        how: { 
+          title: 'How the crop & print tool works', 
+          desc: 'Four simple steps, entirely inside your browser.',
+          steps: ['Choose your document', 'Upload your PDF or photo', 'Pick a paper size', 'Print instantly']
+        },
+        about: { title: 'About Dream Josh', content: 'Dream Josh is a free, browser-based utility designed to help you crop and arrange ID cards into print-ready layouts.\n\nPrivacy First: We do not upload, store, or transmit your files. All processing happens locally in your browser.' },
+        contact: { title: 'Contact Us', desc: 'Have a feature request or found a bug? Drop us a message.' }
+      },
+      leftDocs: [
+        { code: 'AAD', name: 'Aadhaar', type: '4x6 / A4', category: 'Smart Tools' },
+        { code: 'PAN', name: 'PAN', type: '4x6 / A4', category: 'Smart Tools' },
+        { code: 'FMR', name: 'Farmer ID', type: 'Special Tool', category: 'Smart Tools' },
+        { code: 'BANK', name: 'Bank App', type: 'Generator', category: 'Forms & Formats' }
+      ],
+      rightDocs: [
+        { code: 'VOT', name: 'Voter', type: '4x6 / A4', category: 'Smart Tools' },
+        { code: 'DL', name: 'DL', type: '4x6 / A4', category: 'Smart Tools' },
+        { code: 'PAS', name: 'Passport', type: '4x6 / A4', category: 'Smart Tools' },
+        { code: 'RAT', name: 'Ration Card', type: '4x6 / A4', category: 'Smart Tools' }
+      ],
+      farmers: [
+        { id: '1', name: 'Sita Kumari', father: 'Ram Singh', dob: '01/01/2060', mobile: '8700353999', farmerId: 'XXXX111313213', land: [{ district: 'BIHAR', village: 'Khulli', sNo: '100', area: '0.042' }] }
+      ],
+      affidavits: [
+        { id: '1', name: 'AFFIDAVIT FOR NAME CHANGE', body: '1. That my original name as recorded in my educational certificates and other documents is [Incorrect Information].<br><br>2. That I wish to change my name from [Incorrect Information] to [Correct Information] for personal and professional reasons.<br><br>3. That I have relinquished all rights and claims associated with my previous name [Incorrect Information].<br><br>4. That I have published a public notice regarding this name change in the leading newspapers.<br><br>5. That I shall use the name [Correct Information] for all future purposes and dealings.' },
+        { id: '2', name: 'AFFIDAVIT FOR ADDRESS CHANGE', body: '1. That my current residential address is [Address].<br><br>2. That I wish to update my address in all official records for correspondence purposes.<br><br>3. That the new address is [New Address].' }
+      ]
+    };
+
+    let appData = null;
+    let editData = null;
+    let currentFarmer = null;
+    let cropperInstance = null;
+    let croppedImageURL = null;
+    let selectedStamp = '₹10';
+
+    // ==================== LOAD & RENDER ====================
+    function loadAppData() {
+      const saved = localStorage.getItem('dreamJoshData');
+      appData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultData));
+      appData = Object.assign(JSON.parse(JSON.stringify(defaultData)), appData);
+      
+      appData.theme = Object.assign({}, defaultData.theme, appData.theme);
+      appData.content = Object.assign({}, defaultData.content, appData.content);
+      if(!appData.affidavits) appData.affidavits = defaultData.affidavits;
+
+      editData = JSON.parse(JSON.stringify(appData));
+    }
+
+    function applyTheme() {
+      const t = appData.theme;
+      const c = appData.content;
+      document.documentElement.style.setProperty('--nav-bg', t.navBg);
+      document.documentElement.style.setProperty('--footer-bg', t.footerBg);
+      document.documentElement.style.setProperty('--primary', t.primary);
+      document.documentElement.style.setProperty('--text-heading', t.textHeading);
+      document.documentElement.style.setProperty('--text-main', t.textMain);
+      document.documentElement.style.setProperty('--text-btn', t.textBtn);
+      document.documentElement.style.setProperty('--font-family', c.fontFamily);
+      
+      document.documentElement.style.setProperty('--fs-heading', t.fsHeading + 'rem');
+      document.documentElement.style.setProperty('--fs-subheading', t.fsSubheading + 'rem');
+      document.documentElement.style.setProperty('--fs-paragraph', t.fsParagraph + 'rem');
+      document.documentElement.style.setProperty('--fs-btn', t.fsBtn + 'rem');
+
+      if(c.logoImage) {
+        document.getElementById('navLogo').innerHTML = `<img src="${c.logoImage}" alt="Logo">`;
+      } else {
+        document.getElementById('navLogo').innerText = c.navLogo;
+      }
+      
+      const previewPhoto = document.getElementById('previewPhoto');
+      if(previewPhoto) {
+        if(c.cardLogoImage) {
+          previewPhoto.innerHTML = `<img src="${c.cardLogoImage}" alt="Card Logo">`;
+        } else {
+          previewPhoto.innerText = 'Photo';
+        }
+      }
+
+      if(document.getElementById('cardWatermark')) document.getElementById('cardWatermark').innerText = c.watermark;
+      if(document.getElementById('cardWatermarkBack')) document.getElementById('cardWatermarkBack').innerText = c.watermark;
+
+      const marqueeContainer = document.getElementById('marqueeText');
+      const lines = [c.marquee1, c.marquee2, c.marquee3].filter(l => l && l.trim() !== '');
+      marqueeContainer.innerHTML = lines.map(l => `<span>${l}</span>`).join('');
+    }
+
+    function renderAll() {
+      applyTheme();
+
+      document.getElementById('navBrandText').innerText = appData.content.navBrandText;
+      document.getElementById('footerBrand').innerText = appData.content.navBrandText;
+      document.getElementById('heroTitle').innerHTML = appData.content.heroTitle;
+      document.getElementById('heroDesc').innerText = appData.content.heroDesc;
+
+      document.getElementById('emptyStateTitle').innerText = appData.content.emptyTitle;
+      document.getElementById('emptyStateDesc').innerText = appData.content.emptyDesc;
+      
+      const emptyImgContainer = document.getElementById('emptyIllustrationContainer');
+      if(appData.content.emptyImg) {
+        emptyImgContainer.innerHTML = `<img src="${appData.content.emptyImg}" style="width: ${appData.content.emptyImgSize}px; height: ${appData.content.emptyImgSize}px; object-fit: contain; border-radius: 12px;">`;
+      } else {
+        emptyImgContainer.innerHTML = `
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: ${appData.content.emptyImgSize}px; height: ${appData.content.emptyImgSize}px;">
+            <circle cx="50" cy="50" r="45" fill="#fffbeb" />
+            <path d="M30 40 L50 30 L70 40 L70 65 L50 75 L30 65 Z" fill="#fde68a" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="50" cy="50" r="8" fill="#f59e0b" />
+            <path d="M20 70 L30 60" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+            <path d="M80 70 L70 60" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+            <path d="M25 25 L35 35" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      document.getElementById('printTitle').innerText = appData.pages.print.title;
+      document.getElementById('printDesc').innerText = appData.pages.print.desc;
+      document.getElementById('printTableBody').innerHTML = appData.pages.print.rows.map(r => `
+        <tr>
+          <td style="padding:0.75rem; border-bottom:1px solid var(--border); color:var(--text-main);">${r.output}</td>
+          <td style="padding:0.75rem; border-bottom:1px solid var(--border); color:var(--text-main);">${r.pixels}</td>
+          <td style="padding:0.75rem; border-bottom:1px solid var(--border); color:var(--text-main);">${r.orientation}</td>
+          <td style="padding:0.75rem; border-bottom:1px solid var(--border); color:var(--text-main);">${r.bestFor}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('howTitle').innerText = appData.pages.how.title;
+      document.getElementById('howDesc').innerText = appData.pages.how.desc;
+      document.getElementById('howList').innerHTML = appData.pages.how.steps.map(s => `<li>${s}</li>`).join('');
+
+      document.getElementById('aboutTitle').innerText = appData.pages.about.title;
+      document.getElementById('aboutContent').innerHTML = appData.pages.about.content.split('\n\n').map(p => `<p style="color: var(--text-muted); margin-bottom: 1rem;">${p}</p>`).join('');
+
+      document.getElementById('contactTitle').innerText = appData.pages.contact.title;
+      document.getElementById('contactDesc').innerText = appData.pages.contact.desc;
+
+      // Docs
+      const renderDocCards = (docs, containerId) => {
+        document.getElementById(containerId).innerHTML = docs.map(d => `
+          <div class="doc-card" id="doc-${d.code}" onclick="openWorkspace('${d.name}', '${d.code}')">
+            <div class="doc-icon">${d.code}</div>
+            <div class="doc-info"><h4>${d.name}</h4><p>${d.type}</p></div>
+          </div>
+        `).join('');
+      };
+      renderDocCards(appData.leftDocs, 'leftDocList');
+      renderDocCards(appData.rightDocs, 'rightDocList');
+
+      renderToolsPage();
+      renderAppsPage();
+
+      const farmerSelect = document.getElementById('farmerSelect');
+      if(farmerSelect) {
+        farmerSelect.innerHTML = appData.farmers.map(f => `<option value="${f.id}">${f.name} (${f.farmerId})</option>`).join('');
+      }
+
+      const affTypeSelect = document.getElementById('affidavitType');
+      if(affTypeSelect) {
+        affTypeSelect.innerHTML = appData.affidavits.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+      }
+    }
+
+    // ==================== ALL TOOLS PAGE LOGIC ====================
+    function renderToolsPage() {
+      const allDocs = [...appData.leftDocs, ...appData.rightDocs];
+      
+      const categories = {};
+      allDocs.forEach(doc => {
+        const cat = doc.category || 'Smart Tools';
+        if(!categories[cat]) categories[cat] = [];
+        categories[cat].push(doc);
+      });
+
+      const container = document.getElementById('toolsCategories');
+      container.innerHTML = Object.keys(categories).map(catName => `
+        <div class="tools-category">
+          <h2>${catName} <span class="tool-count">${categories[catName].length} tools</span></h2>
+          <div class="tools-grid">
+            ${categories[catName].map(d => `
+              <div class="tool-item" onclick="navigate('home'); openWorkspace('${d.name}', '${d.code}');">
+                <div class="icon">📄</div>
+                <div>
+                  <h4>${d.name}</h4>
+                  <p>${d.type}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterTools() {
+      const query = document.getElementById('toolSearchInput').value.toLowerCase();
+      const items = document.querySelectorAll('.tool-item');
+      let found = 0;
+      
+      items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        if(text.includes(query)) {
+          item.style.display = 'flex';
+          found++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      document.querySelectorAll('.tools-category').forEach(cat => {
+        const visibleItems = cat.querySelectorAll('.tool-item[style="display: flex;"]');
+        const header = cat.querySelector('h2');
+        if(visibleItems.length === 0) {
+          cat.style.display = 'none';
+        } else {
+          cat.style.display = 'block';
+          header.innerHTML = header.innerHTML.replace(/\d+ tools/, `${visibleItems.length} tools`);
+        }
+      });
+
+      document.getElementById('noToolsMessage').style.display = found === 0 ? 'block' : 'none';
+    }
+
+    // ==================== APPLICATIONS PAGE LOGIC ====================
+    function renderAppsPage() {
+      const appTools = [
+        { code: 'BANKAPP', name: 'Bank Application', type: 'Hindi & English', icon: '🏦' },
+        { code: 'AFFIDAVIT', name: 'Affidavit Format', type: 'Name/Address Change', icon: '📜' }
+      ];
+
+      document.getElementById('appDocList').innerHTML = appTools.map(d => `
+        <div class="doc-card" onclick="openAppWorkspace('${d.code}')">
+          <div class="doc-icon" style="font-size:1rem;">${d.icon}</div>
+          <div class="doc-info"><h4>${d.name}</h4><p>${d.type}</p></div>
+        </div>
+      `).join('');
+    }
+
+    function openAppWorkspace(code) {
+      document.getElementById('appWorkspaceEmpty').style.display = 'none';
+      document.getElementById('bankAppContent').classList.remove('active');
+      document.getElementById('affidavitContent').classList.remove('active');
+
+      if(code === 'BANKAPP') {
+        document.getElementById('bankAppContent').classList.add('active');
+      } else if(code === 'AFFIDAVIT') {
+        document.getElementById('affidavitContent').classList.add('active');
+      }
+    }
+
+    function selectStamp(btn, val) {
+      document.querySelectorAll('.btn-secondary').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedStamp = val;
+    }
+
+    // ==================== NAVIGATION & WORKSPACE ====================
+    function navigate(pageId) {
+      document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+      document.getElementById('nav-' + pageId)?.classList.add('active');
+      document.getElementById('navLinks').classList.remove('open');
+      if(pageId === 'admin') {
+        document.getElementById('adminDashboard').style.display = 'none';
+        document.getElementById('adminLoginBox').style.display = 'block';
+      }
+    }
+
+    function openWorkspace(docName, docCode) {
+      document.querySelectorAll('.doc-card').forEach(el => el.classList.remove('active'));
+      document.getElementById('doc-' + docCode)?.classList.add('active');
+
+      document.getElementById('workspaceEmpty').style.display = 'none';
+      document.getElementById('toolContent').classList.remove('active');
+      document.getElementById('farmerToolContent').classList.remove('active');
+      
+      document.getElementById('cropContainer').style.display = 'none';
+      if(cropperInstance) { cropperInstance.destroy(); cropperInstance = null; }
+
+      if (docCode === 'FMR') {
+        document.getElementById('farmerToolContent').classList.add('active');
+        if(appData.farmers.length > 0) loadFarmerData(appData.farmers[0].id);
+      } else {
+        document.getElementById('toolContent').classList.add('active');
+        document.getElementById('selectedDocTitle').innerText = docName + ' Crop & Print';
+      }
+    }
+
+    // ==================== DRAG & DROP + CROP LOGIC ====================
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const imageToCrop = document.getElementById('imageToCrop');
+    const cropContainer = document.getElementById('cropContainer');
+
+    dropZone?.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone?.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+    fileInput?.addEventListener('change', (e) => { if (e.target.files.length) handleFile(e.target.files[0]); });
+
+    function handleFile(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        imageToCrop.src = e.target.result;
+        cropContainer.style.display = 'block';
+        if(cropperInstance) cropperInstance.destroy();
+        cropperInstance = new Cropper(imageToCrop, { aspectRatio: NaN, viewMode: 1, background: false });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function cropImage() {
+      if(!cropperInstance) return alert('No image loaded');
+      const canvas = cropperInstance.getCroppedCanvas();
+      croppedImageURL = canvas.toDataURL('image/png');
+      const croppedImg = document.createElement('img');
+      croppedImg.src = croppedImageURL;
+      croppedImg.style.maxWidth = '100%';
+      croppedImg.style.marginTop = '1rem';
+      croppedImg.style.borderRadius = '8px';
+      const oldImg = cropContainer.querySelector('.cropped-result');
+      if(oldImg) oldImg.remove();
+      croppedImg.className = 'cropped-result';
+      cropContainer.appendChild(croppedImg);
+      alert('✅ Image Cropped Successfully! You can now download it.');
+    }
+
+    function downloadImage() {
+      if(!croppedImageURL) return alert('Please crop an image first.');
+      const a = document.createElement('a');
+      a.href = croppedImageURL;
+      a.download = 'dreamjosh-cropped-image.png';
+      a.click();
+    }
+
+    function selectFormat(el) {
+      document.querySelectorAll('.format-option').forEach(opt => opt.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    // ==================== FARMER CARD LOGIC ====================
+    function loadFarmerData(id) {
+      currentFarmer = appData.farmers.find(f => f.id === id);
+      if(!currentFarmer) return;
+
+      document.getElementById('previewName').innerText = currentFarmer.name;
+      document.getElementById('previewFather').innerText = currentFarmer.father;
+      document.getElementById('previewDOB').innerText = currentFarmer.dob;
+      document.getElementById('previewMobile').innerText = currentFarmer.mobile;
+      document.getElementById('previewFarmerID').innerText = currentFarmer.farmerId;
+      
+      const qrDiv = document.getElementById('qrcode');
+      qrDiv.innerHTML = '';
+      new QRCode(qrDiv, { text: `Name: ${currentFarmer.name}, ID: ${currentFarmer.farmerId}`, width: 40, height: 40 });
+
+      renderLandTable(currentFarmer.land);
+    }
+
+    function renderLandTable(landData) {
+      const tbody = document.getElementById('landTableBody');
+      const previewBody = document.getElementById('previewLandBody');
+      tbody.innerHTML = landData.map((row, index) => `
+        <tr>
+          <td><input type="text" value="${row.district}" style="width:100%; border:none; background:transparent; color:var(--text-main);" onchange="updateLandData(${index}, 'district', this.value)"></td>
+          <td><input type="text" value="${row.village}" style="width:100%; border:none; background:transparent; color:var(--text-main);" onchange="updateLandData(${index}, 'village', this.value)"></td>
+          <td><input type="text" value="${row.area}" style="width:100%; border:none; background:transparent; color:var(--text-main);" onchange="updateLandData(${index}, 'area', this.value)"></td>
+        </tr>
+      `).join('');
+      previewBody.innerHTML = landData.map(row => `<tr><td>${row.district}</td><td>${row.village}</td><td>${row.area}</td></tr>`).join('');
+    }
+
+    function updateLandData(index, field, value) {
+      if(currentFarmer) {
+        currentFarmer.land[index][field] = value;
+        renderLandTable(currentFarmer.land);
+      }
+    }
+
+    function downloadFarmerCard() {
+      const cardFront = document.getElementById('captureCardFront');
+      html2canvas(cardFront, { scale: 2 }).then(canvas => {
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'farmer-card-front.png';
+        a.click();
+      });
+    }
+
+    // ==================== BANK APPLICATION ====================
+    function generateBankApp() {
+      const lang = document.getElementById('bankLang').value;
+      const topic = document.getElementById('bankTopic').value;
+      
+      document.getElementById('pBankName').innerText = document.getElementById('bankName').value || 'State Bank of India';
+      document.getElementById('pBankBranch').innerText = document.getElementById('bankBranch').value || 'Main Branch, Delhi';
+      document.getElementById('pBankName2').innerText = document.getElementById('bankName').value || 'State Bank of India';
+      
+      let subject = 'Application';
+      let body = 'I kindly request you to...';
+
+      if(lang === 'en') {
+        if(topic === 'kyc') { subject = 'KYC Update Request'; body = 'I kindly request you to update my KYC details in your bank records. Please find the necessary documents attached.'; }
+        else if(topic === 'atm') { subject = 'ATM Card Issue Request'; body = 'I kindly request you to issue a new ATM card for my account. I have enclosed the required form.'; }
+        else if(topic === 'passbook') { subject = 'Passbook Update Request'; body = 'I kindly request you to update my passbook with the latest transactions.'; }
+        else { subject = document.getElementById('bankTopic').options[document.getElementById('bankTopic').selectedIndex].text; body = 'Please find my request below.'; }
+      } else {
+        if(topic === 'kyc') { subject = 'केवाईसी अपडेट अनुरोध'; body = 'मैं आपसे अनुरोध करता हूं कि मेरे बैंक रिकॉर्ड में केवाईसी विवरण अपडेट करें। कृपया आवश्यक दस्तावेज संलग्न देखें।'; }
+        else if(topic === 'atm') { subject = 'एटीएम कार्ड जारी करने का अनुरोध'; body = 'मैं आपसे अनुरोध करता हूं कि मेरे खाते के लिए नया एटीएम कार्ड जारी करें।'; }
+        else if(topic === 'passbook') { subject = 'पासबुक अपडेट अनुरोध'; body = 'मैं आपसे अनुरोध करता हूं कि मेरी पासबुक को नवीनतम लेनदेन के साथ अपडेट करें।'; }
+        else { subject = document.getElementById('bankTopic').options[document.getElementById('bankTopic').selectedIndex].text; body = 'कृपया नीचे मेरा अनुरोध देखें।'; }
+      }
+
+      document.getElementById('pSubject').innerText = subject;
+      document.getElementById('pBody').innerText = body;
+      document.getElementById('pAccName').innerText = document.getElementById('accName').value || 'Your Name';
+      document.getElementById('pAccNo').innerText = document.getElementById('accNo').value || 'XXXXXXXXXXXX';
+      
+      document.getElementById('bankPreview').style.display = 'block';
+      document.getElementById('bankPreview').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ==================== AFFIDAVIT GENERATOR ====================
+    function generateAffidavit() {
+      const typeId = document.getElementById('affidavitType').value;
+      const aff = appData.affidavits.find(a => a.id === typeId);
+      if(!aff) return;
+
+      document.getElementById('pStamp').innerText = selectedStamp;
+      document.getElementById('pAffTitle').innerText = aff.name;
+      document.getElementById('pAffName').innerText = document.getElementById('affName').value || '[Name]';
+      document.getElementById('pAffFather').innerText = document.getElementById('affFather').value || '[Father/Husband Name]';
+      document.getElementById('pAffAddress').innerText = document.getElementById('affAddress').value || '[Address]';
+      document.getElementById('pAffPlace').innerText = document.getElementById('affPlace').value || '[Place]';
+      
+      // Replace placeholders in body
+      let bodyHtml = aff.body;
+      bodyHtml = bodyHtml.replace(/\[Incorrect Information\]/g, document.getElementById('affName').value || '[Incorrect Name]');
+      bodyHtml = bodyHtml.replace(/\[Correct Information\]/g, document.getElementById('affName').value || '[Correct Name]');
+      bodyHtml = bodyHtml.replace(/\[Address\]/g, document.getElementById('affAddress').value || '[Address]');
+      
+      document.getElementById('pAffBody').innerHTML = bodyHtml;
+      
+      document.getElementById('affidavitPreview').style.display = 'block';
+      document.getElementById('affidavitPreview').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ==================== ADMIN LOGIN & FORMS ====================
+    function adminLogin() {
+      if (document.getElementById('adminUser').value.trim() === 'admin' && document.getElementById('adminPass').value.trim() === 'admin123') {
+        document.getElementById('adminLoginBox').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+        editData = JSON.parse(JSON.stringify(appData));
+        renderAdminForms();
+      } else { alert('❌ Invalid credentials! Use "admin" / "admin123"'); }
+    }
+
+    function adminLogout() {
+      document.getElementById('adminDashboard').style.display = 'none';
+      document.getElementById('adminLoginBox').style.display = 'block';
+      document.getElementById('adminUser').value = ''; document.getElementById('adminPass').value = '';
+      editData = JSON.parse(JSON.stringify(appData));
+    }
+
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      if(btn) btn.classList.add('active');
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+
+    function renderAdminForms() {
+      document.getElementById('colorPrimary').value = editData.theme.primary;
+      document.getElementById('colorNav').value = editData.theme.navBg;
+      document.getElementById('colorFooter').value = editData.theme.footerBg;
+      document.getElementById('colorTextHeading').value = editData.theme.textHeading;
+      document.getElementById('colorTextMain').value = editData.theme.textMain;
+      document.getElementById('colorTextBtn').value = editData.theme.textBtn;
+      
+      document.getElementById('editFsHeading').value = editData.theme.fsHeading;
+      document.getElementById('editFsSubheading').value = editData.theme.fsSubheading;
+      document.getElementById('editFsParagraph').value = editData.theme.fsParagraph;
+      document.getElementById('editFsBtn').value = editData.theme.fsBtn;
+
+      document.getElementById('editFontFamily').value = editData.content.fontFamily;
+
+      document.getElementById('editMarquee1').value = editData.content.marquee1 || '';
+      document.getElementById('editMarquee2').value = editData.content.marquee2 || '';
+      document.getElementById('editMarquee3').value = editData.content.marquee3 || '';
+
+      document.getElementById('editNavLogo').value = editData.content.navLogo;
+      document.getElementById('editNavBrand').value = editData.content.navBrandText;
+
+      document.getElementById('editEmptyTitle').value = editData.content.emptyTitle;
+      document.getElementById('editEmptyDesc').value = editData.content.emptyDesc;
+      document.getElementById('editEmptyImgSize').value = editData.content.emptyImgSize;
+
+      document.getElementById('editHeroTitle').value = editData.content.heroTitle;
+      document.getElementById('editHeroDesc').value = editData.content.heroDesc;
+      
+      document.getElementById('editPrintTitle').value = editData.pages.print.title;
+      document.getElementById('editPrintDesc').value = editData.pages.print.desc;
+      renderPrintRowsAdmin();
+
+      document.getElementById('editHowTitle').value = editData.pages.how.title;
+      document.getElementById('editHowDesc').value = editData.pages.how.desc;
+      renderHowStepsAdmin();
+
+      document.getElementById('editAboutTitle').value = editData.pages.about.title;
+      document.getElementById('editAboutContent').value = editData.pages.about.content;
+
+      document.getElementById('editContactTitle').value = editData.pages.contact.title;
+      document.getElementById('editContactDesc').value = editData.pages.contact.desc;
+
+      document.getElementById('editWatermark').value = editData.content.watermark;
+      renderDocEditor('leftDocsEdit', 'leftDocs');
+      renderDocEditor('rightDocsEdit', 'rightDocs');
+      renderFarmerAdminList();
+      renderAffidavitAdminList();
+    }
+
+    function renderPrintRowsAdmin() {
+      document.getElementById('printRowsAdmin').innerHTML = editData.pages.print.rows.map((r, i) => `
+        <div class="doc-row" style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr auto; gap:0.5rem;">
+          <input type="text" value="${r.output}" placeholder="Output" oninput="editPrintRow(${i}, 'output', this.value)">
+          <input type="text" value="${r.pixels}" placeholder="Pixels" oninput="editPrintRow(${i}, 'pixels', this.value)">
+          <input type="text" value="${r.orientation}" placeholder="Orientation" oninput="editPrintRow(${i}, 'orientation', this.value)">
+          <input type="text" value="${r.bestFor}" placeholder="Best For" oninput="editPrintRow(${i}, 'bestFor', this.value)">
+          <button class="btn btn-danger" style="padding:0.2rem 0.5rem;" onclick="removePrintRow(${i})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function renderHowStepsAdmin() {
+      document.getElementById('howStepsAdmin').innerHTML = editData.pages.how.steps.map((s, i) => `
+        <div class="doc-row">
+          <input type="text" value="${s}" placeholder="Step Description" oninput="editHowStep(${i}, this.value)">
+          <button class="btn btn-danger" style="padding:0.2rem 0.5rem;" onclick="removeHowStep(${i})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function renderDocEditor(containerId, dataKey) {
+      document.getElementById(containerId).innerHTML = editData[dataKey].map((d, i) => `
+        <div class="doc-row" style="flex-wrap: wrap;">
+          <input type="text" value="${d.code}" placeholder="Code" style="width: 60px;" oninput="editDoc('${dataKey}', ${i}, 'code', this.value)">
+          <input type="text" value="${d.name}" placeholder="Name" oninput="editDoc('${dataKey}', ${i}, 'name', this.value)">
+          <input type="text" value="${d.type}" placeholder="Type" style="width: 80px;" oninput="editDoc('${dataKey}', ${i}, 'type', this.value)">
+          <select style="padding:0.4rem; border-radius:4px; border:1px solid var(--border);" onchange="editDoc('${dataKey}', ${i}, 'category', this.value)">
+            <option value="Smart Tools" ${d.category === 'Smart Tools' ? 'selected' : ''}>Smart Tools</option>
+            <option value="PDF Tools" ${d.category === 'PDF Tools' ? 'selected' : ''}>PDF Tools</option>
+            <option value="Cyber Cafe Tools" ${d.category === 'Cyber Cafe Tools' ? 'selected' : ''}>Cyber Cafe Tools</option>
+            <option value="Forms & Formats" ${d.category === 'Forms & Formats' ? 'selected' : ''}>Forms & Formats</option>
+          </select>
+          <button class="btn btn-danger" style="padding:0.2rem 0.5rem;" onclick="removeDoc('${dataKey}', ${i})">✕</button>
+        </div>
+      `).join('') + `<button class="btn btn-secondary" style="margin-top: 0.5rem; font-size: 0.8rem;" onclick="addDoc('${dataKey}')">+ Add Document</button>`;
+    }
+
+    function renderFarmerAdminList() {
+      document.getElementById('farmerAdminList').innerHTML = editData.farmers.map((f, i) => `
+        <div style="border: 1px solid var(--border); border-radius: 6px; padding: 1rem; margin-bottom: 1rem; background: #f8fafc;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+            <strong style="color: var(--text-heading);">Farmer ID: ${f.id}</strong>
+            <button class="btn btn-danger" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="removeFarmer(${i})">Delete</button>
+          </div>
+          <div class="doc-row" style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+            <input type="text" value="${f.name}" placeholder="Name" oninput="editFarmer(${i}, 'name', this.value)">
+            <input type="text" value="${f.father}" placeholder="Father Name" oninput="editFarmer(${i}, 'father', this.value)">
+            <input type="text" value="${f.dob}" placeholder="DOB" oninput="editFarmer(${i}, 'dob', this.value)">
+            <input type="text" value="${f.mobile}" placeholder="Mobile" oninput="editFarmer(${i}, 'mobile', this.value)">
+            <input type="text" value="${f.farmerId}" placeholder="Farmer ID" oninput="editFarmer(${i}, 'farmerId', this.value)">
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAffidavitAdminList() {
+      document.getElementById('affidavitAdminList').innerHTML = editData.affidavits.map((a, i) => `
+        <div style="border: 1px solid var(--border); border-radius: 6px; padding: 1rem; margin-bottom: 1rem; background: #f8fafc;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+            <strong style="color: var(--text-heading);">Type: ${a.name}</strong>
+            <button class="btn btn-danger" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="removeAffidavitType(${i})">Delete</button>
+          </div>
+          <div class="doc-row" style="display:grid; grid-template-columns:1fr; gap:0.5rem;">
+            <input type="text" value="${a.name}" placeholder="Affidavit Title" oninput="editAffidavitType(${i}, 'name', this.value)">
+            <textarea placeholder="Body Content (HTML allowed)" style="width:100%; padding:0.4rem; border:1px solid var(--border); border-radius:4px; font-family:inherit; font-size:0.85rem; min-height:80px;" oninput="editAffidavitType(${i}, 'body', this.value)">${a.body}</textarea>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== EDIT FUNCTIONS ====================
+    function updateColor(key, val) { editData.theme[key] = val; }
+    function updateFontSize(key, val) { editData.theme[key] = val; }
+    function editContent(key, val) { editData.content[key] = val; }
+    function updateFont(val) { editData.content.fontFamily = val; }
+
+    function editPageContent(pageKey, field, val) {
+      if(pageKey === 'home') {
+        editData.content[field] = val;
+      } else {
+        editData.pages[pageKey][field] = val;
+      }
+    }
+
+    // Print Rows
+    function editPrintRow(index, field, val) { editData.pages.print.rows[index][field] = val; }
+    function addPrintRow() { editData.pages.print.rows.push({ output: '', pixels: '', orientation: '', bestFor: '' }); renderPrintRowsAdmin(); }
+    function removePrintRow(index) { if(confirm('Remove this row?')) { editData.pages.print.rows.splice(index, 1); renderPrintRowsAdmin(); } }
+
+    // How Steps
+    function editHowStep(index, val) { editData.pages.how.steps[index] = val; }
+    function addHowStep() { editData.pages.how.steps.push('New Step'); renderHowStepsAdmin(); }
+    function removeHowStep(index) { if(confirm('Remove this step?')) { editData.pages.how.steps.splice(index, 1); renderHowStepsAdmin(); } }
+
+    // Docs
+    function editDoc(dataKey, index, field, val) { editData[dataKey][index][field] = val; }
+    function addDoc(dataKey) { editData[dataKey].push({ code: 'NEW', name: 'New Doc', type: '4x6', category: 'Smart Tools' }); renderAdminForms(); }
+    function removeDoc(dataKey, index) { if(confirm('Remove?')) { editData[dataKey].splice(index, 1); renderAdminForms(); } }
+
+    // Farmers
+    function editFarmer(index, field, val) { editData.farmers[index][field] = val; }
+    function addFarmer() { editData.farmers.push({ id: Date.now().toString(), name: 'New Farmer', father: '', dob: '', mobile: '', farmerId: '', land: [] }); renderFarmerAdminList(); }
+    function removeFarmer(index) { if(confirm('Delete this Farmer?')) { editData.farmers.splice(index, 1); renderFarmerAdminList(); } }
+
+    // Affidavits
+    function editAffidavitType(index, field, val) { editData.affidavits[index][field] = val; }
+    function addAffidavitType() { editData.affidavits.push({ id: Date.now().toString(), name: 'New Affidavit Type', body: 'Affidavit body text here...' }); renderAffidavitAdminList(); }
+    function removeAffidavitType(index) { if(confirm('Delete this Affidavit Type?')) { editData.affidavits.splice(index, 1); renderAffidavitAdminList(); } }
+
+    // Image Upload Handlers
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          editData.content.logoImage = e.target.result;
+          alert('Logo uploaded! Click "Save All Changes" to apply.');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function handleCardLogoUpload(event) {
+      const file = event.target.files[0];
+      if(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          editData.content.cardLogoImage = e.target.result;
+          alert('Card Logo uploaded! Click "Save All Changes" to apply.');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function handleEmptyImageUpload(event) {
+      const file = event.target.files[0];
+      if(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          editData.content.emptyImg = e.target.result;
+          alert('Empty State image uploaded! Click "Save All Changes" to apply.');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function resetEmptyImage() {
+      editData.content.emptyImg = '';
+      alert('Custom image removed. Default SVG will be used. Click "Save All Changes".');
+    }
+
+    // ==================== SAVE ====================
+    function saveAdminData() {
+      localStorage.setItem('dreamJoshData', JSON.stringify(editData));
+      appData = JSON.parse(JSON.stringify(editData));
+      renderAll();
+      alert('✅ All changes saved & applied!');
+    }
+
+    // ==================== INIT ====================
+    loadAppData();
+    renderAll();
+  </script>
+</body>
+</html>
