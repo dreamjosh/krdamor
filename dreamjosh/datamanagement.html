@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Management</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<style>
+@font-face {
+  font-family: 'Devlys010';
+  src: local('Devlys 010'), local('DevLys 010'), local('Devlys010'), local('Mangal'), local('Noto Sans Devanagari');
+  font-display: swap;
+}
+:root{
+  --bg:#f0f4f8; --card:#fff; --text:#1e293b; --muted:#4b5e6b;
+  --border:#d7e0e8; --primary:#1e4b6e; --primary-dark:#0f3b5e;
+  --success:#1f7a4c; --danger:#b22234; --warning:#c98a00;
+  --th:#eef4fa; --hover:#f6faff; --input:#fafcfe;
+  --shadow:0 8px 24px rgba(0,20,40,.08);
+  --emp-font-size:16px;
+}
+body.dark{
+  --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8;
+  --border:#334155; --primary:#3b82f6; --primary-dark:#2563eb;
+  --success:#22c55e; --danger:#ef4444; --warning:#eab308;
+  --th:#1e3a5f; --hover:#2d3f5a; --input:#0f172a;
+  --shadow:0 8px 24px rgba(0,0,0,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,sans-serif;}
+body{background:var(--bg);color:var(--text);transition:background .3s,color .3s;min-height:100vh;}
+
+.data-font,
+#viewEmpSelect,#tr_empId,#inc_empId,#pun_empId,#att_empId,#dep_empId,
+#empTable td,#trTable td,#incTable td,#punTable td,#attTable td,#depTable td,
+#addEmpFormGrid input,#addEmpFormGrid select,
+.detail-card .detail-row .v,
+.emp-cell{
+  font-family:'Devlys010','Noto Sans Devanagari','Mangal','Nirmala UI',sans-serif !important;
+}
+#empTable td.emp-cell{ font-size: var(--emp-font-size) !important; }
+
+label,th,.btn,h2,h3,.summary-card .label,.summary-card .value,
+.form-group label,.toolbar input,.toolbar select,.toast,.pagination button,
+.nav-item,.topbar .brand,.card-header,.modal h2,.detail-row .k,.action-modal h2,.action-modal h3,.action-modal label{
+  font-family:'Segoe UI',Roboto,system-ui,sans-serif !important;
+}
+#addEmpFormGrid input::placeholder,.form-group input::placeholder,.action-modal input::placeholder{
+  font-family:'Segoe UI',Roboto,system-ui,sans-serif; color:#9aa9b5;
+}
+
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:.7rem 1.2rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.04);flex-wrap:wrap;gap:.6rem;}
+.topbar .brand{display:flex;align-items:center;gap:.6rem;font-size:1.2rem;font-weight:700;color:var(--primary);}
+.topbar .brand i{background:var(--primary);color:#fff;padding:.45rem;border-radius:10px;}
+.topbar .actions{display:flex;gap:.5rem;align-items:center;}
+.icon-btn{background:var(--card);border:1.5px solid var(--border);color:var(--text);padding:.45rem .7rem;border-radius:30px;cursor:pointer;font-size:.9rem;}
+.icon-btn:hover{background:var(--hover);}
+
+.layout{display:flex;min-height:calc(100vh - 56px);}
+.sidebar{width:220px;background:var(--card);border-right:1px solid var(--border);padding:1rem .6rem;flex-shrink:0;}
+.sidebar .nav-item{display:flex;align-items:center;gap:.7rem;padding:.7rem .9rem;border-radius:12px;cursor:pointer;font-weight:600;font-size:.92rem;color:var(--text);margin-bottom:.3rem;transition:.15s;}
+.sidebar .nav-item i{width:20px;text-align:center;color:var(--primary);}
+.sidebar .nav-item:hover{background:var(--hover);}
+.sidebar .nav-item.active{background:var(--primary);color:#fff;}
+.sidebar .nav-item.active i{color:#fff;}
+
+.main{flex:1;padding:1.5rem;overflow-x:auto;}
+.page{display:none;}
+.page.active{display:block;}
+
+h2.page-title{font-size:1.5rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem;color:var(--primary);}
+h2.page-title i{font-size:1.3rem;}
+
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:1.2rem;margin-bottom:1.2rem;border:1px solid var(--border);}
+.card h3{font-size:1rem;margin-bottom:1rem;color:var(--text);display:flex;align-items:center;gap:.5rem;border-bottom:2px solid var(--border);padding-bottom:.5rem;}
+
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.2rem;}
+.summary-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:.9rem;display:flex;flex-direction:column;gap:.2rem;box-shadow:var(--shadow);}
+.summary-card .label{font-size:.72rem;color:var(--muted);font-weight:600;text-transform:uppercase;}
+.summary-card .value{font-size:1.5rem;font-weight:700;color:var(--primary);}
+
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.9rem;}
+.form-group{display:flex;flex-direction:column;gap:.3rem;}
+.form-group label{font-size:.72rem;font-weight:600;text-transform:uppercase;color:var(--muted);}
+.form-group input,.form-group select,.form-group textarea{padding:.6rem .8rem;border:1.5px solid var(--border);border-radius:12px;font-size:.88rem;background:var(--input);color:var(--text);outline:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(42,107,156,.2);}
+.form-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;}
+
+.btn{border:none;padding:.55rem 1.2rem;border-radius:30px;font-weight:600;font-size:.85rem;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:.15s;background:var(--card);color:var(--text);border:1.5px solid var(--border);}
+.btn:hover{background:var(--hover);}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+.btn-primary:hover{background:var(--primary-dark);}
+.btn-success{background:var(--success);border-color:var(--success);color:#fff;}
+.btn-success:hover{filter:brightness(.9);}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:#fff;}
+.btn-danger:hover{filter:brightness(.9);}
+.btn-warning{background:var(--warning);border-color:var(--warning);color:#fff;}
+.btn-warning:hover{filter:brightness(.9);}
+.btn-sm{padding:.35rem .8rem;font-size:.78rem;}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem;}
+.toolbar input,.toolbar select{padding:.5rem .8rem;border:1.5px solid var(--border);border-radius:30px;background:var(--input);color:var(--text);font-size:.85rem;outline:none;}
+.toolbar input[type="text"]{flex:1;min-width:160px;}
+
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:900px;}
+th{background:var(--th);color:var(--text);font-weight:600;padding:.75rem .7rem;text-align:left;white-space:nowrap;border-bottom:2px solid var(--border);}
+td{padding:.7rem .7rem;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:hover td{background:var(--hover);}
+.action-icons{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;}
+.action-icons i{font-size:.95rem;cursor:pointer;padding:.25rem;border-radius:6px;}
+.edit-icon{color:var(--primary);} .edit-icon:hover{background:rgba(42,107,156,.15);}
+.delete-icon{color:var(--danger);} .delete-icon:hover{background:rgba(178,34,52,.15);}
+.action-btn{background:var(--primary);color:#fff;border:none;padding:.35rem .7rem;border-radius:20px;font-size:.75rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:'Segoe UI',sans-serif;}
+.action-btn:hover{background:var(--primary-dark);}
+.empty-row td{text-align:center;padding:2.5rem;color:var(--muted);font-style:italic;font-family:'Segoe UI',sans-serif;}
+
+.pagination{display:flex;justify-content:center;align-items:center;gap:.5rem;margin-top:.8rem;flex-wrap:wrap;}
+.pagination button{padding:.35rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:.8rem;}
+.pagination button:disabled{opacity:.4;cursor:not-allowed;}
+.pagination .page-info{font-size:.8rem;color:var(--muted);}
+
+.toast-container{position:fixed;bottom:1.2rem;right:1.2rem;z-index:2500;display:flex;flex-direction:column;gap:.5rem;}
+.toast{background:var(--primary);color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;align-items:center;gap:.5rem;animation:slideIn .3s ease;}
+.toast.success{background:var(--success);} .toast.error{background:var(--danger);}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:1500;padding:1rem;}
+.modal-overlay.active{display:flex;}
+.modal{background:var(--card);border-radius:20px;max-width:680px;width:100%;max-height:92vh;overflow-y:auto;padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--border);}
+.modal h2{margin-bottom:1rem;color:var(--primary);font-size:1.2rem;}
+.modal .close-btn{margin-top:1rem;}
+
+.action-modal{max-width:760px;}
+.action-modal .emp-head{background:var(--input);border:1.5px solid var(--border);border-radius:14px;padding:.8rem 1rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;}
+.action-modal .emp-head .emp-name{font-family:'Devlys010','Noto Sans Devanagari','Mangal',sans-serif;font-weight:700;font-size:1.05rem;color:var(--primary);}
+.action-modal .emp-head .emp-meta{font-size:.8rem;color:var(--muted);}
+.action-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem;}
+.action-tab{padding:.5rem .9rem;border-radius:20px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;}
+.action-tab:hover{background:var(--hover);}
+.action-tab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.action-tab.active i{color:#fff;}
+.action-form{background:var(--input);border:1.5px solid var(--border);border-radius:14px;padding:1rem;}
+.action-form h3{font-size:.95rem;margin-bottom:.7rem;color:var(--primary);border-bottom:1px solid var(--border);padding-bottom:.4rem;}
+.action-form .form-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));}
+
+.admin-lock{max-width:360px;margin:2rem auto;text-align:center;}
+.admin-lock input{padding:.7rem 1rem;border:1.5px solid var(--border);border-radius:12px;background:var(--input);color:var(--text);width:100%;margin-bottom:.7rem;font-size:.95rem;}
+
+.detail-card{background:var(--input);border:1.5px solid var(--border);border-radius:16px;padding:1rem;margin-top:.8rem;}
+.detail-card .detail-row{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .2rem;border-bottom:1px dashed var(--border);font-size:.88rem;}
+.detail-card .detail-row:last-child{border-bottom:none;}
+.detail-card .detail-row .k{font-weight:600;color:var(--muted);flex-shrink:0;min-width:140px;}
+.detail-card .detail-row .v{color:var(--text);text-align:right;word-break:break-word;}
+
+.admin-note{background:rgba(201,138,0,.15);border:1px solid var(--warning);color:var(--warning);padding:.5rem .9rem;border-radius:10px;font-size:.82rem;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem;}
+.admin-only{display:none;}
+body.admin-mode .admin-only{display:block;}
+body.admin-mode .admin-hide{display:none;}
+#addEmpCard{display:block;}
+
+.col-mgr-table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:760px;}
+.col-mgr-table th{background:var(--th);padding:.55rem .6rem;border-bottom:2px solid var(--border);text-align:left;}
+.col-mgr-table td{padding:.45rem .6rem;border-bottom:1px solid var(--border);vertical-align:middle;}
+.col-mgr-table input,.col-mgr-table select{padding:.4rem .6rem;border:1.5px solid var(--border);border-radius:8px;background:var(--input);color:var(--text);font-size:.8rem;width:100%;outline:none;}
+.col-mgr-table input:focus,.col-mgr-table select:focus{border-color:var(--primary);}
+.col-mgr-table code{font-family:Consolas,Monaco,monospace;font-size:.78rem;color:var(--primary);}
+.order-btns{display:flex;gap:.25rem;}
+.order-btns button{border:1px solid var(--border);background:var(--card);color:var(--text);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:.7rem;display:inline-flex;align-items:center;justify-content:center;}
+.order-btns button:hover:not(:disabled){background:var(--hover);}
+.order-btns button:disabled{opacity:.3;cursor:not-allowed;}
+.hidden-badge{font-size:.68rem;background:rgba(178,34,52,.12);color:var(--danger);padding:.15rem .5rem;border-radius:10px;font-weight:600;}
+
+.cat-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem;}
+.cat-chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--input);border:1.5px solid var(--border);border-radius:20px;padding:.35rem .8rem;font-size:.85rem;font-family:'Devlys010','Noto Sans Devanagari','Mangal',sans-serif;}
+.cat-chip i{cursor:pointer;color:var(--danger);font-size:.8rem;}
+.cat-chip i:hover{opacity:.7;}
+
+.inc-note{background:rgba(30,75,110,.08);border:1px solid var(--border);border-radius:12px;padding:.6rem .9rem;font-size:.8rem;color:var(--muted);margin-bottom:.8rem;}
+
+@media(max-width:768px){
+  .layout{flex-direction:column;}
+  .sidebar{width:100%;display:flex;overflow-x:auto;padding:.5rem;gap:.3rem;}
+  .sidebar .nav-item{white-space:nowrap;margin-bottom:0;}
+  .main{padding:1rem;}
+}
+@media print{
+  .topbar,.sidebar,.toolbar,.form-actions,.pagination,.action-icons,.no-print{display:none!important;}
+  body{background:#fff;}
+  .card{box-shadow:none;border:none;padding:0;}
+  table{min-width:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar no-print">
+  <div class="brand"><i class="fas fa-database"></i> Data Management</div>
+  <div class="actions">
+    <button class="icon-btn" id="themeToggle" title="Dark Mode"><i class="fas fa-moon"></i></button>
+    <button class="icon-btn" id="printBtn" title="Print"><i class="fas fa-print"></i></button>
+    <button class="icon-btn" id="adminToggleBtn" title="Admin Mode"><i class="fas fa-user-shield"></i> <span id="adminModeLabel">Admin</span></button>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar no-print">
+    <div class="nav-item active" data-page="employee"><i class="fas fa-users"></i> Employee</div>
+    <div class="nav-item" data-page="add-employee"><i class="fas fa-user-plus"></i> Add Employee</div>
+    <div class="nav-item" data-page="transfer"><i class="fas fa-exchange-alt"></i> Transfer</div>
+    <div class="nav-item" data-page="increment"><i class="fas fa-chart-line"></i> Increment</div>
+    <div class="nav-item" data-page="punishment"><i class="fas fa-gavel"></i> Punishment</div>
+    <div class="nav-item" data-page="attachment"><i class="fas fa-paperclip"></i> Attachment</div>
+    <div class="nav-item" data-page="deputation"><i class="fas fa-user-tie"></i> Deputation</div>
+    <div class="nav-item" data-page="admin"><i class="fas fa-user-shield"></i> Admin</div>
+  </div>
+
+  <div class="main">
+
+    <!-- EMPLOYEE PAGE -->
+    <div class="page active" id="page-employee">
+      <h2 class="page-title"><i class="fas fa-users"></i> Employee Management</h2>
+      <div class="summary-grid">
+        <div class="summary-card"><span class="label">Total Employees</span><span class="value" id="empTotal">0</span></div>
+        <div class="summary-card"><span class="label">General</span><span class="value" id="empGen">0</span></div>
+        <div class="summary-card"><span class="label">OBC</span><span class="value" id="empObc">0</span></div>
+        <div class="summary-card"><span class="label">SC/ST</span><span class="value" id="empScst">0</span></div>
+        <div class="summary-card"><span class="label">Avg Salary</span><span class="value" id="empAvg">0</span></div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-id-card"></i> View Employee Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Select Employee (Belt No.)</label>
+            <select id="viewEmpSelect"></select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="viewEmpBtn"><i class="fas fa-eye"></i> View Details</button>
+          <button class="btn btn-outline" id="editFromViewBtn" disabled><i class="fas fa-edit"></i> Edit</button>
+          <button class="btn btn-outline" id="clearViewBtn"><i class="fas fa-times"></i> Clear</button>
+        </div>
+        <div id="empDetailCard" class="detail-card" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-table"></i> Employee List (Transferred / Deputed employees not shown here)</h3>
+        <div class="toolbar no-print">
+          <input type="text" id="empSearch" placeholder="🔍 Belt No. / Name / Post / District / Mobile...">
+          <select id="empFilterCat"></select>
+          <button class="btn btn-sm btn-outline" id="empExcelBtn"><i class="fas fa-file-excel"></i> Excel</button>
+          <button class="btn btn-sm btn-outline" id="empWordBtn"><i class="fas fa-file-word"></i> Word</button>
+        </div>
+        <div class="table-wrap">
+          <table id="empTable">
+            <thead id="empThead"></thead>
+            <tbody id="empBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="empPagination"></div>
+      </div>
+    </div>
+
+    <!-- ADD EMPLOYEE PAGE -->
+    <div class="page" id="page-add-employee">
+      <h2 class="page-title"><i class="fas fa-user-plus"></i> Add Employee</h2>
+      <div class="card" id="addEmpCard">
+        <h3><i class="fas fa-user-plus"></i> Fill Employee Details</h3>
+        <div class="form-grid" id="addEmpFormGrid"></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="addEmpSaveBtn"><i class="fas fa-save"></i> Save Employee</button>
+          <button class="btn" id="addEmpClearBtn"><i class="fas fa-eraser"></i> Clear Form</button>
+          <button class="btn btn-outline" id="addEmpBackBtn"><i class="fas fa-arrow-left"></i> Back to Employee List</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-file-excel"></i> Import Multiple Employees from Excel</h3>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:.7rem;">Select an Excel file. Column order matches the visible form fields from top to bottom.</p>
+        <div class="form-actions" style="margin-top:.2rem;">
+          <input type="file" id="addExcelInput" accept=".xlsx,.xls,.csv">
+          <button class="btn btn-success" id="addExcelImportBtn"><i class="fas fa-upload"></i> Import from Excel</button>
+          <button class="btn btn-outline" id="addExcelTemplateBtn"><i class="fas fa-download"></i> Download Sample Excel</button>
+        </div>
+        <p id="addExcelMsg" style="font-size:.85rem;color:var(--success);margin-top:.5rem;"></p>
+      </div>
+    </div>
+
+    <!-- TRANSFER PAGE -->
+    <div class="page" id="page-transfer">
+      <h2 class="page-title"><i class="fas fa-exchange-alt"></i> Transfer Management</h2>
+      <div class="card admin-only">
+        <div class="admin-note"><i class="fas fa-lock"></i> Admin login required to add/edit transfers</div>
+        <h3><i class="fas fa-plus-circle" id="trFormIcon"></i> <span id="trFormTitle">Add New Transfer</span></h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Select Employee</label><select id="tr_empId"></select></div>
+          <div class="form-group"><label>Transfer Date</label><input type="date" id="tr_date"></div>
+          <div class="form-group"><label>Old Location</label><input type="text" id="tr_from" autocomplete="off"></div>
+          <div class="form-group"><label>New Location</label><input type="text" id="tr_to" autocomplete="off"></div>
+          <div class="form-group"><label>Order No.</label><input type="text" id="tr_orderNo" autocomplete="off"></div>
+          <div class="form-group"><label>Remark</label><input type="text" id="tr_remark" autocomplete="off"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="trSaveBtn"><i class="fas fa-save"></i> Save</button>
+          <button class="btn" id="trCancelBtn"><i class="fas fa-undo-alt"></i> Cancel</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-table"></i> Transfer List (Transferred employees appear here)</h3>
+        <div class="toolbar no-print" style="margin-bottom:.5rem;">
+          <button class="btn btn-sm btn-outline" id="trExcelBtn"><i class="fas fa-file-excel"></i> Excel</button>
+          <button class="btn btn-sm btn-outline" id="trWordBtn"><i class="fas fa-file-word"></i> Word</button>
+        </div>
+        <div class="table-wrap">
+          <table id="trTable"><thead><tr>
+            <th>Sr.</th><th>Employee</th><th>Post / Belt No.</th><th>Date</th><th>Old Location</th><th>New Location</th><th>Order No.</th><th>Remark</th><th>Action</th>
+          </tr></thead><tbody id="trBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== INCREMENT PAGE (NEW: SHOWS ALL EMPLOYEES) ========== -->
+    <div class="page" id="page-increment">
+      <h2 class="page-title"><i class="fas fa-chart-line"></i> Increment Management (Pay Matrix 2017)</h2>
+
+      <div class="inc-note">
+        <i class="fas fa-info-circle"></i>
+        <strong>सभी Employee अपने आप यहाँ दिखते हैं</strong> (नाम व पद/बेल्ट नं. Employee Management से लिंक)।
+        बाकी कॉलम (वेतन वृद्धि दिनांक, Pay Matrix लेवल, वेतन, अगली वृद्धि आदि) भरने के लिए किसी भी रो पर <strong>एडिट (✏️)</strong> दबाएं।
+        <strong>Auto Calculate</strong> से Pay Matrix 2017 के अनुसार अगला वेतन अपने आप आ जाता है।
+      </div>
+
+      <!-- Increment Add/Edit Form (Admin only) -->
+      <div class="card admin-only" id="incFormCard">
+        <div class="admin-note"><i class="fas fa-lock"></i> Admin login required to edit increments</div>
+        <h3><i class="fas fa-plus-circle" id="incFormIcon"></i> <span id="incFormTitle">Add / Edit Increment</span></h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Select Employee (Belt No.)</label><select id="inc_empId"></select></div>
+          <div class="form-group"><label>नाम कर्मचारी</label><input type="text" id="inc_name" placeholder="Employee name" readonly style="opacity:.8;"></div>
+          <div class="form-group"><label>पद @ बेल्ट नं.</label><input type="text" id="inc_designation" placeholder="Post / Belt No." autocomplete="off"></div>
+          <div class="form-group"><label>वेतन वृद्धि दिनांक (Old)</label><input type="date" id="inc_date"></div>
+          <div class="form-group"><label>पे-मैट्रिक्स लेवल (Pay Level)</label>
+            <select id="inc_level">
+              <option value="">-- Select Level --</option>
+              <option value="L-1">L-1</option><option value="L-2">L-2</option><option value="L-3">L-3</option>
+              <option value="L-4">L-4</option><option value="L-5">L-5</option><option value="L-6">L-6</option>
+              <option value="L-7">L-7</option><option value="L-8">L-8</option><option value="L-9">L-9</option>
+              <option value="L-10">L-10</option><option value="L-11">L-11</option><option value="L-12">L-12</option>
+              <option value="L-13">L-13</option><option value="L-14">L-14</option><option value="L-15">L-15</option>
+              <option value="L-16">L-16</option><option value="L-17">L-17</option>
+            </select>
+          </div>
+          <div class="form-group"><label>पे-मैट्रिक्स में प्राप्त वेतन</label><input type="number" id="inc_oldPay" placeholder="Current Pay in Level"></div>
+          <div class="form-group"><label>अगली वेतन वृद्धि दिनांक</label><input type="date" id="inc_nextDate"></div>
+          <div class="form-group"><label>अगला पे-मैट्रिक्स लेवल</label>
+            <select id="inc_nextLevel">
+              <option value="">-- Select Level --</option>
+              <option value="L-1">L-1</option><option value="L-2">L-2</option><option value="L-3">L-3</option>
+              <option value="L-4">L-4</option><option value="L-5">L-5</option><option value="L-6">L-6</option>
+              <option value="L-7">L-7</option><option value="L-8">L-8</option><option value="L-9">L-9</option>
+              <option value="L-10">L-10</option><option value="L-11">L-11</option><option value="L-12">L-12</option>
+              <option value="L-13">L-13</option><option value="L-14">L-14</option><option value="L-15">L-15</option>
+              <option value="L-16">L-16</option><option value="L-17">L-17</option>
+            </select>
+          </div>
+          <div class="form-group"><label>अगले में प्राप्त वेतन (Next Pay)</label><input type="number" id="inc_newPay" placeholder="Auto from Pay Matrix"></div>
+          <div class="form-group"><label>पदस्थापना स्थान @ कंपनी</label><input type="text" id="inc_place" placeholder="Posting Place / Company" autocomplete="off"></div>
+          <div class="form-group"><label>वि-वि- (Misc.)</label><input type="text" id="inc_misc" placeholder="Misc." autocomplete="off"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-warning" id="incAutoCalcBtn"><i class="fas fa-calculator"></i> Auto Calculate Next Increment</button>
+          <button class="btn btn-primary" id="incSaveBtn"><i class="fas fa-save"></i> Save</button>
+          <button class="btn" id="incCancelBtn"><i class="fas fa-undo-alt"></i> Cancel</button>
+        </div>
+      </div>
+
+      <!-- Increment List (ALL employees merged) -->
+      <div class="card">
+        <h3><i class="fas fa-table"></i> Increment List (सभी Employee — Pay Matrix 2017)</h3>
+        <div class="toolbar no-print" style="margin-bottom:.5rem;">
+          <input type="text" id="incSearch" placeholder="🔍 नाम / बेल्ट / लेवल से खोजें...">
+          <button class="btn btn-sm btn-success" id="incExcelImportBtn"><i class="fas fa-upload"></i> Excel आयात</button>
+          <input type="file" id="incExcelInput" accept=".xlsx,.xls,.csv" style="display:none;">
+          <button class="btn btn-sm btn-outline" id="incExcelBtn"><i class="fas fa-file-excel"></i> Excel</button>
+          <button class="btn btn-sm btn-outline" id="incWordBtn"><i class="fas fa-file-word"></i> Word</button>
+        </div>
+        <div class="table-wrap">
+          <table id="incTable">
+            <thead><tr>
+              <th>क्रमांक</th>
+              <th>नाम कर्मचारी</th>
+              <th>पद @ बेल्ट नं.</th>
+              <th>वेतन वृद्धि दिनांक</th>
+              <th>पे-मैट्रिक्स लेवल</th>
+              <th>पे-मैट्रिक्स में प्राप्त वेतन</th>
+              <th>वेतन वृद्धि दिनांक (Next)</th>
+              <th>पे-मैट्रिक्स लेवल (Next)</th>
+              <th>पे-मैट्रिक्स में प्राप्त वेतन (Next)</th>
+              <th>पदस्थापना स्थान @ कंपनी</th>
+              <th>वि-वि-</th>
+              <th>Action</th>
+            </tr></thead>
+            <tbody id="incBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUNISHMENT PAGE -->
+    <div class="page" id="page-punishment">
+      <h2 class="page-title"><i class="fas fa-gavel"></i> Punishment Management</h2>
+      <div class="card admin-only">
+        <div class="admin-note"><i class="fas fa-lock"></i> Admin login required to add/edit punishments</div>
+        <h3><i class="fas fa-plus-circle" id="punFormIcon"></i> <span id="punFormTitle">Add New Punishment</span></h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Select Employee</label><select id="pun_empId"></select></div>
+          <div class="form-group"><label>Punishment Date</label><input type="date" id="pun_date"></div>
+          <div class="form-group"><label>Punishment Type</label><select id="pun_type"><option value="चेतावनी">Warning</option><option value="वेतन कटौती">Salary Deduction</option><option value="स्थगन">Suspension</option><option value="निलंबन">Termination</option><option value="अन्य">Other</option></select></div>
+          <div class="form-group"><label>Details</label><input type="text" id="pun_detail" autocomplete="off"></div>
+          <div class="form-group"><label>Order No.</label><input type="text" id="pun_orderNo" autocomplete="off"></div>
+          <div class="form-group"><label>Remark</label><input type="text" id="pun_remark" autocomplete="off"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="punSaveBtn"><i class="fas fa-save"></i> Save</button>
+          <button class="btn" id="punCancelBtn"><i class="fas fa-undo-alt"></i> Cancel</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-table"></i> Punishment List</h3>
+        <div class="toolbar no-print" style="margin-bottom:.5rem;">
+          <button class="btn btn-sm btn-outline" id="punExcelBtn"><i class="fas fa-file-excel"></i> Excel</button>
+          <button class="btn btn-sm btn-outline" id="punWordBtn"><i class="fas fa-file-word"></i> Word</button>
+        </div>
+        <div class="table-wrap">
+          <table id="punTable"><thead><tr>
+            <th>Sr.</th><th>Employee</th><th>Date</th><th>Type</th><th>Details</th><th>Order No.</th><th>Remark</th><th>Action</th>
+          </tr></thead><tbody id="punBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ATTACHMENT PAGE -->
+    <div class="page" id="page-attachment">
+      <h2 class="page-title"><i class="fas fa-paperclip"></i> Attachment Management</h2>
+      <div class="card admin-only">
+        <div class="admin-note"><i class="fas fa-lock"></i> Admin login required to add/edit attachments</div>
+        <h3><i class="fas fa-plus-circle" id="attFormIcon"></i> <span id="attFormTitle">Add New Attachment</span></h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Select Employee</label><select id="att_empId"></select></div>
+          <div class="form-group"><label>Attachment Date</label><input type="date" id="att_date"></div>
+          <div class="form-group"><label>Attachment Place</label><input type="text" id="att_place" autocomplete="off"></div>
+          <div class="form-group"><label>Unit / Company</label><input type="text" id="att_unit" autocomplete="off"></div>
+          <div class="form-group"><label>Order No.</label><input type="text" id="att_orderNo" autocomplete="off"></div>
+          <div class="form-group"><label>Remark</label><input type="text" id="att_remark" autocomplete="off"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="attSaveBtn"><i class="fas fa-save"></i> Save</button>
+          <button class="btn" id="attCancelBtn"><i class="fas fa-undo-alt"></i> Cancel</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-table"></i> Attachment List</h3>
+        <div class="toolbar no-print" style="margin-bottom:.5rem;">
+          <button class="btn btn-sm btn-outline" id="attExcelBtn"><i class="fas fa-file-excel"></i> Excel</button>
+          <button class="btn btn-sm btn-outline" id="attWordBtn"><i class="fas fa-file-word"></i> Word</button>
+        </div>
+        <div class="table-wrap">
+          <table id="attTable"><thead><tr>
+            <th>Sr.</th><th>Employee</th><th>Post / Belt No.</th><th>Date</th><th>Place</th><th>Unit / Company</th><th>Order No.</th><th>Remark</th><th>Action</th>
+          </tr></thead><tbody id="attBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEPUTATION PAGE -->
+    <div class="page" id="page-deputation">
+      <h2 class="page-title"><i class="fas fa-user-tie"></i> Deputation Management</h2>
+      <div class="card admin-only">
+        <div class="admin-note"><i class="fas fa-lock"></i> Admin login required to add/edit deputations</div>
+        <h3><i class="fas fa-plus-circle" id="depFormIcon"></i> <span id="depFormTitle">Add New Deputation</span></h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Select Employee</label><select id="dep_empId"></select></div>
+          <div class="form-group"><label>Deputation Date</label><input type="date" id="dep_date"></div>
+          <div class="form-group"><label>Deputation Place</label><input type="text" id="dep_place" autocomplete="off"></div>
+          <div class="form-group"><label>Department / Office</label><input type="text" id="dep_office" autocomplete="off"></div>
+          <div class="form-group"><label>Order No.</label><input type="text" id="dep_orderNo" autocomplete="off"></div>
+          <div class="form-group"><label>Remark</label><input type="text" id="dep_remark" autocomplete="off"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="depSaveBtn"><i class="fas fa-save"></i> Save</button>
+          <button class="btn" id="depCancelBtn"><i class="fas fa-undo-alt"></i> Cancel</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-table"></i> Deputation List</h3>
+        <div class="toolbar no-print" style="margin-bottom:.5rem;">
+          <button class="btn btn-sm btn-outline" id="depExcelBtn"><i class="fas fa-file-excel"></i> Excel</button>
+          <button class="btn btn-sm btn-outline" id="depWordBtn"><i class="fas fa-file-word"></i> Word</button>
+        </div>
+        <div class="table-wrap">
+          <table id="depTable"><thead><tr>
+            <th>Sr.</th><th>Employee</th><th>Post / Belt No.</th><th>Date</th><th>Place</th><th>Department / Office</th><th>Order No.</th><th>Remark</th><th>Action</th>
+          </tr></thead><tbody id="depBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN PAGE -->
+    <div class="page" id="page-admin">
+      <h2 class="page-title"><i class="fas fa-user-shield"></i> Admin Panel</h2>
+      <div class="card admin-lock" id="adminLock">
+        <h3><i class="fas fa-lock"></i> Admin Login</h3>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:.8rem;">Enter password to add/edit data on all pages</p>
+        <input type="password" id="adminPass" placeholder="Password (default: admin123)">
+        <button class="btn btn-primary" id="adminLoginBtn" style="width:100%;justify-content:center;"><i class="fas fa-sign-in-alt"></i> Login</button>
+        <p id="adminLoginMsg" style="font-size:.8rem;color:var(--danger);margin-top:.5rem;"></p>
+      </div>
+      <div id="adminContent" style="display:none;">
+        <div class="summary-grid">
+          <div class="summary-card"><span class="label">Employees</span><span class="value" id="adEmp">0</span></div>
+          <div class="summary-card"><span class="label">Transfers</span><span class="value" id="adTr">0</span></div>
+          <div class="summary-card"><span class="label">Increments</span><span class="value" id="adInc">0</span></div>
+          <div class="summary-card"><span class="label">Punishments</span><span class="value" id="adPun">0</span></div>
+          <div class="summary-card"><span class="label">Attachments</span><span class="value" id="adAtt">0</span></div>
+          <div class="summary-card"><span class="label">Deputations</span><span class="value" id="adDep">0</span></div>
+        </div>
+
+        <!-- FONT SIZE SETTING -->
+        <div class="card">
+          <h3><i class="fas fa-text-height"></i> Employee List Font Size Setting</h3>
+          <p style="font-size:.83rem;color:var(--muted);margin-bottom:.7rem;">
+            Employee List टेबल के डेटा (नाम, पद, जिला आदि) का फ़ॉन्ट साइज़ सेट करें। डिफ़ॉल्ट 16px है।
+          </p>
+          <div class="form-grid" style="margin-bottom:.6rem;max-width:320px;">
+            <div class="form-group">
+              <label>Font Size (px)</label>
+              <input type="number" id="empFontSizeInput" min="10" max="40" step="1" value="16">
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top:.2rem;">
+            <button class="btn btn-primary" id="saveFontSizeBtn"><i class="fas fa-save"></i> Save Font Size</button>
+            <button class="btn btn-outline" id="resetFontSizeBtn"><i class="fas fa-undo"></i> Reset to 16px</button>
+          </div>
+        </div>
+
+        <!-- CATEGORY OPTIONS MANAGER -->
+        <div class="card">
+          <h3><i class="fas fa-list-ul"></i> Manage CATEGORY Dropdown Options (Add / Remove)</h3>
+          <p style="font-size:.83rem;color:var(--muted);margin-bottom:.7rem;">
+            यहाँ से Add Employee फ़ॉर्म के CATEGORY ड्रॉपडाउन में अपनी पसंद की कैटेगरी जोड़ें या हटाएं।
+          </p>
+          <div class="cat-list" id="catChipList"></div>
+          <div class="form-grid" style="margin-bottom:.6rem;">
+            <div class="form-group"><label>New Category Option</label><input type="text" id="newCatInput" placeholder="e.g. PURV SAINIK / CONTRACT" autocomplete="off"></div>
+          </div>
+          <div class="form-actions" style="margin-top:.2rem;">
+            <button class="btn btn-success" id="addCatBtn"><i class="fas fa-plus"></i> Add Category Option</button>
+            <button class="btn btn-outline" id="resetCatBtn"><i class="fas fa-undo"></i> Reset Categories to Default</button>
+          </div>
+        </div>
+
+        <!-- COLUMN MANAGER -->
+        <div class="card">
+          <h3><i class="fas fa-columns"></i> Manage Employee Form Columns (Order / Edit / Add / Delete)</h3>
+          <p style="font-size:.83rem;color:var(--muted);margin-bottom:.7rem;">
+            ▲▼ से क्रम बदलें, Label/Placeholder बदलें, नया कॉलम जोड़ें, या <strong>किसी भी कॉलम को डिलीट करें</strong> (बेस फ़ील्ड सहित)।
+          </p>
+          <div class="table-wrap" style="margin-bottom:.8rem;">
+            <table class="col-mgr-table" id="colMgrTable">
+              <thead>
+                <tr>
+                  <th style="width:70px;">Order</th>
+                  <th>Field Key</th>
+                  <th>Label (Column Name)</th>
+                  <th>Placeholder / Default</th>
+                  <th>Type</th>
+                  <th style="width:120px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="colMgrBody"></tbody>
+            </table>
+          </div>
+          <h4 style="font-size:.85rem;color:var(--muted);margin:.6rem 0 .4rem;">➕ Add New Custom Column</h4>
+          <div class="form-grid" style="margin-bottom:.6rem;">
+            <div class="form-group"><label>New Column Name (label)</label><input type="text" id="newColLabel" placeholder="e.g. PAN No." autocomplete="off"></div>
+            <div class="form-group"><label>Field Key (English, no spaces)</label><input type="text" id="newColKey" placeholder="e.g. panNo" autocomplete="off"></div>
+            <div class="form-group"><label>Field Type</label><select id="newColType"><option value="text">Text</option><option value="number">Number</option><option value="date">Date</option></select></div>
+            <div class="form-group"><label>Placeholder</label><input type="text" id="newColPlaceholder" placeholder="Optional" autocomplete="off"></div>
+          </div>
+          <div class="form-actions" style="margin-top:.2rem;">
+            <button class="btn btn-success" id="addColBtn"><i class="fas fa-plus"></i> Add Column</button>
+            <button class="btn btn-primary" id="saveColsBtn"><i class="fas fa-save"></i> Save Order &amp; Changes</button>
+            <button class="btn btn-outline" id="resetColsBtn"><i class="fas fa-undo"></i> Reset Order &amp; Labels</button>
+            <button class="btn btn-warning" id="restoreHiddenBtn"><i class="fas fa-eye"></i> Restore Deleted Columns</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-database"></i> Data Management (All Pages Data)</h3>
+          <div class="toolbar no-print">
+            <select id="adminDataSelect">
+              <option value="employee">Employee</option>
+              <option value="transfer">Transfer</option>
+              <option value="increment">Increment</option>
+              <option value="punishment">Punishment</option>
+              <option value="attachment">Attachment</option>
+              <option value="deputation">Deputation</option>
+            </select>
+            <button class="btn btn-sm btn-outline" id="adminRefreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+            <button class="btn btn-sm btn-danger" id="adminClearSelectedBtn"><i class="fas fa-trash-alt"></i> Clear Selected Page Data</button>
+          </div>
+          <div class="table-wrap">
+            <table id="adminTable">
+              <thead id="adminThead"></thead>
+              <tbody id="adminBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-tools"></i> Backup / Restore / Settings</h3>
+          <div class="form-actions">
+            <button class="btn" id="adminBackupBtn"><i class="fas fa-download"></i> Full Backup (JSON)</button>
+            <input type="file" id="adminRestoreInput" accept=".json" style="display:none;">
+            <button class="btn" id="adminRestoreBtn"><i class="fas fa-upload"></i> Restore</button>
+            <button class="btn btn-danger" id="adminResetAllBtn"><i class="fas fa-bomb"></i> Reset Everything</button>
+          </div>
+          <p style="font-size:.78rem;color:var(--muted);margin-top:.8rem;">Backup file contains data of all pages + column order + hidden fields + labels + category options + font size.</p>
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-sign-out-alt"></i> Logout</h3>
+          <button class="btn btn-danger" id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Admin Logout</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2 id="modalTitle"><i class="fas fa-info-circle"></i> Details</h2>
+    <div id="modalContent"></div>
+    <button class="btn btn-primary close-btn" id="modalCloseBtn">Close</button>
+  </div>
+</div>
+
+<!-- ACTION MODAL -->
+<div class="modal-overlay" id="actionModalOverlay">
+  <div class="modal action-modal">
+    <div class="emp-head">
+      <div>
+        <div class="emp-name" id="actionEmpName">—</div>
+        <div class="emp-meta" id="actionEmpMeta">—</div>
+      </div>
+      <button class="btn btn-outline btn-sm" id="actionModalCloseBtn"><i class="fas fa-times"></i> Close</button>
+    </div>
+    <div class="action-tabs" id="actionTabs">
+      <button class="action-tab active" data-tab="transfer"><i class="fas fa-exchange-alt"></i> Transfer</button>
+      <button class="action-tab" data-tab="punishment"><i class="fas fa-gavel"></i> Punishment</button>
+      <button class="action-tab" data-tab="attachment"><i class="fas fa-paperclip"></i> Attachment</button>
+      <button class="action-tab" data-tab="deputation"><i class="fas fa-user-tie"></i> Deputation</button>
+    </div>
+    <div class="action-form" id="actionFormArea"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const KEYS = {
+    employee:'dm_employees', transfer:'dm_transfers', increment:'dm_increments',
+    punishment:'dm_punishments', attachment:'dm_attachments', deputation:'dm_deputations',
+    customCols:'dm_custom_cols', baseColsMeta:'dm_base_cols_meta', categoryOptions:'dm_category_options',
+    columnOrder:'dm_column_order', hiddenCols:'dm_hidden_cols', empFontSize:'dm_emp_font_size'
+  };
+  let data = { employee:[], transfer:[], increment:[], punishment:[], attachment:[], deputation:[] };
+  let customCols = [];
+  let baseColsMeta = {};
+  let categoryOptions = [];
+  let columnOrder = [];
+  let hiddenCols = [];
+  let empFontSize = 16;
+  let editState = { employee:-1, transfer:-1, increment:-1, punishment:-1, attachment:-1, deputation:-1 };
+  let pageState = { employee:1, transfer:1, increment:1, punishment:1, attachment:1, deputation:1 };
+  const PAGE_SIZE = 8;
+  let adminMode = false;
+  const ADMIN_PASS = 'admin123';
+  const DEFAULT_CATEGORIES = ['सामान्य','ओबीसी','एससी','एसटी','ईडब्ल्यूएस'];
+
+  // ================== PAY MATRIX 2017 ==================
+  const PAY_MATRIX = {
+    'L-1': [18000,18500,19000,19600,20200,20800,21400,22000,22700,23400,24100,24800,25500,26300,27100,27900,28700,29600,30500,31400,32300,33300,34300,35300,36400,37500,38600,39800,41000,42200,43500,44800,46100,47500,48900,50400,51900,53500,55100,56800,58500,60300,62100,64000,65900,67900,69900,72000,74200,76400,78700,81100],
+    'L-2': [18200,18700,19300,19900,20500,21100,21700,22400,23100,23800,24500,25200,26000,26800,27600,28400,29300,30200,31100,32000,33000,34000,35000,36100,37200,38300,39500,40700,41900,43200,44500,45800,47200,48600,50100,51600,53200,54800,56500,58200,60000,61800,63700,65600,67600,69600,71700,73900,76100,78400,80800,83200,85700,88300],
+    'L-3': [18400,19000,19600,20200,20800,21400,22000,22700,23400,24100,24800,25500,26300,27100,27900,28700,29600,30500,31400,32300,33300,34300,35300,36400,37500,38600,39800,41000,42200,43500,44800,46100,47500,48900,50400,51900,53500,55100,56800,58500,60300,62100,64000,65900,67900,69900,72000,74200,76400,78700,81100,83500,86000],
+    'L-4': [25500,26300,27100,27900,28700,29600,30500,31400,32300,33300,34300,35300,36400,37500,38600,39800,41000,42200,43500,44800,46100,47500,48900,50400,51900,53500,55100,56800,58500,60300,62100,64000,65900,67900,69900,72000,74200,76400,78700,81100,83500,86000,88600,91300,94000,96800,99700,102700,105800,109000,112300,115700,119200,122800,126500,130300,134200,138200,142300,146600,151000,155500,160200,165000,170000,175100,180400],
+    'L-5': [29200,30100,31000,31900,32900,33900,34900,35900,37000,38100,39200,40400,41600,42800,44100,45400,46800,48200,49600,51100,52600,54200,55800,57500,59200,61000,62800,64700,66600,68600,70700,72800,75000,77300,79600,82000,84500,87000,89600,92300,95100,98000,100900,103900,107000,110200,113500,116900,120400,124000,127700,131500,135400,139500,143700,148000,152400,157000,161700,166600,171600,176700,182000,187500],
+    'L-6': [31500,32500,33500,34500,35500,36600,37700,38800,40000,41200,42400,43700,45000,46400,47800,49200,50700,52200,53800,55400,57100,58800,60600,62400,64300,66200,68200,70300,72400,74600,76800,79100,81500,83900,86400,89000,91700,94500,97300,100200,103200,106300,109500,112800,116200,119700,123300,127000,130800,134700,138700,142900,147200,151600,156100],
+    'L-7': [25500,26300,27100,27900,28700,29600,30500,31400,32300,33300,34300,35300,36400,37500,38600,39800,41000,42200,43500,44800,46100,47500,48900,50400,51900,53500,55100,56800,58500,60300,62100,64000,65900,67900,69900,72000,74200,76400,78700,81100,83500,86000,88600,91300,94000,96800,99700,102700,105800,109000,112300,115700,119200,122800,126500,130300],
+    'L-8': [26300,27100,27900,28700,29600,30500,31400,32300,33300,34300,35300,36400,37500,38600,39800,41000,42200,43500,44800,46100,47500,48900,50400,51900,53500,55100,56800,58500,60300,62100,64000,65900,67900,69900,72000,74200,76400,78700,81100,83500,86000,88600,91300,94000,96800,99700,102700,105800,109000,112300],
+    'L-9': [35400,36500,37600,38700,39900,41100,42300,43600,44900,46200,47600,49000,50500,52000,53600,55200,56900,58600,60400,62200,64100,66000,68000,70000,72100,74300,76500,78800,81200,83600,86100,88700,91400,94100,96900,99800,102800,105900,109100,112400,115800,119300,122900,126600,130400,134300,138300],
+    'L-10': [39300,40500,41700,43000,44300,45600,47000,48400,49900,51400,52900,54500,56100,57800,59500,61300,63100,65000,67000,69000,71100,73200,75400,77700,80000,82400,84900,87400,90000,92700,95500,98400,101400,104400,107500,110700,114000,117400,120900,124500,128200,132000,136000,140100,144300,148600,153100,157700,162400,167300,172300],
+    'L-11': [41600,42800,44100,45400,46800,48200,49600,51100,52600,54200,55800,57500,59200,61000,62800,64700,66600,68600,70700,72800,75000,77300,79600,82000,84500,87000,89600,92300,95100,98000,100900,103900,107000,110200,113500,116900,120400,124000,127700,131500,135400,139500,143700,148000,152400,157000],
+    'L-12': [47000,48400,49900,51400,52900,54500,56100,57800,59500,61300,63100,65000,67000,69000,71100,73200,75400,77700,80000,82400,84900,87400,90000,92700,95500,98400,101400,104400,107500,110700,114000,117400,120900,124500,128200,132000,136000,140100,144300,148600,153100,157700,162400,167300,172300,177500,182800,188300,193900,199700,205700,211900,218300,224800,231500,238400,245500,252900,260500],
+    'L-13': [47200,48600,50100,51600,53100,54700,56300,58000,59700,61500,63300,65200,67200,69200,71300,73400,75600,77900,80200,82600,85100,87700,90300,93000,95800,98700,101700,104800,108000,111200,114500,117900,121400,125000,128800,132700,136700,140800,145000,149400,153900,158500,163300,168200,173200,178400,183800,189300,195000,200900,206900,213100,219500,226100,232900,239900,247100,254500,262100,270000],
+    'L-14': [56100,57800,59500,61300,63100,65000,67000,69000,71100,73200,75400,77700,80000,82400,84900,87400,90000,92700,95500,98400,101400,104400,107500,110700,114000,117400,120900,124500,128200,132000,136000,140100,144300,148600,153100,157700,162400,167300,172300,177500,182800,188300,193900,199700,205700,211900,218300,224800,231500,238400,245500,252900,260500],
+    'L-15': [60700,62500,64400,66300,68300,70300,72400,74600,76800,79100,81500,83900,86400,89000,91700,94500,97300,100200,103200,106300,109500,112800,116200,119700,123300,127000,130800,134700,138700,142900,147200,151600,156100],
+    'L-16': [67300,69300,71400,73500,75700,78000,80300,82700,85200,87800,90400,93100,95900,98800,101800,104900,108000,111200,114500,117900,121400,125000,128800,132700,136700,140800,145000,149400,153900,158500,163300,168200,173200,178400],
+    'L-17': [71000,73100,75300,77600,79900,82300,84800,87300,89900,92600,95400,98300,101200,104200,107300,110500,113800,117200,120700,124300,128000,131800,135800,139900,144100,148400,152900,157500,162200,167100,172100,177300,182600,188100]
+  };
+
+  function getNextPayInMatrix(level, currentPay){
+    const cells = PAY_MATRIX[level];
+    if(!cells) return null;
+    const cur = Number(currentPay);
+    if(!cur) return cells[0];
+    for(let i=0; i<cells.length; i++){
+      if(cells[i] > cur) return cells[i];
+    }
+    return cells[cells.length-1];
+  }
+  function getNextLevel(currentLevel){
+    if(!currentLevel) return '';
+    const m = currentLevel.match(/L-(\d+)/);
+    if(!m) return '';
+    let n = parseInt(m[1]) + 1;
+    if(n > 17) n = 17;
+    return 'L-' + n;
+  }
+  function addYearsToDate(dateStr, years){
+    if(!dateStr) return '';
+    const d = new Date(dateStr);
+    if(isNaN(d)) return '';
+    d.setFullYear(d.getFullYear() + years);
+    return d.toISOString().slice(0,10);
+  }
+
+  // ================== EMPLOYEE FIELDS ==================
+  const defaultBaseFields = [
+    {key:'sno', label:'Sr. No.', type:'number', placeholder:'Auto'},
+    {key:'name', label:'Name *', type:'text', placeholder:'Full name'},
+    {key:'father', label:"Father's Name", type:'text', placeholder:"Father's name"},
+    {key:'designation', label:'Post / Belt No.', type:'text', placeholder:'e.g. Assistant Commandant / Belt-101'},
+    {key:'category', label:'Category', type:'select', options:null, default:null},
+    {key:'class', label:'Class', type:'text', placeholder:'Class'},
+    {key:'district', label:'Home District', type:'text', placeholder:'District'},
+    {key:'dob', label:'Date of Birth', type:'date'},
+    {key:'appointment', label:'Appointment Date', type:'date'},
+    {key:'education', label:'Education', type:'text', placeholder:'e.g. B.A., M.A.'},
+    {key:'permanent', label:'Permanent Date', type:'date'},
+    {key:'promotion', label:'Promotion Date', type:'date'},
+    {key:'fromWhere', label:'From Where', type:'text', placeholder:'Previous location'},
+    {key:'battalionDate', label:'Battalion Date', type:'date'},
+    {key:'deputation', label:'Deputation', type:'text', placeholder:'Deputation place'},
+    {key:'mobile', label:'Mobile', type:'text', placeholder:'10 digits'},
+    {key:'basicPay', label:'Basic Pay', type:'number', placeholder:'Basic pay'},
+    {key:'salaryIncrement', label:'Salary Increment Date', type:'date'}
+  ];
+
+  function getBaseFields(){
+    return defaultBaseFields.map(f=>{
+      const ov = baseColsMeta[f.key] || {};
+      const out = Object.assign({}, f, {
+        label: ov.label !== undefined ? ov.label : f.label,
+        placeholder: ov.placeholder !== undefined ? ov.placeholder : f.placeholder
+      });
+      if(f.key === 'category'){
+        out.options = categoryOptions.slice();
+        out.default = categoryOptions[0] || '';
+      }
+      return out;
+    });
+  }
+
+  function orderedAllFields(includeHidden){
+    const base = getBaseFields();
+    const allMap = {};
+    base.forEach(f=>allMap[f.key] = {...f, isCustom:false});
+    customCols.forEach(c=>allMap[c.key] = {key:c.key, label:c.label, type:c.type, placeholder:c.placeholder||'', custom:true, isCustom:true});
+    const keys = Object.keys(allMap);
+    const ordered = [];
+    columnOrder.forEach(k=>{ if(allMap[k]){ ordered.push(allMap[k]); } });
+    keys.forEach(k=>{ if(!columnOrder.includes(k)) ordered.push(allMap[k]); });
+    if(includeHidden) return ordered;
+    return ordered.filter(f=>!hiddenCols.includes(f.key));
+  }
+  function allEmpFields(){ return orderedAllFields(false); }
+
+  function loadAll(){
+    Object.keys(KEYS).forEach(k=>{
+      if(['customCols','baseColsMeta','categoryOptions','columnOrder','hiddenCols','empFontSize'].includes(k)) return;
+      try{ const s = localStorage.getItem(KEYS[k]); data[k] = s ? JSON.parse(s) : []; }catch(e){ data[k] = []; }
+    });
+    try{ const s = localStorage.getItem(KEYS.customCols); customCols = s ? JSON.parse(s) : []; }catch(e){ customCols = []; }
+    try{ const s = localStorage.getItem(KEYS.baseColsMeta); baseColsMeta = s ? JSON.parse(s) : {}; }catch(e){ baseColsMeta = {}; }
+    try{
+      const s = localStorage.getItem(KEYS.categoryOptions);
+      categoryOptions = s ? JSON.parse(s) : DEFAULT_CATEGORIES.slice();
+      if(!Array.isArray(categoryOptions) || !categoryOptions.length) categoryOptions = DEFAULT_CATEGORIES.slice();
+    }catch(e){ categoryOptions = DEFAULT_CATEGORIES.slice(); }
+    try{
+      const s = localStorage.getItem(KEYS.columnOrder);
+      columnOrder = s ? JSON.parse(s) : [];
+      if(!Array.isArray(columnOrder)) columnOrder = [];
+    }catch(e){ columnOrder = []; }
+    try{
+      const s = localStorage.getItem(KEYS.hiddenCols);
+      hiddenCols = s ? JSON.parse(s) : [];
+      if(!Array.isArray(hiddenCols)) hiddenCols = [];
+    }catch(e){ hiddenCols = []; }
+    try{
+      const s = localStorage.getItem(KEYS.empFontSize);
+      empFontSize = s ? parseInt(s) : 16;
+      if(!empFontSize || empFontSize < 10 || empFontSize > 40) empFontSize = 16;
+    }catch(e){ empFontSize = 16; }
+
+    const allKeysNow = defaultBaseFields.map(f=>f.key).concat(customCols.map(c=>c.key));
+    if(!columnOrder.length){
+      columnOrder = allKeysNow.slice();
+      saveColumnOrder();
+    } else {
+      let changed = false;
+      allKeysNow.forEach(k=>{ if(!columnOrder.includes(k)){ columnOrder.push(k); changed = true; } });
+      columnOrder = columnOrder.filter(k=>allKeysNow.includes(k));
+      if(changed) saveColumnOrder();
+    }
+
+    data.employee = data.employee.map(e=>{
+      const obj = {};
+      orderedAllFields(true).forEach(f=>{ obj[f.key] = (e[f.key] !== undefined && e[f.key] !== null) ? e[f.key] : (f.key==='category' ? (categoryOptions[0]||'') : ''); });
+      Object.keys(e).forEach(k=>{ if(!(k in obj)) obj[k] = e[k]; });
+      return obj;
+    });
+    if(!data.employee.length){
+      data.employee = [
+        {sno:1,name:"राजेश कुमार",father:"सुरेश कुमार",designation:"सहायक कमांडेंट / Belt-101",category:categoryOptions[0]||'सामान्य',class:"प्रथम",district:"जयपुर",dob:"1985-06-15",appointment:"2010-07-01",education:"B.A., M.A.",permanent:"2015-04-01",promotion:"2020-01-01",fromWhere:"अजमेर",battalionDate:"2018-03-10",deputation:"7वीं बटालियन",mobile:"9876543210",basicPay:45000,salaryIncrement:"2024-07-01"},
+        {sno:2,name:"विक्रम सिंह",father:"महेंद्र सिंह",designation:"कंपनी कमांडर / Belt-202",category:categoryOptions[1]||'ओबीसी',class:"द्वितीय",district:"जोधपुर",dob:"1988-11-22",appointment:"2013-01-10",education:"B.Sc., B.Ed.",permanent:"2018-04-01",promotion:"2022-01-01",fromWhere:"उदयपुर",battalionDate:"2019-07-15",deputation:"9वीं बटालियन",mobile:"9412345678",basicPay:38000,salaryIncrement:"2023-07-01"},
+        {sno:3,name:"अमित शर्मा",father:"रमेश शर्मा",designation:"कांस्टेबल / Belt-303",category:categoryOptions[2]||'एससी',class:"तृतीय",district:"अलवर",dob:"1992-01-05",appointment:"2016-06-01",education:"12वीं",permanent:"2020-04-01",promotion:"",fromWhere:"भरतपुर",battalionDate:"2021-01-10",deputation:"3री बटालियन",mobile:"9812345670",basicPay:28000,salaryIncrement:"2024-07-01"}
+      ];
+      save('employee');
+    }
+    data.increment = data.increment.map(t=>{
+      return {
+        empId: t.empId !== undefined ? String(t.empId) : '',
+        designation: t.designation || '',
+        date: t.date || '',
+        level: t.level || '',
+        oldPay: t.oldPay || '',
+        nextDate: t.nextDate || '',
+        nextLevel: t.nextLevel || '',
+        newPay: t.newPay !== undefined ? t.newPay : (t.amount || ''),
+        place: t.place || '',
+        misc: t.misc || t.remark || ''
+      };
+    });
+    applyEmpFontSize();
+  }
+  function save(key){ localStorage.setItem(KEYS[key], JSON.stringify(data[key])); }
+  function saveCustomCols(){ localStorage.setItem(KEYS.customCols, JSON.stringify(customCols)); }
+  function saveBaseMeta(){ localStorage.setItem(KEYS.baseColsMeta, JSON.stringify(baseColsMeta)); }
+  function saveCategoryOptions(){ localStorage.setItem(KEYS.categoryOptions, JSON.stringify(categoryOptions)); }
+  function saveColumnOrder(){ localStorage.setItem(KEYS.columnOrder, JSON.stringify(columnOrder)); }
+  function saveHiddenCols(){ localStorage.setItem(KEYS.hiddenCols, JSON.stringify(hiddenCols)); }
+  function saveEmpFontSize(){ localStorage.setItem(KEYS.empFontSize, String(empFontSize)); }
+  function saveAll(){ Object.keys(data).forEach(save); saveCustomCols(); saveBaseMeta(); saveCategoryOptions(); saveColumnOrder(); saveHiddenCols(); saveEmpFontSize(); }
+
+  function applyEmpFontSize(){
+    document.documentElement.style.setProperty('--emp-font-size', empFontSize + 'px');
+  }
+
+  function getInactiveEmpIds(){
+    const set = new Set();
+    data.transfer.forEach(t=>{ if(t.empId !== undefined && t.empId !== '') set.add(Number(t.empId)); });
+    data.deputation.forEach(t=>{ if(t.empId !== undefined && t.empId !== '') set.add(Number(t.empId)); });
+    return set;
+  }
+  function activeEmployees(){
+    const inactive = getInactiveEmpIds();
+    return data.employee.map((e,i)=>({e,i})).filter(o=>!inactive.has(o.i));
+  }
+
+  function toast(msg, type='success'){
+    const c = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = 'toast ' + type;
+    t.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':type==='error'?'fa-exclamation-circle':'fa-info-circle'}"></i> ${msg}`;
+    c.appendChild(t);
+    setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),300); }, 2500);
+  }
+
+  function applyAdminModeUI(){
+    document.body.classList.toggle('admin-mode', adminMode);
+    document.getElementById('adminModeLabel').textContent = adminMode ? 'Admin ✓' : 'Admin';
+    const adminLock = document.getElementById('adminLock');
+    const adminContent = document.getElementById('adminContent');
+    if(adminLock && adminContent){
+      adminLock.style.display = adminMode ? 'none' : 'block';
+      adminContent.style.display = adminMode ? 'block' : 'none';
+    }
+  }
+
+  document.getElementById('adminToggleBtn').addEventListener('click', ()=>{
+    document.querySelector('.sidebar .nav-item[data-page="admin"]').click();
+  });
+
+  document.querySelectorAll('.sidebar .nav-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      document.querySelectorAll('.sidebar .nav-item').forEach(i=>i.classList.remove('active'));
+      item.classList.add('active');
+      const page = item.dataset.page;
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.getElementById('page-'+page).classList.add('active');
+      if(page==='employee'){ renderEmployee(); populateViewEmpSelect(); }
+      if(page==='add-employee'){ renderAddEmpForm(); initAddEmpForm(); }
+      if(page==='transfer') renderTransfer();
+      if(page==='increment') renderIncrement();
+      if(page==='punishment') renderPunishment();
+      if(page==='attachment') renderAttachment();
+      if(page==='deputation') renderDeputation();
+      if(page==='admin'){ renderAdmin(); renderCatChips(); }
+    });
+  });
+
+  function openModal(title, html){
+    document.getElementById('modalTitle').innerHTML = `<i class="fas fa-info-circle"></i> ${title}`;
+    document.getElementById('modalContent').innerHTML = html;
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+  document.getElementById('modalCloseBtn').addEventListener('click', ()=>document.getElementById('modalOverlay').classList.remove('active'));
+  document.getElementById('modalOverlay').addEventListener('click', e=>{ if(e.target===e.currentTarget) e.currentTarget.classList.remove('active'); });
+
+  function downloadExcel(filename, header, rows){
+    const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Data');
+    XLSX.writeFile(wb, filename);
+  }
+  function downloadWord(filename, title, header, rows){
+    let html = `<html><head><meta charset="utf-8"><style>
+      body{font-family:'Devlys 010','Noto Sans Devanagari','Mangal',Arial,sans-serif;font-size:12pt;}
+      h1{color:#1e4b6e;font-size:16pt;text-align:center;}
+      table{border-collapse:collapse;width:100%;font-size:10pt;}
+      th,td{border:1px solid #999;padding:4px 6px;text-align:left;}
+      th{background:#eef4fa;}
+    </style></head><body>`;
+    html += `<h1>${title}</h1><table><thead><tr>`;
+    header.forEach(h=>html += `<th>${h}</th>`);
+    html += `</tr></thead><tbody>`;
+    rows.forEach(r=>{ html += '<tr>'; r.forEach(c=>html += `<td>${c ?? ''}</td>`); html += '</tr>'; });
+    html += `</tbody></table></body></html>`;
+    const blob = new Blob(['\ufeff', html], {type:'application/msword'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    toast('Word file downloaded');
+  }
+
+  // ===== FONT SIZE SETTING =====
+  document.getElementById('saveFontSizeBtn').addEventListener('click', ()=>{
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const inp = document.getElementById('empFontSizeInput');
+    let val = parseInt(inp.value);
+    if(!val || val < 10 || val > 40){ toast('Please enter font size between 10 and 40','error'); return; }
+    empFontSize = val;
+    saveEmpFontSize();
+    applyEmpFontSize();
+    inp.value = empFontSize;
+    renderEmployee();
+    toast(`Font size set to ${empFontSize}px`);
+  });
+  document.getElementById('resetFontSizeBtn').addEventListener('click', ()=>{
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    empFontSize = 16;
+    saveEmpFontSize();
+    applyEmpFontSize();
+    document.getElementById('empFontSizeInput').value = 16;
+    renderEmployee();
+    toast('Font size reset to 16px');
+  });
+
+  // ===== CATEGORY OPTIONS =====
+  function renderCatChips(){
+    const box = document.getElementById('catChipList');
+    if(!box) return;
+    if(!categoryOptions.length){ box.innerHTML = '<span style="font-size:.8rem;color:var(--muted);">No categories. Add one below.</span>'; return; }
+    box.innerHTML = categoryOptions.map((c,i)=>`<span class="cat-chip"><span>${c}</span><i class="fas fa-times" data-cat-idx="${i}" title="Remove"></i></span>`).join('');
+    box.querySelectorAll('i[data-cat-idx]').forEach(ic=>{
+      ic.addEventListener('click', ()=>{
+        const idx = parseInt(ic.dataset.catIdx);
+        const name = categoryOptions[idx];
+        if(categoryOptions.length <= 1){ toast('At least one category is required','error'); return; }
+        if(!confirm(`Remove category option "${name}"?`)) return;
+        categoryOptions.splice(idx,1);
+        saveCategoryOptions();
+        renderCatChips();
+        renderAddEmpForm(); initAddEmpForm(); renderEmployee(); populateCategoryFilter();
+        toast('Category option removed');
+      });
+    });
+  }
+
+  function populateCategoryFilter(){
+    const sel = document.getElementById('empFilterCat');
+    if(!sel) return;
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">All Categories</option>' + categoryOptions.map(c=>`<option value="${c}">${c}</option>`).join('');
+    sel.value = cur;
+    if(sel.value !== cur) sel.value = '';
+  }
+
+  document.getElementById('addCatBtn').addEventListener('click', ()=>{
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const input = document.getElementById('newCatInput');
+    const val = input.value.trim();
+    if(!val){ toast('Please enter category name','error'); return; }
+    if(categoryOptions.includes(val)){ toast('Category already exists','error'); return; }
+    categoryOptions.push(val);
+    saveCategoryOptions();
+    input.value = '';
+    renderCatChips();
+    renderAddEmpForm(); initAddEmpForm(); renderEmployee(); populateCategoryFilter();
+    toast(`Category "${val}" added`);
+  });
+
+  document.getElementById('resetCatBtn').addEventListener('click', ()=>{
+    if(!confirm('Reset CATEGORY dropdown options to default? Existing employee data will not change.')) return;
+    categoryOptions = DEFAULT_CATEGORIES.slice();
+    saveCategoryOptions();
+    renderCatChips();
+    renderAddEmpForm(); initAddEmpForm(); renderEmployee(); populateCategoryFilter();
+    toast('Categories reset to default');
+  });
+
+  // ===== EMPLOYEE =====
+  let empSearch='', empFilterCat='';
+
+  function empLabelForSelect(e){
+    const belt = (e.designation||'').trim();
+    if(belt) return belt;
+    if(e.name) return 'Belt #'+(e.sno||'');
+    return 'Employee #'+(e.sno||'');
+  }
+
+  function populateViewEmpSelect(selected){
+    const sel = document.getElementById('viewEmpSelect');
+    if(!sel) return;
+    const active = activeEmployees();
+    sel.innerHTML = '<option value="">-- Select Employee (Belt No.) --</option>' + active.map(o=>{
+      return `<option value="${o.i}" ${selected===o.i?'selected':''}>${empLabelForSelect(o.e)}</option>`;
+    }).join('');
+  }
+
+  function showEmployeeDetail(idx){
+    const e = data.employee[idx];
+    const card = document.getElementById('empDetailCard');
+    const editBtn = document.getElementById('editFromViewBtn');
+    if(!e){ card.style.display='none'; editBtn.disabled = true; return; }
+    const inactive = getInactiveEmpIds();
+    const isInactive = inactive.has(idx);
+    const rows = allEmpFields().map(f=>[f.label.replace(' *',''), e[f.key]]);
+    card.innerHTML = rows.map(([k,v])=>`<div class="detail-row"><span class="k">${k}</span><span class="v">${v||'—'}</span></div>`).join('')
+      + (isInactive ? `<div class="detail-row"><span class="k">Status</span><span class="v" style="color:var(--warning);font-weight:600;">Transferred / Deputed (see respective page)</span></div>` : '');
+    card.style.display = 'block';
+    editBtn.disabled = isInactive;
+    editBtn.dataset.idx = idx;
+  }
+
+  document.getElementById('viewEmpBtn').addEventListener('click', ()=>{
+    const val = document.getElementById('viewEmpSelect').value;
+    if(val === ''){ toast('Please select an employee','error'); return; }
+    showEmployeeDetail(parseInt(val));
+  });
+  document.getElementById('clearViewBtn').addEventListener('click', ()=>{
+    document.getElementById('viewEmpSelect').value = '';
+    document.getElementById('empDetailCard').style.display = 'none';
+    document.getElementById('editFromViewBtn').disabled = true;
+  });
+  document.getElementById('editFromViewBtn').addEventListener('click', function(){
+    const idx = parseInt(this.dataset.idx);
+    if(!isNaN(idx)) gotoEditEmployee(idx);
+  });
+
+  // ===== ADD EMPLOYEE =====
+  let addEditIdx = -1;
+
+  function renderAddEmpForm(){
+    const grid = document.getElementById('addEmpFormGrid');
+    grid.innerHTML = allEmpFields().map(f=>{
+      const id = 'a_' + f.key;
+      let input;
+      if(f.type==='select'){
+        const opts = f.options || [];
+        input = `<select id="${id}">${opts.map(o=>`<option value="${o}">${o}</option>`).join('')}</select>`;
+      } else if(f.type==='date'){
+        input = `<input type="date" id="${id}">`;
+      } else if(f.type==='number'){
+        input = `<input type="number" id="${id}" placeholder="${f.placeholder||''}">`;
+      } else {
+        input = `<input type="text" id="${id}" placeholder="${f.placeholder||''}" autocomplete="off">`;
+      }
+      return `<div class="form-group"><label>${f.label}</label>${input}</div>`;
+    }).join('');
+  }
+  function nextSno(){ return data.employee.reduce((m,x)=>Math.max(m, Number(x.sno)||0), 0) + 1; }
+
+  function initAddEmpForm(){
+    renderAddEmpForm();
+    const fields = allEmpFields();
+    if(addEditIdx >= 0 && data.employee[addEditIdx]){
+      const e = data.employee[addEditIdx];
+      fields.forEach(f=>{
+        const el = document.getElementById('a_'+f.key);
+        if(el) el.value = (e[f.key] !== undefined && e[f.key] !== null) ? e[f.key] : '';
+      });
+    } else {
+      fields.forEach(f=>{
+        const el = document.getElementById('a_'+f.key);
+        if(!el) return;
+        if(f.key==='sno') el.value = nextSno();
+        else if(f.key==='category') el.value = f.default || (categoryOptions[0]||'');
+        else el.value = '';
+      });
+    }
+  }
+  function clearAddForm(){
+    addEditIdx = -1;
+    const fields = allEmpFields();
+    fields.forEach(f=>{
+      const el = document.getElementById('a_'+f.key);
+      if(!el) return;
+      if(f.key==='sno') el.value = nextSno();
+      else if(f.key==='category') el.value = f.default || (categoryOptions[0]||'');
+      else el.value = '';
+    });
+  }
+  function getAddForm(){
+    const d = {};
+    allEmpFields().forEach(f=>{
+      const el = document.getElementById('a_'+f.key);
+      let v = el ? el.value.trim() : '';
+      if(f.type==='number') v = v?Number(v):'';
+      d[f.key] = v;
+    });
+    return d;
+  }
+
+  document.getElementById('addEmpSaveBtn').addEventListener('click', ()=>{
+    const d = getAddForm();
+    if(d.name !== undefined && !d.name){ toast('Name is required','error'); return; }
+    if(d.mobile && !/^\d{10}$/.test(d.mobile)){ toast('Mobile must be 10 digits','error'); return; }
+    if(addEditIdx>=0){
+      data.employee[addEditIdx] = Object.assign({}, data.employee[addEditIdx], d);
+      toast('Employee updated'); addEditIdx = -1;
+    } else {
+      if(d.sno === undefined || !d.sno) d.sno = nextSno();
+      data.employee.push(Object.assign({}, d));
+      toast('New employee added');
+    }
+    save('employee'); renderEmployee(); populateViewEmpSelect(); renderIncrement(); clearAddForm();
+  });
+  document.getElementById('addEmpClearBtn').addEventListener('click', clearAddForm);
+  document.getElementById('addEmpBackBtn').addEventListener('click', ()=>{
+    document.querySelector('.sidebar .nav-item[data-page="employee"]').click();
+  });
+
+  function gotoEditEmployee(idx){
+    addEditIdx = idx;
+    document.querySelector('.sidebar .nav-item[data-page="add-employee"]').click();
+    setTimeout(()=>initAddEmpForm(), 50);
+  }
+
+  document.getElementById('addExcelImportBtn').addEventListener('click', ()=>{
+    const f = document.getElementById('addExcelInput').files[0];
+    if(!f){ document.getElementById('addExcelMsg').textContent = '⚠️ Please select an Excel file first'; return; }
+    const reader = new FileReader();
+    reader.onload = ev=>{
+      try{
+        const wb = XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+        if(!rows || rows.length < 2){ document.getElementById('addExcelMsg').textContent = 'Not enough data in file'; return; }
+        let count = 0;
+        const fields = allEmpFields();
+        for(let i=1;i<rows.length;i++){
+          const r = rows[i]; if(!r || r.every(c=>!c)) continue;
+          const emp = {};
+          fields.forEach((fld, idx)=>{
+            let v = (r[idx]??'').toString().trim();
+            if(fld.type==='number') v = parseFloat(v)||'';
+            emp[fld.key] = v;
+          });
+          if(!emp.sno) emp.sno = data.employee.length+count+1;
+          if(!emp.category) emp.category = categoryOptions[0]||'';
+          if(emp.name){ data.employee.push(emp); count++; }
+        }
+        if(count){
+          save('employee'); renderEmployee(); populateViewEmpSelect(); renderIncrement();
+          document.getElementById('addExcelMsg').textContent = `✅ ${count} employees imported successfully`;
+          document.getElementById('addExcelInput').value = '';
+          clearAddForm();
+          toast(`${count} employees imported`);
+        } else { document.getElementById('addExcelMsg').textContent = '⚠️ No valid data found'; }
+      }catch(err){ console.error(err); document.getElementById('addExcelMsg').textContent = '❌ Error reading file'; }
+    };
+    reader.readAsArrayBuffer(f);
+  });
+  document.getElementById('addExcelTemplateBtn').addEventListener('click', ()=>{
+    const header = allEmpFields().map(f=>f.label.replace(' *',''));
+    const sample = allEmpFields().map(f=>{
+      if(f.key==='sno') return 1;
+      if(f.key==='name') return 'उदाहरण नाम';
+      if(f.key==='father') return 'पिता का नाम';
+      if(f.key==='designation') return 'Belt-101';
+      if(f.key==='category') return categoryOptions[0]||'सामान्य';
+      if(f.key==='district') return 'जयपुर';
+      if(['dob','appointment','permanent','promotion','battalionDate','salaryIncrement'].includes(f.key)) return '1990-01-01';
+      if(f.key==='mobile') return '9876543210';
+      if(f.key==='basicPay') return 30000;
+      return '';
+    });
+    downloadExcel('employee-template.xlsx', header, [sample]);
+    toast('Sample Excel downloaded');
+  });
+
+  // ===== EMPLOYEE TABLE =====
+  function renderEmployee(){
+    populateViewEmpSelect();
+    populateCategoryFilter();
+    const thead = document.getElementById('empThead');
+    const fields = allEmpFields();
+    const tableCols = fields.filter(f=>['sno','name','father','designation','category','district','mobile'].includes(f.key) || f.custom);
+    thead.innerHTML = '<tr>' + tableCols.map(f=>`<th>${f.label.replace(' *','')}</th>`).join('') + '<th>Action</th></tr>';
+
+    const inactive = getInactiveEmpIds();
+    const active = data.employee.map((e,i)=>({e,i})).filter(o=>!inactive.has(o.i));
+    const list = active.filter(o=>{
+      const e = o.e;
+      const q = empSearch.toLowerCase();
+      const mq = !q || [e.name,e.father,e.designation,e.district,e.mobile].some(v=>(v||'').toLowerCase().includes(q));
+      const mc = !empFilterCat || e.category===empFilterCat;
+      return mq && mc;
+    });
+    const total = list.length;
+    const pages = Math.max(1, Math.ceil(total/PAGE_SIZE));
+    if(pageState.employee > pages) pageState.employee = pages;
+    const start = (pageState.employee-1)*PAGE_SIZE;
+    const items = list.slice(start, start+PAGE_SIZE);
+    const body = document.getElementById('empBody');
+    if(!items.length){
+      body.innerHTML = `<tr class="empty-row"><td colspan="${tableCols.length+1}">No active employees (transferred / deputed employees are on their respective pages)</td></tr>`;
+    } else {
+      body.innerHTML = items.map(o=>{
+        const e = o.e, idx = o.i;
+        return `<tr>` + tableCols.map(f=>`<td class="emp-cell">${e[f.key]||''}</td>`).join('') + `
+          <td>
+            <div class="action-icons">
+              <button type="button" class="action-btn" onclick="window.__dmOpenAction(${idx})"><i class="fas fa-bolt"></i> Action</button>
+              <i class="fas fa-eye" style="color:var(--primary)" onclick="window.__dmViewEmp(${idx})" title="View"></i>
+              <i class="fas fa-edit edit-icon" onclick="window.__dmEditEmp(${idx})" title="Edit"></i>
+              <i class="fas fa-trash-alt delete-icon" onclick="window.__dmDelEmp(${idx})" title="Delete"></i>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+    document.getElementById('empPagination').innerHTML = `
+      <button ${pageState.employee===1?'disabled':''} id="empPrev">Previous</button>
+      <span class="page-info">Page ${pageState.employee} / ${pages}</span>
+      <button ${pageState.employee===pages?'disabled':''} id="empNext">Next</button>`;
+    document.getElementById('empPrev')?.addEventListener('click', ()=>{ if(pageState.employee>1){pageState.employee--; renderEmployee();} });
+    document.getElementById('empNext')?.addEventListener('click', ()=>{ if(pageState.employee<pages){pageState.employee++; renderEmployee();} });
+
+    document.getElementById('empTotal').textContent = active.length;
+    document.getElementById('empGen').textContent = active.filter(o=>o.e.category===(categoryOptions[0]||'सामान्य')).length;
+    document.getElementById('empObc').textContent = active.filter(o=>o.e.category===(categoryOptions[1]||'ओबीसी')).length;
+    document.getElementById('empScst').textContent = active.filter(o=>o.e.category===(categoryOptions[2]||'एससी')||o.e.category===(categoryOptions[3]||'एसटी')).length;
+    const pays = active.map(o=>Number(o.e.basicPay)).filter(p=>p>0);
+    document.getElementById('empAvg').textContent = pays.length?Math.round(pays.reduce((a,b)=>a+b,0)/pays.length).toLocaleString('en-IN'):0;
+  }
+
+  window.__dmOpenAction = function(idx){ openActionModal(idx); };
+  window.__dmViewEmp = function(idx){ document.getElementById('viewEmpSelect').value = idx; showEmployeeDetail(idx); window.scrollTo({top:0,behavior:'smooth'}); };
+  window.__dmEditEmp = function(idx){ gotoEditEmployee(idx); };
+  window.__dmDelEmp = function(idx){ delEmployee(idx); };
+
+  function delEmployee(idx){
+    if(!confirm('Delete this employee?')) return;
+    data.employee.splice(idx,1);
+    ['transfer','increment','punishment','attachment','deputation'].forEach(k=>{
+      data[k] = data[k].filter(t=>Number(t.empId)!==idx).map(t=>{ if(Number(t.empId)>idx) t.empId = Number(t.empId)-1; return t; });
+    });
+    saveAll(); renderEmployee(); renderTransfer(); renderIncrement(); renderPunishment(); renderAttachment(); renderDeputation();
+    toast('Employee deleted');
+  }
+
+  document.getElementById('empSearch').addEventListener('input', e=>{ empSearch = e.target.value; pageState.employee=1; renderEmployee(); });
+  document.getElementById('empFilterCat').addEventListener('change', e=>{ empFilterCat = e.target.value; pageState.employee=1; renderEmployee(); });
+
+  document.getElementById('empExcelBtn').addEventListener('click', ()=>{
+    if(!data.employee.length){ toast('No data','error'); return; }
+    const fields = allEmpFields();
+    const header = fields.map(f=>f.label.replace(' *',''));
+    const rows = data.employee.map(e=>fields.map(f=>e[f.key]||''));
+    downloadExcel('employees.xlsx', header, rows);
+    toast('Excel downloaded');
+  });
+  document.getElementById('empWordBtn').addEventListener('click', ()=>{
+    if(!data.employee.length){ toast('No data','error'); return; }
+    const fields = allEmpFields();
+    const header = fields.map(f=>f.label.replace(' *',''));
+    const rows = data.employee.map(e=>fields.map(f=>e[f.key]||''));
+    downloadWord('employees.doc', 'Employee List', header, rows);
+  });
+
+  // ===== ACTION MODAL =====
+  let actionEmpIdx = -1;
+  let actionTab = 'transfer';
+
+  window.openActionModal = openActionModal;
+  function openActionModal(idx){
+    actionEmpIdx = idx;
+    const e = data.employee[idx];
+    if(!e){ toast('Employee not found','error'); return; }
+    document.getElementById('actionEmpName').textContent = e.name || 'Employee';
+    document.getElementById('actionEmpMeta').textContent = (e.designation||'—') + ' · ' + (e.district||'—');
+    actionTab = 'transfer';
+    renderActionTabs();
+    renderActionForm('transfer');
+    document.getElementById('actionModalOverlay').classList.add('active');
+  }
+
+  document.getElementById('actionModalCloseBtn').addEventListener('click', ()=>{
+    document.getElementById('actionModalOverlay').classList.remove('active');
+    actionEmpIdx = -1;
+  });
+  document.getElementById('actionModalOverlay').addEventListener('click', e=>{
+    if(e.target===e.currentTarget){ e.currentTarget.classList.remove('active'); actionEmpIdx = -1; }
+  });
+
+  function renderActionTabs(){
+    document.querySelectorAll('#actionTabs .action-tab').forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.tab === actionTab);
+      btn.onclick = ()=>{
+        actionTab = btn.dataset.tab;
+        renderActionTabs();
+        renderActionForm(actionTab);
+      };
+    });
+  }
+
+  function renderActionForm(tab){
+    const area = document.getElementById('actionFormArea');
+    const today = new Date().toISOString().slice(0,10);
+    if(tab === 'transfer'){
+      area.innerHTML = `
+        <h3><i class="fas fa-exchange-alt"></i> Transfer</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Transfer Date</label><input type="date" id="act_tr_date" value="${today}"></div>
+          <div class="form-group"><label>From (Old Location)</label><input type="text" id="act_tr_from" placeholder="Old location" autocomplete="off"></div>
+          <div class="form-group"><label>To (New Location)</label><input type="text" id="act_tr_to" placeholder="New location" autocomplete="off"></div>
+          <div class="form-group"><label>Order No.</label><input type="text" id="act_tr_orderNo" placeholder="Order number" autocomplete="off"></div>
+          <div class="form-group"><label>Remark</label><input type="text" id="act_tr_remark" placeholder="Remark" autocomplete="off"></div>
+        </div>
+        <div class="form-actions"><button type="button" class="btn btn-primary" id="act_tr_save"><i class="fas fa-save"></i> Save Transfer</button></div>`;
+      document.getElementById('act_tr_save').onclick = ()=>{
+        const d = {
+          empId: String(actionEmpIdx),
+          date: document.getElementById('act_tr_date').value,
+          from: document.getElementById('act_tr_from').value.trim(),
+          to: document.getElementById('act_tr_to').value.trim(),
+          orderNo: document.getElementById('act_tr_orderNo').value.trim(),
+          remark: document.getElementById('act_tr_remark').value.trim()
+        };
+        if(!d.to){ toast('Please enter New Location','error'); return; }
+        data.transfer.push(d); save('transfer');
+        toast('Transfer saved — employee moved out of Employee list');
+        closeActionModal();
+        renderEmployee(); renderTransfer(); renderIncrement(); populateViewEmpSelect();
+      };
+    } else if(tab === 'punishment'){
+      area.innerHTML = `
+        <h3><i class="fas fa-gavel"></i> Punishment</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Punishment Date</label><input type="date" id="act_pun_date" value="${today}"></div>
+          <div class="form-group"><label>Type</label><select id="act_pun_type"><option value="चेतावनी">Warning</option><option value="वेतन कटौती">Salary Deduction</option><option value="स्थगन">Suspension</option><option value="निलंबन">Termination</option><option value="अन्य">Other</option></select></div>
+          <div class="form-group"><label>Details</label><input type="text" id="act_pun_detail" placeholder="Details" autocomplete="off"></div>
+          <div class="form-group"><label>Order No.</label><input type="text" id="act_pun_orderNo" placeholder="Order number" autocomplete="off"></div>
+          <div class="form-group"><label>Remark</label><input type="text" id="act_pun_remark" placeholder="Remark" autocomplete="off"></div>
+        </div>
+        <div class="form-actions"><button type="button" class="btn btn-primary" id="act_pun_save"><i class="fas fa-save"></i> Save Punishment</button></div>`;
+      document.getElementById('act_pun_save').onclick = ()=>{
+        const d = {
+          empId: String(actionEmpIdx),
+          date: document.getElementById('act_pun_date').value,
+          type: document.getElementById('act_pun_type').value,
+          detail: document.getElementById('act_pun_detail').value.trim(),
+          orderNo: document.getElementById('act_pun_orderNo').value.trim(),
+          remark: document.getElementById('act_pun_remark').value.trim()
+        };
+        data.punishment.push(d); save('punishment');
+        toast('Punishment saved');
+        closeActionModal();
+        renderEmployee(); renderPunishment();
+      };
+    } else if(tab === 'attachment'){
+      area.innerHTML = `
+        <h3><i class="fas fa-paperclip"></i> Attachment</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Attachment Date</label><input type="date" id="act_att_date" value="${today}"></div>
+          <div class="form-group"><label>Place</label><input type="text" id="act_att_place" placeholder="Place of attachment" autocomplete="off"></div>
+          <div class="form-group"><label>Unit / Company</label><input type="text" id="act_att_unit" placeholder="Unit / Company" autocomplete="off"></div>
+          <div class="form-group"><label>Order No.</label><input type="text" id="act_att_orderNo" placeholder="Order number" autocomplete="off"></div>
+          <div class="form-group"><label>Remark</label><input type="text" id="act_att_remark" placeholder="Remark" autocomplete="off"></div>
+        </div>
+        <div class="form-actions"><button type="button" class="btn btn-primary" id="act_att_save"><i class="fas fa-save"></i> Save Attachment</button></div>`;
+      document.getElementById('act_att_save').onclick = ()=>{
+        const d = {
+          empId: String(actionEmpIdx),
+          date: document.getElementById('act_att_date').value,
+          place: document.getElementById('act_att_place').value.trim(),
+          unit: document.getElementById('act_att_unit').value.trim(),
+          orderNo: document.getElementById('act_att_orderNo').value.trim(),
+          remark: document.getElementById('act_att_remark').value.trim()
+        };
+        data.attachment.push(d); save('attachment');
+        toast('Attachment saved');
+        closeActionModal();
+        renderEmployee(); renderAttachment();
+      };
+    } else if(tab === 'deputation'){
+      area.innerHTML = `
+        <h3><i class="fas fa-user-tie"></i> Deputation</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Deputation Date</label><input type="date" id="act_dep_date" value="${today}"></div>
+          <div class="form-group"><label>Place</label><input type="text" id="act_dep_place" placeholder="Place of deputation" autocomplete="off"></div>
+          <div class="form-group"><label>Department / Office</label><input type="text" id="act_dep_office" placeholder="Department / Office" autocomplete="off"></div>
+          <div class="form-group"><label>Order No.</label><input type="text" id="act_dep_orderNo" placeholder="Order number" autocomplete="off"></div>
+          <div class="form-group"><label>Remark</label><input type="text" id="act_dep_remark" placeholder="Remark" autocomplete="off"></div>
+        </div>
+        <div class="form-actions"><button type="button" class="btn btn-primary" id="act_dep_save"><i class="fas fa-save"></i> Save Deputation</button></div>`;
+      document.getElementById('act_dep_save').onclick = ()=>{
+        const d = {
+          empId: String(actionEmpIdx),
+          date: document.getElementById('act_dep_date').value,
+          place: document.getElementById('act_dep_place').value.trim(),
+          office: document.getElementById('act_dep_office').value.trim(),
+          orderNo: document.getElementById('act_dep_orderNo').value.trim(),
+          remark: document.getElementById('act_dep_remark').value.trim()
+        };
+        if(!d.place){ toast('Please enter Deputation Place','error'); return; }
+        data.deputation.push(d); save('deputation');
+        toast('Deputation saved — employee moved out of Employee list');
+        closeActionModal();
+        renderEmployee(); renderDeputation(); renderIncrement(); populateViewEmpSelect();
+      };
+    }
+  }
+
+  function closeActionModal(){
+    document.getElementById('actionModalOverlay').classList.remove('active');
+    actionEmpIdx = -1;
+  }
+
+  // ===== SHARED SELECT =====
+  function populateEmpSelect(selId, selected, onlyActive){
+    const sel = document.getElementById(selId);
+    if(!sel) return;
+    let list = data.employee.map((e,i)=>({e,i}));
+    if(onlyActive){ const inactive = getInactiveEmpIds(); list = list.filter(o=>!inactive.has(o.i)); }
+    sel.innerHTML = '<option value="">-- Select --</option>' + list.map(o=>`<option value="${o.i}" ${selected===o.i?'selected':''}>${o.e.name||'Employee #'+(o.i+1)} (${o.e.designation||'—'})</option>`).join('');
+  }
+
+  // ===== TRANSFER =====
+  function renderTransfer(){
+    populateEmpSelect('tr_empId', editState.transfer>=0 ? data.transfer[editState.transfer]?.empId : undefined, true);
+    const body = document.getElementById('trBody');
+    if(!data.transfer.length){ body.innerHTML = `<tr class="empty-row"><td colspan="9">No transfer records</td></tr>`; return; }
+    body.innerHTML = data.transfer.map((t,i)=>{
+      const emp = data.employee[t.empId];
+      return `<tr>
+        <td>${i+1}</td><td class="emp-cell">${emp?emp.name:'—'}</td><td class="emp-cell">${emp?emp.designation:'—'}</td><td>${t.date||''}</td><td class="emp-cell">${t.from||''}</td><td class="emp-cell">${t.to||''}</td><td>${t.orderNo||''}</td><td class="emp-cell">${t.remark||''}</td>
+        <td><div class="action-icons">
+          <i class="fas fa-edit edit-icon" ${adminMode?'':'style="opacity:.35;pointer-events:none;"'} onclick="window.__dmEditTransfer(${i})"></i>
+          <i class="fas fa-trash-alt delete-icon" ${adminMode?'':'style="opacity:.35;pointer-events:none;"'} onclick="window.__dmDelTransfer(${i})"></i>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+  window.__dmEditTransfer = function(idx){ if(!adminMode){toast('Admin login required','error');return;} editTransfer(idx); };
+  window.__dmDelTransfer = function(idx){ if(!adminMode){toast('Admin login required','error');return;} delTransfer(idx); };
+
+  function getTransferForm(){
+    return { empId: document.getElementById('tr_empId').value, date: document.getElementById('tr_date').value, from: document.getElementById('tr_from').value.trim(), to: document.getElementById('tr_to').value.trim(), orderNo: document.getElementById('tr_orderNo').value.trim(), remark: document.getElementById('tr_remark').value.trim() };
+  }
+  function clearTransferForm(){
+    document.getElementById('tr_empId').value=''; document.getElementById('tr_date').value=''; document.getElementById('tr_from').value=''; document.getElementById('tr_to').value=''; document.getElementById('tr_orderNo').value=''; document.getElementById('tr_remark').value='';
+    editState.transfer = -1;
+    document.getElementById('trFormTitle').textContent = 'Add New Transfer';
+    document.getElementById('trFormIcon').className = 'fas fa-plus-circle';
+    document.getElementById('trSaveBtn').innerHTML = '<i class="fas fa-save"></i> Save';
+  }
+  function editTransfer(idx){
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const t = data.transfer[idx]; if(!t) return;
+    populateEmpSelect('tr_empId', t.empId, false);
+    document.getElementById('tr_date').value = t.date||'';
+    document.getElementById('tr_from').value = t.from||'';
+    document.getElementById('tr_to').value = t.to||'';
+    document.getElementById('tr_orderNo').value = t.orderNo||'';
+    document.getElementById('tr_remark').value = t.remark||'';
+    editState.transfer = idx;
+    document.getElementById('trFormTitle').textContent = 'Edit Transfer';
+    document.getElementById('trFormIcon').className = 'fas fa-edit';
+    document.getElementById('trSaveBtn').innerHTML = '<i class="fas fa-pen"></i> Update';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function delTransfer(idx){
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    if(!confirm('Delete?')) return;
+    data.transfer.splice(idx,1); save('transfer'); renderTransfer(); renderEmployee(); renderIncrement();
+    if(editState.transfer===idx) clearTransferForm(); else if(editState.transfer>idx) editState.transfer--;
+    toast('Transfer deleted');
+  }
+  document.getElementById('trSaveBtn').addEventListener('click', ()=>{
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const d = getTransferForm();
+    if(!d.empId){ toast('Select an employee','error'); return; }
+    if(editState.transfer>=0){ data.transfer[editState.transfer] = d; toast('Updated'); }
+    else { data.transfer.push(d); toast('Transfer added — employee moved out of Employee list'); }
+    save('transfer'); renderTransfer(); renderEmployee(); renderIncrement(); clearTransferForm();
+  });
+  document.getElementById('trCancelBtn').addEventListener('click', clearTransferForm);
+
+  document.getElementById('trExcelBtn').addEventListener('click', ()=>{
+    if(!data.transfer.length){ toast('No data','error'); return; }
+    const header = ['Sr.','Employee','Post/Belt','Date','Old Location','New Location','Order No.','Remark'];
+    const rows = data.transfer.map((t,i)=>{ const e=data.employee[t.empId]; return [i+1, e?e.name:'', e?e.designation:'', t.date, t.from, t.to, t.orderNo, t.remark]; });
+    downloadExcel('transfers.xlsx', header, rows); toast('Excel downloaded');
+  });
+  document.getElementById('trWordBtn').addEventListener('click', ()=>{
+    if(!data.transfer.length){ toast('No data','error'); return; }
+    const header = ['Sr.','Employee','Post/Belt','Date','Old Location','New Location','Order No.','Remark'];
+    const rows = data.transfer.map((t,i)=>{ const e=data.employee[t.empId]; return [i+1, e?e.name:'', e?e.designation:'', t.date, t.from, t.to, t.orderNo, t.remark]; });
+    downloadWord('transfers.doc', 'Transfer List', header, rows);
+  });
+
+  // ===== INCREMENT (MERGED: ALL ACTIVE EMPLOYEES + SAVED INCREMENT DATA) =====
+  let incSearch = '';
+
+  // Build merged list: for each active employee, find their increment record (latest or first)
+  function getMergedIncrementRows(){
+    const inactive = getInactiveEmpIds();
+    const activeEmps = data.employee.map((e,i)=>({e,i})).filter(o=>!inactive.has(o.i));
+    // Map increment records by empId
+    const incByEmp = {};
+    data.increment.forEach((t, idx)=>{
+      const key = String(t.empId);
+      if(!incByEmp[key]) incByEmp[key] = [];
+      incByEmp[key].push({t, idx});
+    });
+    const rows = [];
+    activeEmps.forEach(o=>{
+      const list = incByEmp[String(o.i)] || [];
+      if(list.length){
+        // show the latest increment record for that employee
+        const latest = list[list.length-1];
+        rows.push({
+          empIdx: o.i,
+          emp: o.e,
+          incIdx: latest.idx,
+          record: latest.t
+        });
+      } else {
+        rows.push({
+          empIdx: o.i,
+          emp: o.e,
+          incIdx: -1,
+          record: null
+        });
+      }
+    });
+    return rows;
+  }
+
+  function renderIncrement(){
+    // populate employee dropdown in form (only active employees)
+    populateEmpSelect('inc_empId', editState.increment>=0 ? (data.increment[editState.increment]?.empId || '') : undefined, true);
+
+    const body = document.getElementById('incBody');
+    let rows = getMergedIncrementRows();
+
+    // Search filter
+    const q = incSearch.toLowerCase();
+    if(q){
+      rows = rows.filter(r=>{
+        const e = r.emp;
+        const t = r.record || {};
+        return [e.name, e.designation, t.designation, t.level, t.nextLevel, t.place, t.misc].some(v=>(v||'').toLowerCase().includes(q));
+      });
+    }
+
+    if(!rows.length){ body.innerHTML = `<tr class="empty-row"><td colspan="12">No employees to show</td></tr>`; return; }
+
+    body.innerHTML = rows.map((r, i)=>{
+      const e = r.emp;
+      const t = r.record || {};
+      const hasData = r.incIdx >= 0;
+      return `<tr>
+        <td>${i+1}</td>
+        <td class="emp-cell"><strong>${e.name||'—'}</strong></td>
+        <td class="emp-cell">${e.designation||'—'}</td>
+        <td>${t.date||''}</td>
+        <td>${t.level||''}</td>
+        <td>${t.oldPay||''}</td>
+        <td>${t.nextDate||''}</td>
+        <td>${t.nextLevel||''}</td>
+        <td>${t.newPay||''}</td>
+        <td class="emp-cell">${t.place||''}</td>
+        <td class="emp-cell">${t.misc||''}</td>
+        <td><div class="action-icons">
+          ${hasData
+            ? `<i class="fas fa-edit edit-icon" ${adminMode?'':'style="opacity:.35;pointer-events:none;"'} onclick="window.__dmEditInc(${r.incIdx})" title="Edit"></i>
+               <i class="fas fa-trash-alt delete-icon" ${adminMode?'':'style="opacity:.35;pointer-events:none;"'} onclick="window.__dmDelInc(${r.incIdx})" title="Delete"></i>`
+            : `<button type="button" class="action-btn" onclick="window.__dmNewIncForEmp(${r.empIdx})"><i class="fas fa-plus"></i> Add</button>`
+          }
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+  window.__dmEditInc = function(idx){ if(!adminMode){toast('Admin login required','error');return;} editIncrement(idx); };
+  window.__dmDelInc = function(idx){ if(!adminMode){toast('Admin login required','error');return;} delIncrement(idx); };
+  window.__dmNewIncForEmp = function(empIdx){
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    clearIncForm();
+    document.getElementById('inc_empId').value = empIdx;
+    // trigger auto-fill
+    document.getElementById('inc_empId').dispatchEvent(new Event('change'));
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  document.getElementById('incSearch').addEventListener('input', e=>{ incSearch = e.target.value; renderIncrement(); });
+
+  // Employee select change -> auto-fill name, designation, date, level, pay
+  document.getElementById('inc_empId').addEventListener('change', function(){
+    const idx = this.value;
+    if(idx === ''){ document.getElementById('inc_name').value=''; return; }
+    const e = data.employee[idx];
+    if(!e) return;
+    document.getElementById('inc_name').value = e.name || '';
+    document.getElementById('inc_designation').value = e.designation || '';
+    if(e.salaryIncrement) document.getElementById('inc_date').value = e.salaryIncrement;
+    const bp = Number(e.basicPay)||0;
+    if(bp){
+      document.getElementById('inc_oldPay').value = bp;
+      let matchedLevel = '';
+      for(const [lvl, cells] of Object.entries(PAY_MATRIX)){
+        if(cells.includes(bp)){ matchedLevel = lvl; break; }
+      }
+      if(!matchedLevel) matchedLevel = 'L-12';
+      document.getElementById('inc_level').value = matchedLevel;
+      document.getElementById('inc_nextLevel').value = getNextLevel(matchedLevel);
+    }
+  });
+
+  document.getElementById('incAutoCalcBtn').addEventListener('click', ()=>{
+    const level = document.getElementById('inc_level').value;
+    const oldPay = Number(document.getElementById('inc_oldPay').value)||0;
+    const oldDate = document.getElementById('inc_date').value;
+    if(!level){ toast('Select Pay Matrix Level first','error'); return; }
+    if(!oldPay){ toast('Enter current Pay first','error'); return; }
+    if(!oldDate){ toast('Enter old increment date first','error'); return; }
+    const nextDate = addYearsToDate(oldDate, 1);
+    document.getElementById('inc_nextDate').value = nextDate;
+    const nextLevel = getNextLevel(level);
+    document.getElementById('inc_nextLevel').value = nextLevel;
+    const nextPay = getNextPayInMatrix(nextLevel, oldPay) || getNextPayInMatrix(level, oldPay) || '';
+    document.getElementById('inc_newPay').value = nextPay;
+    toast('Next increment calculated from Pay Matrix');
+  });
+
+  document.getElementById('inc_level').addEventListener('change', function(){
+    const nextL = getNextLevel(this.value);
+    if(nextL) document.getElementById('inc_nextLevel').value = nextL;
+  });
+
+  function getIncForm(){
+    return {
+      empId: document.getElementById('inc_empId').value,
+      designation: document.getElementById('inc_designation').value.trim(),
+      date: document.getElementById('inc_date').value,
+      level: document.getElementById('inc_level').value,
+      oldPay: document.getElementById('inc_oldPay').value ? Number(document.getElementById('inc_oldPay').value) : '',
+      nextDate: document.getElementById('inc_nextDate').value,
+      nextLevel: document.getElementById('inc_nextLevel').value,
+      newPay: document.getElementById('inc_newPay').value ? Number(document.getElementById('inc_newPay').value) : '',
+      place: document.getElementById('inc_place').value.trim(),
+      misc: document.getElementById('inc_misc').value.trim()
+    };
+  }
+  function clearIncForm(){
+    ['inc_empId','inc_name','inc_designation','inc_date','inc_level','inc_oldPay','inc_nextDate','inc_nextLevel','inc_newPay','inc_place','inc_misc'].forEach(id=>{
+      const el = document.getElementById(id); if(el) el.value='';
+    });
+    editState.increment = -1;
+    document.getElementById('incFormTitle').textContent = 'Add / Edit Increment';
+    document.getElementById('incFormIcon').className = 'fas fa-plus-circle';
+    document.getElementById('incSaveBtn').innerHTML = '<i class="fas fa-save"></i> Save';
+  }
+  function editIncrement(idx){
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const t = data.increment[idx]; if(!t) return;
+    populateEmpSelect('inc_empId', t.empId, false);
+    const e = data.employee[t.empId];
+    document.getElementById('inc_name').value = e ? (e.name||'') : '';
+    document.getElementById('inc_designation').value = t.designation || (e?e.designation:'') || '';
+    document.getElementById('inc_date').value = t.date || '';
+    document.getElementById('inc_level').value = t.level || '';
+    document.getElementById('inc_oldPay').value = t.oldPay || '';
+    document.getElementById('inc_nextDate').value = t.nextDate || '';
+    document.getElementById('inc_nextLevel').value = t.nextLevel || '';
+    document.getElementById('inc_newPay').value = t.newPay || '';
+    document.getElementById('inc_place').value = t.place || '';
+    document.getElementById('inc_misc').value = t.misc || '';
+    editState.increment = idx;
+    document.getElementById('incFormTitle').textContent = 'Edit Increment';
+    document.getElementById('incFormIcon').className = 'fas fa-edit';
+    document.getElementById('incSaveBtn').innerHTML = '<i class="fas fa-pen"></i> Update';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function delIncrement(idx){
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    if(!confirm('Delete?')) return;
+    data.increment.splice(idx,1); save('increment'); renderIncrement();
+    if(editState.increment===idx) clearIncForm(); else if(editState.increment>idx) editState.increment--;
+    toast('Increment deleted');
+  }
+  document.getElementById('incSaveBtn').addEventListener('click', ()=>{
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const d = getIncForm();
+    if(!d.empId){ toast('Select an employee','error'); return; }
+    if(!d.level){ toast('Select Pay Matrix Level','error'); return; }
+    if(!d.oldPay){ toast('Enter Current Pay','error'); return; }
+    if(!d.nextDate) d.nextDate = addYearsToDate(d.date, 1);
+    if(!d.nextLevel) d.nextLevel = getNextLevel(d.level);
+    if(!d.newPay) d.newPay = getNextPayInMatrix(d.nextLevel, d.oldPay) || '';
+    if(editState.increment>=0){ data.increment[editState.increment] = d; toast('Updated'); }
+    else { data.increment.push(d); toast('Increment added'); }
+    save('increment'); renderIncrement(); clearIncForm();
+  });
+  document.getElementById('incCancelBtn').addEventListener('click', clearIncForm);
+
+  document.getElementById('incExcelImportBtn').addEventListener('click', ()=>{
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    document.getElementById('incExcelInput').click();
+  });
+  document.getElementById('incExcelInput').addEventListener('change', e=>{
+    const f = e.target.files[0]; if(!f) return;
+    const reader = new FileReader();
+    reader.onload = ev=>{
+      try{
+        const wb = XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+        if(!rows || rows.length < 2){ toast('No data in Excel','error'); return; }
+        let count = 0;
+        for(let i=1;i<rows.length;i++){
+          const r = rows[i]; if(!r || r.every(c=>!c)) continue;
+          const g = c => (r[c]??'').toString().trim();
+          const empName = g(1);
+          const designation = g(2);
+          const dateStr = g(3) ? String(g(3)).slice(0,10) : '';
+          const level = g(4);
+          const oldPay = g(5);
+          const nextDate = g(6) ? String(g(6)).slice(0,10) : '';
+          const nextLevel = g(7);
+          const newPay = g(8);
+          const place = g(9);
+          const misc = g(10);
+          if(!empName && !designation && !oldPay) continue;
+          let empIdx = data.employee.findIndex(e=> (e.name||'').trim() === empName && (e.designation||'').trim() === designation);
+          if(empIdx < 0) empIdx = data.employee.findIndex(e=> (e.name||'').trim() === empName);
+          if(empIdx < 0) empIdx = data.employee.findIndex(e=> (e.designation||'').trim() === designation && designation !== '');
+          if(empIdx < 0) continue;
+          let nl = nextLevel || getNextLevel(level);
+          let np = newPay || getNextPayInMatrix(nl, oldPay) || getNextPayInMatrix(level, oldPay) || '';
+          data.increment.push({
+            empId: String(empIdx),
+            designation: designation || (data.employee[empIdx].designation||''),
+            date: dateStr,
+            level: level,
+            oldPay: Number(oldPay)||'',
+            nextDate: nextDate,
+            nextLevel: nl,
+            newPay: Number(np)||'',
+            place: place,
+            misc: misc
+          });
+          count++;
+        }
+        if(count){
+          save('increment'); renderIncrement();
+          toast(`${count} increment records imported`);
+        } else toast('No matching employees found','error');
+      }catch(err){ console.error(err); toast('Error reading Excel file','error'); }
+    };
+    reader.readAsArrayBuffer(f);
+    e.target.value = '';
+  });
+
+  document.getElementById('incExcelBtn').addEventListener('click', ()=>{
+    const rows = getMergedIncrementRows();
+    if(!rows.length){ toast('No data','error'); return; }
+    const header = ['क्रमांक','नाम कर्मचारी','पद@बेल्ट नं.','वेतन वृद्धि दिनांक','पे-मैट्रिक्स लेवल','पे-मैट्रिक्स में प्राप्त वेतन','वेतन वृद्धि दिनांक (Next)','पे-मैट्रिक्स लेवल (Next)','पे-मैट्रिक्स में प्राप्त वेतन (Next)','पदस्थापना स्थान@कंपनी','वि-वि-'];
+    const dataRows = rows.map((r, i)=>{
+      const e = r.emp; const t = r.record || {};
+      return [i+1, e.name||'', e.designation||'', t.date||'', t.level||'', t.oldPay||'', t.nextDate||'', t.nextLevel||'', t.newPay||'', t.place||'', t.misc||''];
+    });
+    downloadExcel('increments-paymatrix.xlsx', header, dataRows);
+    toast('Excel downloaded');
+  });
+  document.getElementById('incWordBtn').addEventListener('click', ()=>{
+    const rows = getMergedIncrementRows();
+    if(!rows.length){ toast('No data','error'); return; }
+    const header = ['क्रमांक','नाम कर्मचारी','पद@बेल्ट नं.','वेतन वृद्धि दिनांक','पे-मैट्रिक्स लेवल','पे-मैट्रिक्स में प्राप्त वेतन','वेतन वृद्धि दिनांक (Next)','पे-मैट्रिक्स लेवल (Next)','पे-मैट्रिक्स में प्राप्त वेतन (Next)','पदस्थापना स्थान@कंपनी','वि-वि-'];
+    const dataRows = rows.map((r, i)=>{
+      const e = r.emp; const t = r.record || {};
+      return [i+1, e.name||'', e.designation||'', t.date||'', t.level||'', t.oldPay||'', t.nextDate||'', t.nextLevel||'', t.newPay||'', t.place||'', t.misc||''];
+    });
+    downloadWord('increments-paymatrix.doc', 'वेतन वृद्धि सूची (Increment List - Pay Matrix 2017)', header, dataRows);
+  });
+
+  // ===== PUNISHMENT =====
+  function renderPunishment(){
+    populateEmpSelect('pun_empId', editState.punishment>=0 ? data.punishment[editState.punishment]?.empId : undefined, false);
+    const body = document.getElementById('punBody');
+    if(!data.punishment.length){ body.innerHTML = `<tr class="empty-row"><td colspan="8">No punishment records</td></tr>`; return; }
+    body.innerHTML = data.punishment.map((t,i)=>{
+      const emp = data.employee[t.empId];
+      return `<tr>
+        <td>${i+1}</td><td class="emp-cell">${emp?emp.name:'—'}</td><td>${t.date||''}</td><td class="emp-cell">${t.type||''}</td><td class="emp-cell">${t.detail||''}</td><td>${t.orderNo||''}</td><td class="emp-cell">${t.remark||''}</td>
+        <td><div class="action-icons">
+          <i class="fas fa-edit edit-icon" ${adminMode?'':'style="opacity:.35;pointer-events:none;"'} onclick="window.__dmEditPun(${i})"></i>
+          <i class="fas fa-trash-alt delete-icon" ${adminMode?'':'style="opacity:.35;pointer-events:none;"'} onclick="window.__dmDelPun(${i})"></i>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+  window.__dmEditPun = function(idx){ if(!adminMode){toast('Admin login required','error');return;} editPunishment(idx); };
+  window.__dmDelPun = function(idx){ if(!adminMode){toast('Admin login required','error');return;} delPunishment(idx); };
+
+  function getPunForm(){
+    return { empId: document.getElementById('pun_empId').value, date: document.getElementById('pun_date').value, type: document.getElementById('pun_type').value, detail: document.getElementById('pun_detail').value.trim(), orderNo: document.getElementById('pun_orderNo').value.trim(), remark: document.getElementById('pun_remark').value.trim() };
+  }
+  function clearPunForm(){
+    ['pun_empId','pun_date','pun_detail','pun_orderNo','pun_remark'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('pun_type').value = 'चेतावनी';
+    editState.punishment = -1;
+    document.getElementById('punFormTitle').textContent = 'Add New Punishment';
+    document.getElementById('punFormIcon').className = 'fas fa-plus-circle';
+    document.getElementById('punSaveBtn').innerHTML = '<i class="fas fa-save"></i> Save';
+  }
+  function editPunishment(idx){
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const t = data.punishment[idx]; if(!t) return;
+    populateEmpSelect('pun_empId', t.empId, false);
+    document.getElementById('pun_date').value = t.date||'';
+    document.getElementById('pun_type').value = t.type||'चेतावनी';
+    document.getElementById('pun_detail').value = t.detail||'';
+    document.getElementById('pun_orderNo').value = t.orderNo||'';
+    document.getElementById('pun_remark').value = t.remark||'';
+    editState.punishment = idx;
+    document.getElementById('punFormTitle').textContent = 'Edit Punishment';
+    document.getElementById('punFormIcon').className = 'fas fa-edit';
+    document.getElementById('punSaveBtn').innerHTML = '<i class="fas fa-pen"></i> Update';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function delPunishment(idx){
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    if(!confirm('Delete?')) return;
+    data.punishment.splice(idx,1); save('punishment'); renderPunishment();
+    if(editState.punishment===idx) clearPunForm(); else if(editState.punishment>idx) editState.punishment--;
+    toast('Punishment deleted');
+  }
+  document.getElementById('punSaveBtn').addEventListener('click', ()=>{
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const d = getPunForm();
+    if(!d.empId){ toast('Select an employee','error'); return; }
+    if(editState.punishment>=0){ data.punishment[editState.punishment] = d; toast('Updated'); }
+    else { data.punishment.push(d); toast('Punishment added'); }
+    save('punishment'); renderPunishment(); clearPunForm();
+  });
+  document.getElementById('punCancelBtn').addEventListener('click', clearPunForm);
+
+  document.getElementById('punExcelBtn').addEventListener('click', ()=>{
+    if(!data.punishment.length){ toast('No data','error'); return; }
+    const header = ['Sr.','Employee','Date','Type','Details','Order No.','Remark'];
+    const rows = data.punishment.map((t,i)=>{ const e=data.employee[t.empId]; return [i+1, e?e.name:'', t.date, t.type, t.detail, t.orderNo, t.remark]; });
+    downloadExcel('punishments.xlsx', header, rows); toast('Excel downloaded');
+  });
+  document.getElementById('punWordBtn').addEventListener('click', ()=>{
+    if(!data.punishment.length){ toast('No data','error'); return; }
+    const header = ['Sr.','Employee','Date','Type','Details','Order No.','Remark'];
+    const rows = data.punishment.map((t,i)=>{ const e=data.employee[t.empId]; return [i+1, e?e.name:'', t.date, t.type, t.detail, t.orderNo, t.remark]; });
+    downloadWord('punishments.doc', 'Punishment List', header, rows);
+  });
+
+  // ===== ATTACHMENT =====
+  function renderAttachment(){
+    populateEmpSelect('att_empId', editState.attachment>=0 ? data.attachment[editState.attachment]?.empId : undefined, false);
+    const body = document.getElementById('attBody');
+    if(!data.attachment.length){ body.innerHTML = `<tr class="empty-row"><td colspan="9">No attachment records</td></tr>`; return; }
+    body.innerHTML = data.attachment.map((t,i)=>{
+      const emp = data.employee[t.empId];
+      return `<tr>
+        <td>${i+1}</td><td class="emp-cell">${emp?emp.name:'—'}</td><td class="emp-cell">${emp?emp.designation:'—'}</td><td>${t.date||''}</td><td class="emp-cell">${t.place||''}</td><td class="emp-cell">${t.unit||''}</td><td>${t.orderNo||''}</td><td class="emp-cell">${t.remark||''}</td>
+        <td><div class="action-icons">
+          <i class="fas fa-edit edit-icon" ${adminMode?'':'style="opacity:.35;pointer-events:none;"'} onclick="window.__dmEditAtt(${i})"></i>
+          <i class="fas fa-trash-alt delete-icon" ${adminMode?'':'style="opacity:.35;pointer-events:none;"'} onclick="window.__dmDelAtt(${i})"></i>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+  window.__dmEditAtt = function(idx){ if(!adminMode){toast('Admin login required','error');return;} editAttachment(idx); };
+  window.__dmDelAtt = function(idx){ if(!adminMode){toast('Admin login required','error');return;} delAttachment(idx); };
+
+  function getAttForm(){
+    return { empId: document.getElementById('att_empId').value, date: document.getElementById('att_date').value, place: document.getElementById('att_place').value.trim(), unit: document.getElementById('att_unit').value.trim(), orderNo: document.getElementById('att_orderNo').value.trim(), remark: document.getElementById('att_remark').value.trim() };
+  }
+  function clearAttForm(){
+    ['att_empId','att_date','att_place','att_unit','att_orderNo','att_remark'].forEach(id=>document.getElementById(id).value='');
+    editState.attachment = -1;
+    document.getElementById('attFormTitle').textContent = 'Add New Attachment';
+    document.getElementById('attFormIcon').className = 'fas fa-plus-circle';
+    document.getElementById('attSaveBtn').innerHTML = '<i class="fas fa-save"></i> Save';
+  }
+  function editAttachment(idx){
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const t = data.attachment[idx]; if(!t) return;
+    populateEmpSelect('att_empId', t.empId, false);
+    document.getElementById('att_date').value = t.date||'';
+    document.getElementById('att_place').value = t.place||'';
+    document.getElementById('att_unit').value = t.unit||'';
+    document.getElementById('att_orderNo').value = t.orderNo||'';
+    document.getElementById('att_remark').value = t.remark||'';
+    editState.attachment = idx;
+    document.getElementById('attFormTitle').textContent = 'Edit Attachment';
+    document.getElementById('attFormIcon').className = 'fas fa-edit';
+    document.getElementById('attSaveBtn').innerHTML = '<i class="fas fa-pen"></i> Update';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function delAttachment(idx){
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    if(!confirm('Delete?')) return;
+    data.attachment.splice(idx,1); save('attachment'); renderAttachment();
+    if(editState.attachment===idx) clearAttForm(); else if(editState.attachment>idx) editState.attachment--;
+    toast('Attachment deleted');
+  }
+  document.getElementById('attSaveBtn').addEventListener('click', ()=>{
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const d = getAttForm();
+    if(!d.empId){ toast('Select an employee','error'); return; }
+    if(editState.attachment>=0){ data.attachment[editState.attachment] = d; toast('Updated'); }
+    else { data.attachment.push(d); toast('Attachment added'); }
+    save('attachment'); renderAttachment(); clearAttForm();
+  });
+  document.getElementById('attCancelBtn').addEventListener('click', clearAttForm);
+
+  document.getElementById('attExcelBtn').addEventListener('click', ()=>{
+    if(!data.attachment.length){ toast('No data','error'); return; }
+    const header = ['Sr.','Employee','Post/Belt','Date','Place','Unit/Company','Order No.','Remark'];
+    const rows = data.attachment.map((t,i)=>{ const e=data.employee[t.empId]; return [i+1, e?e.name:'', e?e.designation:'', t.date, t.place, t.unit, t.orderNo, t.remark]; });
+    downloadExcel('attachments.xlsx', header, rows); toast('Excel downloaded');
+  });
+  document.getElementById('attWordBtn').addEventListener('click', ()=>{
+    if(!data.attachment.length){ toast('No data','error'); return; }
+    const header = ['Sr.','Employee','Post/Belt','Date','Place','Unit/Company','Order No.','Remark'];
+    const rows = data.attachment.map((t,i)=>{ const e=data.employee[t.empId]; return [i+1, e?e.name:'', e?e.designation:'', t.date, t.place, t.unit, t.orderNo, t.remark]; });
+    downloadWord('attachments.doc', 'Attachment List', header, rows);
+  });
+
+  // ===== DEPUTATION =====
+  function renderDeputation(){
+    populateEmpSelect('dep_empId', editState.deputation>=0 ? data.deputation[editState.deputation]?.empId : undefined, false);
+    const body = document.getElementById('depBody');
+    if(!data.deputation.length){ body.innerHTML = `<tr class="empty-row"><td colspan="9">No deputation records</td></tr>`; return; }
+    body.innerHTML = data.deputation.map((t,i)=>{
+      const emp = data.employee[t.empId];
+      return `<tr>
+        <td>${i+1}</td><td class="emp-cell">${emp?emp.name:'—'}</td><td class="emp-cell">${emp?emp.designation:'—'}</td><td>${t.date||''}</td><td class="emp-cell">${t.place||''}</td><td class="emp-cell">${t.office||''}</td><td>${t.orderNo||''}</td><td class="emp-cell">${t.remark||''}</td>
+        <td><div class="action-icons">
+          <i class="fas fa-edit edit-icon" ${adminMode?'':'style="opacity:.35;pointer-events:none;"'} onclick="window.__dmEditDep(${i})"></i>
+          <i class="fas fa-trash-alt delete-icon" ${adminMode?'':'style="opacity:.35;pointer-events:none;"'} onclick="window.__dmDelDep(${i})"></i>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+  window.__dmEditDep = function(idx){ if(!adminMode){toast('Admin login required','error');return;} editDeputation(idx); };
+  window.__dmDelDep = function(idx){ if(!adminMode){toast('Admin login required','error');return;} delDeputation(idx); };
+
+  function getDepForm(){
+    return { empId: document.getElementById('dep_empId').value, date: document.getElementById('dep_date').value, place: document.getElementById('dep_place').value.trim(), office: document.getElementById('dep_office').value.trim(), orderNo: document.getElementById('dep_orderNo').value.trim(), remark: document.getElementById('dep_remark').value.trim() };
+  }
+  function clearDepForm(){
+    ['dep_empId','dep_date','dep_place','dep_office','dep_orderNo','dep_remark'].forEach(id=>document.getElementById(id).value='');
+    editState.deputation = -1;
+    document.getElementById('depFormTitle').textContent = 'Add New Deputation';
+    document.getElementById('depFormIcon').className = 'fas fa-plus-circle';
+    document.getElementById('depSaveBtn').innerHTML = '<i class="fas fa-save"></i> Save';
+  }
+  function editDeputation(idx){
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const t = data.deputation[idx]; if(!t) return;
+    populateEmpSelect('dep_empId', t.empId, false);
+    document.getElementById('dep_date').value = t.date||'';
+    document.getElementById('dep_place').value = t.place||'';
+    document.getElementById('dep_office').value = t.office||'';
+    document.getElementById('dep_orderNo').value = t.orderNo||'';
+    document.getElementById('dep_remark').value = t.remark||'';
+    editState.deputation = idx;
+    document.getElementById('depFormTitle').textContent = 'Edit Deputation';
+    document.getElementById('depFormIcon').className = 'fas fa-edit';
+    document.getElementById('depSaveBtn').innerHTML = '<i class="fas fa-pen"></i> Update';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function delDeputation(idx){
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    if(!confirm('Delete?')) return;
+    data.deputation.splice(idx,1); save('deputation'); renderDeputation(); renderEmployee(); renderIncrement();
+    if(editState.deputation===idx) clearDepForm(); else if(editState.deputation>idx) editState.deputation--;
+    toast('Deputation deleted');
+  }
+  document.getElementById('depSaveBtn').addEventListener('click', ()=>{
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const d = getDepForm();
+    if(!d.empId){ toast('Select an employee','error'); return; }
+    if(editState.deputation>=0){ data.deputation[editState.deputation] = d; toast('Updated'); }
+    else { data.deputation.push(d); toast('Deputation added — employee moved out of Employee list'); }
+    save('deputation'); renderDeputation(); renderEmployee(); renderIncrement(); clearDepForm();
+  });
+  document.getElementById('depCancelBtn').addEventListener('click', clearDepForm);
+
+  document.getElementById('depExcelBtn').addEventListener('click', ()=>{
+    if(!data.deputation.length){ toast('No data','error'); return; }
+    const header = ['Sr.','Employee','Post/Belt','Date','Place','Department/Office','Order No.','Remark'];
+    const rows = data.deputation.map((t,i)=>{ const e=data.employee[t.empId]; return [i+1, e?e.name:'', e?e.designation:'', t.date, t.place, t.office, t.orderNo, t.remark]; });
+    downloadExcel('deputations.xlsx', header, rows); toast('Excel downloaded');
+  });
+  document.getElementById('depWordBtn').addEventListener('click', ()=>{
+    if(!data.deputation.length){ toast('No data','error'); return; }
+    const header = ['Sr.','Employee','Post/Belt','Date','Place','Department/Office','Order No.','Remark'];
+    const rows = data.deputation.map((t,i)=>{ const e=data.employee[t.empId]; return [i+1, e?e.name:'', e?e.designation:'', t.date, t.place, t.office, t.orderNo, t.remark]; });
+    downloadWord('deputations.doc', 'Deputation List', header, rows);
+  });
+
+  // ===== COLUMN MANAGER =====
+  function renderColMgr(){
+    const body = document.getElementById('colMgrBody');
+    const all = orderedAllFields(true).map(f=>({...f, isCustom: !!f.custom}));
+    body.innerHTML = all.map((f, i)=>{
+      const isHidden = hiddenCols.includes(f.key);
+      return `<tr data-key="${f.key}" data-custom="${f.isCustom}">
+        <td>
+          <div class="order-btns">
+            <button type="button" data-move="up" data-idx="${i}" ${i===0?'disabled':''} title="Move Up"><i class="fas fa-chevron-up"></i></button>
+            <button type="button" data-move="down" data-idx="${i}" ${i===all.length-1?'disabled':''} title="Move Down"><i class="fas fa-chevron-down"></i></button>
+          </div>
+        </td>
+        <td><code>${f.key}</code> ${isHidden?'<span class="hidden-badge">DELETED</span>':''}</td>
+        <td><input type="text" class="col-label-input" value="${(f.label||'').replace(/"/g,'&quot;')}"></td>
+        <td><input type="text" class="col-ph-input" value="${(f.placeholder||'').replace(/"/g,'&quot;')}" placeholder="${f.type==='select'?'—':''}"></td>
+        <td>${f.type}${f.isCustom?' <span style="color:var(--success);font-size:.7rem;">(custom)</span>':''}</td>
+        <td>
+          <button type="button" class="btn btn-danger btn-sm" data-del-key="${f.key}" title="Delete column"><i class="fas fa-trash-alt"></i> Delete</button>
+        </td>
+      </tr>`;
+    }).join('');
+
+    body.querySelectorAll('button[data-move]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const idx = parseInt(btn.dataset.idx);
+        const dir = btn.dataset.move;
+        if(dir==='up' && idx>0){
+          [columnOrder[idx-1], columnOrder[idx]] = [columnOrder[idx], columnOrder[idx-1]];
+        } else if(dir==='down' && idx<columnOrder.length-1){
+          [columnOrder[idx+1], columnOrder[idx]] = [columnOrder[idx], columnOrder[idx+1]];
+        }
+        saveColumnOrder();
+        renderColMgr(); renderAddEmpForm(); initAddEmpForm(); renderEmployee();
+        toast('Order changed — saved');
+      });
+    });
+
+    body.querySelectorAll('button[data-del-key]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const key = btn.dataset.delKey;
+        const fld = all.find(x=>x.key===key);
+        const label = fld ? fld.label : key;
+        if(!confirm(`Delete column "${label}" (${key})?`)) return;
+        if(!hiddenCols.includes(key)) hiddenCols.push(key);
+        saveHiddenCols();
+        if(fld && fld.isCustom){
+          customCols = customCols.filter(c=>c.key!==key);
+          saveCustomCols();
+          columnOrder = columnOrder.filter(k=>k!==key);
+          hiddenCols = hiddenCols.filter(k=>k!==key);
+          saveColumnOrder(); saveHiddenCols();
+        }
+        renderColMgr(); renderAddEmpForm(); initAddEmpForm(); renderEmployee();
+        populateViewEmpSelect();
+        toast(`Column "${label}" deleted`);
+      });
+    });
+  }
+
+  document.getElementById('restoreHiddenBtn').addEventListener('click', ()=>{
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    if(!hiddenCols.length){ toast('No deleted columns to restore'); return; }
+    hiddenCols = [];
+    saveHiddenCols();
+    renderColMgr(); renderAddEmpForm(); initAddEmpForm(); renderEmployee(); populateViewEmpSelect();
+    toast('All deleted columns restored');
+  });
+
+  function applyColumnChanges(){
+    document.querySelectorAll('#colMgrBody tr').forEach(tr=>{
+      const key = tr.dataset.key;
+      const isCustom = tr.dataset.custom === 'true';
+      const label = tr.querySelector('.col-label-input')?.value.trim() || '';
+      const ph = tr.querySelector('.col-ph-input')?.value.trim() || '';
+      if(isCustom){
+        const c = customCols.find(x=>x.key===key);
+        if(c){ c.label = label || c.label; c.placeholder = ph; }
+      } else {
+        if(!baseColsMeta[key]) baseColsMeta[key] = {};
+        baseColsMeta[key].label = label || defaultBaseFields.find(f=>f.key===key)?.label || key;
+        baseColsMeta[key].placeholder = ph;
+      }
+    });
+    saveBaseMeta(); saveCustomCols(); saveColumnOrder();
+    renderColMgr(); renderAddEmpForm(); initAddEmpForm(); renderEmployee();
+    renderTransfer(); renderIncrement(); renderPunishment(); renderAttachment(); renderDeputation();
+    toast('Column order, labels & placeholders updated');
+  }
+
+  document.getElementById('saveColsBtn').addEventListener('click', applyColumnChanges);
+
+  document.getElementById('resetColsBtn').addEventListener('click', ()=>{
+    if(!confirm('Reset column order, labels/placeholders and restore hidden columns? Custom columns will remain.')) return;
+    baseColsMeta = {};
+    hiddenCols = [];
+    columnOrder = defaultBaseFields.map(f=>f.key).concat(customCols.map(c=>c.key));
+    saveBaseMeta(); saveColumnOrder(); saveHiddenCols();
+    renderColMgr(); renderAddEmpForm(); initAddEmpForm(); renderEmployee(); populateViewEmpSelect();
+    toast('Order, labels & hidden columns reset');
+  });
+
+  document.getElementById('addColBtn').addEventListener('click', ()=>{
+    if(!adminMode){ toast('Admin login required','error'); return; }
+    const label = document.getElementById('newColLabel').value.trim();
+    let key = document.getElementById('newColKey').value.trim().replace(/[^a-zA-Z0-9_]/g,'');
+    const type = document.getElementById('newColType').value;
+    const ph = document.getElementById('newColPlaceholder').value.trim();
+    if(!label || !key){ toast('Please enter column label and key','error'); return; }
+    const existingKeys = orderedAllFields(true).map(f=>f.key);
+    if(existingKeys.includes(key)){ toast('Field key already exists','error'); return; }
+    customCols.push({label, key, type, placeholder:ph});
+    if(!columnOrder.includes(key)) columnOrder.push(key);
+    hiddenCols = hiddenCols.filter(k=>k!==key);
+    saveCustomCols(); saveColumnOrder(); saveHiddenCols();
+    data.employee = data.employee.map(e=>{ if(!(key in e)) e[key] = ''; return e; });
+    save('employee');
+    document.getElementById('newColLabel').value = '';
+    document.getElementById('newColKey').value = '';
+    document.getElementById('newColPlaceholder').value = '';
+    renderColMgr(); renderAddEmpForm(); initAddEmpForm(); renderEmployee();
+    toast(`Column "${label}" added`);
+  });
+
+  // ===== ADMIN LOGIN =====
+  function doAdminLogin(){
+    const p = document.getElementById('adminPass').value;
+    if(p === ADMIN_PASS){
+      adminMode = true;
+      applyAdminModeUI();
+      document.getElementById('adminPass').value = '';
+      document.getElementById('adminLoginMsg').textContent = '';
+      document.getElementById('empFontSizeInput').value = empFontSize;
+      renderAdmin(); renderEmployee(); renderTransfer(); renderIncrement(); renderPunishment(); renderAttachment(); renderDeputation();
+      renderAddEmpForm(); initAddEmpForm();
+      renderColMgr(); renderCatChips();
+      toast('Admin login successful');
+    } else {
+      document.getElementById('adminLoginMsg').textContent = 'Wrong password!';
+    }
+  }
+  document.getElementById('adminLoginBtn').addEventListener('click', doAdminLogin);
+  document.getElementById('adminPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doAdminLogin(); });
+
+  function doAdminLogout(){
+    adminMode = false;
+    addEditIdx = -1;
+    applyAdminModeUI();
+    clearAddForm(); clearTransferForm(); clearIncForm(); clearPunForm(); clearAttForm(); clearDepForm();
+    renderEmployee(); renderTransfer(); renderIncrement(); renderPunishment(); renderAttachment(); renderDeputation();
+    toast('Admin logged out');
+  }
+  document.getElementById('adminLogoutBtn').addEventListener('click', doAdminLogout);
+
+  let adminSelectedPage = 'employee';
+  document.getElementById('adminDataSelect').addEventListener('change', e=>{
+    adminSelectedPage = e.target.value;
+    renderAdminTable();
+  });
+  document.getElementById('adminRefreshBtn').addEventListener('click', renderAdmin);
+
+  function renderAdmin(){
+    if(!adminMode) return;
+    document.getElementById('adEmp').textContent = data.employee.length;
+    document.getElementById('adTr').textContent = data.transfer.length;
+    document.getElementById('adInc').textContent = data.increment.length;
+    document.getElementById('adPun').textContent = data.punishment.length;
+    document.getElementById('adAtt').textContent = data.attachment.length;
+    document.getElementById('adDep').textContent = data.deputation.length;
+    document.getElementById('empFontSizeInput').value = empFontSize;
+    renderAdminTable();
+    renderColMgr();
+    renderCatChips();
+  }
+
+  function renderAdminTable(){
+    const key = adminSelectedPage;
+    const thead = document.getElementById('adminThead');
+    const tbody = document.getElementById('adminBody');
+    const list = data[key];
+    if(!list.length){
+      thead.innerHTML = '<tr><th>Data</th></tr>';
+      tbody.innerHTML = '<tr class="empty-row"><td>No data in this page</td></tr>';
+      return;
+    }
+    const cols = Object.keys(list[0]);
+    thead.innerHTML = '<tr>' + cols.map(c=>`<th>${c}</th>`).join('') + '<th>Action</th></tr>';
+    tbody.innerHTML = list.map((item, idx)=>{
+      const emp = (key!=='employee' && item.empId!==undefined) ? data.employee[item.empId] : null;
+      return '<tr>' + cols.map(c=>{
+        let v = item[c];
+        if(c==='empId' && emp) v = emp.name + ' / ' + (emp.designation||'');
+        return `<td class="emp-cell">${v ?? ''}</td>`;
+      }).join('') + `<td><div class="action-icons">
+        <i class="fas fa-edit edit-icon" onclick="window.__dmAdminEdit('${key}',${idx})"></i>
+        <i class="fas fa-trash-alt delete-icon" onclick="window.__dmAdminDel('${key}',${idx})"></i>
+      </div></td></tr>`;
+    }).join('');
+  }
+  window.__dmAdminEdit = function(key, idx){
+    if(key==='employee'){ gotoEditEmployee(idx); return; }
+    document.querySelector(`.sidebar .nav-item[data-page="${key}"]`).click();
+    setTimeout(()=>{
+      if(key==='transfer') editTransfer(idx);
+      if(key==='increment') editIncrement(idx);
+      if(key==='punishment') editPunishment(idx);
+      if(key==='attachment') editAttachment(idx);
+      if(key==='deputation') editDeputation(idx);
+    }, 100);
+  };
+  window.__dmAdminDel = function(key, idx){
+    if(!confirm('Delete this item?')) return;
+    data[key].splice(idx,1);
+    save(key);
+    renderAdmin(); renderEmployee(); renderTransfer(); renderIncrement(); renderPunishment(); renderAttachment(); renderDeputation();
+    toast('Item deleted');
+  };
+
+  document.getElementById('adminClearSelectedBtn').addEventListener('click', ()=>{
+    if(!confirm(`Clear all data of "${adminSelectedPage}" page?`)) return;
+    data[adminSelectedPage] = [];
+    save(adminSelectedPage);
+    renderAdmin(); renderEmployee(); renderTransfer(); renderIncrement(); renderPunishment(); renderAttachment(); renderDeputation();
+    toast('Data cleared');
+  });
+
+  document.getElementById('adminBackupBtn').addEventListener('click', ()=>{
+    const payload = { data, customCols, baseColsMeta, categoryOptions, columnOrder, hiddenCols, empFontSize };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `data-management-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    toast('Backup downloaded');
+  });
+  document.getElementById('adminRestoreBtn').addEventListener('click', ()=>document.getElementById('adminRestoreInput').click());
+  document.getElementById('adminRestoreInput').addEventListener('change', e=>{
+    const f = e.target.files[0]; if(!f) return;
+    const reader = new FileReader();
+    reader.onload = ev=>{
+      try{
+        const obj = JSON.parse(ev.target.result);
+        if(typeof obj !== 'object') throw new Error('invalid');
+        if(obj.data && typeof obj.data === 'object'){
+          Object.keys(KEYS).forEach(k=>{ if(!['customCols','baseColsMeta','categoryOptions','columnOrder','hiddenCols','empFontSize'].includes(k) && Array.isArray(obj.data[k])) data[k] = obj.data[k]; });
+          if(Array.isArray(obj.customCols)) customCols = obj.customCols;
+          if(obj.baseColsMeta && typeof obj.baseColsMeta === 'object') baseColsMeta = obj.baseColsMeta;
+          if(Array.isArray(obj.categoryOptions) && obj.categoryOptions.length) categoryOptions = obj.categoryOptions;
+          if(Array.isArray(obj.columnOrder)) columnOrder = obj.columnOrder;
+          if(Array.isArray(obj.hiddenCols)) hiddenCols = obj.hiddenCols;
+          if(obj.empFontSize) empFontSize = parseInt(obj.empFontSize)||16;
+        } else {
+          Object.keys(KEYS).forEach(k=>{ if(!['customCols','baseColsMeta','categoryOptions','columnOrder','hiddenCols','empFontSize'].includes(k) && Array.isArray(obj[k])) data[k] = obj[k]; });
+        }
+        saveAll();
+        applyEmpFontSize();
+        renderAdmin(); renderEmployee(); renderTransfer(); renderIncrement(); renderPunishment(); renderAttachment(); renderDeputation();
+        renderAddEmpForm(); initAddEmpForm();
+        renderColMgr(); renderCatChips();
+        toast('Backup restored');
+      }catch(err){ toast('Invalid backup file','error'); }
+    };
+    reader.readAsText(f);
+    e.target.value = '';
+  });
+  document.getElementById('adminResetAllBtn').addEventListener('click', ()=>{
+    if(!confirm('⚠️ Delete ALL data (all pages), custom columns, order, hidden fields, labels, category options and font size? This cannot be undone.')) return;
+    Object.keys(KEYS).forEach(k=>{
+      if(k==='customCols'){ customCols = []; saveCustomCols(); }
+      else if(k==='baseColsMeta'){ baseColsMeta = {}; saveBaseMeta(); }
+      else if(k==='categoryOptions'){ categoryOptions = DEFAULT_CATEGORIES.slice(); saveCategoryOptions(); }
+      else if(k==='columnOrder'){ columnOrder = defaultBaseFields.map(f=>f.key); saveColumnOrder(); }
+      else if(k==='hiddenCols'){ hiddenCols = []; saveHiddenCols(); }
+      else if(k==='empFontSize'){ empFontSize = 16; saveEmpFontSize(); applyEmpFontSize(); }
+      else { data[k] = []; save(k); }
+    });
+    renderAdmin(); renderEmployee(); renderTransfer(); renderIncrement(); renderPunishment(); renderAttachment(); renderDeputation();
+    renderAddEmpForm(); initAddEmpForm();
+    renderColMgr(); renderCatChips();
+    toast('Everything reset');
+  });
+
+  document.getElementById('themeToggle').addEventListener('click', ()=>{
+    document.body.classList.toggle('dark');
+    const dark = document.body.classList.contains('dark');
+    localStorage.setItem('dmTheme', dark?'dark':'light');
+    document.getElementById('themeToggle').innerHTML = dark?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';
+  });
+  if(localStorage.getItem('dmTheme')==='dark'){ document.body.classList.add('dark'); document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>'; }
+  document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+
+  // ===== INIT =====
+  loadAll();
+  applyAdminModeUI();
+  applyEmpFontSize();
+  document.getElementById('empFontSizeInput').value = empFontSize;
+  renderAddEmpForm();
+  renderEmployee();
+  populateViewEmpSelect();
+  populateCategoryFilter();
+  initAddEmpForm();
+  renderTransfer();
+  renderIncrement();
+  renderPunishment();
+  renderAttachment();
+  renderDeputation();
+  renderColMgr();
+  renderCatChips();
+})();
+</script>
+</body>
+</html>
