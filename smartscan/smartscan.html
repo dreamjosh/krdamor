@@ -6,7 +6,13 @@
 <meta name="theme-color" content="#1b3446">
 <title>Dream Josh Smart Scan</title>
 <meta name="description" content="Dream Josh Smart Scan – Professional Offline Document Scanner.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DJ Scan">
 <link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <script src="./admin-config.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -31,11 +37,7 @@
   body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;overflow-x:hidden;transition:background .25s;padding-bottom:72px;}
   button{font-family:inherit;}
 
-  /* PC BLOCKER */
-  #pcBlocker{
-    position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#1b3446,#0b8ce8);
-    display:none;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center;
-  }
+  #pcBlocker{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#1b3446,#0b8ce8);display:none;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center;}
   #pcBlocker .pc-card{max-width:480px;width:100%;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.4);}
   #pcBlocker .pc-emoji{font-size:64px;margin-bottom:10px;}
   #pcBlocker h1{font-size:22px;font-weight:900;margin-bottom:8px;}
@@ -59,7 +61,6 @@
   }
   @media (min-width:1024px){ .home-content{max-width:1400px;} .doc-card{padding:18px;} .doc-thumb-wrap{width:68px;height:86px;} .doc-title{font-size:18px;} }
 
-  /* APP BAR */
   .appbar{position:sticky;top:0;z-index:120;background:var(--navy);color:#fff;height:58px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 16px rgba(0,0,0,.3);}
   .appbar-left{display:flex;align-items:center;gap:12px;}
   .icon-btn{background:none;border:none;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:19px;transition:.15s;}
@@ -68,13 +69,11 @@
   .appbar-right{display:flex;align-items:center;gap:2px;}
   .crown-btn{color:#fbbf24;}
 
-  /* TABS */
   .top-tabs{background:var(--card);display:flex;border-bottom:1px solid var(--border);overflow-x:auto;position:sticky;top:58px;z-index:95;scrollbar-width:none;}
   .top-tabs::-webkit-scrollbar{display:none;}
   .top-tab{flex:1;min-width:100px;padding:13px 8px;text-align:center;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:.2s;}
   .top-tab.active{color:var(--brand);border-bottom-color:var(--brand);}
 
-  /* HOME */
   .home-content{padding:12px 14px 110px;max-width:860px;margin:0 auto;}
   .filter-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;}
   .filter-chips::-webkit-scrollbar{display:none;}
@@ -113,20 +112,17 @@
   .doc-more{background:none;border:none;color:var(--muted);font-size:20px;font-weight:800;padding:4px 6px;cursor:pointer;}
   .fav-star{position:absolute;top:8px;right:8px;font-size:15px;}
 
-  /* FAB */
   .fab-pill{position:fixed;bottom:86px;right:16px;z-index:90;background:linear-gradient(135deg,#0b8ce8,#026aa7);color:#fff;border-radius:32px;height:62px;display:flex;align-items:center;box-shadow:0 10px 28px rgba(2,132,199,.55);overflow:hidden;}
   .fab-half{padding:0 24px;height:100%;display:flex;align-items:center;justify-content:center;border:none;background:none;color:#fff;cursor:pointer;font-size:26px;font-weight:700;transition:.15s;}
   .fab-half:active{background:rgba(255,255,255,.15);}
   .fab-divider{width:1px;height:28px;background:rgba(255,255,255,.4);}
 
-  /* BOTTOM NAV */
   .bottom-nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:110;box-shadow:0 -6px 20px rgba(0,0,0,.08);}
   .bn-item{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s;}
   .bn-item .bn-ico{font-size:19px;}
   .bn-item.active{color:var(--brand);}
   .bn-item:active{transform:scale(.96);}
 
-  /* CAMERA */
   .camera-ui{position:fixed;inset:0;background:#000;z-index:550;display:none;flex-direction:column;color:#fff;user-select:none;}
   .camera-ui.open{display:flex;}
   .cam-top{height:56px;background:#050505;display:flex;align-items:center;justify-content:space-between;padding:0 10px;flex-shrink:0;}
@@ -160,7 +156,6 @@
   .cam-gallery-wrap{width:80px;display:flex;justify-content:flex-end;}
   .cam-gallery-btn{width:52px;height:52px;border-radius:14px;background:#1f2937;border:1.5px solid #4b5563;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;}
 
-  /* SCANNER */
   .scanner{position:fixed;inset:0;background:#0f172a;z-index:500;display:none;flex-direction:column;color:#fff;}
   .scanner.open{display:flex;}
   .scan-top{background:#111827;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
@@ -190,7 +185,6 @@
   .scan-bottom button.primary{background:var(--brand);}
   .scan-bottom button .b-emoji{font-size:15px;}
 
-  /* VIEWER */
   .viewer{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(2px);z-index:600;display:none;flex-direction:column;}
   .viewer.open{display:flex;}
   .viewer-topbar{background:var(--navy);color:#fff;height:54px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
@@ -225,7 +219,6 @@
   .menu-sub.open{display:block;}
   .menu-sub button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);padding:8px 11px;border-radius:8px;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;}
 
-  /* SETTINGS */
   .settings-screen{position:fixed;inset:0;background:var(--bg);z-index:700;display:none;flex-direction:column;}
   .settings-screen.open{display:flex;}
   .settings-topbar{background:var(--navy);color:#fff;height:58px;padding:0 10px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
@@ -246,7 +239,6 @@
   input:checked + .slider{background:#0b8ce8;}
   input:checked + .slider:before{transform:translateX(20px);}
 
-  /* MODALS */
   .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:800;display:none;align-items:center;justify-content:center;padding:16px;}
   .modal-backdrop.open{display:flex;}
   .modal-box{background:var(--card);color:var(--text);border-radius:18px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.4);}
@@ -264,7 +256,6 @@
 </head>
 <body>
 
-<!-- PC/LAPTOP BLOCKER -->
 <div id="pcBlocker">
   <div class="pc-card">
     <div class="pc-emoji">📱</div>
@@ -276,7 +267,6 @@
   </div>
 </div>
 
-<!-- TOP BAR -->
 <header class="appbar">
   <div class="appbar-left">
     <button class="icon-btn" onclick="openSettingsScreen()">☰</button>
@@ -289,7 +279,6 @@
   </div>
 </header>
 
-<!-- TABS -->
 <div class="top-tabs">
   <div class="top-tab active" onclick="switchTab('home', this)">🏠 Home</div>
   <div class="top-tab" onclick="switchTab('pdf', this)">🖨 PDF Tools</div>
@@ -297,7 +286,6 @@
   <div class="top-tab" onclick="switchTab('qr', this)">🔳 QR</div>
 </div>
 
-<!-- HOME -->
 <main class="home-content" id="homeTab">
   <div class="filter-chips" id="filterChips"></div>
   <div class="section-head"><h3 id="folderHeading">Folders (0)</h3><button class="add-folder-btn" onclick="addFolderPrompt()">+</button></div>
@@ -306,13 +294,11 @@
   <div class="doc-grid" id="docList"></div>
 </main>
 
-<!-- PDF TOOLS -->
 <main class="home-content" id="pdfTab" style="display:none;">
   <div class="section-head"><h3>PDF / Image Tools</h3></div>
   <div class="folder-list" id="toolsTabList"></div>
 </main>
 
-<!-- ID TAB -->
 <main class="home-content" id="idTab" style="display:none;">
   <div class="section-head"><h3>Import ID Photo</h3></div>
   <div class="folder-list">
@@ -320,7 +306,6 @@
   </div>
 </main>
 
-<!-- QR TAB -->
 <main class="home-content" id="qrTab" style="display:none;">
   <div class="section-head"><h3>QR / Barcode Scanner</h3></div>
   <div class="folder-list">
@@ -328,14 +313,12 @@
   </div>
 </main>
 
-<!-- FAB -->
 <div class="fab-pill" id="fabPill">
   <button class="fab-half" onclick="openLiveCamera()">📷</button>
   <div class="fab-divider"></div>
   <button class="fab-half" onclick="openScanner()">＋</button>
 </div>
 
-<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
   <div class="bn-item active" onclick="switchTab('home', document.querySelectorAll('.top-tab')[0])"><span class="bn-ico">🏠</span><span>Home</span></div>
   <div class="bn-item" onclick="openLiveCamera()"><span class="bn-ico">📷</span><span>Scan</span></div>
@@ -343,7 +326,6 @@
   <div class="bn-item" onclick="openSettingsScreen()"><span class="bn-ico">👤</span><span>Profile</span></div>
 </nav>
 
-<!-- CAMERA -->
 <div class="camera-ui" id="cameraUI">
   <div class="cam-top">
     <button class="cam-top-btn" onclick="closeLiveCamera()">←</button>
@@ -377,7 +359,6 @@
   <input type="file" id="camGalleryInput" accept="image/*" style="display:none;" onchange="handleGalleryFromCamera(event)">
 </div>
 
-<!-- SCANNER -->
 <div class="scanner" id="scanner">
   <div class="scan-top">
     <h3>✨ Dream Josh Smart Scan</h3>
@@ -416,7 +397,6 @@
   </div>
 </div>
 
-<!-- VIEWER + SHEET -->
 <div class="viewer" id="viewer">
   <div class="viewer-topbar">
     <div class="vt-left"><button class="icon-btn" onclick="closeViewer()">←</button><h3 id="viewerTopTitle">Dream Josh Smart Scan</h3></div>
@@ -472,13 +452,11 @@
   </div>
 </div>
 
-<!-- SETTINGS -->
 <div class="settings-screen" id="settingsScreen">
   <div class="settings-topbar"><button class="icon-btn" onclick="closeSettingsScreen()">←</button><h2>Settings</h2><button class="icon-btn" onclick="filterSettings()">🔍</button></div>
   <div class="settings-body" id="settingsBody"></div>
 </div>
 
-<!-- MODAL -->
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal-box" id="modalBox"></div></div>
 
 <script>
@@ -510,13 +488,11 @@ function applyAdminConfig(){
   window._premiumCfg = cfg.premium;
   window._features = cfg.features || {};
   window._tools = cfg.tools || [];
-  // Render dynamic filter chips
   if(cfg.filters){
     const chips = cfg.filters.split(',').map(s=>s.trim());
     const box = document.getElementById('filterChips');
     if(box) box.innerHTML = chips.map((c,i)=>`<div class="f-chip ${i===0?'active':''}" onclick="setFilter('${c.toLowerCase().replace(/\s/g,'_')}', this)">${c}</div>`).join('');
   }
-  // Render tools in PDF tab
   renderToolsTab();
 }
 function renderToolsTab(){
@@ -601,7 +577,7 @@ function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<
 function formatDate(ts){ const d=new Date(ts); const dd=String(d.getDate()).padStart(2,'0'), mm=String(d.getMonth()+1).padStart(2,'0'), yyyy=d.getFullYear(), hh=String(d.getHours()).padStart(2,'0'), mi=String(d.getMinutes()).padStart(2,'0'); return `${dd}/${mm}/${yyyy} ${hh}:${mi}`; }
 function focusHomeSearch(){ toast('🔍 Search'); }
 function toggleViewMode(){ appState.view=appState.view==='list'?'grid':'list'; $('#viewToggleBtn').textContent=appState.view==='list'?'☰':'⊞'; saveState(); renderHomeDocs(); }
-function renderHomeDocs(){ const list=$('#docList'), heading=$('#docHeading'); list.className='doc-grid'+(appState.view==='grid'?' grid-view':''); let docs=[...savedDocs]; if(appState.filterMode==='fav') docs=docs.filter(d=>d.fav&&!d.trashed); else if(appState.filterMode==='recent') docs=docs.filter(d=>!d.trashed).slice(0,20); else if(appState.filterMode==='business') docs=docs.filter(d=>!d.trashed&&(d.tags||[]).includes('Business')); else if(appState.filterMode.startsWith('folder:')){ const f=appState.filterMode.slice(7); docs=docs.filter(d=>!d.trashed&&d.folder===f); } else docs=docs.filter(d=>!d.trashed); if(appState.sort==='new') docs.sort((a,b)=>b.time-a.time); heading.textContent=`Documents (${docs.length})`; $('#recentBadge').textContent=savedDocs.filter(d=>!d.trashed).length; if(docs.length===0){ list.innerHTML=`<div class="doc-card" onclick="openLiveCamera()"><div class="doc-thumb-wrap"><div class="placeholder">📷</div></div><div class="doc-info"><div class="doc-title">Tap to Scan First Document</div><div class="doc-time">Just now</div><div class="doc-badges"><span class="pill">1</span></div></div></div>`; return; } list.innerHTML=docs.map(doc=>{ const firstThumb=doc.pages[0]||''; const thumbHtml=firstThumb?`<img src="${firstThumb}">`:`<div class="placeholder">📄</div>`; const sizeKB=calcDocSizeKB(doc); return `<div class="doc-card" onclick="openDoc('${doc.id}')">${doc.fav?'<span class="fav-star">⭐</span>':''}<div class="doc-thumb-wrap">${thumbHtml}</div><div class="doc-info"><div class="doc-title">${escapeHtml(doc.name)}</div><div class="doc-time">${formatDate(doc.time)} • ${sizeKB} kB • ${escapeHtml(doc.folder)}</div><div class="doc-badges"><span class="pill">${doc.pages.length}</span><span class="pill blue">PDF</span></div></div><button class="doc-more" onclick="event.stopPropagation();moveToTrash('${doc.id}')">⋮</button></div>`; }).join(''); }
+function renderHomeDocs(){ const list=$('#docList'), heading=$('#docHeading'); list.className='doc-grid'+(appState.view==='grid'?' grid-view':''); let docs=[...savedDocs]; if(appState.filterMode==='fav') docs=docs.filter(d=>d.fav&&!d.trashed); else if(appState.filterMode==='recent') docs=docs.filter(d=>!d.trashed).slice(0,20); else if(appState.filterMode==='business') docs=docs.filter(d=>!d.trashed&&(d.tags||[]).includes('Business')); else if(appState.filterMode.startsWith('folder:')){ const f=appState.filterMode.slice(7); docs=docs.filter(d=>!d.trashed&&d.folder===f); } else docs=docs.filter(d=>!d.trashed); if(appState.sort==='new') docs.sort((a,b)=>b.time-a.time); heading.textContent=`Documents (${docs.length})`; if($('#recentBadge')) $('#recentBadge').textContent=savedDocs.filter(d=>!d.trashed).length; if(docs.length===0){ list.innerHTML=`<div class="doc-card" onclick="openLiveCamera()"><div class="doc-thumb-wrap"><div class="placeholder">📷</div></div><div class="doc-info"><div class="doc-title">Tap to Scan First Document</div><div class="doc-time">Just now</div><div class="doc-badges"><span class="pill">1</span></div></div></div>`; return; } list.innerHTML=docs.map(doc=>{ const firstThumb=doc.pages[0]||''; const thumbHtml=firstThumb?`<img src="${firstThumb}">`:`<div class="placeholder">📄</div>`; const sizeKB=calcDocSizeKB(doc); return `<div class="doc-card" onclick="openDoc('${doc.id}')">${doc.fav?'<span class="fav-star">⭐</span>':''}<div class="doc-thumb-wrap">${thumbHtml}</div><div class="doc-info"><div class="doc-title">${escapeHtml(doc.name)}</div><div class="doc-time">${formatDate(doc.time)} • ${sizeKB} kB • ${escapeHtml(doc.folder)}</div><div class="doc-badges"><span class="pill">${doc.pages.length}</span><span class="pill blue">PDF</span></div></div><button class="doc-more" onclick="event.stopPropagation();moveToTrash('${doc.id}')">⋮</button></div>`; }).join(''); }
 function moveToTrash(id){ const doc=savedDocs.find(x=>x.id===id); if(!doc) return; const prev=doc.trashed; doc.trashed=true; persistDocs(); renderHomeDocs(); renderFolders(); haptic(); toast('🗑️ Deleted',()=>{ doc.trashed=prev; persistDocs(); renderHomeDocs(); renderFolders(); }); }
 
 /* CAMERA */
@@ -654,7 +630,6 @@ function saveCurrentPageAndNext(){ saveCurrentPage(); setTimeout(()=>{ openLiveC
 function renderPageStrip(){ const strip=$('#scanPages'); strip.innerHTML='<div class="page-add" onclick="addMorePage()">+</div>'; scan.pages.forEach((p,idx)=>{ const div=document.createElement('div'); div.className='page-thumb'+(idx===scan.activeIdx?' active':''); const img=document.createElement('img'); img.src=p.canvas.toDataURL('image/jpeg',0.6); div.appendChild(img); const num=document.createElement('div'); num.className='num'; num.textContent=idx+1; div.appendChild(num); const del=document.createElement('button'); del.className='del'; del.textContent='×'; del.onclick=e=>{ e.stopPropagation(); scan.pages.splice(idx,1); renderPageStrip(); }; div.appendChild(del); div.onclick=()=>{ const pc=scan.pages[idx].canvas; const c=document.createElement('canvas'); c.width=pc.width; c.height=pc.height; c.getContext('2d').drawImage(pc,0,0); scan.workCanvas=c; scan.filter='autoclean'; scan.rotation=0; scan.activeIdx=idx; drawPreview(); renderPageStrip(); }; strip.appendChild(div); }); }
 function addMorePage(){ $('#scanFile').click(); }
 
-/* OCR */
 async function runOCRCurrentPage(){ if(!scan.workCanvas){ toast('❌ Load a page first'); return; } toast('🔤 Preparing OCR...'); try{ const c=scan.workCanvas; const oc=document.createElement('canvas'); oc.width=c.width; oc.height=c.height; const octx=oc.getContext('2d'); octx.drawImage(c,0,0); const imgData=octx.getImageData(0,0,oc.width,oc.height); const d=imgData.data; for(let i=0;i<d.length;i+=4){ let g=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]; g=((g-128)*1.4)+128+10; g=Math.max(0,Math.min(255,g)); d[i]=d[i+1]=d[i+2]=g; } octx.putImageData(imgData,0,0); const langCode=appState.ocrLang==='Hindi'?'hin+eng':'eng'; const {data:{text}}=await Tesseract.recognize(oc.toDataURL('image/jpeg'), langCode); openOCRResultModal((text||'').trim()||'(No text detected)'); }catch(err){ toast('❌ OCR failed'); } }
 function openOCRResultModal(text){ openModal(`<h3>🔤 OCR Result <button class="modal-close" onclick="closeModal()">×</button></h3><textarea id="ocrTextArea" rows="10">${escapeHtml(text)}</textarea><button class="m-btn" onclick="copyOCRText()">📋 Copy</button><button class="m-btn secondary" onclick="downloadOCRText()">💾 .txt</button><button class="m-btn secondary" onclick="exportOCRToExcel()">📊 Excel/CSV</button>`); }
 function copyOCRText(){ navigator.clipboard.writeText($('#ocrTextArea').value); toast('📋 Copied'); }
@@ -663,10 +638,8 @@ function openOCRModal(){ openModal(`<h3>🔤 OCR <button class="modal-close" onc
 function exportOCRToExcel(){ const text=$('#ocrTextArea').value; const rows=text.split('\n').map(l=>l.split(/\t|,/)); if(window.XLSX){ const ws=XLSX.utils.aoa_to_sheet(rows); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'OCR'); XLSX.writeFile(wb,'ocr.xlsx'); toast('📊 Excel saved'); } else { const csv=rows.map(r=>r.join(',')).join('\n'); const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ocr.csv'; a.click(); toast('📊 CSV saved'); } }
 function openExcelExportTool(){ toast('📊 Open any document → Edit → OCR → Excel/CSV'); }
 
-/* SAVE ALL */
 function saveAllPages(){ if(scan.pages.length===0){ toast('❌ Save at least one page'); return; } const now=new Date(); let name=appState.newDocNameFormat.replace('{DATE}',now.toLocaleDateString('en-GB').replace(/\//g,'-')).replace('{TIME}',now.getHours()+'-'+String(now.getMinutes()).padStart(2,'0')); if(!name) name='DreamJosh '+now.toLocaleTimeString(); const quality=appState.scanQuality==='High quality'?0.92:appState.scanQuality==='Low quality'?0.65:0.8; const doc={ id:'doc_'+Date.now(), name, time:Date.now(), folder:'DreamJosh Smart Scan', fav:false, trashed:false, tags:[], pages:scan.pages.map(p=>p.canvas.toDataURL('image/jpeg', quality)) }; savedDocs.unshift(doc); if(!folders.includes('DreamJosh Smart Scan')) folders.push('DreamJosh Smart Scan'); persistDocs(); renderHomeDocs(); renderFolders(); downloadDocAsPDF(doc); if(appState.autoSaveGallery) downloadDocAsJPG(doc); closeScanner(); haptic(); setTimeout(()=>{ openDoc(doc.id); toast('📄 Saved to DreamJosh Smart Scan'); }, 300); }
 
-/* VIEWER */
 let viewedDocId=null;
 function openDoc(id){ const doc=savedDocs.find(x=>x.id===id); if(!doc) return; viewedDocId=id; $('#viewerTopTitle').textContent=doc.name; $('#viewerFavBtn').textContent=doc.fav?'★':'☆'; const body=$('#viewerBody'); body.innerHTML=''; doc.pages.forEach(dataUrl=>{ const c=document.createElement('canvas'); const img=new Image(); img.onload=()=>{ c.width=img.width; c.height=img.height; c.getContext('2d').drawImage(img,0,0); }; img.src=dataUrl; body.appendChild(c); }); $('#sheetDocTitle').textContent=doc.name; const sizeKB=calcDocSizeKB(doc); $('#sheetDocMeta').textContent=`${doc.pages.length} File | ${sizeKB} kB | ${formatDate(doc.time)} • ${doc.folder}`; $('#sheetThumb').innerHTML=doc.pages[0]?`<img src="${doc.pages[0]}">`:'📄'; $('#viewer').classList.add('open'); document.body.style.overflow='hidden'; }
 function openSheetForCurrentDoc(){ $('#sheetBackdrop').classList.add('open'); }
@@ -689,7 +662,6 @@ function reverseCurrentDocPages(){ if(!viewedDocId) return; const doc=savedDocs.
 async function rotateAllPagesCurrentDoc(){ if(!viewedDocId) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; const rot=[]; for(const p of doc.pages){ const img=await loadImage(p); const c=document.createElement('canvas'); c.width=img.height; c.height=img.width; const ctx=c.getContext('2d'); ctx.translate(c.width/2,c.height/2); ctx.rotate(Math.PI/2); ctx.drawImage(img,-img.width/2,-img.height/2); rot.push(c.toDataURL('image/jpeg',0.8)); } doc.pages=rot; persistDocs(); openDoc(viewedDocId); toast('↻ Rotated'); }
 function toggleMenuSub(id,row){ const sub=document.getElementById(id); if(!sub) return; const isOpen=sub.classList.toggle('open'); const chev=row.querySelector('.mchev'); if(chev) chev.textContent=isOpen?'⌃':'⌄'; }
 
-/* TOOLS */
 function openIDCardTool(){ openModal(`<h3>🪪 ID Card (Front + Back) <button class="modal-close" onclick="closeModal()">×</button></h3><label>Front Side</label><input type="file" id="idFront" accept="image/*"><label>Back Side</label><input type="file" id="idBack" accept="image/*"><div style="margin-top:12px;text-align:center;" id="idPreview"></div><button class="m-btn" onclick="buildIDCard()">🪪 Combine</button>`); }
 function openIDCardToolWithFront(frontDataUrl){ openIDCardTool(); setTimeout(()=>{ $('#idPreview').innerHTML=`<img src="${frontDataUrl}" style="max-width:100%;border-radius:8px;">`; window._idFrontData=frontDataUrl; },50); }
 async function buildIDCard(){ let fData=window._idFrontData; const fInput=$('#idFront'), bInput=$('#idBack'); if(fInput&&fInput.files[0]) fData=await readFile(fInput.files[0]); if(!fData){ toast('❌ Select front'); return; } if(!bInput||!bInput.files[0]){ toast('❌ Select back'); return; } const bData=await readFile(bInput.files[0]); const fImg=await loadImage(fData), bImg=await loadImage(bData); const w=Math.max(fImg.width,bImg.width)+40, h=fImg.height+bImg.height+60; const c=document.createElement('canvas'); c.width=w; c.height=h; const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(fImg,(w-fImg.width)/2,20); ctx.drawImage(bImg,(w-bImg.width)/2,fImg.height+40); const doc={ id:'doc_'+Date.now(), name:'ID Card '+new Date().toLocaleDateString(), time:Date.now(), folder:'DreamJosh Smart Scan', fav:false, trashed:false, tags:['ID'], pages:[c.toDataURL('image/jpeg',0.88)] }; savedDocs.unshift(doc); if(!folders.includes('DreamJosh Smart Scan')) folders.push('DreamJosh Smart Scan'); persistDocs(); renderHomeDocs(); renderFolders(); closeModal(); openDoc(doc.id); toast('🪪 ID Card created!'); }
@@ -707,7 +679,6 @@ function openQRTool(){ openModal(`<h3>🔳 QR / Barcode <button class="modal-clo
 function scanQRFromFile(e){ const file=e.target.files[0]; if(!file) return; readFile(file).then(dataUrl=>{ scanQRFromDataUrl(dataUrl); }); }
 function scanQRFromDataUrl(dataUrl){ loadImage(dataUrl).then(img=>{ const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; const ctx=c.getContext('2d'); ctx.drawImage(img,0,0); const imgData=ctx.getImageData(0,0,c.width,c.height); const code=window.jsQR?window.jsQR(imgData.data,c.width,c.height):null; if(code&&code.data) openModal(`<h3>🔳 QR Result <button class="modal-close" onclick="closeModal()">×</button></h3><p style="word-break:break-all;font-size:14px;">${escapeHtml(code.data)}</p><button class="m-btn" onclick="navigator.clipboard.writeText('${escapeHtml(code.data)}');toast('📋 Copied')">📋 Copy</button>`); else toast('❌ No QR detected'); }); }
 
-/* SIGNATURE PAD */
 function openSignPad(){ openModal(`<h3>✍️ Draw Signature <button class="modal-close" onclick="closeModal()">×</button></h3><canvas id="sigPad"></canvas><button class="m-btn" onclick="saveSignPad()">✅ Use Signature</button><button class="m-btn secondary" onclick="clearSignPad()">🗑 Clear</button>`); setTimeout(initSignPad,50); }
 let sigPadCtx=null, sigDrawing=false;
 function initSignPad(){ const c=$('#sigPad'); if(!c) return; c.width=c.offsetWidth; c.height=c.offsetHeight; sigPadCtx=c.getContext('2d'); sigPadCtx.lineWidth=3; sigPadCtx.lineCap='round'; sigPadCtx.strokeStyle='#111'; const pos=e=>{ const r=c.getBoundingClientRect(); return {x:(e.touches?e.touches[0].clientX:e.clientX)-r.left, y:(e.touches?e.touches[0].clientY:e.clientY)-r.top}; }; const start=e=>{ e.preventDefault(); sigDrawing=true; const p=pos(e); sigPadCtx.beginPath(); sigPadCtx.moveTo(p.x,p.y); }; const move=e=>{ if(!sigDrawing) return; e.preventDefault(); const p=pos(e); sigPadCtx.lineTo(p.x,p.y); sigPadCtx.stroke(); }; const end=e=>{ sigDrawing=false; }; c.addEventListener('mousedown',start); c.addEventListener('mousemove',move); c.addEventListener('mouseup',end); c.addEventListener('touchstart',start,{passive:false}); c.addEventListener('touchmove',move,{passive:false}); c.addEventListener('touchend',end); }
@@ -716,7 +687,6 @@ function saveSignPad(){ const c=$('#sigPad'); if(!c) return; const dataUrl=c.toD
 function protectPdfPrompt(){ const pwd=prompt('Enter PDF password:'); if(pwd) downloadDocAsPDF(savedDocs.find(x=>x.id===viewedDocId),pwd); }
 function overlayTextPrompt(){ if(!viewedDocId) return; const text=prompt('Enter text overlay:'); if(!text) return; const doc=savedDocs.find(x=>x.id===viewedDocId); if(!doc) return; loadImage(doc.pages[0]).then(img=>{ const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; const ctx=c.getContext('2d'); ctx.drawImage(img,0,0); ctx.font='bold 32px Inter'; ctx.fillStyle='rgba(11,140,232,.9)'; ctx.fillText(text,40,img.height-60); doc.pages[0]=c.toDataURL('image/jpeg',0.9); persistDocs(); openDoc(viewedDocId); toast('🖋 Overlay added'); }); }
 
-/* SETTINGS */
 function openSettingsScreen(){ buildSettingsScreen(); $('#settingsScreen').classList.add('open'); document.body.style.overflow='hidden'; }
 function closeSettingsScreen(){ $('#settingsScreen').classList.remove('open'); document.body.style.overflow=''; }
 function buildSettingsScreen(){ $('#settingsBody').innerHTML=`<div class="settings-section-title">APP UI AND DISPLAY SETTING</div><div class="settings-row" onclick="toggleDarkMode()"><div class="s-icon">🎨</div><div class="s-text"><div class="s-title">Theme</div><div class="s-sub">Light / Dark</div></div><div class="s-right"><span class="chip">${appState.dark?'Dark':'Light'}</span></div></div><div class="settings-row" onclick="promptDateFormat()"><div class="s-icon">📅</div><div class="s-text"><div class="s-title">Date and Time Display Format</div><div class="s-sub">${appState.dateFormat}</div></div></div><div class="settings-row" onclick="promptRecentCount()"><div class="s-icon">📄</div><div class="s-text"><div class="s-title">Recent Document on Home</div><div class="s-sub">${appState.recentDocCount}</div></div></div><div class="settings-section-title">DOCUMENT</div><div class="settings-row" onclick="openImportFilesTool()"><div class="s-icon">⇅</div><div class="s-text"><div class="s-title">Document import and export</div><div class="s-sub">Import/export local storage</div></div></div><div class="settings-row" onclick="promptScanQuality()"><div class="s-icon">HQ</div><div class="s-text"><div class="s-title">Scan Quality</div><div class="s-sub">${appState.scanQuality}</div></div></div><div class="settings-row"><div class="s-icon">💾</div><div class="s-text"><div class="s-title">Auto save into gallery</div><div class="s-sub">Auto save new scans</div></div><div class="s-right"><label class="switch"><input type="checkbox" ${appState.autoSaveGallery?'checked':''} onchange="setSetting('autoSaveGallery', this.checked)"><span class="slider"></span></label></div></div><div class="settings-row"><div class="s-icon">🔊</div><div class="s-text"><div class="s-title">Capture sound</div><div class="s-sub">Camera sound</div></div><div class="s-right"><label class="switch"><input type="checkbox" ${appState.captureSound?'checked':''} onchange="setSetting('captureSound', this.checked)"><span class="slider"></span></label></div></div><div class="settings-row"><div class="s-icon">🎚️</div><div class="s-text"><div class="s-title">Volume buttons to capture</div><div class="s-sub">Use volume keys</div></div><div class="s-right"><label class="switch"><input type="checkbox" ${appState.volumeCapture?'checked':''} onchange="setSetting('volumeCapture', this.checked)"><span class="slider"></span></label></div></div><div class="settings-row" onclick="resetAllSettings()"><div class="s-icon">↩️</div><div class="s-text"><div class="s-title">Reset Setting</div><div class="s-sub">Reset all settings</div></div></div><div class="settings-row" onclick="openBackupModal()"><div class="s-icon">⇅</div><div class="s-text"><div class="s-title">On-device backup</div><div class="s-sub">Backup & restore JSON</div></div></div><div style="text-align:center;color:var(--muted);font-size:13px;padding:20px;">Version : 6.9.16</div>`; }
@@ -732,7 +702,6 @@ function openBackupModal(){ openModal(`<h3>💾 Backup / Restore <button class="
 function exportBackupJSON(){ const blob=new Blob([JSON.stringify({docs:savedDocs,folders,state:appState})],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='dream-josh-backup.json'; a.click(); toast('💾 Exported'); }
 async function importBackupJSON(){ const f=$('#backupFile').files[0]; if(!f){ toast('❌ Select file'); return; } try{ const p=JSON.parse(await f.text()); if(p.docs) savedDocs=p.docs; if(p.folders) folders=p.folders; if(p.state) Object.assign(appState,p.state); persistDocs(); saveState(); renderHomeDocs(); renderFolders(); closeModal(); toast('♻️ Restored'); }catch(e){ toast('❌ Invalid file'); } }
 
-/* PREMIUM MODAL — Uses Admin Config */
 function openPremiumModal(){
   const p = window._premiumCfg || { title:'Dream Josh Premium', price:99, duration:'Lifetime', features:[] };
   openModal(`
@@ -745,8 +714,13 @@ function openPremiumModal(){
   `);
 }
 
-/* SW & INIT */
-if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}); }); }
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js',{scope:'./'})
+      .then(reg=>console.log('SW registered:', reg.scope))
+      .catch(err=>console.warn('SW failed:', err));
+  });
+}
 (async function init(){
   applyAdminConfig();
   await loadAppData();
