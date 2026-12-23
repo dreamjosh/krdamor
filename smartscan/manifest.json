@@ -1,9 +1,9 @@
 {
-   "name": "Dream Josh Smart Scan",
-  "short_name": "Dream Josh",
-  "description": "Dream Josh Smart Scan – Offline Document Scanner with Auto Deskew, Color Clean, OCR, QR, Signature & PDF Tools.",
-  "start_url": "./SmartScan.html",
-  "scope": "./",
+  "name": "Dream Josh Smart Scan",
+  "short_name": "Smart Scan",
+  "description": "Dream Josh Smart Scan – Professional Offline Document Scanner with Auto Deskew, Color Clean, OCR, QR, Signature & PDF Tools.",
+  "start_url": "/smartscan/index.html",
+  "scope": "/smartscan/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#1b3446",
@@ -12,14 +12,14 @@
   "categories": ["productivity", "utilities"],
   "icons": [
     {
-      "src": "icons/icon-192.png",
-      "sizes": "512x512",
+      "src": "/smartscan/icons/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
+      "src": "/smartscan/icons/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     }
@@ -29,22 +29,22 @@
       "name": "Scan Now",
       "short_name": "Scan",
       "description": "Open live camera scanner",
-      "url": "./SmartScan.html?action=scan",
-      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/3208/3208750.png", "sizes": "192x192" }]
+      "url": "/smartscan/index.html?action=scan",
+      "icons": [{ "src": "/smartscan/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Import PDF",
       "short_name": "Import",
       "description": "Import phone files / PDFs",
-      "url": "./SmartScan.html?action=import",
-      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/3208/3208750.png", "sizes": "192x192" }]
+      "url": "/smartscan/index.html?action=import",
+      "icons": [{ "src": "/smartscan/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "OCR Extract",
       "short_name": "OCR",
       "description": "Open OCR text extract",
-      "url": "./SmartScan.html?action=ocr",
-      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/3208/3208750.png", "sizes": "192x192" }]
+      "url": "/smartscan/index.html?action=ocr",
+      "icons": [{ "src": "/smartscan/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
