@@ -1,12 +1,15 @@
 {
-  "name": "Dream Josh Smart Scan Pro",
-  "short_name": "SmartScan",
+  "name": "Dream Josh Smart Scan",
+  "short_name": "Dream Josh",
+  "description": "Dream Josh Smart Scan – Offline Document Scanner with Auto Deskew, Color Clean, OCR, QR, Signature & PDF Tools.",
   "start_url": "./SmartScan.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#1b3446",
   "theme_color": "#1b3446",
-  "orientation": "portrait",
+  "lang": "en",
+  "categories": ["productivity", "utilities"],
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/3208/3208750.png",
@@ -19,6 +22,29 @@
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scan Now",
+      "short_name": "Scan",
+      "description": "Open live camera scanner",
+      "url": "./SmartScan.html?action=scan",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/3208/3208750.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Import PDF",
+      "short_name": "Import",
+      "description": "Import phone files / PDFs",
+      "url": "./SmartScan.html?action=import",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/3208/3208750.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "OCR Extract",
+      "short_name": "OCR",
+      "description": "Open OCR text extract",
+      "url": "./SmartScan.html?action=ocr",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/3208/3208750.png", "sizes": "192x192" }]
     }
   ]
 }
