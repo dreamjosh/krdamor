@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>वेतन निर्धारण चेक लिस्ट</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#dfe4ec;
+    font-family:'Noto Sans Devanagari','Segoe UI',Roboto,Arial,sans-serif;
+    padding:18px;
+    display:flex;
+    justify-content:center;
+    color:#1f2a36;
+  }
+  .admin-bar {
+    max-width:1100px; width:100%; background:#0b2a4a; color:#fff;
+    border-radius:12px 12px 0 0; padding:14px 22px;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:10px; box-shadow:0 6px 18px rgba(0,0,0,.18);
+  }
+  .admin-bar .brand { font-size:1.1rem; font-weight:700; }
+  .admin-bar .brand small { display:block; font-size:.72rem; color:#9fc0e8; margin-top:2px; }
+  .admin-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn {
+    border:none; border-radius:30px; padding:8px 16px; font-weight:600;
+    font-size:.85rem; cursor:pointer; display:inline-flex; align-items:center;
+    gap:6px; transition:all .18s; font-family:inherit;
+  }
+  .btn-edit { background:#f0b400; color:#1a1a1a; }
+  .btn-edit:hover { background:#d9a300; }
+  .btn-save { background:#1f8a4c; color:#fff; }
+  .btn-save:hover { background:#17703d; }
+  .btn-word { background:#1a3e6f; color:#fff; }
+  .btn-word:hover { background:#0f2d52; }
+  .btn-print { background:#e8eef6; color:#0b2a4a; border:1px solid #b8c9dd; }
+  .btn-print:hover { background:#d6e2f0; }
+  .btn-reset { background:#fdeaea; color:#a33; border:1px solid #e0b0b0; }
+  .btn-reset:hover { background:#fbd5d5; }
+  .btn-logout { background:#5a3e6f; color:#fff; }
+  .btn-logout:hover { background:#3f2b50; }
+  .btn-excel { background:#1d6f42; color:#fff; }
+  .btn-excel:hover { background:#14532d; }
+  .btn-admin { background:#2d5182; color:#fff; }
+  .btn-admin:hover { background:#1a3e6f; }
+
+  .modal {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,.55); display:none; justify-content:center;
+    align-items:center; z-index:1000; padding:20px;
+  }
+  .modal.show { display:flex; }
+  .modal-box {
+    background:#fff; border-radius:14px; padding:24px; max-width:750px;
+    width:100%; max-height:90vh; overflow-y:auto; box-shadow:0 20px 50px rgba(0,0,0,.3);
+  }
+  .modal-box.small { max-width:400px; }
+  .modal-box h3 { color:#1a3e6f; margin-bottom:10px; }
+  .modal-box input[type="text"], .modal-box input[type="password"] {
+    width:100%; padding:10px 14px; border:1px solid #c5d0dd; border-radius:8px;
+    font-size:.9rem; margin-bottom:10px; font-family:inherit;
+  }
+  .modal-box textarea {
+    width:100%; height:180px; border:1px solid #c5d0dd; border-radius:8px;
+    padding:10px; font-family:monospace; font-size:.78rem; resize:vertical;
+  }
+  .modal-box .hint { font-size:.75rem; color:#4b5f75; margin-bottom:8px; line-height:1.6; }
+  .modal-actions { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .modal-err { color:#a33; font-size:.8rem; margin-top:6px; }
+  .file-drop {
+    border:2px dashed #7ba87b; border-radius:10px; padding:24px; text-align:center;
+    background:#f4faf4; margin-bottom:10px; cursor:pointer;
+  }
+  .file-drop:hover { background:#e6f4e6; }
+  .file-drop input { display:none; }
+  .file-drop .icon { font-size:2rem; }
+  .file-drop .txt { font-size:.85rem; color:#0a4b2b; font-weight:600; margin-top:4px; }
+
+  .a4-sheet {
+    max-width:1100px; width:100%; background:#fff; padding:28px 34px 34px;
+    border-radius:0 0 12px 12px; box-shadow:0 12px 30px rgba(0,0,0,.15);
+    border:1px solid #c5d0dd; border-top:none;
+  }
+  .a4-sheet.view-mode input,
+  .a4-sheet.view-mode textarea,
+  .a4-sheet.view-mode select {
+    border:none !important; background:transparent !important; box-shadow:none !important;
+    color:#1f2a36; font-weight:500;
+  }
+  .a4-sheet.view-mode input[type="date"]::-webkit-calendar-picker-indicator { display:none; }
+  .a4-sheet.view-mode input:focus,
+  .a4-sheet.view-mode textarea:focus,
+  .a4-sheet.view-mode select:focus {
+    outline:none; border-bottom:1px dashed #1a3e6f;
+  }
+
+  .a4-sheet.edit-mode input,
+  .a4-sheet.edit-mode textarea,
+  .a4-sheet.edit-mode select {
+    background:#fffbe6; border:1px solid #e0c060; border-radius:5px;
+  }
+  .a4-sheet.edit-mode input:focus,
+  .a4-sheet.edit-mode textarea:focus,
+  .a4-sheet.edit-mode select:focus {
+    outline:none; border-color:#1a3e6f; box-shadow:0 0 0 2px rgba(26,62,111,.15); background:#fff;
+  }
+  .sheet-header { text-align:center; border-bottom:3px double #1a3e6f; padding-bottom:10px; margin-bottom:14px; }
+  .sheet-header h1 { font-size:1.45rem; color:#1a3e6f; font-weight:700; }
+  .sheet-header .sub { font-size:.82rem; color:#4a5b6e; margin-top:3px; }
+  .sheet-header .emp-line { font-size:.92rem; color:#0b2a4a; font-weight:600; margin-top:6px; }
+
+  .form-table { width:100%; border-collapse:collapse; font-size:.78rem; margin-bottom:14px; }
+  .form-table th { background:#1a3e6f; color:#fff; padding:6px 6px; font-weight:600; text-align:left; border:1px solid #2d5182; font-size:.78rem; }
+  .form-table th:nth-child(1) { width:5%; text-align:center; }
+  .form-table th:nth-child(2) { width:40%; }
+  .form-table th:nth-child(3) { width:55%; }
+  .form-table td { border:1px solid #d0d9e4; padding:4px 6px; vertical-align:top; background:#fff; }
+  .form-table td:first-child { text-align:center; font-weight:700; color:#1a3e6f; background:#f4f7fb; }
+  .form-table td:nth-child(2) { font-weight:500; color:#1f2a36; background:#fafbfd; }
+  .form-table input[type="text"],
+  .form-table input[type="date"],
+  .form-table textarea,
+  .form-table select {
+    width:100%; border:1px solid #c5d0dd; border-radius:4px; padding:3px 5px;
+    font-size:.76rem; font-family:inherit; background:#fff; color:#1f2a36;
+  }
+  .form-table textarea { resize:vertical; min-height:30px; }
+
+  .sub-table { width:100%; border-collapse:collapse; font-size:.72rem; margin-top:2px; }
+  .sub-table th { background:#e8eef6; color:#1a3e6f; padding:3px 4px; border:1px solid #c5d0dd; font-size:.7rem; text-align:center; }
+  .sub-table td { border:1px solid #d0d9e4; padding:2px 3px; background:#fff; }
+  .sub-table input { padding:2px 3px; font-size:.72rem; }
+
+  .salary-section { margin-top:16px; border-top:2px dashed #9aafc9; padding-top:12px; }
+  .salary-section h2 { font-size:1rem; color:#1a3e6f; margin-bottom:8px; }
+  .salary-table { width:100%; border-collapse:collapse; font-size:.78rem; margin-bottom:10px; }
+  .salary-table thead { background:#1a3e6f; color:#fff; }
+  .salary-table th { padding:6px 5px; font-weight:600; text-align:center; border-right:1px solid #2d5182; font-size:.76rem; }
+  .salary-table th:last-child { border-right:none; }
+  .salary-table td { padding:4px 5px; border-bottom:1px solid #dde3ec; text-align:center; background:#fff; color:#1f2a36; font-weight:500; }
+  .salary-table tbody tr:nth-child(even) td { background:#f9fbfe; }
+  .salary-table input[type="date"],
+  .salary-table input[type="text"] {
+    width:100%; border:1px solid #c5d0dd; border-radius:4px; padding:2px 4px;
+    font-size:.74rem; font-family:inherit; text-align:center;
+  }
+  .btn-add-row {
+    background:#e6f0e6; color:#0a4b2b; border:1px dashed #7ba87b; border-radius:30px;
+    padding:5px 14px; font-weight:600; font-size:.78rem; cursor:pointer;
+    margin-bottom:10px; font-family:inherit;
+  }
+  .btn-add-row:hover { background:#d4e8d4; }
+  .btn-remove-row {
+    background:#fdeaea; color:#a33; border:1px solid #e0b0b0; border-radius:50%;
+    width:22px; height:22px; font-size:.8rem; cursor:pointer; line-height:1; font-family:inherit;
+  }
+  .btn-remove-row:hover { background:#fbd5d5; }
+
+  .signature-area {
+    display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap;
+    margin-top:16px; padding-top:12px; border-top:2px dashed #9aafc9;
+  }
+  .sign-box { font-size:.78rem; color:#1e2f3e; line-height:1.9; border-left:3px solid #1a3e6f; padding-left:10px; min-width:200px; }
+  .sign-box strong { display:block; font-weight:700; color:#0b2a4a; margin-bottom:2px; font-size:.82rem; }
+  .sign-box input { border:none; border-bottom:1px dashed #8a9eb5; background:transparent; width:150px; padding:1px 3px; font-family:inherit; font-size:.78rem; color:#1f2a36; }
+
+  .status-bar { margin-top:14px; text-align:center; font-size:.78rem; color:#4b5f75; border-top:1px solid #dfe6ef; padding-top:8px; }
+
+  .emp-list-wrap {
+    max-width:1100px; width:100%; background:#fff; border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,.12); margin:18px auto; padding:16px 22px;
+    border:1px solid #c5d0dd;
+  }
+  .emp-list-wrap h3 { color:#0b2a4a; font-size:1rem; margin-bottom:10px; }
+  .emp-list { display:flex; flex-wrap:wrap; gap:8px; }
+  .emp-chip {
+    background:#e8eef6; color:#1a3e6f; border:1px solid #b8c9dd; border-radius:30px;
+    padding:6px 14px; font-size:.8rem; font-weight:600; cursor:pointer;
+    transition:all .18s; display:inline-flex; align-items:center; gap:6px;
+  }
+  .emp-chip:hover { background:#1a3e6f; color:#fff; }
+  .emp-chip.active { background:#1a3e6f; color:#fff; border-color:#1a3e6f; }
+  .emp-chip .del { font-size:.7rem; color:#a33; margin-left:4px; }
+  .emp-chip .del:hover { color:#d00; }
+
+  @page { size: A4 portrait; margin: 10mm; }
+  @media print {
+    body { background:#fff; padding:0; display:block; }
+    .admin-bar, .emp-list-wrap, .modal { display:none !important; }
+    .a4-sheet { max-width:100%; width:100%; box-shadow:none; border-radius:0; padding:0; border:none; }
+    .btn-add-row, .btn-remove-row { display:none !important; }
+    .a4-sheet input, .a4-sheet textarea, .a4-sheet select {
+      border:none !important; background:transparent !important; box-shadow:none !important;
+      pointer-events:none; color:#000 !important; font-weight:500;
+    }
+    .a4-sheet input[type="date"]::-webkit-calendar-picker-indicator { display:none; }
+    .form-table th, .salary-table thead, .sub-table th {
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .form-table, .salary-table, .sub-table { page-break-inside:auto; }
+    tr { page-break-inside:avoid; }
+    .signature-area { page-break-inside:avoid; }
+  }
+  @media (max-width:750px) {
+    body { padding:8px; }
+    .a4-sheet { padding:14px; }
+    .sheet-header h1 { font-size:1.1rem; }
+    .form-table { font-size:.68rem; }
+    .form-table th, .form-table td { padding:3px 3px; }
+    .salary-table th, .salary-table td { padding:3px 2px; font-size:.66rem; }
+    .sign-box { min-width:140px; }
+    .sign-box input { width:110px; }
+    .admin-bar { padding:10px 14px; }
+    .btn { padding:6px 12px; font-size:.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="appWrap" style="max-width:1100px;width:100%;">
+
+  <div class="admin-bar">
+    <div class="brand">
+      📄 वेतन निर्धारण चेक लिस्ट
+      <small>फॉर्म भरें • प्रिंट / MS Word डाउनलोड • 7th CPC Auto Chart</small>
+    </div>
+    <div class="admin-actions">
+      <button class="btn btn-print" onclick="window.print()">🖨️ प्रिंट (A4)</button>
+      <button class="btn btn-word" onclick="downloadWord()">⬇️ MS Word</button>
+      <button class="btn btn-admin" id="btnAdmin" onclick="openAdminLogin()">🔐 Admin</button>
+      <button class="btn btn-edit" id="btnEdit" onclick="toggleEdit()" style="display:none;">✏️ एडिट करें</button>
+      <button class="btn btn-save" id="btnSave" onclick="saveData()" style="display:none;">💾 सेव करें</button>
+      <button class="btn btn-reset" id="btnReset" onclick="resetForm()" style="display:none;">🔄 रीसेट</button>
+      <button class="btn btn-logout" id="btnLogout" onclick="doLogout()" style="display:none;">🚪 लॉगआउट</button>
+    </div>
+  </div>
+
+  <div class="emp-list-wrap" id="empListWrap" style="display:none;">
+    <h3>📋 कर्मचारी सूची (नाम पर क्लिक करें — फॉर्म स्वतः भर जाएगा)</h3>
+    <div class="emp-list" id="empList"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-save" onclick="addBlankEmployee()">➕ नया कर्मचारी (खाली फॉर्म)</button>
+      <button class="btn btn-excel" onclick="openExcelImport()">📊 Excel / CSV इम्पोर्ट (नाम + नियुक्ति + पुष्टि दिनांक)</button>
+      <button class="btn btn-word" onclick="openBulkImport()">📥 टेक्स्ट (CSV) इम्पोर्ट</button>
+    </div>
+  </div>
+
+  <div class="a4-sheet view-mode" id="sheet">
+    <div class="sheet-header">
+      <h1>वेतन निर्धारण चेक लिस्ट</h1>
+      <div class="sub">स्थापना शाखा द्वारा तैयार की जाने वाली चेक लिस्ट</div>
+      <div class="emp-line" id="empHeaderLine">—</div>
+    </div>
+
+    <table class="form-table" id="mainFormTable">
+      <thead><tr><th>क्र.</th><th>विवरण</th><th>टिप्पणी</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>कर्मिक का नाम एवं वर्तमान पदनाम</td><td>
+          <input type="text" id="f1_name" placeholder="नाम">
+          <input type="text" id="f1_desig" placeholder="पदनाम" style="margin-top:3px;">
+        </td></tr>
+        <tr><td>2</td><td>प्रथम नियुक्ति दिनांक</td><td><input type="date" id="f2_date"></td></tr>
+        <tr><td>3</td><td>नियुक्ति का प्रकार (नियमित/तदर्थ/यूटीबी)</td><td>
+          <select id="f3_type"><option value="नियमित">नियमित</option><option value="तदर्थ">तदर्थ</option><option value="यूटीबी">यूटीबी</option></select>
+        </td></tr>
+        <tr><td>4</td><td>तदर्थ/यूटीबी की स्थिति में नियमित नियुक्ति की दिनांक</td><td><input type="text" id="f4_date" placeholder="लागू नहीं / दिनांक"></td></tr>
+        <tr><td>5</td><td>प्रथम नियुक्ति पर पदनाम एवं सेवा का नाम</td><td><input type="text" id="f5_service"></td></tr>
+        <tr><td>6</td><td>परिवीक्षा/प्रशिक्षणी अवधि की पूर्णता की दिनांक</td><td><input type="date" id="f6_probation"></td></tr>
+        <tr><td>7</td><td>परिवीक्षा अवधि में असाधारण अवकाश</td><td><input type="text" id="f7_leave" placeholder="यदि कोई हो"></td></tr>
+        <tr><td>8</td><td>असाधारण अवकाश के कारण परिवीक्षा अवधि में वृद्धि</td><td><input type="text" id="f8_ext" placeholder="यदि कोई हो"></td></tr>
+        <tr><td>9</td><td>पूर्व सेवा/वेतन संरक्षण विवरण</td><td><textarea id="f9_prev" rows="2" placeholder="यदि लागू हो"></textarea></td></tr>
+        <tr><td>10</td><td>प्रथम नियुक्ति पर वेतनमान (वेतन श्रृंखला/पे-बैंड एवं ग्रेड-पे/पे-लेवल)</td><td><input type="text" id="f10_scale"></td></tr>
+        <tr><td>11</td><td>1- सेवाकाल में मिले दंडों का विवरण एवं दिनांक<br>2- निलंबन अवधि का विवरण</td><td>
+          <textarea id="f11_punish" rows="2" placeholder="दंड विवरण"></textarea>
+          <textarea id="f11_susp" rows="2" placeholder="निलंबन विवरण" style="margin-top:3px;"></textarea>
+        </td></tr>
+        <tr><td>12</td><td>स्वीकृत किए गए चयनित वेतनमान/ACP/MACP की दिनांक एवं वेतनमान</td><td>
+          <table class="sub-table">
+            <thead><tr><th></th><th>स्वीकृत दिनांक</th><th>स्वीकृत वेतनमान</th></tr></thead>
+            <tbody>
+              <tr><td>प्रथम</td><td><input type="text" id="f12_a_date"></td><td><input type="text" id="f12_a_scale"></td></tr>
+              <tr><td>द्वितीय</td><td><input type="text" id="f12_b_date"></td><td><input type="text" id="f12_b_scale"></td></tr>
+              <tr><td>तृतीय</td><td><input type="text" id="f12_c_date"></td><td><input type="text" id="f12_c_scale"></td></tr>
+            </tbody>
+          </table>
+        </td></tr>
+        <tr><td>13</td><td>कर्मिक की पदोन्नतियों की रिक्ति की दिनांक, पदनाम एवं स्वीकृत वेतनमान का विवरण</td><td>
+          <table class="sub-table">
+            <thead><tr><th>पदोन्नति</th><th>पद</th><th>रिक्ति दिनांक</th><th>कार्यग्रहण</th><th>वेतनमान</th></tr></thead>
+            <tbody>
+              <tr><td>प्रथम</td><td><input type="text" id="f13_a_post"></td><td><input type="text" id="f13_a_vac"></td><td><input type="text" id="f13_a_join"></td><td><input type="text" id="f13_a_scale"></td></tr>
+              <tr><td>द्वितीय</td><td><input type="text" id="f13_b_post"></td><td><input type="text" id="f13_b_vac"></td><td><input type="text" id="f13_b_join"></td><td><input type="text" id="f13_b_scale"></td></tr>
+              <tr><td>तृतीय</td><td><input type="text" id="f13_c_post"></td><td><input type="text" id="f13_c_vac"></td><td><input type="text" id="f13_c_join"></td><td><input type="text" id="f13_c_scale"></td></tr>
+            </tbody>
+          </table>
+        </td></tr>
+        <tr><td>14</td><td>सेवा संवर्ग परिवर्तन विवरण</td><td><input type="text" id="f14_change" placeholder="यदि लागू हो"></td></tr>
+        <tr><td>15</td><td>विभागीय जांच/न्यायिक प्रकरण</td><td><textarea id="f15_case" rows="2" placeholder="यदि कोई हो"></textarea></td></tr>
+        <tr><td>16</td><td>गलत वेतन निर्धारण/अधिक भुगतान वसूली</td><td><textarea id="f16_recovery" rows="2" placeholder="यदि कोई हो"></textarea></td></tr>
+        <tr><td>17</td><td>असाधारण अवकाश जिससे वेतन वृद्धि प्रभावित</td><td><textarea id="f17_leave" rows="2" placeholder="यदि कोई हो"></textarea></td></tr>
+        <tr><td>18</td><td>पदोन्नति परित्याग विवरण</td><td><input type="text" id="f18_refuse" placeholder="यदि कोई हो"></td></tr>
+        <tr><td>19</td><td>2 से अधिक संतान (01-06-2002 के पश्चात्) एवं ACP</td><td><textarea id="f19_children" rows="2" placeholder="यदि लागू हो"></textarea></td></tr>
+        <tr><td>20</td><td>2 से अधिक संतान के कारण पदोन्नति/ACP प्रभावित</td><td><textarea id="f20_children_effect" rows="2" placeholder="यदि लागू हो"></textarea></td></tr>
+        <tr><td>21</td><td>अन्य विशेष विवरण</td><td><textarea id="f21_other" rows="2" placeholder="यदि कोई हो"></textarea></td></tr>
+      </tbody>
+    </table>
+
+    <div class="salary-section">
+      <h2>वेतन चार्ट (7th CPC + ACP/MACP स्वतः गणना)</h2>
+      <button class="btn-add-row" onclick="addSalaryRow()" id="btnAddRow" style="display:none;">➕ नई पंक्ति जोड़ें</button>
+      <button class="btn-add-row" onclick="autoGenerateChart()" id="btnAutoChart" style="display:none;background:#e0f0e0;border-color:#1f8a4c;color:#0a4b2b;">⚙️ ऑटो चार्ट (नियुक्ति + पुष्टि दिनांक)</button>
+      <table class="salary-table" id="salaryTable">
+        <thead>
+          <tr>
+            <th style="width:5%;">क्र.</th>
+            <th style="width:28%;">विवरण</th>
+            <th style="width:22%;">दिनांक</th>
+            <th style="width:22%;">वेतन (₹)</th>
+            <th style="width:18%;">टिप्पणी</th>
+            <th style="width:5%;">हटाएँ</th>
+          </tr>
+        </thead>
+        <tbody id="salaryBody"></tbody>
+      </table>
+    </div>
+
+    <div class="signature-area">
+      <div class="sign-box">
+        <strong>विवरण तैयार करने वाले</strong>
+        कर्मिक के हस्ताक्षर<br>
+        नाम: <input type="text" id="sig_prep_name" placeholder="नाम"><br>
+        पद: <input type="text" id="sig_prep_desig" placeholder="पद">
+      </div>
+      <div class="sign-box">
+        <strong>कार्यालयाध्यक्ष</strong>
+        हस्ताक्षर<br>
+        नाम: <input type="text" id="sig_head_name" placeholder="नाम"><br>
+        पद: <input type="text" id="sig_head_desig" placeholder="पद">
+      </div>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+      📄 फॉर्म भरें • प्रिंट/डाउनलोड के लिए तैयार • एडिट/सेव हेतु "Admin" बटन दबाएँ
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="adminLoginModal">
+  <div class="modal-box small">
+    <h3>🔐 Admin Login</h3>
+    <input type="text" id="adminUser" placeholder="Username" autocomplete="off">
+    <input type="password" id="adminPass" placeholder="Password" autocomplete="off">
+    <div class="modal-actions">
+      <button class="btn btn-save" onclick="doAdminLogin()">लॉगिन करें</button>
+      <button class="btn btn-reset" onclick="closeAdminLogin()">रद्द करें</button>
+    </div>
+    <div class="modal-err" id="adminErr"></div>
+    <div style="font-size:.72rem;color:#8a9eb5;margin-top:14px;">Default: admin / admin123</div>
+  </div>
+</div>
+
+<div class="modal" id="excelModal">
+  <div class="modal-box">
+    <h3>📊 Excel / CSV इम्पोर्ट — सभी कर्मचारी</h3>
+    <div class="hint">
+      <b>आवश्यक कॉलम (पहली पंक्ति हेडर):</b><br>
+      <code>नाम | नियुक्ति दिनांक | पुष्टि दिनांक</code><br>
+      <b>वैकल्पिक कॉलम:</b> <code>पदनाम | वेतनमान | सेवा | ACP दिनांक | ACP वेतनमान | MACP दिनांक | MACP वेतनमान</code><br>
+      • दिनांक प्रारूप: <code>YYYY-MM-DD</code> (जैसे 2018-10-01) — Excel में date cell हो तो स्वतः पढ़ा जाएगा<br>
+      • <b>पुष्टि दिनांक</b> = परिवीक्षा/स्थायीकरण पूर्ण होने की दिनांक (क्रम 6 में भरेगा)<br>
+      • <b>वेतनमान</b> खाली हो तो 20800 मान लिया जाएगा<br>
+      • हर कर्मचारी का <b>वेतन चार्ट</b> (वार्षिक वृद्धि + ACP/MACP) स्वतः बनेगा
+    </div>
+    <div class="file-drop" onclick="document.getElementById('excelFile').click()">
+      <div class="icon">📂</div>
+      <div class="txt">Excel (.xlsx/.xls) या CSV फ़ाइल चुनें (क्लिक करें)</div>
+      <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" onchange="handleExcelFile(event)">
+    </div>
+    <div id="excelPreview" style="font-size:.78rem;color:#1a3e6f;margin-top:8px;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-save" onclick="processExcelImport()">✅ इम्पोर्ट करें (स्वतः चार्ट सहित)</button>
+      <button class="btn btn-reset" onclick="closeExcelImport()">रद्द करें</button>
+      <button class="btn btn-word" onclick="downloadExcelTemplate()">⬇️ नमूना Excel टेम्पलेट डाउनलोड</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="bulkModal">
+  <div class="modal-box">
+    <h3>📥 टेक्स्ट (CSV) इम्पोर्ट</h3>
+    <div class="hint">प्रत्येक पंक्ति: <code>नाम, नियुक्ति दिनांक (YYYY-MM-DD), पुष्टि दिनांक (YYYY-MM-DD), वेतनमान, सेवा</code></div>
+    <textarea id="bulkCsv" placeholder="श्री कालूराम मीणा,2018-10-01,2020-10-01,20800,कानिस्टेबल&#10;श्री रामलाल,2019-05-15,2021-05-15,20800,कानिस्टेबल"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-save" onclick="processBulkImport()">✅ इम्पोर्ट करें</button>
+      <button class="btn btn-reset" onclick="closeBulkImport()">रद्द करें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   AUTH
+   ============================================================ */
+const USERS = { admin: 'admin123' };
+let isAdmin = false;
+
+function openAdminLogin() {
+  document.getElementById('adminLoginModal').classList.add('show');
+  document.getElementById('adminUser').value = '';
+  document.getElementById('adminPass').value = '';
+  document.getElementById('adminErr').textContent = '';
+}
+function closeAdminLogin() {
+  document.getElementById('adminLoginModal').classList.remove('show');
+}
+function doAdminLogin() {
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value.trim();
+  if (USERS[u] && USERS[u] === p) {
+    isAdmin = true;
+    closeAdminLogin();
+    enableAdminUI();
+    loadAllEmployees();
+    renderEmpList();
+    loadCurrentEmployee();
+    setStatus('🔓 Admin मोड चालू — कर्मचारी जोड़ें/एडिट करें');
+  } else {
+    document.getElementById('adminErr').textContent = '❌ गलत यूजरनेम या पासवर्ड';
+  }
+}
+function doLogout() {
+  isAdmin = false;
+  disableAdminUI();
+  setStatus('🔒 Admin मोड बंद — फॉर्म भर सकते हैं, प्रिंट/डाउनलोड कर सकते हैं');
+}
+
+function enableAdminUI() {
+  document.getElementById('empListWrap').style.display = 'block';
+  document.getElementById('btnEdit').style.display = 'inline-flex';
+  document.getElementById('btnReset').style.display = 'inline-flex';
+  document.getElementById('btnLogout').style.display = 'inline-flex';
+  document.getElementById('btnAdmin').style.display = 'none';
+  document.getElementById('btnAddRow').style.display = 'inline-flex';
+  document.getElementById('btnAutoChart').style.display = 'inline-flex';
+}
+function disableAdminUI() {
+  document.getElementById('empListWrap').style.display = 'none';
+  document.getElementById('btnEdit').style.display = 'none';
+  document.getElementById('btnSave').style.display = 'none';
+  document.getElementById('btnReset').style.display = 'none';
+  document.getElementById('btnLogout').style.display = 'none';
+  document.getElementById('btnAdmin').style.display = 'inline-flex';
+  document.getElementById('btnAddRow').style.display = 'none';
+  document.getElementById('btnAutoChart').style.display = 'none';
+  document.getElementById('sheet').classList.remove('edit-mode');
+  document.getElementById('sheet').classList.add('view-mode');
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let employees = [];
+let currentEmpId = null;
+let isEditMode = false;
+
+function loadAllEmployees() {
+  try {
+    const raw = localStorage.getItem('salaryChecklistEmployees');
+    if (raw) employees = JSON.parse(raw);
+  } catch (e) { employees = []; }
+  if (!Array.isArray(employees) || employees.length === 0) {
+    employees = [createEmployee('श्री कालूराम मीणा', 'कानि. 210', '2018-10-01', '20800', 'कानिस्टेबल/राजस्थान पुलिस अधीनस्थ सेवा', '2020-10-01')];
+    saveAllEmployees();
+  }
+}
+function saveAllEmployees() {
+  localStorage.setItem('salaryChecklistEmployees', JSON.stringify(employees));
+}
+function createEmployee(name, desig, joinDate, scale, service, confirmDate) {
+  const id = 'emp_' + Date.now() + '_' + Math.random().toString(36).slice(2,6);
+  return {
+    id,
+    name: name || 'नया कर्मचारी',
+    data: {
+      f1_name: name || '',
+      f1_desig: desig || '',
+      f2_date: joinDate || '',
+      f3_type: 'नियमित',
+      f4_date: '',
+      f5_service: service || '',
+      f6_probation: confirmDate || '',
+      f7_leave: '',
+      f8_ext: '',
+      f9_prev: '',
+      f10_scale: scale || '',
+      f11_punish: '',
+      f11_susp: '',
+      f12_a_date: '', f12_a_scale: '',
+      f12_b_date: '', f12_b_scale: '',
+      f12_c_date: '', f12_c_scale: '',
+      f13_a_post: '', f13_a_vac: '', f13_a_join: '', f13_a_scale: '',
+      f13_b_post: '', f13_b_vac: '', f13_b_join: '', f13_b_scale: '',
+      f13_c_post: '', f13_c_vac: '', f13_c_join: '', f13_c_scale: '',
+      f14_change: '', f15_case: '', f16_recovery: '', f17_leave: '',
+      f18_refuse: '', f19_children: '', f20_children_effect: '', f21_other: '',
+      sig_prep_name: '', sig_prep_desig: '',
+      sig_head_name: '', sig_head_desig: '',
+      salaryRows: []
+    }
+  };
+}
+
+/* ============================================================
+   EMPLOYEE LIST
+   ============================================================ */
+function renderEmpList() {
+  const wrap = document.getElementById('empList');
+  wrap.innerHTML = '';
+  employees.forEach(emp => {
+    const chip = document.createElement('span');
+    chip.className = 'emp-chip' + (emp.id === currentEmpId ? ' active' : '');
+    chip.innerHTML = `👤 ${escapeHtml(emp.name)} <span class="del" title="हटाएँ">✕</span>`;
+    chip.onclick = (e) => {
+      if (e.target.classList.contains('del')) {
+        if (confirm(`"${emp.name}" को हटाएँ?`)) {
+          employees = employees.filter(x => x.id !== emp.id);
+          if (currentEmpId === emp.id) currentEmpId = employees[0]?.id || null;
+          saveAllEmployees();
+          renderEmpList();
+          loadCurrentEmployee();
+        }
+        return;
+      }
+      currentEmpId = emp.id;
+      renderEmpList();
+      loadCurrentEmployee();
+    };
+    wrap.appendChild(chip);
+  });
+}
+
+function loadCurrentEmployee() {
+  const emp = employees.find(e => e.id === currentEmpId);
+  if (!emp) return;
+  document.getElementById('empHeaderLine').textContent =
+    `${emp.data.f1_name || emp.name} • ${emp.data.f1_desig || ''}`;
+  document.querySelectorAll('#sheet input, #sheet textarea, #sheet select').forEach(el => {
+    if (el.id && emp.data.hasOwnProperty(el.id)) {
+      el.value = emp.data[el.id] || '';
+    }
+  });
+  const tbody = document.getElementById('salaryBody');
+  tbody.innerHTML = '';
+  (emp.data.salaryRows || []).forEach((row, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${i+1}</td>
+      <td><input type="text" value="${escapeAttr(row.desc)}"></td>
+      <td><input type="date" value="${escapeAttr(row.date)}"></td>
+      <td><input type="text" value="${escapeAttr(row.amount)}"></td>
+      <td><input type="text" value="${escapeAttr(row.note)}"></td>
+      <td><button class="btn-remove-row" onclick="removeSalaryRow(this)">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  setStatus(isAdmin ? '👁️ व्यू मोड — एडिट करने हेतु "एडिट करें" दबाएँ' : '📄 फॉर्म भरें • प्रिंट/डाउनलोड के लिए तैयार');
+}
+
+function escapeHtml(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function escapeAttr(s) {
+  if (s === undefined || s === null) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ============================================================
+   EDIT MODE (Admin only)
+   ============================================================ */
+function toggleEdit() {
+  if (!isAdmin) { openAdminLogin(); return; }
+  isEditMode = !isEditMode;
+  const sheet = document.getElementById('sheet');
+  const btnEdit = document.getElementById('btnEdit');
+  const btnSave = document.getElementById('btnSave');
+  if (isEditMode) {
+    sheet.classList.remove('view-mode');
+    sheet.classList.add('edit-mode');
+    btnEdit.innerHTML = '👁️ व्यू मोड';
+    btnEdit.classList.remove('btn-edit');
+    btnEdit.classList.add('btn-print');
+    btnSave.style.display = 'inline-flex';
+    setStatus('✏️ एडिट मोड चालू — फ़ील्ड बदलें, फिर "सेव करें" दबाएँ');
+  } else {
+    sheet.classList.remove('edit-mode');
+    sheet.classList.add('view-mode');
+    btnEdit.innerHTML = '✏️ एडिट करें';
+    btnEdit.classList.remove('btn-print');
+    btnEdit.classList.add('btn-edit');
+    btnSave.style.display = 'none';
+    setStatus('👁️ व्यू मोड — प्रिंट/डाउनलोड के लिए तैयार');
+  }
+}
+
+/* ============================================================
+   SAVE (Admin only)
+   ============================================================ */
+function saveData() {
+  if (!isAdmin) { openAdminLogin(); return; }
+  const emp = employees.find(e => e.id === currentEmpId);
+  if (!emp) return;
+  emp.data = collectFormData();
+  emp.name = emp.data.f1_name || emp.name;
+  saveAllEmployees();
+  renderEmpList();
+  loadCurrentEmployee();
+  setStatus('✅ डेटा सेव हो गया!');
+  if (isEditMode) toggleEdit();
+}
+
+function collectFormData() {
+  const data = {};
+  document.querySelectorAll('#sheet input, #sheet textarea, #sheet select').forEach(el => {
+    if (el.id) data[el.id] = el.value.trim();
+  });
+  const salaryRows = [];
+  document.querySelectorAll('#salaryBody tr').forEach(tr => {
+    const inputs = tr.querySelectorAll('input');
+    if (inputs.length >= 4) {
+      salaryRows.push({
+        desc: inputs[0]?.value.trim() || '',
+        date: inputs[1]?.value.trim() || '',
+        amount: inputs[2]?.value.trim() || '',
+        note: inputs[3]?.value.trim() || ''
+      });
+    }
+  });
+  data.salaryRows = salaryRows;
+  return data;
+}
+
+/* ============================================================
+   7th CPC + ACP/MACP AUTO CHART (Admin only)
+   ============================================================ */
+function autoGenerateChart() {
+  if (!isAdmin) { openAdminLogin(); return; }
+  const joinDate = document.getElementById('f2_date').value;
+  const confirmDate = document.getElementById('f6_probation').value;
+  if (!joinDate) { alert('कृपया पहले प्रथम नियुक्ति दिनांक भरें (क्रम 2)।'); return; }
+  const startScale = parseFloat(document.getElementById('f10_scale').value.replace(/[^0-9.]/g, '')) || 20800;
+  const acpDate = document.getElementById('f12_a_date').value;
+  const acpScale = parseFloat(document.getElementById('f12_a_scale').value.replace(/[^0-9.]/g, '')) || 0;
+  const macpDate = document.getElementById('f12_b_date').value;
+  const macpScale = parseFloat(document.getElementById('f12_b_scale').value.replace(/[^0-9.]/g, '')) || 0;
+
+  const rows = buildSalaryChart(joinDate, startScale, confirmDate, acpDate, acpScale, macpDate, macpScale);
+  const tbody = document.getElementById('salaryBody');
+  tbody.innerHTML = '';
+  rows.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${i+1}</td>
+      <td><input type="text" value="${escapeAttr(r.desc)}"></td>
+      <td><input type="date" value="${escapeAttr(r.date)}"></td>
+      <td><input type="text" value="${escapeAttr(r.amount)}"></td>
+      <td><input type="text" value="${escapeAttr(r.note)}"></td>
+      <td><button class="btn-remove-row" onclick="removeSalaryRow(this)">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  setStatus('⚙️ 7th CPC + ACP/MACP चार्ट तैयार — "सेव करें" दबाएँ');
+}
+
+/* Core chart builder: joinDate + confirmDate + ACP/MACP */
+function buildSalaryChart(joinDate, startScale, confirmDate, acpDate, acpScale, macpDate, macpScale) {
+  const join = new Date(joinDate);
+  if (isNaN(join)) return [];
+  let currentBasic = startScale;
+  const rows = [];
+
+  // Row 1: initial appointment
+  rows.push({ desc: 'प्रथम नियुक्ति', date: joinDate, amount: currentBasic, note: '—' });
+
+  // Confirmation / probation completion — use provided date, else join + 2 years
+  let confirm = confirmDate ? new Date(confirmDate) : null;
+  if (!confirm || isNaN(confirm)) {
+    confirm = new Date(join);
+    confirm.setFullYear(confirm.getFullYear() + 2);
+  }
+  rows.push({ desc: 'स्थायीकरण / परिवीक्षा पूर्ण', date: toDateInput(confirm), amount: currentBasic, note: '—' });
+
+  // ACP 1st — provided or auto join + 10 years
+  let acp1Date = acpDate ? new Date(acpDate) : null;
+  if (!acp1Date || isNaN(acp1Date)) {
+    acp1Date = new Date(join);
+    acp1Date.setFullYear(acp1Date.getFullYear() + 10);
+  }
+  let acp1Scale = acpScale || Math.round(currentBasic * 1.03 / 100) * 100 + 300;
+  if (acp1Scale < currentBasic) acp1Scale = currentBasic + 300;
+
+  // MACP 2nd — provided or auto join + 20 years
+  let macpDate2 = macpDate ? new Date(macpDate) : null;
+  if (!macpDate2 || isNaN(macpDate2)) {
+    macpDate2 = new Date(join);
+    macpDate2.setFullYear(macpDate2.getFullYear() + 20);
+  }
+  let macpScale2 = macpScale || Math.round(acp1Scale * 1.03 / 100) * 100 + 300;
+  if (macpScale2 < acp1Scale) macpScale2 = acp1Scale + 300;
+
+  // Annual increments: start from year after confirmation, July 1 each year
+  const startYear = confirm.getFullYear() + 1;
+  const endYear = new Date().getFullYear() + 2;
+
+  for (let y = startYear; y <= endYear; y++) {
+    const incDate = new Date(y, 6, 1); // July 1
+    if (incDate < confirm) continue;
+
+    // ACP falls before/at this increment
+    if (acp1Date && incDate >= acp1Date && currentBasic < acp1Scale) {
+      currentBasic = acp1Scale;
+      rows.push({ desc: 'ACP (प्रथम)', date: toDateInput(acp1Date), amount: currentBasic, note: 'ACP स्वीकृत' });
+    }
+    // MACP falls before/at this increment
+    if (macpDate2 && incDate >= macpDate2 && currentBasic < macpScale2) {
+      currentBasic = macpScale2;
+      rows.push({ desc: 'MACP (द्वितीय)', date: toDateInput(macpDate2), amount: currentBasic, note: 'MACP स्वीकृत' });
+    }
+
+    // Annual increment 3% (min 300), round to nearest 100
+    const inc = Math.max(300, Math.round(currentBasic * 0.03 / 100) * 100);
+    currentBasic += inc;
+    rows.push({ desc: 'वार्षिक वेतन वृद्धि', date: toDateInput(incDate), amount: currentBasic, note: `+${inc}` });
+  }
+
+  // If ACP/MACP date falls after last increment, still add
+  if (acp1Date && !rows.some(r => r.desc === 'ACP (प्रथम)')) {
+    rows.push({ desc: 'ACP (प्रथम)', date: toDateInput(acp1Date), amount: acp1Scale, note: 'ACP स्वीकृत' });
+  }
+  if (macpDate2 && !rows.some(r => r.desc === 'MACP (द्वितीय)')) {
+    rows.push({ desc: 'MACP (द्वितीय)', date: toDateInput(macpDate2), amount: macpScale2, note: 'MACP स्वीकृत' });
+  }
+
+  rows.sort((a, b) => new Date(a.date) - new Date(b.date));
+  return rows;
+}
+
+function toDateInput(d) {
+  if (!d || isNaN(d)) return '';
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+/* ============================================================
+   SALARY ROW ADD/REMOVE
+   ============================================================ */
+function addSalaryRow() {
+  if (!isAdmin) { openAdminLogin(); return; }
+  const tbody = document.getElementById('salaryBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td>${tbody.rows.length + 1}</td>
+    <td><input type="text" placeholder="विवरण"></td>
+    <td><input type="date"></td>
+    <td><input type="text" placeholder="राशि"></td>
+    <td><input type="text" placeholder="टिप्पणी"></td>
+    <td><button class="btn-remove-row" onclick="removeSalaryRow(this)">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+  renumberSalaryRows();
+}
+function removeSalaryRow(btn) {
+  if (!isAdmin) { openAdminLogin(); return; }
+  const tbody = document.getElementById('salaryBody');
+  if (tbody.rows.length <= 1) { alert('कम से कम एक पंक्ति आवश्यक है।'); return; }
+  btn.closest('tr').remove();
+  renumberSalaryRows();
+}
+function renumberSalaryRows() {
+  const tbody = document.getElementById('salaryBody');
+  for (let i = 0; i < tbody.rows.length; i++) {
+    tbody.rows[i].cells[0].textContent = i + 1;
+  }
+}
+
+/* ============================================================
+   NEW / RESET (Admin only)
+   ============================================================ */
+function addBlankEmployee() {
+  if (!isAdmin) { openAdminLogin(); return; }
+  const emp = createEmployee('नया कर्मचारी', '', '', '', '', '');
+  employees.push(emp);
+  currentEmpId = emp.id;
+  saveAllEmployees();
+  renderEmpList();
+  loadCurrentEmployee();
+  setStatus('➕ नया खाली फॉर्म जोड़ा गया — एडिट करें और सेव करें');
+}
+
+function resetForm() {
+  if (!isAdmin) { openAdminLogin(); return; }
+  if (!confirm('क्या आप वर्तमान कर्मचारी का डेटा रीसेट करना चाहते हैं?')) return;
+  const emp = employees.find(e => e.id === currentEmpId);
+  if (!emp) return;
+  emp.data = createEmployee('', '', '', '', '', '').data;
+  saveAllEmployees();
+  loadCurrentEmployee();
+  setStatus('🔄 फॉर्म रीसेट हो गया');
+}
+
+function setStatus(msg) {
+  document.getElementById('statusBar').textContent = msg;
+}
+
+/* ============================================================
+   EXCEL / CSV IMPORT (Admin only)
+   Required columns: नाम, नियुक्ति दिनांक, पुष्टि दिनांक
+   ============================================================ */
+let excelRowsCache = [];
+
+function openExcelImport() {
+  if (!isAdmin) { openAdminLogin(); return; }
+  document.getElementById('excelModal').classList.add('show');
+  document.getElementById('excelPreview').textContent = '';
+  excelRowsCache = [];
+  window.__excelHeaders = [];
+}
+function closeExcelImport() {
+  document.getElementById('excelModal').classList.remove('show');
+}
+
+function handleExcelFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = new Uint8Array(e.target.result);
+      const workbook = XLSX.read(data, { type: 'array' });
+      const sheet = workbook.Sheets[workbook.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+      if (rows.length < 2) { alert('फ़ाइल में डेटा नहीं मिला।'); return; }
+      window.__excelHeaders = rows[0].map(h => String(h).trim());
+      excelRowsCache = rows.slice(1).filter(r => r.some(c => String(c).trim() !== ''));
+      document.getElementById('excelPreview').innerHTML =
+        `✅ ${excelRowsCache.length} पंक्तियाँ मिलीं • हेडर: ${window.__excelHeaders.join(', ')}`;
+    } catch (err) {
+      alert('फ़ाइल पढ़ने में त्रुटि: ' + err.message);
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function findCol(headers, keys) {
+  for (let i = 0; i < headers.length; i++) {
+    const h = headers[i].toLowerCase();
+    for (const k of keys) {
+      if (h.includes(k.toLowerCase())) return i;
+    }
+  }
+  return -1;
+}
+
+/* Normalize any date cell to YYYY-MM-DD */
+function normalizeDate(val) {
+  if (val === undefined || val === null || String(val).trim() === '') return '';
+  let s = String(val).trim();
+  // Excel serial number
+  if (/^\d+(\.\d+)?$/.test(s)) {
+    const d = XLSX.SSF.parse_date_code(parseFloat(s));
+    if (d) return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+  }
+  // DD/MM/YYYY or DD-MM-YYYY
+  let m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if (m) {
+    const dd = m[1].padStart(2,'0');
+    const mm = m[2].padStart(2,'0');
+    return `${m[3]}-${mm}-${dd}`;
+  }
+  // YYYY/MM/DD
+  m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+  if (m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  // Already YYYY-MM-DD
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const d = new Date(s);
+  if (!isNaN(d)) return toDateInput(d);
+  return s;
+}
+
+function processExcelImport() {
+  if (!isAdmin) { openAdminLogin(); return; }
+  if (!excelRowsCache.length) { alert('कृपया पहले Excel/CSV फ़ाइल चुनें।'); return; }
+  const headers = window.__excelHeaders || [];
+  const nameCol = findCol(headers, ['नाम', 'name', 'employee']);
+  const joinCol = findCol(headers, ['नियुक्ति', 'joining', 'join', 'appoint']);
+  const confirmCol = findCol(headers, ['पुष्टि', 'स्थायी', 'confirm', 'probation']);
+  const desigCol = findCol(headers, ['पदनाम', 'designation', 'post']);
+  const scaleCol = findCol(headers, ['वेतनमान', 'scale', 'pay', 'basic']);
+  const serviceCol = findCol(headers, ['सेवा', 'service']);
+  const acpDateCol = findCol(headers, ['acp दिनांक', 'acp date', 'acp_date']);
+  const acpScaleCol = findCol(headers, ['acp वेतनमान', 'acp scale', 'acp_scale']);
+  const macpDateCol = findCol(headers, ['macp दिनांक', 'macp date', 'macp_date']);
+  const macpScaleCol = findCol(headers, ['macp वेतनमान', 'macp scale', 'macp_scale']);
+
+  let added = 0, skipped = 0;
+  excelRowsCache.forEach(row => {
+    const get = (i) => (i >= 0 && row[i] !== undefined) ? String(row[i]).trim() : '';
+    const name = get(nameCol) || get(0);
+    if (!name) { skipped++; return; }
+    const desig = get(desigCol);
+    const joinDate = normalizeDate(get(joinCol));
+    const confirmDate = normalizeDate(get(confirmCol));
+    const scale = get(scaleCol);
+    const service = get(serviceCol);
+
+    const emp = createEmployee(name, desig, joinDate, scale, service, confirmDate);
+    emp.data.f12_a_date = normalizeDate(get(acpDateCol));
+    emp.data.f12_a_scale = get(acpScaleCol);
+    emp.data.f12_b_date = normalizeDate(get(macpDateCol));
+    emp.data.f12_b_scale = get(macpScaleCol);
+
+    // Auto-build salary chart from joinDate + confirmDate
+    if (joinDate) {
+      const startScale = parseFloat(String(scale).replace(/[^0-9.]/g, '')) || 20800;
+      const acpScale = parseFloat(emp.data.f12_a_scale.replace(/[^0-9.]/g, '')) || 0;
+      const macpScale = parseFloat(emp.data.f12_b_scale.replace(/[^0-9.]/g, '')) || 0;
+      emp.data.salaryRows = buildSalaryChart(
+        joinDate, startScale, confirmDate,
+        emp.data.f12_a_date, acpScale,
+        emp.data.f12_b_date, macpScale
+      );
+    }
+    employees.push(emp);
+    added++;
+  });
+  if (added > 0) {
+    saveAllEmployees();
+    currentEmpId = employees[employees.length - 1].id;
+    renderEmpList();
+    loadCurrentEmployee();
+    closeExcelImport();
+    setStatus(`✅ ${added} कर्मचारी Excel से इम्पोर्ट • ${skipped} छोड़े गए • स्वतः चार्ट तैयार`);
+  } else {
+    alert('कोई वैध पंक्ति नहीं मिली। कृपया नाम + नियुक्ति दिनांक + पुष्टि दिनांक जाँचें।');
+  }
+}
+
+function downloadExcelTemplate() {
+  const wb = XLSX.utils.book_new();
+  const data = [
+    ['नाम', 'नियुक्ति दिनांक', 'पुष्टि दिनांक', 'पदनाम', 'वेतनमान', 'सेवा', 'ACP दिनांक', 'ACP वेतनमान', 'MACP दिनांक', 'MACP वेतनमान'],
+    ['श्री कालूराम मीणा', '2018-10-01', '2020-10-01', 'कानि. 210', '20800', 'कानिस्टेबल', '', '', '', ''],
+    ['श्री रामलाल', '2019-05-15', '2021-05-15', 'कानि. 215', '20800', 'कानिस्टेबल', '', '', '', '']
+  ];
+  const ws = XLSX.utils.aoa_to_sheet(data);
+  XLSX.utils.book_append_sheet(wb, ws, 'कर्मचारी');
+  XLSX.writeFile(wb, 'वेतन_चेकलिस्ट_टेम्पलेट.xlsx');
+}
+
+/* ============================================================
+   TEXT CSV IMPORT (Admin only)
+   Columns: नाम, नियुक्ति दिनांक, पुष्टि दिनांक, वेतनमान, सेवा
+   ============================================================ */
+function openBulkImport() {
+  if (!isAdmin) { openAdminLogin(); return; }
+  document.getElementById('bulkModal').classList.add('show');
+}
+function closeBulkImport() {
+  document.getElementById('bulkModal').classList.remove('show');
+}
+function processBulkImport() {
+  if (!isAdmin) { openAdminLogin(); return; }
+  const csv = document.getElementById('bulkCsv').value.trim();
+  if (!csv) { alert('कृपया CSV डेटा भरें'); return; }
+  const lines = csv.split('\n').filter(l => l.trim());
+  let added = 0;
+  lines.forEach(line => {
+    const parts = line.split(',').map(s => s.trim());
+    if (parts.length >= 3) {
+      const name = parts[0];
+      const joinDate = normalizeDate(parts[1] || '');
+      const confirmDate = normalizeDate(parts[2] || '');
+      const scale = parts[3] || '';
+      const service = parts[4] || '';
+      const emp = createEmployee(name, '', joinDate, scale, service, confirmDate);
+      if (joinDate) {
+        const startScale = parseFloat(String(scale).replace(/[^0-9.]/g, '')) || 20800;
+        emp.data.salaryRows = buildSalaryChart(joinDate, startScale, confirmDate, '', 0, '', 0);
+      }
+      employees.push(emp);
+      added++;
+    }
+  });
+  if (added > 0) {
+    saveAllEmployees();
+    currentEmpId = employees[employees.length - 1].id;
+    renderEmpList();
+    loadCurrentEmployee();
+    closeBulkImport();
+    setStatus(`✅ ${added} कर्मचारी इम्पोर्ट हो गए (स्वतः चार्ट सहित)`);
+  } else {
+    alert('कोई वैध पंक्ति नहीं मिली।');
+  }
+}
+
+/* ============================================================
+   MS WORD DOWNLOAD — works with current visible form data
+   ============================================================ */
+function downloadWord() {
+  const data = collectFormData();
+  const empName = data.f1_name || 'कर्मचारी';
+  let html = `
+  <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="UTF-8"><title>वेतन निर्धारण चेक लिस्ट</title>
+    <style>
+      @page { size: A4 portrait; margin: 10mm; }
+      body { font-family: 'Noto Sans Devanagari', Arial, sans-serif; font-size: 9.5pt; color: #1f2a36; }
+      h1 { font-size: 14pt; color: #1a3e6f; text-align:center; border-bottom: 2px solid #1a3e6f; padding-bottom: 4px; margin-bottom: 2px; }
+      .sub { text-align:center; font-size: 8.5pt; color:#4a5b6e; margin-bottom: 8px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+      th { background: #1a3e6f; color: #fff; padding: 4px 4px; border: 1px solid #2d5182; font-size: 8.5pt; text-align: left; }
+      td { border: 1px solid #d0d9e4; padding: 3px 4px; font-size: 8.5pt; vertical-align: top; }
+      td:first-child { text-align: center; font-weight: bold; background: #f4f7fb; width: 5%; }
+      td:nth-child(2) { font-weight: 500; background: #fafbfd; width: 40%; }
+      .sub-table th { background: #e8eef6; color: #1a3e6f; font-size: 7.5pt; }
+      .sub-table td { font-size: 7.5pt; padding: 2px 3px; }
+      .salary-table th { background: #1a3e6f; color: #fff; font-size: 8.5pt; text-align: center; }
+      .salary-table td { text-align: center; font-size: 8.5pt; padding: 3px; }
+      .signature-area { margin-top: 20px; border-top: 2px dashed #9aafc9; padding-top: 10px; }
+      .sign-box { display: inline-block; width: 45%; vertical-align: top; font-size: 8.5pt; line-height: 1.9; border-left: 3px solid #1a3e6f; padding-left: 8px; }
+      .sign-box strong { display: block; font-weight: bold; color: #0b2a4a; margin-bottom: 2px; }
+      .value-box { display: inline-block; border-bottom: 1px solid #999; min-width: 120px; padding: 1px 3px; }
+    </style>
+  </head>
+  <body>
+    <h1>वेतन निर्धारण चेक लिस्ट</h1>
+    <div class="sub">स्थापना शाखा द्वारा तैयार की जाने वाली चेक लिस्ट</div>
+  `;
+  html += `<table><thead><tr><th>क्र.</th><th>विवरण</th><th>टिप्पणी</th></tr></thead><tbody>`;
+  const rows = [
+    ['1', 'कर्मिक का नाम एवं वर्तमान पदनाम', `${data.f1_name || ''} , ${data.f1_desig || ''}`],
+    ['2', 'प्रथम नियुक्ति दिनांक', data.f2_date || '—'],
+    ['3', 'नियुक्ति का प्रकार', data.f3_type || '—'],
+    ['4', 'तदर्थ/यूटीबी की स्थिति में नियमित नियुक्ति की दिनांक', data.f4_date || '—'],
+    ['5', 'प्रथम नियुक्ति पर पदनाम एवं सेवा का नाम', data.f5_service || '—'],
+    ['6', 'परिवीक्षा/प्रशिक्षणी अवधि की पूर्णता की दिनांक', data.f6_probation || '—'],
+    ['7', 'परिवीक्षा अवधि में असाधारण अवकाश', data.f7_leave || '—'],
+    ['8', 'असाधारण अवकाश के कारण परिवीक्षा अवधि में वृद्धि', data.f8_ext || '—'],
+    ['9', 'पूर्व सेवा/वेतन संरक्षण विवरण', data.f9_prev || '—'],
+    ['10', 'प्रथम नियुक्ति पर वेतनमान', data.f10_scale || '—'],
+    ['11', 'दंड एवं निलंबन विवरण', `दंड: ${data.f11_punish || '—'} | निलंबन: ${data.f11_susp || '—'}`],
+  ];
+  rows.forEach(r => { html += `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`; });
+
+  html += `<tr><td>12</td><td>स्वीकृत चयनित वेतनमान/ACP/MACP</td><td>`;
+  html += `<table class="sub-table"><thead><tr><th></th><th>स्वीकृत दिनांक</th><th>स्वीकृत वेतनमान</th></tr></thead><tbody>`;
+  ['a','b','c'].forEach((k,i) => {
+    const label = ['प्रथम','द्वितीय','तृतीय'][i];
+    html += `<tr><td>${label}</td><td>${data[`f12_${k}_date`] || '—'}</td><td>${data[`f12_${k}_scale`] || '—'}</td></tr>`;
+  });
+  html += `</tbody></table></td></tr>`;
+
+  html += `<tr><td>13</td><td>पदोन्नति विवरण</td><td>`;
+  html += `<table class="sub-table"><thead><tr><th>पदोन्नति</th><th>पद</th><th>रिक्ति दिनांक</th><th>कार्यग्रहण</th><th>वेतनमान</th></tr></thead><tbody>`;
+  ['a','b','c'].forEach((k,i) => {
+    const label = ['प्रथम','द्वितीय','तृतीय'][i];
+    html += `<tr><td>${label}</td><td>${data[`f13_${k}_post`] || '—'}</td><td>${data[`f13_${k}_vac`] || '—'}</td><td>${data[`f13_${k}_join`] || '—'}</td><td>${data[`f13_${k}_scale`] || '—'}</td></tr>`;
+  });
+  html += `</tbody></table></td></tr>`;
+
+  const restRows = [
+    ['14', 'सेवा संवर्ग परिवर्तन विवरण', data.f14_change || '—'],
+    ['15', 'विभागीय जांच/न्यायिक प्रकरण', data.f15_case || '—'],
+    ['16', 'गलत वेतन निर्धारण/अधिक भुगतान वसूली', data.f16_recovery || '—'],
+    ['17', 'असाधारण अवकाश जिससे वेतन वृद्धि प्रभावित', data.f17_leave || '—'],
+    ['18', 'पदोन्नति परित्याग विवरण', data.f18_refuse || '—'],
+    ['19', '2 से अधिक संतान (01-06-2002 के पश्चात्) एवं ACP', data.f19_children || '—'],
+    ['20', '2 से अधिक संतान के कारण पदोन्नति/ACP प्रभावित', data.f20_children_effect || '—'],
+    ['21', 'अन्य विशेष विवरण', data.f21_other || '—'],
+  ];
+  restRows.forEach(r => { html += `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`; });
+  html += `</tbody></table>`;
+
+  html += `<h2 style="font-size:11pt;color:#1a3e6f;margin-top:14px;">वेतन चार्ट (वार्षिक वेतन वृद्धि + ACP/MACP)</h2>`;
+  html += `<table class="salary-table"><thead><tr><th>क्र.</th><th>विवरण</th><th>दिनांक</th><th>वेतन (₹)</th><th>टिप्पणी</th></tr></thead><tbody>`;
+  (data.salaryRows || []).forEach((row, i) => {
+    html += `<tr><td>${i+1}</td><td>${row.desc || '—'}</td><td>${row.date || '—'}</td><td>${row.amount || '—'}</td><td>${row.note || '—'}</td></tr>`;
+  });
+  html += `</tbody></table>`;
+
+  html += `<div class="signature-area">
+    <div class="sign-box"><strong>विवरण तैयार करने वाले</strong>
+      कर्मिक के हस्ताक्षर<br>
+      नाम: <span class="value-box">${data.sig_prep_name || '________________'}</span><br>
+      पद: <span class="value-box">${data.sig_prep_desig || '________________'}</span>
+    </div>
+    <div class="sign-box"><strong>कार्यालयाध्यक्ष</strong>
+      हस्ताक्षर<br>
+      नाम: <span class="value-box">${data.sig_head_name || '________________'}</span><br>
+      पद: <span class="value-box">${data.sig_head_desig || '________________'}</span>
+    </div>
+  </div>`;
+  html += `</body></html>`;
+
+  const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `वेतन_निर्धारण_चेक_लिस्ट_${empName.replace(/[^\u0900-\u097F\w]/g, '_')}.doc`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  setStatus('⬇️ MS Word फ़ाइल डाउनलोड हो गई (वर्तमान फॉर्म डेटा के साथ)');
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  loadAllEmployees();
+  currentEmpId = employees[0]?.id || null;
+  loadCurrentEmployee();
+  disableAdminUI();
+  setStatus('📄 फॉर्म भरें • प्रिंट/डाउनलोड के लिए तैयार • एडिट/सेव हेतु "Admin" बटन दबाएँ');
+});
+</script>
+</body>
+</html>
