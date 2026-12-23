@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+    <title>Home – Dream Josh</title>
+    <meta name="description" content="Dream Josh – Govt Jobs, Study Notes, Career Guidance" />
+    <meta name="keywords" content="dream josh, govt jobs, rajasthan jobs, study notes, career guidance" />
+    <meta name="theme-color" content="#123c9b" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+    <!-- ============================================================
+         🔍 AUTO SEO LOADER (Admin SEO Settings → apply on page load)
+         ============================================================ -->
+    <script>
+        (function () {
+            // 🔹 इस page का ID – admin में इसी ID से SEO save होती है
+            const PAGE_ID = 'index';
+
+            // 🔹 Fallback SEO (अगर Firestore/localStorage उपलब्ध न हो)
+            const FALLBACK = {
+                title: 'Dream Josh – Govt Jobs, Study Notes & Career Guidance',
+                description: 'Dream Josh – Central & Rajasthan Govt Jobs, Study Notes, Career Guidance. 150+ jobs की पूरी जानकारी। सही जानकारी, सही मार्गदर्शन।',
+                keywords: 'dream josh, govt jobs, rajasthan jobs, central govt jobs, study notes, career guidance, sarkari naukri'
+            };
+
+            function setMeta(attr, name, content) {
+                if (!content) return;
+                let m = document.querySelector(`meta[${attr}="${name}"]`);
+                if (!m) {
+                    m = document.createElement('meta');
+                    m.setAttribute(attr, name);
+                    document.head.appendChild(m);
+                }
+                m.setAttribute('content', content);
+            }
+
+            function applySeo(seo) {
+                if (!seo) return;
+                if (seo.title) {
+                    document.title = seo.title;
+                    setMeta('property', 'og:title', seo.title);
+                    setMeta('name', 'twitter:title', seo.title);
+                    setMeta('name', 'twitter:card', 'summary_large_image');
+                }
+                if (seo.description) {
+                    setMeta('name', 'description', seo.description);
+                    setMeta('property', 'og:description', seo.description);
+                    setMeta('name', 'twitter:description', seo.description);
+                }
+                if (seo.keywords) setMeta('name', 'keywords', seo.keywords);
+                if (seo.canonical) {
+                    let link = document.querySelector('link[rel="canonical"]');
+                    if (!link) {
+                        link = document.createElement('link');
+                        link.rel = 'canonical';
+                        document.head.appendChild(link);
+                    }
+                    link.href = seo.canonical;
+                    setMeta('property', 'og:url', seo.canonical);
+                }
+            }
+
+            // 1️⃣ तुरंत fallback apply करें (no flicker)
+            applySeo(FALLBACK);
+
+            // 2️⃣ localStorage cache से apply करें
+            try {
+                const cached = JSON.parse(localStorage.getItem('dreamjosh_seo_settings') || '{}');
+                if (cached[PAGE_ID]) applySeo(cached[PAGE_ID]);
+            } catch (e) {}
+
+            // 3️⃣ Firestore से latest SEO fetch करें (online होने पर)
+            function fetchSeoFromFirestore() {
+                if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) return;
+                try {
+                    const db = firebase.firestore();
+                    db.collection('dreamjosh').doc('seoSettings').get()
+                        .then(doc => {
+                            if (doc.exists && doc.data().pages && doc.data().pages[PAGE_ID]) {
+                                const seo = doc.data().pages[PAGE_ID];
+                                applySeo(seo);
+                                // localStorage cache update
+                                try {
+                                    const all = JSON.parse(localStorage.getItem('dreamjosh_seo_settings') || '{}');
+                                    all[PAGE_ID] = seo;
+                                    localStorage.setItem('dreamjosh_seo_settings', JSON.stringify(all));
+                                } catch (e) {}
+                            }
+                        })
+                        .catch(() => {});
+                } catch (e) {}
+            }
+
+            // Firebase init होने के बाद fetch करें
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', fetchSeoFromFirestore);
+            } else {
+                fetchSeoFromFirestore();
+            }
+            // Safety: 1s बाद भी try करें (अगर firebase देर से init हो)
+            setTimeout(fetchSeoFromFirestore, 1000);
+        })();
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #eef5ff; --card-bg: #ffffff; --text-color: #172033;
+            --primary-blue: #123c9b; --secondary-blue: #1976d2;
+            --success-green: #16a34a; --warning-red: #d62839;
+            --highlight-bg: #eefaf4; --border-color: #dce5f0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --header-bg: linear-gradient(135deg, #123c9b, #1976d2);
+            --footer-bg: #123c9b; --card-hover: #f4f8ff; --gold: #ffd700;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-top: env(safe-area-inset-top, 0px);
+            --text-light: #6c757d; --secondary: #1a2332;
+            --editor-toolbar-bg: #ffffff;
+            --whatsapp-green: #25D366;
+            --telegram-blue: #0088cc;
+            --youtube-red: #FF0000;
+            --instagram-pink: #E4405F;
+        }
+        .dark-mode {
+            --bg-color: #0a0e1a; --card-bg: #141428; --text-color: #e8e8e8;
+            --text-light: #a0a0b8; --primary-blue: #1a3a8a;
+            --secondary-blue: #2a5ac8; --border-color: #2a2a4a;
+            --shadow-color: rgba(0, 0, 0, 0.3); --footer-bg: #0d1b3e;
+            --card-hover: #1a1a3a; --secondary: #1a1a2e;
+            --editor-toolbar-bg: #141428;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg-color); color: var(--text-color);
+            min-height: 100vh; transition: background 0.3s ease, color 0.3s ease;
+            padding-top: 70px; padding-bottom: 55px;
+        }
+
+        /* ============ OFFLINE BANNER ============ */
+        .offline-banner {
+            position: fixed; top: 60px; left: 0; right: 0; z-index: 1001;
+            background: #d62839; color: #fff; text-align: center;
+            padding: 6px 12px; font-size: 12px; font-weight: 600;
+            display: none; align-items: center; justify-content: center; gap: 6px;
+        }
+        .offline-banner.show { display: flex; }
+
+        /* ============ HEADER ============ */
+        .app-header {
+            background: var(--header-bg); padding: 10px 16px;
+            display: flex; justify-content: space-between; align-items: center;
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            height: 60px; box-shadow: 0 2px 20px var(--shadow-color);
+            padding-top: calc(10px + var(--safe-top));
+        }
+        .app-header .logo {
+            font-size: 20px; font-weight: bold; cursor: pointer;
+            color: #fff; user-select: none;
+            display: flex; align-items: center; gap: 8px;
+            text-decoration: none;
+        }
+        .app-header .logo span { color: var(--gold); }
+        .app-header .header-controls {
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+        .app-header .header-controls .nav-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff; padding: 5px 12px; border-radius: 18px;
+            cursor: pointer; font-size: 12px; font-weight: 600;
+            transition: 0.3s; white-space: nowrap;
+            text-decoration: none;
+            display: inline-flex; align-items: center;
+        }
+        .app-header .header-controls .nav-btn:hover { background: var(--gold); color: #0a0e1a; }
+        .app-header .header-controls .nav-btn.active { background: var(--gold); color: #0a0e1a; }
+        .app-header .header-controls .nav-btn.admin-btn {
+            background: rgba(214, 40, 57, 0.85);
+            border-color: rgba(214, 40, 57, 1);
+        }
+        .app-header .header-controls .nav-btn.admin-btn:hover { background: #d62839; color: #fff; }
+
+        .net-status {
+            display: inline-flex; align-items: center; gap: 4px;
+            font-size: 10px; padding: 3px 8px; border-radius: 10px;
+            background: rgba(255,255,255,0.15); color: #fff;
+        }
+        .net-status.online { background: rgba(22, 163, 74, 0.85); }
+        .net-status.offline { background: rgba(214, 40, 57, 0.85); }
+
+        /* ============ DROPDOWN ============ */
+        .dropdown-wrapper { position: relative; display: inline-block; }
+        .dropdown-wrapper .dropdown-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff; padding: 5px 12px; border-radius: 18px;
+            cursor: pointer; font-size: 12px; font-weight: 600;
+            transition: 0.3s; white-space: nowrap;
+        }
+        .dropdown-wrapper .dropdown-btn:hover { background: var(--gold); color: #0a0e1a; }
+        .dropdown-wrapper .dropdown-btn .arrow { font-size: 10px; margin-left: 3px; }
+        .dropdown-wrapper:hover .dropdown-content,
+        .dropdown-wrapper .dropdown-content.show { display: block; animation: dropdownFade 0.25s ease; }
+        .dropdown-wrapper .dropdown-content {
+            display: none; position: absolute; top: 100%; right: 0; left: auto;
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 12px; box-shadow: 0 8px 30px var(--shadow-color);
+            min-width: 260px; z-index: 1001; padding: 6px 0;
+            max-height: 70vh; overflow-y: auto;
+        }
+        @keyframes dropdownFade {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .dropdown-wrapper .dropdown-content a {
+            display: block; width: 100%; padding: 10px 20px;
+            background: transparent; border: none; text-align: left;
+            font-size: 13px; font-weight: 600; color: var(--text-color);
+            cursor: pointer; transition: 0.2s; text-decoration: none;
+        }
+        .dropdown-wrapper .dropdown-content a:hover { background: var(--card-hover); }
+        .dropdown-wrapper .dropdown-content .dropdown-label {
+            padding: 8px 20px; font-size: 11px; text-transform: uppercase;
+            color: var(--text-color); opacity: 0.4; font-weight: 700;
+        }
+
+        /* ============ MAIN ============ */
+        .main-scroll-area { padding: 16px; }
+        .section-container { max-width: 1200px; margin: 0 auto; }
+
+        /* ============ HOME ============ */
+        .home-original {
+            background: var(--bg-color); color: var(--text-color);
+            border-radius: 16px; overflow: hidden;
+        }
+        .home-original header {
+            background: var(--header-bg); color: white;
+            text-align: center; padding: 20px 20px;
+            border-radius: 16px 16px 0 0;
+        }
+        .home-original header h1 { margin: 0; font-size: 28px; }
+        .home-original header p { margin: 5px 0 0; font-size: 14px; }
+        .home-original header small { font-size: 12px; opacity: 0.8; }
+        .home-original .ticker {
+            margin: 8px auto; max-width: 1100px; padding: 8px 10px;
+            border-radius: 8px; color: white;
+            overflow: hidden; white-space: nowrap;
+        }
+        .home-original .latest { background: #d62839; }
+        .home-original .update { background: #079455; }
+        .home-original .ticker span {
+            display: inline-block; padding-left: 100%;
+            animation: move 18s linear infinite;
+        }
+        @keyframes move {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+        .home-original .container { max-width: 1100px; margin: auto; padding: 12px; }
+        .home-original .home-layout { display: flex; gap: 20px; align-items: flex-start; }
+        .home-original .left-content { flex: 3; }
+        .home-original .right-sidebar { flex: 1; }
+        .home-original .sidebar-box {
+            background: var(--card-bg); border-radius: 10px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            margin-bottom: 12px; overflow: hidden;
+        }
+        .home-original .sidebar-box h3 {
+            margin: 0; padding: 8px 14px;
+            background: var(--secondary-blue); color: #fff; font-size: 13px;
+        }
+        .home-original .notice { height: 140px; overflow: hidden; position: relative; }
+        .home-original .notice ul {
+            padding: 8px 16px; list-style: none;
+            animation: scrollUp 12s linear infinite;
+        }
+        .home-original .notice ul li {
+            padding: 5px 0; font-size: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .home-original .notice ul li:last-child { border-bottom: none; }
+        @keyframes scrollUp {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+        .home-original .notice:hover ul { animation-play-state: paused; }
+
+        /* ============ IMPORTANT FORMS ============ */
+        .home-original .imp-links a {
+            display: block; padding: 6px 14px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--primary-blue); text-decoration: none;
+            font-size: 12px; cursor: pointer;
+        }
+        .home-original .imp-links a:hover { background: var(--card-hover); }
+        .home-original .imp-links .empty-hint {
+            padding: 10px 14px; font-size: 11px; color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* ============ OTHER PAGES SLIDER ============ */
+        .other-pages-box { position: relative; overflow: hidden; }
+        .other-pages-box .ops-viewport { overflow: hidden; padding: 0 22px; }
+        .other-pages-box .ops-track {
+            display: flex; flex-direction: column; gap: 0;
+            transition: transform 0.4s cubic-bezier(.22,.61,.36,1);
+            will-change: transform; touch-action: pan-y; cursor: grab;
+        }
+        .other-pages-box .ops-track.dragging {
+            cursor: grabbing; transition: none; user-select: none;
+        }
+        .other-pages-box .ops-link {
+            display: block; width: 100%; padding: 6px 14px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--primary-blue); text-decoration: none;
+            font-size: 12px; font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            box-sizing: border-box;
+        }
+        .other-pages-box .ops-link:last-child { border-bottom: none; }
+        .other-pages-box .ops-link:hover { background: var(--card-hover); }
+        .other-pages-box .ops-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 18px; height: 18px; border-radius: 50%;
+            border: none; background: var(--secondary-blue); color: #fff;
+            cursor: pointer; font-size: 8px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2); z-index: 3; padding: 0; opacity: 0.9;
+        }
+        .other-pages-box .ops-arrow:hover { background: var(--primary-blue); opacity: 1; }
+        .other-pages-box .ops-arrow:disabled { opacity: 0.25; cursor: not-allowed; }
+        .other-pages-box .ops-arrow.prev { left: 2px; }
+        .other-pages-box .ops-arrow.next { right: 2px; }
+        .other-pages-box .ops-empty {
+            padding: 8px 14px; font-size: 11px;
+            color: var(--text-light); font-style: italic;
+        }
+
+        .home-original .card {
+            background: var(--card-bg); padding: 16px; margin: 8px 0;
+            border-radius: 10px; border-left: 5px solid var(--secondary-blue);
+        }
+        .home-original .card h3 { margin-top: 0; color: var(--primary-blue); font-size: 16px; }
+        .home-original .about-home { line-height: 1.7; font-size: 14px; }
+        .home-original .about-home ul { padding-left: 20px; margin: 6px 0 10px; }
+        .home-original .about-home li { margin: 3px 0; font-size: 13px; }
+        .home-original .about-highlight {
+            margin-top: 12px; padding: 14px;
+            border-left: 4px solid var(--success-green);
+            background: var(--highlight-bg); border-radius: 8px;
+            text-align: center; font-size: 15px;
+        }
+
+        /* ============ SECTIONS ============ */
+        .section-block {
+            background: var(--card-bg); border-radius: 14px;
+            padding: 24px; margin: 20px 0;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+        .section-block .section-header {
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap;
+            gap: 10px; margin-bottom: 16px;
+            padding-bottom: 12px; border-bottom: 2px solid var(--border-color);
+        }
+        .section-block .section-header h2 {
+            font-size: 20px; display: flex; align-items: center; gap: 10px;
+            color: var(--primary-blue);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+        .contact-card {
+            background: var(--bg-color); border-radius: 12px;
+            padding: 18px; text-align: center;
+            border: 1px solid var(--border-color);
+            transition: 0.3s; text-decoration: none; color: inherit; display: block;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary-blue);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+        .contact-card .contact-icon {
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; margin: 0 auto 10px;
+            background: var(--primary-blue); color: #fff;
+        }
+        .contact-card .contact-label {
+            font-size: 12px; color: var(--text-light);
+            font-weight: 600; margin-bottom: 4px;
+        }
+        .contact-card .contact-value {
+            font-size: 14px; font-weight: 700;
+            color: var(--text-color); word-break: break-word;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+        }
+        .social-card {
+            display: flex; align-items: center; gap: 12px;
+            padding: 14px 16px; border-radius: 12px;
+            text-decoration: none; color: #fff;
+            transition: 0.3s; font-weight: 600;
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+        .social-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+        .social-card i { font-size: 24px; }
+        .social-card .social-info { display: flex; flex-direction: column; line-height: 1.3; }
+        .social-card .social-name { font-size: 14px; }
+        .social-card .social-sub { font-size: 10px; opacity: 0.85; font-weight: 500; }
+        .social-card.whatsapp { background: var(--whatsapp-green); }
+        .social-card.telegram { background: var(--telegram-blue); }
+        .social-card.youtube { background: var(--youtube-red); }
+        .social-card.instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .whatsapp-float {
+            position: fixed; bottom: 70px; right: 16px;
+            width: 54px; height: 54px; border-radius: 50%;
+            background: var(--whatsapp-green); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px; z-index: 998;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            cursor: pointer; text-decoration: none;
+            transition: 0.3s; animation: whatsappPulse 2s infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.7);
+        }
+        @keyframes whatsappPulse {
+            0%, 100% { box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5); }
+            50% { box-shadow: 0 6px 30px rgba(37, 211, 102, 0.9); }
+        }
+
+        .pwa-install-btn {
+            position: fixed; bottom: 70px; left: 16px;
+            background: var(--primary-blue); color: #fff;
+            padding: 10px 18px; border-radius: 30px;
+            border: none; cursor: pointer;
+            font-size: 13px; font-weight: 700;
+            display: none; align-items: center; gap: 8px;
+            z-index: 998;
+            box-shadow: 0 6px 20px rgba(18, 60, 155, 0.4);
+            animation: slideUp 0.4s ease;
+        }
+        .pwa-install-btn.show { display: flex; }
+        .pwa-install-btn:hover { background: var(--secondary-blue); transform: translateY(-3px); }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-to-top {
+            position: fixed; bottom: 140px; right: 16px;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: var(--primary-blue); color: #fff;
+            display: none; align-items: center; justify-content: center;
+            font-size: 18px; z-index: 997; cursor: pointer;
+            border: none; box-shadow: 0 4px 15px rgba(18, 60, 155, 0.4);
+            transition: 0.3s;
+        }
+        .back-to-top.show { display: flex; }
+        .back-to-top:hover { background: var(--secondary-blue); transform: translateY(-5px); }
+
+        .app-footer {
+            background: var(--footer-bg); color: #fff;
+            padding: 12px 16px; text-align: center;
+            position: fixed; bottom: 0; left: 0; right: 0;
+            z-index: 999; box-shadow: 0 -2px 15px var(--shadow-color);
+            padding-bottom: calc(12px + var(--safe-bottom));
+        }
+        .app-footer .footer-links {
+            display: flex; justify-content: center;
+            gap: 12px; flex-wrap: wrap; margin-bottom: 6px;
+        }
+        .app-footer .footer-links a {
+            color: rgba(255,255,255,0.85); font-size: 11px;
+            text-decoration: none; cursor: pointer;
+            transition: 0.2s; padding: 3px 8px; border-radius: 6px;
+        }
+        .app-footer .footer-links a:hover { background: rgba(255,215,0,0.2); color: var(--gold); }
+        .app-footer .footer-copy { font-size: 11px; color: rgba(255,255,255,0.6); }
+        .app-footer .footer-copy span { color: var(--gold); }
+
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.6); z-index: 9999;
+            backdrop-filter: blur(6px);
+            align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: var(--card-bg); border-radius: 14px;
+            max-width: 700px; width: 100%;
+            max-height: 85vh; overflow-y: auto;
+            padding: 24px; border: 1px solid var(--border-color);
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-box .modal-header {
+            display: flex; justify-content: space-between;
+            align-items: center; padding-bottom: 12px;
+            margin-bottom: 16px; border-bottom: 2px solid var(--border-color);
+        }
+        .modal-box .modal-header h3 { font-size: 20px; color: var(--primary-blue); }
+        .modal-box .modal-close {
+            background: var(--bg-color); border: 1px solid var(--border-color);
+            width: 32px; height: 32px; border-radius: 50%;
+            cursor: pointer; font-size: 16px;
+            color: var(--text-color);
+            display: flex; align-items: center; justify-content: center;
+            transition: 0.2s;
+        }
+        .modal-box .modal-close:hover { background: var(--warning-red); color: #fff; }
+        .modal-box .modal-content { font-size: 13.5px; line-height: 1.8; color: var(--text-color); }
+        .modal-box .modal-content h4 { color: var(--primary-blue); margin: 16px 0 8px; font-size: 15px; }
+        .modal-box .modal-content p { margin-bottom: 10px; }
+        .modal-box .modal-content ul { padding-left: 24px; margin-bottom: 10px; }
+        .modal-box .modal-content li { margin-bottom: 4px; }
+
+        .toast {
+            position: fixed; bottom: 70px; left: 50%;
+            transform: translateX(-50%); padding: 12px 24px;
+            border-radius: 12px; color: white; font-size: 14px;
+            font-weight: 600; z-index: 99999;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            max-width: 90%; text-align: center;
+            transition: opacity 0.3s ease;
+        }
+        .toast.success { background: #16a34a; }
+        .toast.error { background: #dc3545; }
+        .toast.info { background: #1976d2; }
+
+        @media (max-width: 768px) {
+            .home-original .home-layout { flex-direction: column; }
+            .home-original .left-content, .home-original .right-sidebar { width: 100%; }
+            .home-original header h1 { font-size: 22px; }
+            .main-scroll-area { padding: 10px; }
+            .section-block { padding: 16px; }
+            .section-block .section-header h2 { font-size: 17px; }
+            .contact-grid { grid-template-columns: 1fr 1fr; }
+            .whatsapp-float { width: 48px; height: 48px; font-size: 22px; }
+        }
+        @media (max-width: 480px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .social-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OFFLINE BANNER -->
+    <div class="offline-banner" id="offlineBanner">
+        <i class="fas fa-wifi"></i> आप ऑफ़लाइन हैं — कैश किया गया डेटा दिख रहा है
+    </div>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <a href="index.html" class="logo">
+            🚀 <span>Dream</span>Josh
+        </a>
+        <div class="header-controls" id="dynamicNav"></div>
+    </header>
+
+    <!-- MAIN -->
+    <div class="main-scroll-area">
+        <div class="section-container">
+
+            <!-- HOME PAGE -->
+            <section class="page-view active" id="page-home">
+                <div class="home-original">
+                    <header>
+                        <h1>🚀 DREAM JOSH</h1>
+                        <p>"पढ़ेंगे यहाँ, बढ़ेंगे जहाँ"</p>
+                        <small>Motivation • Study • Govt. Jobs • Career Guide</small>
+                    </header>
+                    <div class="ticker latest"><span>🔥 प्रेरणा • 📚 अध्ययन • 🏛️ सरकारी नौकरी • 🎯 करियर मार्गदर्शन</span></div>
+                    <div class="ticker update"><span>✨ सपने बड़े रखें • मेहनत करते रहें • सफलता आपकी होगी</span></div>
+                    <div class="container">
+                        <div class="home-layout">
+                            <div class="left-content">
+                                <h2>🚀 Dream Josh में आपका स्वागत है</h2>
+                                <div class="card about-home">
+                                    <h3>🌟 Dream Josh के बारे में</h3>
+                                    <p><b>Dream Josh</b> एक educational और career guidance platform है। यहाँ आपको <b>Central Govt., Rajasthan Govt. और Private</b> सेक्टर की <b>150+ नौकरियों</b> की पूरी जानकारी मिलेगी।</p>
+                                    <h3>📚 Dream Josh पर क्या मिलेगा?</h3>
+                                    <ul>
+                                        <li>📖 Study Notes और अध्ययन सामग्री</li>
+                                        <li>🏛️ Govt. Jobs से संबंधित जानकारी</li>
+                                        <li>🎯 Career Guide और Career Options</li>
+                                        <li>📋 हर नौकरी की पूरी डिटेल</li>
+                                    </ul>
+                                    <div class="about-highlight">
+                                        <b>"पढ़ेंगे यहाँ, बढ़ेंगे जहाँ।"</b><br>
+                                        <span>सही जानकारी • सही मार्गदर्शन • निरंतर मेहनत</span>
+                                    </div>
+                                </div>
+
+                                <div id="slidesCarouselContainer" style="margin:16px 0;"></div>
+                            </div>
+
+                            <div class="right-sidebar">
+                                <div class="sidebar-box">
+                                    <h3>📢 Latest Updates</h3>
+                                    <div class="notice" id="latestUpdatesBox">
+                                        <ul id="latestUpdatesList"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="sidebar-box">
+                                    <h3>📋 Important Forms</h3>
+                                    <div class="imp-links" id="impFormsContainer">
+                                        <div class="empty-hint">Loading…</div>
+                                    </div>
+                                </div>
+
+                                <div class="sidebar-box other-pages-box" id="otherPagesBox">
+                                    <h3>🔗 Other Pages</h3>
+                                    <button class="ops-arrow prev" id="opsPrev" aria-label="Previous"><i class="fas fa-chevron-up"></i></button>
+                                    <button class="ops-arrow next" id="opsNext" aria-label="Next"><i class="fas fa-chevron-down"></i></button>
+                                    <div class="ops-viewport">
+                                        <div class="ops-track" id="opsTrack">
+                                            <a class="ops-link ops-empty" href="#">Loading…</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="sidebar-box">
+                                    <h3>📊 Total Jobs</h3>
+                                    <div style="padding:12px 14px;text-align:center;">
+                                        <div style="font-size:26px;font-weight:700;color:var(--primary-blue);" id="totalJobsSidebar">0</div>
+                                        <div style="font-size:11px;color:var(--text-light);">Available Jobs</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT US -->
+            <section class="section-block" id="contactSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-address-book"></i> Contact Us</h2>
+                </div>
+                <div class="contact-grid" id="contactGrid">
+                    <a href="tel:+919999999999" class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-label">📞 Phone</div>
+                        <div class="contact-value">+91 99999 99999</div>
+                    </a>
+                    <a href="mailto:info@dreamjosh.com" class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-label">📧 Email</div>
+                        <div class="contact-value">info@dreamjosh.com</div>
+                    </a>
+                    <a href="https://wa.me/919999999999" target="_blank" class="contact-card">
+                        <div class="contact-icon" style="background:var(--whatsapp-green);">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-label">💬 WhatsApp</div>
+                        <div class="contact-value">Chat Now</div>
+                    </a>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-label">📍 Address</div>
+                        <div class="contact-value">Jaipur, Rajasthan</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOLLOW US -->
+            <section class="section-block">
+                <div class="section-header">
+                    <h2><i class="fas fa-share-alt"></i> Follow Us</h2>
+                </div>
+                <div class="social-grid">
+                    <a href="https://wa.me/919999999999" target="_blank" class="social-card whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <div class="social-info">
+                            <span class="social-name">WhatsApp</span>
+                            <span class="social-sub">Join Channel</span>
+                        </div>
+                    </a>
+                    <a href="https://t.me/dreamjosh" target="_blank" class="social-card telegram">
+                        <i class="fab fa-telegram"></i>
+                        <div class="social-info">
+                            <span class="social-name">Telegram</span>
+                            <span class="social-sub">Join Group</span>
+                        </div>
+                    </a>
+                    <a href="https://youtube.com/@dreamjosh" target="_blank" class="social-card youtube">
+                        <i class="fab fa-youtube"></i>
+                        <div class="social-info">
+                            <span class="social-name">YouTube</span>
+                            <span class="social-sub">Subscribe</span>
+                        </div>
+                    </a>
+                    <a href="https://instagram.com/dreamjosh" target="_blank" class="social-card instagram">
+                        <i class="fab fa-instagram"></i>
+                        <div class="social-info">
+                            <span class="social-name">Instagram</span>
+                            <span class="social-sub">Follow</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-links">
+            <a onclick="openPolicyModal('privacy')">📜 Privacy Policy</a>
+            <a onclick="openPolicyModal('terms')">📄 Terms of Service</a>
+            <a onclick="openPolicyModal('disclaimer')">⚠️ Disclaimer</a>
+            <a href="mailto:info@dreamjosh.com">📧 Contact</a>
+        </div>
+        <div class="footer-copy">
+            © 2026 <span>Dream Josh</span> • Made with ❤️ in India
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/919999999999?text=Hi%20Dream%20Josh%2C%20mujhe%20help%20chahiye"
+       target="_blank" class="whatsapp-float" title="Chat on WhatsApp" id="floatingWhatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- PWA INSTALL -->
+    <button class="pwa-install-btn" id="pwaInstallBtn" onclick="installPWA()">
+        <i class="fas fa-download"></i> Install App
+    </button>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- POLICY MODAL -->
+    <div class="modal-overlay" id="policyModal" onclick="if(event.target===this) closeModal('policyModal')">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="policyTitle">Privacy Policy</h3>
+                <button class="modal-close" onclick="closeModal('policyModal')">&times;</button>
+            </div>
+            <div class="modal-content" id="policyContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 🔥 FIREBASE
+        // ============================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyBlI0IgzkgvoPaTntxfnU8q5CYRwc4sIHM",
+            authDomain: "dreamjosh-7d9ee.firebaseapp.com",
+            projectId: "dreamjosh-7d9ee",
+            storageBucket: "dreamjosh-7d9ee.firebasestorage.app",
+            messagingSenderId: "461367857074",
+            appId: "1:461367857074:web:6cb1e1ffafaf60309c5eab"
+        };
+        let firebaseApp, firebaseDB;
+        try {
+            firebaseApp = firebase.initializeApp(firebaseConfig);
+            firebaseDB = firebase.firestore();
+        } catch (err) { console.error(err); }
+
+        // ============================================================
+        // STATE / DEFAULTS
+        // ============================================================
+        let jobsData = [];
+
+        const DEFAULT_SIDEBAR_LINKS = [
+            { label: '🎯 Career Guide', url: 'career.html' },
+            { label: '🛠️ Services', url: 'services.html' },
+            { label: '📝 Blog', url: 'blog.html' },
+            { label: '📜 RSR', url: 'rsr.html' },
+            { label: '🧰 Tools', url: 'tools.html' },
+            { label: '⚙️ More', url: 'more.html' }
+        ];
+
+        const DEFAULT_IMPORTANT_FORMS = [
+            { label: '🪪 Aadhaar Card', url: '#' },
+            { label: '💳 PAN Card', url: '#' },
+            { label: '🗳️ Voter ID', url: '#' },
+            { label: '🛂 Passport', url: '#' }
+        ];
+
+        const DEFAULT_CONTACT = {
+            phone: '+919999999999',
+            email: 'info@dreamjosh.com',
+            whatsapp: '919999999999',
+            address: 'Jaipur, Rajasthan'
+        };
+
+        const DEFAULT_SOCIAL = {
+            whatsapp: 'https://wa.me/919999999999',
+            telegram: 'https://t.me/dreamjosh',
+            youtube: 'https://youtube.com/@dreamjosh',
+            instagram: 'https://instagram.com/dreamjosh'
+        };
+
+        const LATEST_UPDATES = [
+            '🔴 SSC CGL 2026 Notification जल्दी आ रही है',
+            '🟢 RPSC RAS 2026 की तैयारी शुरू करें',
+            '🔵 REET 2026 के लिए आवेदन प्रक्रिया शुरू',
+            '🟠 Google India में 500+ नई भर्तियाँ',
+            '🟣 UPSC 2026 का नोटिफिकेशन जारी',
+            '🟡 Railway RRB NTPC की तैयारी करें',
+            '🟤 SBI PO 2026 की भर्ती शुरू',
+            '⚫ Rajasthan Police Constable भर्ती',
+            '⚪ IBPS Clerk 2026 Notification',
+            '🔶 State PSC Exams की तैयारी करें'
+        ];
+
+        // ============================================================
+        // NETWORK STATUS (ONLINE/OFFLINE)
+        // ============================================================
+        function updateOnlineStatus() {
+            const banner = document.getElementById('offlineBanner');
+            const nav = document.getElementById('dynamicNav');
+            const isOnline = navigator.onLine;
+
+            if (banner) {
+                if (!isOnline) banner.classList.add('show');
+                else banner.classList.remove('show');
+            }
+
+            const existing = document.getElementById('netStatusIndicator');
+            if (existing) existing.remove();
+
+            const statusEl = document.createElement('span');
+            statusEl.id = 'netStatusIndicator';
+            statusEl.className = 'net-status ' + (isOnline ? 'online' : 'offline');
+            statusEl.innerHTML = isOnline
+                ? '<i class="fas fa-wifi"></i> ऑनलाइन'
+                : '<i class="fas fa-wifi-slash"></i> ऑफ़लाइन';
+
+            if (nav) nav.insertBefore(statusEl, nav.firstChild);
+        }
+
+        window.addEventListener('online', () => {
+            updateOnlineStatus();
+            showToast('✅ इंटरनेट वापस आ गया', 'success');
+        });
+        window.addEventListener('offline', () => {
+            updateOnlineStatus();
+            showToast('⚠️ इंटरनेट बंद — ऑफ़लाइन मोड', 'info');
+        });
+
+        // ============================================================
+        // HEADER NAV
+        // ============================================================
+        function renderNav() {
+            const nav = document.getElementById('dynamicNav');
+            let html = `<a href="index.html" class="nav-btn active">🏠 Home</a>`;
+
+            html += `
+                <div class="dropdown-wrapper" id="govtDropdown">
+                    <button class="dropdown-btn" onclick="toggleDropdownMobile('govt', event)">💼 Jobs <span class="arrow">▾</span></button>
+                    <div class="dropdown-content" id="govtDropdownContent">
+                        <div class="dropdown-label">📂 Select Category</div>
+                        <a href="jobs.html?cat=central">🏛️ Central Govt.</a>
+                        <a href="jobs.html?cat=state">🏜️ Rajasthan Govt.</a>
+                        <a href="jobs.html?cat=private">💼 Private</a>
+                        <a href="jobs.html">📋 All Jobs</a>
+                    </div>
+                </div>
+            `;
+            html += `<a href="career.html" class="nav-btn">🎯 Career</a>`;
+            html += `<a href="more.html" class="nav-btn">⚙️ More</a>`;
+            html += `<a href="services.html" class="nav-btn">🛠️ Services</a>`;
+            html += `<a href="blog.html" class="nav-btn">📝 Blog</a>`;
+            html += `<a href="rsr.html" class="nav-btn">📜 RSR</a>`;
+            html += `<a href="tools.html" class="nav-btn">🛠️ Tools</a>`;
+            html += `<a href="admin.html" class="nav-btn admin-btn">🔐 Admin</a>`;
+
+            nav.innerHTML = html;
+            updateOnlineStatus();
+        }
+
+        function toggleDropdownMobile(name, event) {
+            if (event) event.stopPropagation();
+            const content = document.getElementById(`${name}DropdownContent`);
+            if (content) content.classList.toggle('show');
+        }
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown-wrapper')) {
+                document.querySelectorAll('.dropdown-content').forEach(d => d.classList.remove('show'));
+            }
+        });
+
+        // ============================================================
+        // LATEST UPDATES
+        // ============================================================
+        function initLatestUpdates() {
+            const list = document.getElementById('latestUpdatesList');
+            if (!list) return;
+            const doubled = [...LATEST_UPDATES, ...LATEST_UPDATES];
+            list.innerHTML = doubled.map(txt => `<li>${txt}</li>`).join('');
+        }
+
+        // ============================================================
+        // HELPERS
+        // ============================================================
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        // ============================================================
+        // CONTACT RENDERING
+        // ============================================================
+        function renderContactInfo(contact) {
+            const grid = document.getElementById('contactGrid');
+            if (!grid) return;
+
+            const c = { ...DEFAULT_CONTACT, ...(contact || {}) };
+            const phoneDigits = (c.phone || '').replace(/\D/g, '');
+            const whatsappDigits = (c.whatsapp || c.phone || '').replace(/\D/g, '');
+            const waLink = whatsappDigits ? `https://wa.me/${whatsappDigits}` : '#';
+            const telLink = phoneDigits ? `tel:+${phoneDigits}` : '#';
+            const mailLink = c.email ? `mailto:${c.email}` : '#';
+
+            grid.innerHTML = `
+                <a href="${escapeHtml(telLink)}" class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-label">📞 Phone</div>
+                    <div class="contact-value">${escapeHtml(c.phone || DEFAULT_CONTACT.phone)}</div>
+                </a>
+                <a href="${escapeHtml(mailLink)}" class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-label">📧 Email</div>
+                    <div class="contact-value">${escapeHtml(c.email || DEFAULT_CONTACT.email)}</div>
+                </a>
+                <a href="${escapeHtml(waLink)}" target="_blank" class="contact-card">
+                    <div class="contact-icon" style="background:var(--whatsapp-green);">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="contact-label">💬 WhatsApp</div>
+                    <div class="contact-value">Chat Now</div>
+                </a>
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-label">📍 Address</div>
+                    <div class="contact-value">${escapeHtml(c.address || DEFAULT_CONTACT.address)}</div>
+                </div>
+            `;
+
+            const floatBtn = document.getElementById('floatingWhatsapp');
+            if (floatBtn && whatsappDigits) {
+                floatBtn.href = `https://wa.me/${whatsappDigits}?text=Hi%20Dream%20Josh%2C%20mujhe%20help%20chahiye`;
+            }
+        }
+
+        // ============================================================
+        // CONTACT DATA LOADING
+        // ============================================================
+        function loadContactFromLocal() {
+            try {
+                const raw = localStorage.getItem('dreamjosh_settings');
+                if (!raw) return null;
+                const data = JSON.parse(raw);
+                return data.contact || data;
+            } catch (e) { return null; }
+        }
+
+        async function fetchContactFromFirestore() {
+            if (!firebaseDB) return null;
+            try {
+                const doc = await firebaseDB.collection('dreamjosh').doc('settings').get();
+                if (doc.exists) {
+                    const data = doc.data() || {};
+                    return data.contact || data;
+                }
+            } catch (err) {
+                console.warn('Contact fetch failed:', err);
+            }
+            return null;
+        }
+
+        function subscribeContactRealtime() {
+            if (!firebaseDB) return;
+            try {
+                firebaseDB.collection('dreamjosh').doc('settings')
+                    .onSnapshot(snap => {
+                        if (!snap.exists) return;
+                        const data = snap.data() || {};
+                        const contact = data.contact || data;
+                        try { localStorage.setItem('dreamjosh_settings', JSON.stringify(data)); } catch (e) {}
+                        if (contact && (contact.phone || contact.email || contact.whatsapp || contact.address)) {
+                            renderContactInfo(contact);
+                        }
+                    }, err => console.warn('Contact realtime (offline?):', err));
+            } catch (e) {}
+        }
+
+        async function initContactInfo() {
+            const local = loadContactFromLocal();
+            if (local && (local.phone || local.email || local.whatsapp || local.address)) {
+                renderContactInfo(local);
+            } else {
+                renderContactInfo(DEFAULT_CONTACT);
+            }
+
+            if (navigator.onLine) {
+                const remote = await fetchContactFromFirestore();
+                if (remote && (remote.phone || remote.email || remote.whatsapp || remote.address)) {
+                    renderContactInfo(remote);
+                    try {
+                        const settingsRaw = localStorage.getItem('dreamjosh_settings');
+                        const settings = settingsRaw ? JSON.parse(settingsRaw) : {};
+                        settings.contact = remote;
+                        localStorage.setItem('dreamjosh_settings', JSON.stringify(settings));
+                    } catch (e) {}
+                }
+                subscribeContactRealtime();
+            }
+        }
+
+        // ============================================================
+        // IMPORTANT FORMS
+        // ============================================================
+        function normalizeLinks(links) {
+            return (Array.isArray(links) ? links : [])
+                .map(l => ({
+                    label: (l && l.label ? String(l.label).trim() : ''),
+                    url: (l && l.url ? String(l.url).trim() : '')
+                }))
+                .filter(l => l.label && l.url);
+        }
+
+        function renderImportantForms(links) {
+            const box = document.getElementById('impFormsContainer');
+            if (!box) return;
+            const list = normalizeLinks(links);
+            if (!list.length) {
+                box.innerHTML = '<div class="empty-hint">No links yet. Add them in Admin → Settings → 📋 Important Forms.</div>';
+                return;
+            }
+            box.innerHTML = list.map(l => {
+                const safeUrl = l.url.replace(/^javascript:/i, '#');
+                return `<a href="${escapeHtml(safeUrl)}">${escapeHtml(l.label)}</a>`;
+            }).join('');
+        }
+
+        function loadSettingsFromLocal() {
+            try {
+                const raw = localStorage.getItem('dreamjosh_settings');
+                if (!raw) return null;
+                return JSON.parse(raw);
+            } catch (e) { return null; }
+        }
+
+        async function fetchSettingsFromFirestore() {
+            if (!firebaseDB) return null;
+            try {
+                const doc = await firebaseDB.collection('dreamjosh').doc('settings').get();
+                if (doc.exists) {
+                    const data = doc.data() || {};
+                    try { localStorage.setItem('dreamjosh_settings', JSON.stringify(data)); } catch (e) {}
+                    return data;
+                }
+            } catch (err) {
+                console.warn('Settings fetch failed (offline?):', err);
+            }
+            return null;
+        }
+
+        function subscribeSettingsRealtime() {
+            if (!firebaseDB) return;
+            try {
+                firebaseDB.collection('dreamjosh').doc('settings')
+                    .onSnapshot(snap => {
+                        if (!snap.exists) return;
+                        const data = snap.data() || {};
+                        try { localStorage.setItem('dreamjosh_settings', JSON.stringify(data)); } catch (e) {}
+                        if (Array.isArray(data.importantForms)) renderImportantForms(data.importantForms);
+                        if (Array.isArray(data.sidebarLinks)) renderOps(data.sidebarLinks);
+                        const contact = data.contact || data;
+                        if (contact && (contact.phone || contact.email || contact.whatsapp || contact.address)) {
+                            renderContactInfo(contact);
+                        }
+                    }, err => console.warn('Settings realtime (offline?):', err));
+            } catch (e) {}
+        }
+
+        async function initSettingsDrivenBoxes() {
+            const local = loadSettingsFromLocal();
+            renderImportantForms((local && local.importantForms) || DEFAULT_IMPORTANT_FORMS);
+            renderOps((local && local.sidebarLinks) || DEFAULT_SIDEBAR_LINKS);
+
+            if (navigator.onLine) {
+                const remote = await fetchSettingsFromFirestore();
+                if (remote) {
+                    if (Array.isArray(remote.importantForms)) renderImportantForms(remote.importantForms);
+                    if (Array.isArray(remote.sidebarLinks)) renderOps(remote.sidebarLinks);
+                }
+                subscribeSettingsRealtime();
+            } else {
+                console.log('📴 ऑफ़लाइन मोड: localStorage से सेटिंग्स लोड हुईं');
+            }
+        }
+
+        // ============================================================
+        // OTHER PAGES SLIDER
+        // ============================================================
+        const ops = {
+            track: null, box: null, prevBtn: null, nextBtn: null,
+            items: [], index: 0, pages: 0, perPage: 1, rowHeight: 0,
+            autoTimer: null, autoDelay: 3500,
+            dragging: false, dragStartY: 0, dragStartTranslate: 0
+        };
+
+        function getOpsEls() {
+            ops.track = document.getElementById('opsTrack');
+            ops.box = document.getElementById('otherPagesBox');
+            ops.prevBtn = document.getElementById('opsPrev');
+            ops.nextBtn = document.getElementById('opsNext');
+        }
+
+        function renderOps(links) {
+            getOpsEls();
+            if (!ops.track) return;
+            const list = normalizeLinks(links);
+            ops.items = list;
+            stopOpsAuto();
+
+            if (!list.length) {
+                ops.track.innerHTML = '<a class="ops-link ops-empty" href="#">No links yet</a>';
+                ops.pages = 0; ops.index = 0;
+                updateOpsControls();
+                return;
+            }
+
+            ops.track.innerHTML = list.map(l => {
+                const safeUrl = l.url.replace(/^javascript:/i, '#');
+                return `<a class="ops-link" href="${escapeHtml(safeUrl)}" title="${escapeHtml(l.label)}">${escapeHtml(l.label)}</a>`;
+            }).join('');
+
+            ops.index = 0;
+            ops.track.style.transform = 'translateY(0px)';
+            ops.track.classList.remove('dragging');
+
+            requestAnimationFrame(() => {
+                measureOps();
+                goToOps(0, false);
+                updateOpsControls();
+                startOpsAuto();
+            });
+        }
+
+        function measureOps() {
+            if (!ops.track) return;
+            const first = ops.track.querySelector('.ops-link');
+            if (!first) return;
+            ops.rowHeight = first.getBoundingClientRect().height || 26;
+            const boxH = ops.box ? ops.box.clientHeight : 0;
+            const bodyH = Math.max(0, boxH - 30);
+            ops.perPage = Math.max(1, Math.floor(bodyH / ops.rowHeight));
+            ops.pages = Math.max(1, Math.ceil(ops.items.length / ops.perPage));
+            if (ops.index >= ops.pages) ops.index = ops.pages - 1;
+        }
+
+        function applyOpsTransform(animated = true) {
+            if (!ops.track) return;
+            if (!animated) ops.track.classList.add('dragging');
+            else ops.track.classList.remove('dragging');
+            const translate = -ops.index * ops.perPage * ops.rowHeight;
+            ops.track.style.transform = `translateY(${translate}px)`;
+            if (!animated) {
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    ops.track.classList.remove('dragging');
+                }));
+            }
+        }
+
+        function updateOpsControls() {
+            if (ops.prevBtn) ops.prevBtn.disabled = ops.index <= 0;
+            if (ops.nextBtn) ops.nextBtn.disabled = ops.index >= ops.pages - 1;
+        }
+
+        function goToOps(i, animated = true) {
+            if (!ops.items.length || ops.pages === 0) return;
+            ops.index = Math.max(0, Math.min(i, ops.pages - 1));
+            applyOpsTransform(animated);
+            updateOpsControls();
+        }
+
+        function nextOps() {
+            if (!ops.items.length) return;
+            if (ops.index >= ops.pages - 1) goToOps(0);
+            else goToOps(ops.index + 1);
+        }
+        function prevOps() {
+            if (!ops.items.length) return;
+            if (ops.index <= 0) goToOps(ops.pages - 1);
+            else goToOps(ops.index - 1);
+        }
+
+        function startOpsAuto() {
+            stopOpsAuto();
+            if (ops.pages <= 1) return;
+            ops.autoTimer = setInterval(() => {
+                if (ops.dragging) return;
+                nextOps();
+            }, ops.autoDelay);
+        }
+        function stopOpsAuto() {
+            if (ops.autoTimer) { clearInterval(ops.autoTimer); ops.autoTimer = null; }
+        }
+        function restartOpsAuto() { stopOpsAuto(); startOpsAuto(); }
+
+        function bindOpsDrag() {
+            if (!ops.track) return;
+
+            const onDown = (y) => {
+                if (!ops.items.length) return;
+                ops.dragging = true;
+                ops.dragStartY = y;
+                const t = getComputedStyle(ops.track).transform;
+                const m = t.match(/matrix.*\((.+)\)/);
+                if (m) {
+                    const parts = m[1].split(',').map(s => parseFloat(s.trim()));
+                    ops.dragStartTranslate = parts.length >= 6 ? parts[5] : 0;
+                } else {
+                    ops.dragStartTranslate = -ops.index * ops.perPage * ops.rowHeight;
+                }
+                ops.track.classList.add('dragging');
+                stopOpsAuto();
+            };
+            const onMove = (y, e) => {
+                if (!ops.dragging) return;
+                const dy = y - ops.dragStartY;
+                const next = ops.dragStartTranslate + dy;
+                const minT = -(ops.pages - 1) * ops.perPage * ops.rowHeight;
+                const maxT = 0;
+                let clamped = next;
+                if (next > maxT) clamped = maxT + (next - maxT) * 0.3;
+                if (next < minT) clamped = minT + (next - minT) * 0.3;
+                ops.track.style.transform = `translateY(${clamped}px)`;
+                if (e && e.cancelable) e.preventDefault();
+            };
+            const onUp = (y) => {
+                if (!ops.dragging) return;
+                const dy = y - ops.dragStartY;
+                ops.track.classList.remove('dragging');
+                ops.dragging = false;
+                const threshold = Math.max(18, ops.rowHeight * 0.5);
+                if (dy <= -threshold) goToOps(ops.index + 1);
+                else if (dy >= threshold) goToOps(ops.index - 1);
+                else goToOps(ops.index);
+                restartOpsAuto();
+            };
+
+            ops.track.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return;
+                e.preventDefault();
+                onDown(e.clientY);
+            });
+            window.addEventListener('mousemove', (e) => { if (ops.dragging) onMove(e.clientY, e); });
+            window.addEventListener('mouseup', (e) => { if (ops.dragging) onUp(e.clientY); });
+
+            ops.track.addEventListener('touchstart', (e) => {
+                if (!e.touches || e.touches.length !== 1) return;
+                onDown(e.touches[0].clientY);
+            }, { passive: true });
+            ops.track.addEventListener('touchmove', (e) => {
+                if (!ops.dragging || !e.touches || e.touches.length !== 1) return;
+                onMove(e.touches[0].clientY, e);
+            }, { passive: false });
+            ops.track.addEventListener('touchend', (e) => {
+                if (!ops.dragging) return;
+                const t = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientY : ops.dragStartY;
+                onUp(t);
+            });
+
+            ops.track.addEventListener('click', (e) => {
+                const a = e.target.closest('.ops-link');
+                if (!a) return;
+                if (Math.abs(ops._lastDragDy || 0) > 6) e.preventDefault();
+            });
+            ops.track.addEventListener('mouseup', (e) => {
+                ops._lastDragDy = Math.abs(e.clientY - ops.dragStartY);
+                setTimeout(() => { ops._lastDragDy = 0; }, 300);
+            });
+            ops.track.addEventListener('touchend', (e) => {
+                const t = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientY : ops.dragStartY;
+                ops._lastDragDy = Math.abs(t - ops.dragStartY);
+                setTimeout(() => { ops._lastDragDy = 0; }, 300);
+            });
+
+            ops.prevBtn?.addEventListener('click', () => { prevOps(); restartOpsAuto(); });
+            ops.nextBtn?.addEventListener('click', () => { nextOps(); restartOpsAuto(); });
+
+            ops.box?.addEventListener('mouseenter', stopOpsAuto);
+            ops.box?.addEventListener('mouseleave', startOpsAuto);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stopOpsAuto(); else startOpsAuto();
+            });
+
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    measureOps();
+                    goToOps(Math.min(ops.index, ops.pages - 1));
+                    restartOpsAuto();
+                }, 150);
+            });
+        }
+
+        // ============================================================
+        // MAIN SLIDES CAROUSEL
+        // ============================================================
+        let slideIndex = 0;
+        let slideInterval = null;
+        const SLIDES = [
+            { title: '🚀 Welcome to Dream Josh', description: 'Your ultimate career and study platform' },
+            { title: '📚 Study Materials', description: 'Get access to premium study resources' },
+            { title: '🏛️ Govt. Jobs', description: 'Find the latest government job updates' }
+        ];
+
+        function renderSlidesCarousel() {
+            const container = document.getElementById('slidesCarouselContainer');
+            if (!container) return;
+
+            container.innerHTML = `
+                <div style="position:relative;overflow:hidden;border-radius:12px;background:var(--bg-color);border:1px solid var(--border-color);">
+                    <div id="slideTrack" style="display:flex;transition:transform 0.5s ease;">
+                        ${SLIDES.map((slide) => `
+                            <div style="min-width:100%;padding:20px;text-align:center;background:var(--card-bg);">
+                                <div style="height:160px;background:var(--secondary-blue);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;">🚀</div>
+                                <div style="font-size:18px;font-weight:700;color:var(--primary-blue);margin:8px 0 4px;">${slide.title}</div>
+                                <div style="font-size:13px;color:var(--text-light);">${slide.description}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button onclick="changeSlide(-1)" style="position:absolute;top:50%;left:10px;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 14px;border-radius:50%;cursor:pointer;font-size:18px;">‹</button>
+                    <button onclick="changeSlide(1)" style="position:absolute;top:50%;right:10px;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 14px;border-radius:50%;cursor:pointer;font-size:18px;">›</button>
+                </div>
+            `;
+            updateSlidePosition();
+            startSlideAutoPlay();
+        }
+
+        function updateSlidePosition() {
+            const track = document.getElementById('slideTrack');
+            if (!track) return;
+            const slides = track.querySelectorAll(':scope > div');
+            if (slides.length === 0) return;
+            if (slideIndex >= slides.length) slideIndex = 0;
+            if (slideIndex < 0) slideIndex = slides.length - 1;
+            track.style.transform = `translateX(-${slideIndex * 100}%)`;
+        }
+        function changeSlide(dir) { slideIndex += dir; updateSlidePosition(); }
+        function startSlideAutoPlay() {
+            if (slideInterval) clearInterval(slideInterval);
+            slideInterval = setInterval(() => { slideIndex++; updateSlidePosition(); }, 5000);
+        }
+
+        // ============================================================
+        // POLICY MODAL
+        // ============================================================
+        const POLICY_CONTENT = {
+            privacy: `
+                <h4>Privacy Policy</h4>
+                <p>Dream Josh aapki privacy ko respect karta hai. Yeh policy batati hai ki hum aapki information kaise collect, use aur protect karte hain.</p>
+                <h4>1. Information We Collect</h4>
+                <ul><li>Basic info: Naam, email, phone (agar aap contact karein)</li><li>Usage data: Kaunse pages visit kiye</li><li>Device info: Browser, OS, IP address</li></ul>
+                <h4>2. How We Use Info</h4>
+                <ul><li>Better service dene ke liye</li><li>Job updates bhejne ke liye</li><li>Website improve karne ke liye</li></ul>
+                <h4>3. Data Protection</h4>
+                <p>Hum aapki data ko secure rakhte hain. Kisi third party ko personal info nahi bechte.</p>
+                <h4>4. Contact</h4>
+                <p>Koi sawal ho toh: info@dreamjosh.com</p>
+            `,
+            terms: `
+                <h4>Terms of Service</h4>
+                <p>Dream Josh use karne se pehle in terms ko padhein.</p>
+                <h4>1. Acceptance</h4>
+                <p>Website use karne ka matlab hai ki aap in terms se agree karte hain.</p>
+                <h4>2. Use of Content</h4>
+                <ul><li>Content sirf personal use ke liye hai</li><li>Commercial use ke liye permission chahiye</li></ul>
+                <h4>3. Job Information</h4>
+                <p>Final info official website par check karein. Hum kisi bhi galat info ke liye zimmedar nahi hain.</p>
+                <h4>4. Changes</h4>
+                <p>Hum kabhi bhi terms change kar sakte hain.</p>
+            `,
+            disclaimer: `
+                <h4>Disclaimer</h4>
+                <p>Dream Josh ek educational aur career guidance platform hai.</p>
+                <h4>1. Job Information</h4>
+                <p>Saari job information different sources se collect karte hain. Apply karne se pehle official website par verify karein.</p>
+                <h4>2. No Guarantee</h4>
+                <p>Hum kisi bhi job ki guarantee nahi dete.</p>
+                <h4>3. Third-Party Links</h4>
+                <p>Website par kuch external links hain. Unki content ke liye hum zimmedar nahi hain.</p>
+                <h4>4. Copyright</h4>
+                <p>Kuch content external sources se liya gaya hai. Koi copyright issue ho toh contact karein.</p>
+            `
+        };
+
+        function openPolicyModal(type) {
+            const titles = { privacy: '📜 Privacy Policy', terms: '📄 Terms of Service', disclaimer: '⚠️ Disclaimer' };
+            document.getElementById('policyTitle').textContent = titles[type] || 'Policy';
+            document.getElementById('policyContent').innerHTML = POLICY_CONTENT[type] || '';
+            document.getElementById('policyModal').classList.add('active');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // ============================================================
+        // PWA INSTALL
+        // ============================================================
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            setTimeout(() => document.getElementById('pwaInstallBtn').classList.add('show'), 3000);
+        });
+
+        function installPWA() {
+            if (!deferredPrompt) {
+                showToast('Aapka browser install support nahi karta', 'info');
+                return;
+            }
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(choice => {
+                if (choice.outcome === 'accepted') {
+                    showToast('✅ App install ho gaya!', 'success');
+                    document.getElementById('pwaInstallBtn').classList.remove('show');
+                }
+                deferredPrompt = null;
+            });
+        }
+
+        // ============================================================
+        // BACK TO TOP / TOAST
+        // ============================================================
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTop');
+            if (window.scrollY > 400) btn.classList.add('show');
+            else btn.classList.remove('show');
+        });
+
+        function showToast(msg, type = 'info') {
+            const t = document.createElement('div');
+            t.className = 'toast ' + type;
+            t.textContent = msg;
+            document.body.appendChild(t);
+            setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 2500);
+        }
+
+        // ============================================================
+        // FIREBASE JOBS
+        // ============================================================
+        async function loadJobsFromFirebase() {
+            const tj = document.getElementById('totalJobsSidebar');
+
+            try {
+                const cached = localStorage.getItem('dreamjosh_jobs_cache');
+                if (cached) {
+                    jobsData = JSON.parse(cached);
+                    if (tj) tj.textContent = jobsData.filter(j => j.visibility !== 'private').length + '+';
+                }
+            } catch (e) {}
+
+            if (!firebaseDB || !navigator.onLine) {
+                if (!jobsData.length && tj) tj.textContent = '150+';
+                return;
+            }
+
+            try {
+                const doc = await firebaseDB.collection('dreamjosh').doc('jobsData').get();
+                if (doc.exists && doc.data().jobs) {
+                    jobsData = doc.data().jobs;
+                    try { localStorage.setItem('dreamjosh_jobs_cache', JSON.stringify(jobsData)); } catch (e) {}
+                    if (tj) tj.textContent = jobsData.filter(j => j.visibility !== 'private').length + '+';
+                } else {
+                    if (tj) tj.textContent = '150+';
+                }
+            } catch (err) {
+                console.warn('Jobs fetch failed (offline?):', err);
+                if (tj && !jobsData.length) tj.textContent = '150+';
+            }
+        }
+
+        // ============================================================
+        // SERVICE WORKER REGISTRATION
+        // ============================================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js', { scope: '/' })
+                    .then(registration => {
+                        console.log('✅ Service Worker registered:', registration.scope);
+
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    showToast('नया अपडेट उपलब्ध है, पेज रिफ्रेश करें', 'info');
+                                }
+                            });
+                        });
+                    })
+                    .catch(err => {
+                        console.error('❌ Service Worker registration failed:', err);
+                    });
+
+                let refreshing = false;
+                navigator.serviceWorker.addEventListener('controllerchange', () => {
+                    if (!refreshing) {
+                        refreshing = true;
+                        window.location.reload();
+                    }
+                });
+            });
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            updateOnlineStatus();
+            initLatestUpdates();
+            renderNav();
+            renderSlidesCarousel();
+            getOpsEls();
+            bindOpsDrag();
+            await initContactInfo();
+            await initSettingsDrivenBoxes();
+            await loadJobsFromFirebase();
+            console.log('✅ Home page ready (offline-capable)');
+        });
+
+        window.toggleDropdownMobile = toggleDropdownMobile;
+        window.changeSlide = changeSlide;
+        window.openPolicyModal = openPolicyModal;
+        window.closeModal = closeModal;
+        window.installPWA = installPWA;
+        window.showToast = showToast;
+        window.renderImportantForms = renderImportantForms;
+        window.renderOps = renderOps;
+        window.renderContactInfo = renderContactInfo;
+    </script>
+
+</body>
+</html>
