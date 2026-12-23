@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>राजस्थान कर्मचारी — Final Pay Timeline + Future Hold (सही नियम)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family:'Segoe UI','Noto Sans Devanagari',Arial,sans-serif; background:#eef3f9; margin:0; padding:14px; color:#1f2d3d; }
+  .container { max-width:1900px; margin:auto; }
+  h1 { text-align:center; color:#0b4f8a; font-size:1.12rem; margin:0 0 4px; }
+  .subtitle { text-align:center; color:#5a6b7c; font-size:.72rem; margin-bottom:14px; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 3px 12px rgba(0,0,0,.07); padding:16px 18px; margin-bottom:14px; }
+  .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:9px; }
+  label { display:block; font-weight:600; font-size:.7rem; margin-bottom:4px; color:#243b53; }
+  input,select { width:100%; padding:8px 9px; border:1.5px solid #cbd6e2; border-radius:7px; font-size:.78rem; background:#fbfdff; }
+  input:focus,select:focus { outline:none; border-color:#0b4f8a; box-shadow:0 0 0 3px rgba(11,79,138,.12); }
+  input[readonly] { background:#f1f5f9; color:#475569; font-weight:600; }
+  .btn-row { display:flex; gap:9px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  button { padding:9px 18px; border:none; border-radius:7px; font-size:.78rem; font-weight:600; cursor:pointer; }
+  .btn-primary { background:#0b4f8a; color:#fff; }
+  .btn-primary:hover { background:#093c69; }
+  .btn-green { background:#15803d; color:#fff; }
+  .btn-green:hover { background:#116530; }
+  .btn-secondary { background:#e2e8f0; color:#243b53; }
+  .btn-secondary:hover { background:#cfd9e4; }
+  .btn-danger { background:#dc2626; color:#fff; }
+  .btn-danger:hover { background:#b91c1c; }
+  .btn-punish { background:#7c3aed; color:#fff; }
+  .btn-punish:hover { background:#5b21b6; }
+  .btn-punish-add { background:#f59e0b; color:#fff; }
+  .btn-punish-add:hover { background:#b45309; }
+
+  .punish-panel { border:1.5px dashed #a78bfa; border-radius:10px; background:#faf5ff; padding:12px 14px; margin-top:12px; display:none; }
+  .punish-panel.open { display:block; }
+  .punish-panel h4 { margin:0 0 8px; color:#5b21b6; font-size:.82rem; }
+  .punish-row { display:grid; grid-template-columns:1.1fr .9fr .9fr .9fr 1fr auto; gap:6px; align-items:end; margin-bottom:8px; padding:8px; background:#fff; border:1px solid #e9d5ff; border-radius:8px; }
+  .punish-row label { font-size:.6rem; margin-bottom:2px; }
+  .punish-row input,.punish-row select { padding:6px 7px; font-size:.68rem; }
+  .p-field { display:none; }
+  .p-field.show { display:block; }
+  .punish-list-preview { margin-top:8px; }
+  .punish-list-preview .pchip { display:inline-flex; align-items:center; gap:6px; background:#ede9fe; border:1px solid #c4b5fd; border-radius:999px; padding:3px 10px; font-size:.6rem; color:#5b21b6; font-weight:600; margin:2px 3px 2px 0; }
+
+  .sheet-title { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .sheet-title h3 { margin:0; color:#0b4f8a; font-size:.9rem; }
+  .count-badge { background:#dbeafe; color:#1e40af; padding:3px 11px; border-radius:999px; font-size:.66rem; font-weight:700; }
+  table.vsheet { width:100%; border-collapse:collapse; font-size:.62rem; }
+  table.vsheet th,table.vsheet td { border:1px solid #dbe4ee; padding:6px 7px; vertical-align:top; }
+  table.vsheet thead th { background:#0b4f8a; color:#fff; font-weight:700; font-size:.6rem; text-align:center; position:sticky; top:0; z-index:3; }
+  .emp-block-head { background:#f0f7ff; font-weight:700; color:#0b4f8a; font-size:.7rem; }
+  .inc-list { list-style:none; margin:0; padding:0; }
+  .inc-list li { padding:4px 0; border-bottom:1px dashed #e2e8f0; font-size:.62rem; display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+  .inc-list li:last-child { border-bottom:none; }
+  .inc-date { font-weight:600; color:#1f2d3d; min-width:85px; }
+  .phase-tag { display:inline-block; font-size:.46rem; padding:1px 5px; border-radius:999px; font-weight:700; }
+  .phase-fourth { background:#fce7f3; color:#9d174d; }
+  .phase-fifth { background:#ede9fe; color:#5b21b6; }
+  .phase-six { background:#ffedd5; color:#9a3412; }
+  .phase-sev { background:#dbeafe; color:#1e40af; }
+  .fitment-tag { background:#f0fdf4; color:#166534; font-weight:700; border:1px solid #bbf7d0; border-radius:999px; font-size:.5rem; padding:1px 6px; }
+  .acp-line { background:#f0fdf4; border-left:3px solid #16a34a; padding-left:6px; margin-left:2px; }
+  .acp-line .inc-date { color:#166534; }
+  .acp-line-badge { display:inline-block; font-size:.5rem; padding:2px 6px; border-radius:999px; font-weight:700; background:#dcfce7; color:#166534; }
+  .anomaly-tag { display:inline-block; font-size:.48rem; padding:2px 6px; border-radius:999px; font-weight:700; background:#fef3c7; color:#92400e; border:1px solid #fde68a; }
+  .penalty-tag { display:inline-block; font-size:.48rem; padding:2px 6px; border-radius:999px; font-weight:700; background:#fee2e2; color:#991b1b; border:1px solid #fecaca; }
+  .nocash-tag { display:inline-block; font-size:.48rem; padding:2px 6px; border-radius:999px; font-weight:700; background:#f3f4f6; color:#4b5563; border:1px solid #d1d5db; }
+  .restore-tag { display:inline-block; font-size:.48rem; padding:2px 6px; border-radius:999px; font-weight:700; background:#e0f2fe; color:#075985; border:1px solid #bae6fd; }
+  .year-tag { display:inline-block; font-size:.46rem; padding:1px 6px; border-radius:999px; font-weight:700; background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; }
+  .base-tag { display:inline-block; font-size:.46rem; padding:1px 6px; border-radius:999px; font-weight:700; background:#ede9fe; color:#5b21b6; border:1px solid #ddd6fe; }
+  .pay-inline { display:inline-block; background:#ecfdf5; border:1px solid #bbf7d0; border-radius:6px; padding:1px 6px; font-size:.58rem; color:#166534; font-weight:700; }
+  .lvl-inline { display:inline-block; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:6px; padding:1px 6px; font-size:.56rem; color:#5b21b6; font-weight:600; }
+  .cell-inline { display:inline-block; background:#fff7ed; border:1px solid #fed7aa; border-radius:6px; padding:1px 5px; font-size:.54rem; color:#9a3412; font-weight:600; }
+  .gp-inline { display:inline-block; background:#fdf2f8; border:1px solid #fbcfe8; border-radius:6px; padding:1px 5px; font-size:.54rem; color:#9d174d; font-weight:600; }
+  .penalty-cell { background:#fff5f5; border-left:3px solid #dc2626; padding:4px 6px; border-radius:6px; font-size:.6rem; line-height:1.5; }
+  .penalty-cell .p-title { font-weight:700; color:#991b1b; }
+  .penalty-cell .p-item { margin:3px 0; display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+  .empty-msg { text-align:center; color:#64748b; padding:26px; font-size:.88rem; }
+  .note { font-size:.68rem; color:#64748b; line-height:1.6; margin-top:8px; }
+  .info-strip { background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:8px 12px; font-size:.7rem; color:#1e40af; margin-bottom:12px; line-height:1.6; }
+  @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ccc; } .no-print { display:none !important; } button { display:none !important; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>राजस्थान कर्मचारी — फाइनल टाइमलाइन + फ्यूचर होल्ड (सही नियम)</h1>
+  <div class="subtitle">4th (1 वर्ष) · 5th/6th/7th (2 वर्ष प्रोबेशन) · ACP 9/18/27 (सजा प्रभाव सहित) · 2013 विसंगति</div>
+
+  <div class="info-strip">
+    <b>भविष्य प्रभाव से बन्द:</b> जिस वर्ष (जैसे 01-07-2018) की वृद्धि बंद है, <b>उसी वर्ष की वृद्धि नहीं मिलेगी</b> (पंक्ति पर "🚫 2018 की वृद्धि भविष्य प्रभाव से बंद")। और <b>अगले वर्ष (01-07-2019) की वृद्धि उससे पहले वाले मान्य मूल वेतन (01-07-2017 के बाद का) से आधारित</b> होकर लगेगी।<br>
+    <b>बिना भविष्य प्रभाव से बन्द:</b> जितने वर्ष बंद, उतने वर्ष वृद्धि नहीं, फिर <b>restore</b> पर उसी वर्ष की वृद्धि के साथ बहाली।
+  </div>
+
+  <div class="card no-print">
+    <div class="form-grid">
+      <div><label for="empName">कर्मचारी का नाम *</label><input type="text" id="empName" placeholder="जैसे: श्रीराम वर्मा"></div>
+      <div><label for="policePost">पद *</label>
+        <select id="policePost" onchange="onPostChange()">
+          <option value="">-- पद चुनें --</option>
+          <option value="constable">कांस्टेबल</option>
+          <option value="head_constable">हेड कांस्टेबल</option>
+          <option value="platoon_cmd">प्लाटून कमाण्डर</option>
+          <option value="company_cmd">कम्पनी कमाण्डर</option>
+        </select>
+      </div>
+      <div><label for="joinDate">जॉइनिंग डेट *</label><input type="date" id="joinDate" onchange="updateRecruitInfo()"></div>
+      <div><label>भर्ती वेतनमान (स्वतः)</label><input type="text" id="recruitPayInfo" readonly placeholder="स्वतः"></div>
+      <div><label for="curLevel">वर्तमान लेवल (7th Pay) *</label><select id="curLevel" onchange="onCurLevelChange()"><option value="">-- लेवल चुनें --</option></select></div>
+      <div><label for="curBasic">वर्तमान मूल वेतन (₹) *</label><input type="number" id="curBasic" placeholder="जैसे: 45100" min="0"></div>
+      <div><label>वर्तमान सेल (स्वतः)</label><input type="text" id="curCellInfo" readonly placeholder="स्वतः"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="addEmployee()">＋ कर्मचारी जोड़ें</button>
+      <button class="btn-punish" onclick="togglePunishPanel()">⚖ पनिशमेंट जोड़ें</button>
+      <button class="btn-green" onclick="exportCSV()">⬇ CSV</button>
+      <button class="btn-secondary" onclick="window.print()">🖨 प्रिंट</button>
+      <button class="btn-danger" onclick="clearAll()">🗑 सभी हटाएँ</button>
+    </div>
+
+    <div class="punish-panel" id="punishPanel">
+      <h4>⚖ पनिशमेंट / सजा विवरण (एक से अधिक जोड़ सकते हैं)</h4>
+      <div id="punishRows"></div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn-punish-add" onclick="addPunishRow()">＋ एक और सजा जोड़ें</button>
+        <button class="btn-secondary" onclick="togglePunishPanel()">बंद करें</button>
+      </div>
+      <div class="punish-list-preview" id="punishPreview"></div>
+    </div>
+
+    <div class="note">* भविष्य प्रभाव = उस वर्ष की वृद्धि बंद, अगली वृद्धि पिछले मान्य मूल वेतन से आधार; बिना भविष्य प्रभाव = वर्षों तक बंद + restore।</div>
+  </div>
+
+  <div class="card">
+    <div class="sheet-title">
+      <h3>📋 मुख्य शीट — फाइनल वेतन टाइमलाइन + पनिशमेंट (01-07-2026 तक)</h3>
+      <span class="count-badge" id="countBadge">कुल कर्मचारी: 0</span>
+    </div>
+    <div id="sheetWrap"><p class="empty-msg">अभी कोई कर्मचारी नहीं जोड़ा गया। ऊपर विवरण भरकर "कर्मचारी जोड़ें" दबाएँ।</p></div>
+  </div>
+</div>
+
+<script>
+/* ============ DATES ============ */
+const CALC_END = new Date(2026, 6, 1);
+const FIFTH_PAY_START  = new Date(1996, 8, 1);
+const SIXTH_PAY_START  = new Date(2006, 0, 1);
+const SEVENTH_PAY_START= new Date(2016, 0, 1);
+const ANOMALY_ORDER_DATE = new Date(2017, 9, 30);
+const ANOMALY_EFFECTIVE  = new Date(2013, 6, 1);
+const PROBATION_YEARS = 2;
+
+/* ============ 7th Pay Matrix ============ */
+const LEVEL_MATRIX = {
+  1:[17700,18200,18700,19300,19900,20500,21100,21700,22400,23100,23800,24500,25200,26000,26800,27600,28400,29300,30200,31100,32000,33000,34000,35000,36100,37200,38300,39400,40600,41800,43100,44400,45700,47100,48500,50000,51500,53000,54600,56200],
+  2:[17900,18400,19000,19600,20200,20800,21400,22000,22700,23400,24100,24800,25500,26300,27100,27900,28700,29600,30500,31400,32300,33300,34300,35300,36400,37500,38600,39800,41000,42200,43500,44800,46100,47500,48900,50400,51900,53500,55100,56800],
+  3:[18200,18700,19300,19900,20500,21100,21700,22400,23100,23800,24500,25200,26000,26800,27600,28400,29300,30200,31100,32000,33000,34000,35000,36100,37200,38300,39400,40600,41800,43100,44400,45700,47100,48500,50000,51500,53000,54600,56200,57900],
+  4:[19200,19800,20400,21000,21600,22200,22900,23600,24300,25000,25800,26600,27400,28200,29000,29900,30800,31700,32700,33700,34700,35700,36800,37900,39000,40200,41400,42600,43900,45200,46600,48000,49400,50900,52400,54000,55600,57300,59000,60800],
+  5:[20800,21400,22000,22700,23400,24100,24800,25500,26300,27100,27900,28700,29600,30500,31400,32300,33300,34300,35300,36400,37500,38600,39800,41000,42200,43500,44800,46100,47500,48900,50400,51900,53500,55100,56800,58500,60300,62100,64000,65900],
+  6:[21500,22100,22800,23500,24200,24900,25600,26400,27200,28000,28800,29700,30600,31500,32400,33400,34400,35400,36500,37600,38700,39900,41100,42300,43600,44900,46200,47600,49000,50500,52000,53600,55200,56900,58600,60400,62200,64100,66000,68000],
+  7:[22400,23100,23800,24500,25200,26000,26800,27600,28400,29300,30200,31100,32000,33000,34000,35000,36100,37200,38300,39400,40600,41800,43100,44400,45700,47100,48500,50000,51500,53000,54600,56200,57900,59600,61400,63200,65100,67100,69100,71200],
+  8:[26300,27100,27900,28700,29600,30500,31400,32300,33300,34300,35300,36400,37500,38600,39800,41000,42200,43500,44800,46100,47500,48900,50400,51900,53500,55100,56800,58500,60300,62100,64000,65900,67900,69900,72000,74200,76400,78700,81100,83500],
+  9:[28700,29600,30500,31400,32300,33300,34300,35300,36400,37500,38600,39800,41000,42200,43500,44800,46100,47500,48900,50400,51900,53500,55100,56800,58500,60300,62100,64000,65900,67900,69900,72000,74200,76400,78700,81100,83500,86000,88600,91300],
+  10:[33800,34800,35800,36900,38000,39100,40300,41500,42700,44000,45300,46700,48100,49500,51000,52500,54100,55700,57400,59100,60900,62700,64600,66500,68500,70600,72700,74900,77100,79400,81800,84300,86800,89400,92100,94900,97700,100600,103600,106700],
+  11:[37800,38900,40100,41300,42500,43800,45100,46500,47900,49300,50800,52300,53900,55500,57200,58900,60700,62500,64400,66300,68300,70300,72400,74600,76800,79100,81500,83900,86400,89000,91700,94500,97300,100200,103200,106300,109500,112800,116200,119700],
+  12:[44300,45600,47000,48400,49900,51400,52900,54500,56100,57800,59500,61300,63100,65000,67000,69000,71100,73200,75400,77700,80000,82400,84900,87400,90000,92700,95500,98400,101400,104400,107500,110700,114000,117400,120900,124500,128200,132000,136000,140100],
+  13:[53100,54700,56300,58000,59700,61500,63300,65200,67200,69200,71300,73400,75600,77900,80200,82600,85100,87700,90300,93000,95800,98700,101700,104800,107900,111100,114400,117800,121300,124900,128600,132500,136500,140600,144800,149100,153600,158200,162900,167800],
+  14:[56100,57800,59500,61300,63100,65000,67000,69000,71100,73200,75400,77700,80000,82400,84900,87400,90000,92700,95500,98400,101400,104400,107500,110700,114000,117400,120900,124500,128200,132000,136000,140100,144300,148600,153100,157700,162400,167300,172300,177500],
+  15:[60700,62500,64400,66300,68300,70300,72400,74600,76800,79100,81500,83900,86400,89000,91700,94500,97300,100200,103200,106300,109500,112800,116200,119700,123300,127000,130800,134700,138700,142900,147200,151600,156100,160800,165600,170600,175700,181000,186400,192000],
+  16:[67300,69300,71400,73500,75700,78000,80300,82700,85200,87800,90400,93100,95900,98800,101800,104900,108000,111200,114500,117900,121400,125000,128800,132700,136700,140800,145000,149400,153900,158500,163300,168200,173200,178400,183800,189300,195000,200000,205400,211000],
+  17:[71000,73100,75300,77600,79900,82300,84800,87300,89900,92600,95400,98300,101200,104200,107300,110500,113800,117200,120700,124300,128000,131800,135800,139900,144100,148400,152900,157500,162200,167100,172100,177300,182600,188100,193700,199500,205400,211500,217800,224300],
+  18:[75300,77600,79900,82300,84800,87300,89900,92600,95400,98300,101200,104200,107300,110500,113800,117200,120700,124300,128000,131800,135800,139900,144100,148400,152900,157500,162200,167100,172100,177300,182600,188100,193700,199500,205400,211500,217800,224300,231000,237900],
+  19:[79900,82300,84800,87300,89900,92600,95400,98300,101200,104200,107300,110500,113800,117200,120700,124300,128000,131800,135800,139900,144100,148400,152900,157500,162200,167100,172100,177300,182600,188100,193700,199500,205400,211500,217800,224300,231000,237900,245000,252400],
+  20:[88900,91600,94300,97100,100000,103000,106100,109300,112600,116000,119500,123100,126800,130600,134500,138500,142700,147000,151400,155900,160600,165400,170400,175500,180800,186200,191800,197600,203500,209600,215900,222400,229100,236000,243100,250400,257900,265600,273600,281800],
+  21:[123100,126800,130600,134500,138500,142700,147000,151400,155900,160600,165400,170400,175500,180800,186200,191800,197600,203500,209600,215900,222400,229100,236000,243100,250400,257900,265600,273600,281800,290300,299000,308000,317200,326700,336500,346600,357000,367700,378700,390100],
+  22:[129700,133600,137600,141700,146000,150400,154900,159500,164300,169200,174300,179500,184900,190400,196100,202000,208100,214300,220700,227300,234100,241100,248300,255700,263400,271300,279400,287800,296400,305300,314500,323900,333600,343600,353900,364500,375400,386700,398300,410200],
+  23:[145800,150200,154700,159300,164100,169000,174100,179300,184700,190200,195900,201800,207900,214100,220500,227100,233900,240900,248100,255500,263200,271100,279200,287600,296200,305100,314300,323700,333400,343400,353700,364300,375200,386500,398100,410000,422300,435000,448100,461500],
+  24:[148800,153300,157900,162600,167500,172500,177700,183000,188500,194200,200000,206000,212200,218600,225200,232000,239000,246200,253600,261200,269000,277100,285400,294000,302800,311900,321300,330900,340800,351000,361500,372300,383500,395000,406900,419100,431700,444700,458000,471700]
+};
+
+const FOURTH_CONSTABLE_STAGES = [825,840,855,870,885,900,920,940,960,980,1000,1020,1040,1060,1080,1100,1120,1140,1160,1180,1200,1225,1250,1275,1300,1325,1350];
+
+const GP_DATA = {
+  '1700-2':{level:1,s4:{min:750,max:1150,inc:25},pb5:2550,gp5:1700,gp6:1800,min6:5200},
+  '1750-3':{level:2,s4:{min:775,max:1200,inc:25},pb5:2600,gp5:1750,gp6:1900,min6:5200},
+  '1900-4':{level:3,s4:{min:800,max:1200,inc:25},pb5:2650,gp5:1900,gp6:2000,min6:5200},
+  '2000-5':{level:4,s4:{min:850,max:1300,inc:25},pb5:2700,gp5:2000,gp6:2400,min6:5200},
+  '2400-9':{level:5,s4:{min:950,max:1400,inc:25},pb5:2750,gp5:2400,gp6:2800,min6:5200},
+  '2400-9A':{level:6,s4:{min:950,max:1400,inc:25},pb5:2750,gp5:2400,gp6:2800,min6:5200},
+  '2400-9B':{level:7,s4:{min:950,max:1400,inc:25},pb5:2750,gp5:2400,gp6:2800,min6:5200},
+  '2800-10':{level:8,s4:{min:1000,max:1500,inc:25},pb5:2800,gp5:2800,gp6:3600,min6:5200},
+  '2800-10A':{level:9,s4:{min:1000,max:1500,inc:25},pb5:2800,gp5:2800,gp6:3600,min6:5200},
+  '3600-11':{level:10,s4:{min:1100,max:1600,inc:25},pb5:3200,gp5:3600,gp6:3600,min6:5200},
+  '4200-12':{level:11,s4:{min:1200,max:1800,inc:25},pb5:3600,gp5:4200,gp6:4200,min6:9300},
+  '4800-14':{level:12,s4:{min:1300,max:1900,inc:25},pb5:4000,gp5:4800,gp6:4800,min6:9300},
+  '5400-15':{level:13,s4:{min:1400,max:2000,inc:25},pb5:4400,gp5:5400,gp6:5400,min6:9300}
+};
+
+const POLICE_POSTS = {
+  'constable':{label:'कांस्टेबल',gpKey:'2400-9',fourthScale:'825-1350',initialPay4:855,stageMatrix:FOURTH_CONSTABLE_STAGES},
+  'head_constable':{label:'हेड कांस्टेबल',gpKey:'2400-9',fourthScale:'880-1680',initialPay4:950},
+  'platoon_cmd':{label:'प्लाटून कमाण्डर',gpKey:'4200-12',fourthScale:'1160-2360',initialPay4:1400},
+  'company_cmd':{label:'कम्पनी कमाण्डर',gpKey:'5400-15',fourthScale:'1490-3050',initialPay4:2000}
+};
+
+const ACP_EQUIVALENT_LEVEL={'2400-9':5,'2400-9A':5,'2400-9B':5,'2800-10':8,'2800-10A':8};
+function effectiveLevelForACP(gpKey,declaredLevel){return ACP_EQUIVALENT_LEVEL[gpKey]||declaredLevel;}
+const ACP_LEVEL_UP=1;
+let employees=[];
+
+/* ============ HELPERS ============ */
+function fmt(d){return d?new Date(d).toLocaleDateString('hi-IN',{day:'2-digit',month:'short',year:'numeric'}):'—';}
+function parseDate(s){return s?new Date(s+'T00:00:00'):null;}
+function isLeap(y){return (y%4===0&&y%100!==0)||(y%400===0);}
+function daysInMonth(y,m){return [31,isLeap(y)?29:28,31,30,31,30,31,31,30,31,30,31][m];}
+function addYearsClamped(d,n){const y=d.getFullYear()+n,m=d.getMonth();const day=Math.min(d.getDate(),daysInMonth(y,m));return new Date(y,m,day);}
+function getMatrix(l){return LEVEL_MATRIX[l]||LEVEL_MATRIX[1];}
+function firstCell(l){return getMatrix(l)[0];}
+function findCellGE(l,amt){const m=getMatrix(l);for(let i=0;i<m.length;i++)if(m[i]>=amt)return i;return m.length-1;}
+function phaseForDate(d){if(d<FIFTH_PAY_START)return'fourth';if(d<SIXTH_PAY_START)return'fifth';if(d<SEVENTH_PAY_START)return'sixth';return'seventh';}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ============ PUNISHMENT TYPES ============ */
+const PUNISH_TYPES = [
+  { key:'future_hold',  label:'वेतन वृद्धि भविष्य प्रभाव से बन्द (उस वर्ष बंद, अगली वृद्धि पिछले मूल वेतन से आधार)' },
+  { key:'period_hold',  label:'वेतन वृद्धि बिना भविष्य प्रभाव से बन्द (वर्षों तक बंद + restore)' },
+  { key:'censure',      label:'परिनिन्दा (Censure)' },
+  { key:'other',        label:'अन्य सजा जिससे वेतन पर प्रभाव पड़े' }
+];
+
+/* ============ DYNAMIC PUNISHMENT PANEL ============ */
+function togglePunishPanel(){
+  const p=document.getElementById('punishPanel');
+  p.classList.toggle('open');
+  if(p.classList.contains('open') && document.getElementById('punishRows').children.length===0){
+    addPunishRow();
+  }
+}
+
+function addPunishRow(){
+  const wrap=document.getElementById('punishRows');
+  const row=document.createElement('div');
+  row.className='punish-row';
+  row.innerHTML=`
+    <div><label>सजा का प्रकार</label>
+      <select class="p-type" onchange="onPunishTypeChange(this)">
+        ${PUNISH_TYPES.map(t=>`<option value="${t.key}">${t.label}</option>`).join('')}
+      </select>
+    </div>
+    <div class="p-field p-start"><label>प्रभाव आरंभ (तिथि/वर्ष)</label><input type="date" class="p-start-input"></div>
+    <div class="p-field p-end"><label>अंत तिथि (अन्य सजा हेतु)</label><input type="date" class="p-end-input"></div>
+    <div class="p-field p-years"><label>कितने वर्ष बंद (संख्या)</label><input type="number" class="p-years-input" min="0" max="10" placeholder="जैसे: 1"></div>
+    <div class="p-field p-restore"><label>रिस्टोर तिथि</label><input type="date" class="p-restore-input"></div>
+    <div class="p-field p-cash"><label>वृद्धि पर नगद लाभ?</label>
+      <select class="p-nocash-input">
+        <option value="nocash">बिना नगद लाभ (No Cash)</option>
+        <option value="cash">नगद लाभ सहित</option>
+      </select>
+    </div>
+    <div class="p-field p-acp"><label>ACP पर प्रभाव?</label>
+      <select class="p-acp-input">
+        <option value="no">नहीं — ACP सामान्य मिलेगा</option>
+        <option value="yes">हाँ — ACP भी बंद</option>
+      </select>
+    </div>
+    <div><button class="btn-secondary" style="padding:6px 10px;" onclick="removePunishRow(this)">✕</button></div>
+  `;
+  wrap.appendChild(row);
+  onPunishTypeChange(row.querySelector('.p-type'));
+}
+
+function onPunishTypeChange(sel){
+  const row=sel.closest('.punish-row');
+  const type=sel.value;
+  row.querySelectorAll('.p-field').forEach(f=>f.classList.remove('show'));
+  if(type!=='censure'){
+    row.querySelector('.p-start').classList.add('show');
+    row.querySelector('.p-acp').classList.add('show');
+  }
+  if(type==='future_hold'){
+    row.querySelector('.p-cash').classList.add('show');
+  } else if(type==='period_hold'){
+    row.querySelector('.p-years').classList.add('show');
+    row.querySelector('.p-restore').classList.add('show');
+    row.querySelector('.p-cash').classList.add('show');
+    const yInput=row.querySelector('.p-years-input');
+    const sInput=row.querySelector('.p-start-input');
+    const rInput=row.querySelector('.p-restore-input');
+    const recalc=()=>{
+      const yrs=parseInt(yInput.value||'0',10);
+      const s=parseDate(sInput.value);
+      if(yrs>0 && s){ rInput.value = toDateInputValue(addYearsClamped(s,yrs)); }
+    };
+    yInput.oninput=recalc;
+    sInput.onchange=recalc;
+  } else if(type==='other'){
+    row.querySelector('.p-end').classList.add('show');
+    row.querySelector('.p-cash').classList.add('show');
+  }
+  renderPunishPreview();
+}
+
+function toDateInputValue(d){
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function removePunishRow(btn){
+  btn.closest('.punish-row').remove();
+  renderPunishPreview();
+}
+
+function collectPunishmentsFromUI(){
+  const rows=document.querySelectorAll('#punishRows .punish-row');
+  const list=[];
+  rows.forEach(row=>{
+    const type=row.querySelector('.p-type').value;
+    const startStr=row.querySelector('.p-start-input')?.value||'';
+    const endStr=row.querySelector('.p-end-input')?.value||'';
+    const yearsStr=row.querySelector('.p-years-input')?.value||'';
+    const restoreStr=row.querySelector('.p-restore-input')?.value||'';
+    const nocashSel=row.querySelector('.p-nocash-input');
+    const nocash = nocashSel ? nocashSel.value==='nocash' : false;
+    const acpSel=row.querySelector('.p-acp-input');
+    const acpEffect = acpSel ? acpSel.value==='yes' : false;
+
+    if(type!=='censure' && !startStr) return;
+    const start = startStr ? parseDate(startStr) : null;
+    let end=null, years=0, restore=null;
+    if(type==='period_hold'){
+      years = parseInt(yearsStr||'1',10);
+      restore = restoreStr ? parseDate(restoreStr) : (start ? addYearsClamped(start,years) : null);
+      end = restore;
+    } else if(type==='future_hold'){
+      end = null; restore = null;
+    } else if(type==='other'){
+      end = endStr ? parseDate(endStr) : null;
+    }
+    list.push({ type, start, end, years, restore, nocash, acpEffect });
+  });
+  return list;
+}
+
+function renderPunishPreview(){
+  const list=collectPunishmentsFromUI();
+  const prev=document.getElementById('punishPreview');
+  if(list.length===0){ prev.innerHTML=''; return; }
+  prev.innerHTML = list.map((p,i)=>{
+    const typ=PUNISH_TYPES.find(t=>t.key===p.type)?.label||p.type;
+    let dur='';
+    if(p.type==='censure') dur='(केवल दर्ज)';
+    else if(p.type==='future_hold') dur=`${fmt(p.start)} से — उस वर्ष बंद, अगली वृद्धि पिछले मूल वेतन से आधार`;
+    else if(p.type==='period_hold') dur=`${p.years||1} वर्ष — restore: ${fmt(p.restore)}`;
+    else if(p.end) dur=`${fmt(p.start)} से ${fmt(p.end)} तक`;
+    else dur=`${fmt(p.start)} से`;
+    const nc = p.nocash && p.type!=='censure' ? ' — बिना नगद' : '';
+    const acp = p.acpEffect && p.type!=='censure' ? ' — ACP भी बंद' : '';
+    return `<span class="pchip">${i+1}. ${typ} — ${dur}${nc}${acp}</span>`;
+  }).join('');
+}
+
+/* ============ 4th Pay Next Stage ============ */
+function nextFourthStage(gpKey,currentBasic,postKey){
+  const p=postKey?POLICE_POSTS[postKey]:null;
+  if(p&&p.stageMatrix){const arr=p.stageMatrix;for(let i=0;i<arr.length;i++)if(arr[i]>currentBasic)return arr[i];return arr[arr.length-1];}
+  const d=GP_DATA[gpKey]||GP_DATA['2400-9'];
+  return Math.min(currentBasic+d.s4.inc,d.s4.max);
+}
+function fitmentToFifth(d,prevBasic){const da=Math.round(prevBasic*1.48);const ir1=100,ir2=100;const benefit=Math.round(prevBasic*0.40);const total=prevBasic+da+ir1+ir2+benefit;const minFifth=d.pb5+d.gp5;const rounded=Math.ceil(total/50)*50+10;return{total,fitBasic:Math.max(minFifth,rounded)};}
+function fitmentToSixth(d,prevBasic){const multiplied=Math.round(prevBasic*1.86+d.gp6);const minSixth=d.min6+d.gp6;return{total:multiplied,fitBasic:Math.max(minSixth,multiplied)};}
+function fitmentToSeventh(level,prevBasic){const m=getMatrix(level);const idx=findCellGE(level,prevBasic);return{level,cell:idx+1,basic:m[idx]};}
+function anomalyEntryPayFix(join,gpKey,basic){
+  if(join>=ANOMALY_EFFECTIVE&&join<=ANOMALY_ORDER_DATE){
+    const d=GP_DATA[gpKey]||GP_DATA['2400-9'];
+    const lvl=effectiveLevelForACP(gpKey,d.level);
+    const minSixth=d.min6+d.gp6;
+    return{adjusted:Math.max(basic,minSixth),applied:true,level:lvl};
+  }
+  return{adjusted:basic,applied:false,level:null};
+}
+
+function isProbationApplicable(join){return !(join<FIFTH_PAY_START);}
+function getFirstIncrementDate(join){
+  if(join<FIFTH_PAY_START)return addYearsClamped(join,1);
+  return addYearsClamped(join,PROBATION_YEARS);
+}
+function incrementDateForYear(join,year){
+  const phase=phaseForDate(new Date(year,0,1));
+  if(phase==='fourth')return new Date(year,join.getMonth(),Math.min(join.getDate(),daysInMonth(year,join.getMonth())));
+  if(phase==='fifth')return new Date(year,2,1);
+  if(phase==='sixth')return new Date(year,2,1);
+  return new Date(year,6,1);
+}
+function getAllIncrements(join){
+  let list=[];
+  const firstEligible=getFirstIncrementDate(join);
+  for(let y=firstEligible.getFullYear();y<=CALC_END.getFullYear();y++){
+    const d=incrementDateForYear(join,y);
+    if(d>=firstEligible&&d<=CALC_END)list.push({date:d,phase:phaseForDate(d),year:y});
+  }
+  return list;
+}
+function getACPList(join){
+  const all=[
+    {label:'ACP-1 (9 वर्ष)',date:addYearsClamped(join,9),type:'चयनित वेतनमान'},
+    {label:'ACP-2 (18 वर्ष)',date:addYearsClamped(join,18),type:'पुनरीक्षित वेतनमान'},
+    {label:'ACP-3 (27 वर्ष)',date:addYearsClamped(join,27),type:'पुनरीक्षित वेतनमान'}
+  ];
+  return all.filter(a=>a.date<=CALC_END);
+}
+function getFitmentEvents(join){
+  const fits=[];
+  if(join<FIFTH_PAY_START&&FIFTH_PAY_START<=CALC_END)fits.push({kind:'fitment',date:FIFTH_PAY_START,toPhase:'fifth'});
+  if(join<SIXTH_PAY_START&&SIXTH_PAY_START<=CALC_END)fits.push({kind:'fitment',date:SIXTH_PAY_START,toPhase:'sixth'});
+  if(join<SEVENTH_PAY_START&&SEVENTH_PAY_START<=CALC_END)fits.push({kind:'fitment',date:SEVENTH_PAY_START,toPhase:'seventh'});
+  if(join>=ANOMALY_EFFECTIVE&&join<=ANOMALY_ORDER_DATE&&ANOMALY_ORDER_DATE<=CALC_END)fits.push({kind:'anomaly',date:ANOMALY_ORDER_DATE,toPhase:'seventh'});
+  return fits;
+}
+function buildEvents(join){
+  const increments=getAllIncrements(join).map(i=>({kind:'increment',date:i.date,phase:i.phase,year:i.year}));
+  const acps=getACPList(join).map(a=>({kind:'acp',date:a.date,label:a.label,type:a.type,year:a.date.getFullYear()}));
+  const fits=getFitmentEvents(join);
+  const events=[...fits,...increments,...acps].sort((a,b)=>{
+    if(a.date-b.date!==0)return a.date-b.date;
+    const order={fitment:0,anomaly:1,acp:2,increment:3};
+    return order[a.kind]-order[b.kind];
+  });
+  return{events,confirmDate:getFirstIncrementDate(join),increments,acps};
+}
+
+/* ============ PUNISHMENT CHECK ============ */
+function checkPunishment(date, punishments){
+  if(!punishments || punishments.length===0) return {blocked:false, nocash:false, reason:'', restore:null, permanent:false, years:0};
+  let blocked=false, nocash=false, reason='', restore=null, permanent=false, years=0;
+  punishments.forEach(p=>{
+    if(p.type==='censure') return;
+    let s=p.start || new Date(1900,0,1);
+    let e=p.end;
+    if(p.type==='future_hold'){
+      // केवल उसी वर्ष की वृद्धि बंद (start के वर्ष में), अगले वर्ष से सामान्य
+      const startYear = s.getFullYear();
+      if(date.getFullYear() === startYear){
+        blocked=true; reason='भविष्य प्रभाव से बन्द'; if(p.nocash)nocash=true; permanent=true;
+      }
+      return;
+    }
+    if(!e && p.type==='period_hold' && p.start){ e=addYearsClamped(p.start, p.years||1); }
+    if(e && date >= s && date <= e){
+      blocked=true; reason=PUNISH_TYPES.find(t=>t.key===p.type)?.label||p.type; if(p.nocash)nocash=true; restore=e; years=p.years||1;
+    }
+  });
+  return {blocked, nocash, reason, restore, permanent, years};
+}
+
+function checkPunishmentForACP(date, punishments){
+  if(!punishments || punishments.length===0) return {blocked:false, nocash:false, reason:'', restoreDate:null, permanent:false};
+  let blocked=false, nocash=false, reason='', restoreDate=null, permanent=false;
+  punishments.forEach(p=>{
+    if(p.type==='censure') return;
+    if(!p.acpEffect) return;
+    let s=p.start || new Date(1900,0,1);
+    let e=p.end;
+    if(p.type==='future_hold'){
+      const startYear = s.getFullYear();
+      if(date.getFullYear() === startYear){
+        blocked=true; reason='भविष्य प्रभाव से बन्द'; if(p.nocash)nocash=true; permanent=true;
+      }
+      return;
+    }
+    if(!e && p.type==='period_hold' && p.start){ e=addYearsClamped(p.start, p.years||1); }
+    if(e && date >= s && date <= e){
+      blocked=true; reason=PUNISH_TYPES.find(t=>t.key===p.type)?.label||p.type; if(p.nocash)nocash=true; restoreDate=e;
+    }
+  });
+  return {blocked, nocash, reason, restoreDate, permanent};
+}
+
+/* ============ वृद्धि लागू करने का सहायक ============ */
+function applyIncrement(state, ph, recruitGP, postKey){
+  if(ph==='fourth'){
+    state.basic = nextFourthStage(recruitGP, state.basic, postKey);
+  }else if(ph==='fifth'){
+    state.basic += 100;
+  }else if(ph==='sixth'){
+    state.basic += Math.max(200, Math.round(state.basic*0.03/10)*10);
+  }else{
+    const m=getMatrix(state.level);
+    state.cell=Math.min(state.cell+1,m.length);
+    state.basic=m[state.cell-1];
+  }
+  return state.basic;
+}
+
+/* ============ FORWARD CALCULATION ============ */
+function computeForwardTimeline(join,recruitGP,postKey,events,curLevel,curBasic,punishments){
+  const d=GP_DATA[recruitGP]||GP_DATA['2400-9'];
+  const p=postKey?POLICE_POSTS[postKey]:null;
+  let state=null;
+  const out=[];
+  const joinPhase=phaseForDate(join);
+  const acpBaseLevel=effectiveLevelForACP(recruitGP,d.level);
+  let lastValidBasic = null; // भविष्य प्रभाव से बंद से पहले का मान्य मूल वेतन
+
+  if(joinPhase==='fourth'){
+    const initBasic=(p&&p.initialPay4&&p.stageMatrix)?p.initialPay4:d.s4.min;
+    state={basic:initBasic,scale:d.s4,level:acpBaseLevel,cell:1};
+  }else if(joinPhase==='fifth'){
+    state={basic:d.pb5+d.gp5,pb:d.pb5,gp:d.gp5,level:acpBaseLevel,cell:1};
+  }else if(joinPhase==='sixth'){
+    let initBasic=d.min6+d.gp6;
+    const anFix=anomalyEntryPayFix(join,recruitGP,initBasic);
+    if(anFix.applied){initBasic=anFix.adjusted;out.push({date:ANOMALY_EFFECTIVE,kind:'anomaly',phase:'sixth',basic:initBasic,label:'2013 विसंगति — 6th Entry Pay पुनर्संयोजन (30-10-2017 आदेश)'});}
+    state={basic:initBasic,min6:d.min6,gp:d.gp6,level:acpBaseLevel,cell:1};
+  }else{
+    const lv=curLevel||acpBaseLevel;
+    const m=getMatrix(lv);
+    let idx=0;
+    if(curBasic)idx=findCellGE(lv,curBasic);
+    state={basic:m[idx],level:lv,cell:idx+1};
+  }
+  lastValidBasic = state.basic;
+
+  events.forEach(ev=>{
+    if(ev.kind==='fitment'){
+      const prev=state.basic;
+      if(ev.toPhase==='fifth'){
+        const fit=fitmentToFifth(d,prev);
+        state={basic:fit.fitBasic,pb:d.pb5,gp:d.gp5,level:acpBaseLevel,cell:1};
+        out.push({date:ev.date,kind:'fitment',phase:'fifth',basic:fit.fitBasic,total:fit.total,pb:d.pb5,gp:d.gp5,level:acpBaseLevel,cell:1,label:`4th → 5th Fitment (₹${prev} + DA+IR+40% = ₹${fit.total} → ₹${fit.fitBasic})`});
+      }else if(ev.toPhase==='sixth'){
+        const fit=fitmentToSixth(d,prev);
+        let fb=fit.fitBasic;
+        const anFix=anomalyEntryPayFix(join,recruitGP,fb);
+        if(anFix.applied)fb=anFix.adjusted;
+        state={basic:fb,min6:d.min6,gp:d.gp6,level:acpBaseLevel,cell:1};
+        out.push({date:ev.date,kind:'fitment',phase:'sixth',basic:fb,total:fit.total,min6:d.min6,gp:d.gp6,level:acpBaseLevel,cell:1,label:`5th → 6th Fitment (1.86×₹${prev}+GP = ₹${fb})`});
+      }else{
+        const lv=curLevel||acpBaseLevel;
+        const fit=fitmentToSeventh(lv,prev);
+        state={basic:fit.basic,level:fit.level,cell:fit.cell};
+        out.push({date:ev.date,kind:'fitment',phase:'seventh',basic:fit.basic,level:fit.level,cell:fit.cell,label:`6th → 7th Fitment (Level-${fit.level} Cell-${fit.cell} ₹${fit.basic})`});
+      }
+      lastValidBasic = state.basic;
+      return;
+    }
+    if(ev.kind==='anomaly'){
+      const anFix=anomalyEntryPayFix(join,recruitGP,state.basic);
+      state.basic=anFix.adjusted;
+      out.push({date:ev.date,kind:'anomaly',phase:'sixth',basic:state.basic,label:'2013 विसंगति — Entry Pay पुनर्संयोजन (GP 2400→L5; पूर्वव्यापी 01-07-2013)'});
+      lastValidBasic = state.basic;
+      return;
+    }
+
+    const ph=phaseForDate(ev.date);
+    const originalYear = ev.year || ev.date.getFullYear();
+
+    if(ev.kind==='increment'){
+      const pun=checkPunishment(ev.date, punishments);
+
+      /* ---- भविष्य प्रभाव से बन्द: उस वर्ष की वृद्धि बंद, अगली वृद्धि पिछले मान्य मूल वेतन से आधार ---- */
+      if(pun.blocked && pun.permanent){
+        out.push({date:ev.date, kind:'penalty', phase:ph, basic:null,
+          label:`${originalYear} की वृद्धि भविष्य प्रभाव से बंद`,
+          nocash:pun.nocash, permanent:true, year:originalYear});
+        // अगली वृद्धि का बेस = पिछला मान्य मूल वेतन (बंद से पहले का)
+        // state.basic को पिछले मान्य पर सेट कर दें, ताकि अगली वृद्धि उसी पर लगे
+        state.basic = lastValidBasic;
+        // 7th में सेल/लेवल भी पिछले मान्य के अनुसार
+        if(ph==='seventh'){
+          const m=getMatrix(state.level);
+          let idx=0; for(let i=0;i<m.length;i++){ if(m[i]>=lastValidBasic){ idx=i; break; } }
+          state.cell = idx+1;
+        }
+        return;
+      }
+
+      /* ---- बिना भविष्य प्रभाव से बन्द: अवधि तक बंद + restore ---- */
+      if(pun.blocked && !pun.permanent){
+        out.push({date:ev.date, kind:'penalty', phase:ph, basic:null,
+          label:`${originalYear} की वृद्धि बंद (बिना भविष्य प्रभाव — ${pun.years||1} वर्ष)`,
+          nocash:pun.nocash, year:originalYear});
+
+        if(pun.restore && pun.restore <= CALC_END){
+          const phR = phaseForDate(pun.restore);
+          applyIncrement(state, phR, recruitGP, postKey);
+          out.push({date:pun.restore, kind:'restore', phase:phR, basic:state.basic,
+            level:state.level, cell:state.cell,
+            label:`${originalYear} की वृद्धि restore (सजा समाप्ति ${fmt(pun.restore)} — अगले वर्ष की वृद्धि के साथ)`,
+            year:originalYear, nocash:pun.nocash});
+          lastValidBasic = state.basic;
+        }
+        return;
+      }
+
+      /* ---- सामान्य वृद्धि ---- */
+      applyIncrement(state, ph, recruitGP, postKey);
+      out.push({date:ev.date,kind:'increment',phase:ph,basic:state.basic,
+        level:state.level,cell:state.cell,year:originalYear});
+      lastValidBasic = state.basic;
+    }else{
+      /* ---- ACP ---- */
+      const punACP=checkPunishmentForACP(ev.date, punishments);
+      if(punACP.blocked){
+        out.push({date:ev.date,kind:'penalty',phase:ph,basic:null,
+          label:`ACP बंद (${punACP.reason}) — ${originalYear} की ACP`, nocash:punACP.nocash, permanent:punACP.permanent, year:originalYear});
+        if(!punACP.permanent && punACP.restoreDate && punACP.restoreDate <= CALC_END){
+          const restoreDate=punACP.restoreDate;
+          const phR=phaseForDate(restoreDate);
+          let rb=state.basic, rl=state.level, rc=state.cell+1;
+          if(phR==='seventh'){
+            const curB=state.basic;
+            const baseLv=effectiveLevelForACP(recruitGP,state.level);
+            rl=Math.min(24,Math.max(state.level,baseLv)+ACP_LEVEL_UP);
+            const m2=getMatrix(rl);
+            rc=findCellGE(rl,curB)+1;
+            rb=m2[rc-1];
+          }
+          state.basic=rb; state.level=rl; state.cell=rc;
+          out.push({date:restoreDate,kind:'acp',label:`${ev.label||'ACP'} — restore (सजा समाप्ति ${fmt(punACP.restoreDate)})`,
+            type:ev.type,basic:rb,level:rl,cell:rc,year:originalYear,nocash:punACP.nocash});
+          lastValidBasic = state.basic;
+        }
+        return;
+      }
+      if(ph==='seventh'){
+        const curB=state.basic;
+        const baseLv=effectiveLevelForACP(recruitGP,state.level);
+        state.level=Math.min(24,Math.max(state.level,baseLv)+ACP_LEVEL_UP);
+        const m2=getMatrix(state.level);
+        state.cell=findCellGE(state.level,curB)+1;
+        state.basic=m2[state.cell-1];
+        out.push({date:ev.date,kind:'acp',label:ev.label,type:ev.type,basic:state.basic,level:state.level,cell:state.cell,year:originalYear});
+      }else{
+        out.push({date:ev.date,kind:'acp',label:ev.label,type:ev.type,basic:state.basic,level:state.level,cell:state.cell,year:originalYear});
+      }
+      lastValidBasic = state.basic;
+    }
+  });
+
+  out.sort((a,b)=>a.date-b.date);
+
+  if(curLevel&&curBasic){
+    const lv=curLevel;
+    const m=getMatrix(lv);
+    const idx=findCellGE(lv,curBasic);
+    const finalBasic=m[idx];
+    const finalCell=idx+1;
+    if(out.length>0){const last=out[out.length-1];last.basic=finalBasic;last.level=lv;last.cell=finalCell;last.override=true;}
+    else out.push({date:CALC_END,kind:'current',phase:'seventh',basic:finalBasic,level:lv,cell:finalCell,override:true});
+  }
+  return out;
+}
+
+/* ============ विशेष टाइमलाइन (12-12-1991) ============ */
+function buildSpecialModelTimeline(punishments){
+  const ev=[];
+  let lastValidBasic = null;
+
+  const pushInc=(date,phase,basic,level,cell,label,year)=>{
+    const pun=checkPunishment(date,punishments);
+
+    /* भविष्य प्रभाव से बन्द — केवल उस वर्ष की वृद्धि बंद, अगली वृद्धि पिछले मान्य मूल वेतन से आधार */
+    if(pun.blocked && pun.permanent){
+      ev.push({date,kind:'penalty',phase,basic:null,
+        label:`${year||date.getFullYear()} की वृद्धि भविष्य प्रभाव से बंद`,
+        nocash:pun.nocash, permanent:true, year:year||date.getFullYear()});
+      // अगली वृद्धि का बेस पिछला मान्य मूल वेतन
+      // basic अगली बार पिछले मान्य से आधारित हो, इसके लिए lastValidBasic का उपयोग
+      return;
+    }
+
+    /* बिना भविष्य प्रभाव से बन्द — अवधि तक बंद + restore */
+    if(pun.blocked && !pun.permanent){
+      ev.push({date,kind:'penalty',phase,basic:null,
+        label:`${year||date.getFullYear()} की वृद्धि बंद (बिना भविष्य प्रभाव — ${pun.years||1} वर्ष)`,
+        nocash:pun.nocash, year:year||date.getFullYear()});
+      if(pun.restore && pun.restore<=CALC_END){
+        ev.push({date:pun.restore,kind:'restore',phase,basic,level,cell,
+          label:`${year||date.getFullYear()} की वृद्धि restore (सजा समाप्ति ${fmt(pun.restore)} — अगले वर्ष की वृद्धि के साथ)`,
+          year:year||date.getFullYear(),nocash:pun.nocash});
+      }
+      return;
+    }
+
+    ev.push({date,kind:'increment',phase,basic,level,cell,label,year:year||date.getFullYear(),nocash:pun.nocash});
+    lastValidBasic = basic;
+  };
+
+  const pushACP=(date,phase,basic,level,cell,label,year)=>{
+    const punACP=checkPunishmentForACP(date,punishments);
+    if(punACP.blocked){
+      ev.push({date,kind:'penalty',phase,basic:null,label:`${label} बंद (${punACP.reason})`,permanent:punACP.permanent,year:year||date.getFullYear()});
+      if(!punACP.permanent && punACP.restoreDate && punACP.restoreDate<=CALC_END){
+        ev.push({date:punACP.restoreDate,kind:'acp',phase,basic,level,cell,
+          label:`${label} — restore (सजा समाप्ति ${fmt(punACP.restoreDate)})`,
+          year:year||date.getFullYear(),nocash:punACP.nocash});
+      }
+    }else{
+      ev.push({date,kind:'acp',phase,basic,level,cell,label,year:year||date.getFullYear()});
+    }
+  };
+
+  pushInc(new Date(1992,11,12),'fourth',870,null,null,'4th वृद्धि (1 वर्ष) — ₹870',1992);
+  pushInc(new Date(1993,11,12),'fourth',885,null,null,'4th वृद्धि (2 वर्ष) — ₹885',1993);
+  pushInc(new Date(1994,11,12),'fourth',900,null,null,'4th वृद्धि (3 वर्ष) — ₹900',1994);
+  pushInc(new Date(1995,11,12),'fourth',920,null,null,'4th वृद्धि (4 वर्ष) — ₹920',1995);
+
+  ev.push({date:new Date(1996,8,1),kind:'fitment',phase:'fifth',basic:2890,label:'5th Pay लाभ — ₹2890'});
+  pushInc(new Date(1997,2,1),'fifth',2990,null,null,'5th वृद्धि (1 मार्च) — ₹2990',1997);
+  pushInc(new Date(1998,2,1),'fifth',3090,null,null,'5th वृद्धि (1 मार्च) — ₹3090',1998);
+  pushInc(new Date(1999,2,1),'fifth',3190,null,null,'5th वृद्धि (1 मार्च) — ₹3190',1999);
+  pushInc(new Date(2000,2,1),'fifth',3290,null,null,'5th वृद्धि (1 मार्च) — ₹3290',2000);
+  pushACP(new Date(2000,11,12),'fifth',3285,null,null,'ACP-1 (9 वर्ष) — ₹3285',2000);
+  pushInc(new Date(2001,2,1),'fifth',3385,null,null,'5th वृद्धि (1 मार्च) — ₹3385',2001);
+  pushInc(new Date(2002,2,1),'fifth',3485,null,null,'5th वृद्धि (1 मार्च) — ₹3485',2002);
+  pushInc(new Date(2003,2,1),'fifth',3585,null,null,'5th वृद्धि (1 मार्च) — ₹3585',2003);
+  pushInc(new Date(2004,2,1),'fifth',3685,null,null,'5th वृद्धि (1 मार्च) — ₹3685',2004);
+  pushInc(new Date(2005,2,1),'fifth',3785,null,null,'5th वृद्धि (1 मार्च) — ₹3785',2005);
+
+  ev.push({date:new Date(2006,0,1),kind:'fitment',phase:'sixth',basic:13830,label:'6th Pay Fitment — ₹13830'});
+  pushInc(new Date(2007,2,1),'sixth',14250,null,null,'6th वृद्धि (1 मार्च) — ₹14250',2007);
+  pushInc(new Date(2008,2,1),'sixth',14680,null,null,'6th वृद्धि (1 मार्च) — ₹14680',2008);
+  pushInc(new Date(2009,2,1),'sixth',15120,null,null,'6th वृद्धि (1 मार्च) — ₹15120',2009);
+  pushACP(new Date(2009,11,12),'sixth',15570,null,null,'ACP-2 (18 वर्ष) — ₹15570',2009);
+  pushInc(new Date(2010,2,1),'sixth',16040,null,null,'6th वृद्धि (1 मार्च) — ₹16040',2010);
+  pushInc(new Date(2011,2,1),'sixth',16520,null,null,'6th वृद्धि (1 मार्च) — ₹16520',2011);
+  pushInc(new Date(2012,2,1),'sixth',17020,null,null,'6th वृद्धि (1 मार्च) — ₹17020',2012);
+  pushInc(new Date(2013,2,1),'sixth',17530,null,null,'6th वृद्धि (1 मार्च) — ₹17530',2013);
+  pushInc(new Date(2014,2,1),'sixth',18060,null,null,'6th वृद्धि (1 मार्च) — ₹18060',2014);
+  pushInc(new Date(2015,2,1),'sixth',18600,null,null,'6th वृद्धि (1 मार्च) — ₹18600',2015);
+
+  ev.push({date:new Date(2016,0,1),kind:'fitment',phase:'seventh',basic:45100,level:11,cell:5,label:'7th Pay लाभ — Level-11, ₹45100'});
+  pushInc(new Date(2016,6,1),'seventh',46500,11,6,'7th वृद्धि (1 जुलाई) — ₹46500',2016);
+  pushInc(new Date(2017,6,1),'seventh',47900,11,7,'7th वृद्धि (1 जुलाई) — ₹47900',2017);
+  pushInc(new Date(2018,6,1),'seventh',49300,11,8,'7th वृद्धि (1 जुलाई) — ₹49300',2018);
+  pushACP(new Date(2018,11,12),'seventh',51400,12,3,'ACP-3 (27 वर्ष) — Level-12, ₹51400',2018);
+  pushInc(new Date(2019,6,1),'seventh',52900,12,4,'7th वृद्धि (1 जुलाई) — ₹52900',2019);
+  pushInc(new Date(2020,6,1),'seventh',54500,12,5,'7th वृद्धि (1 जुलाई) — ₹54500',2020);
+  pushInc(new Date(2021,6,1),'seventh',56100,12,6,'7th वृद्धि (1 जुलाई) — ₹56100',2021);
+  pushInc(new Date(2022,6,1),'seventh',57800,12,7,'7th वृद्धि (1 जुलाई) — ₹57800',2022);
+  pushInc(new Date(2023,6,1),'seventh',59500,12,8,'7th वृद्धि (1 जुलाई) — ₹59500',2023);
+  pushInc(new Date(2024,6,1),'seventh',61300,12,9,'7th वृद्धि (1 जुलाई) — ₹61300',2024);
+  pushInc(new Date(2025,6,1),'seventh',63100,12,10,'7th वृद्धि (1 जुलाई) — ₹63100',2025);
+  pushInc(new Date(2026,6,1),'seventh',65000,12,11,'7th वृद्धि (1 जुलाई) — ₹65000',2026);
+
+  return ev.sort((a,b)=>a.date-b.date);
+}
+
+/* ============ UI ============ */
+function populateCurLevels(){
+  const sel=document.getElementById('curLevel');
+  let html='<option value="">-- लेवल चुनें --</option>';
+  for(let lv=1;lv<=24;lv++)html+=`<option value="${lv}">Level-${lv} (प्रथम ₹${firstCell(lv).toLocaleString('en-IN')})</option>`;
+  sel.innerHTML=html;
+}
+function onCurLevelChange(){
+  const lv=parseInt(document.getElementById('curLevel').value,10);
+  const cb=parseFloat(document.getElementById('curBasic').value);
+  if(!lv){document.getElementById('curCellInfo').value='';return;}
+  const m=getMatrix(lv);
+  if(cb){const idx=findCellGE(lv,cb);document.getElementById('curCellInfo').value=`Level-${lv} / Cell-${idx+1} — ₹${m[idx].toLocaleString('en-IN')}`;}
+  else document.getElementById('curCellInfo').value=`Level-${lv}: ₹${m[0].toLocaleString('en-IN')} से शुरू`;
+}
+function onPostChange(){updateRecruitInfo();}
+function updateRecruitInfo(){
+  const joinStr=document.getElementById('joinDate').value;
+  const postKey=document.getElementById('policePost').value;
+  if(!joinStr||!postKey){document.getElementById('recruitPayInfo').value='';return;}
+  const join=parseDate(joinStr);
+  const ph=phaseForDate(join);
+  const gp=POLICE_POSTS[postKey]?.gpKey||'2400-9';
+  const d=GP_DATA[gp];
+  if(ph==='fourth'){const p=POLICE_POSTS[postKey];document.getElementById('recruitPayInfo').value=`4th Pay: ₹${p.fourthScale} — प्रा. ₹${p.initialPay4}`;}
+  else if(ph==='fifth')document.getElementById('recruitPayInfo').value=`5th Pay: PB ₹${d.pb5}+GP ₹${d.gp5}=₹${d.pb5+d.gp5}`;
+  else if(ph==='sixth')document.getElementById('recruitPayInfo').value=`6th Pay: ₹${d.min6}+GP ₹${d.gp6}=₹${d.min6+d.gp6}`;
+  else document.getElementById('recruitPayInfo').value=`7th Pay: Level-${d.level} (₹${firstCell(d.level).toLocaleString('en-IN')})`;
+}
+
+function addEmployee(){
+  const name=document.getElementById('empName').value.trim();
+  const postKey=document.getElementById('policePost').value;
+  const joinStr=document.getElementById('joinDate').value;
+  const curLevel=parseInt(document.getElementById('curLevel').value,10);
+  const curBasic=parseFloat(document.getElementById('curBasic').value);
+  const punishments=collectPunishmentsFromUI();
+
+  if(!name)return alert('कृपया नाम भरें');
+  if(!postKey)return alert('पद चुनें');
+  if(!joinStr)return alert('जॉइनिंग डेट भरें');
+  if(!curLevel)return alert('वर्तमान लेवल चुनें');
+  if(!curBasic)return alert('वर्तमान मूल वेतन भरें');
+  const m=getMatrix(curLevel);
+  if(curBasic<m[0]||curBasic>m[m.length-1])return alert(`Level-${curLevel} के लिए मान्य सीमा ₹${m[0]}–₹${m[m.length-1]}`);
+
+  const gpKey=POLICE_POSTS[postKey]?.gpKey||'2400-9';
+  employees.push({name,postKey,join:parseDate(joinStr),recruitGP:gpKey,curLevel,curBasic,punishments});
+  renderSheet();
+  clearInputs();
+}
+function clearInputs(){
+  ['empName','policePost','joinDate','curLevel','curBasic','curCellInfo','recruitPayInfo'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('punishRows').innerHTML='';
+  document.getElementById('punishPreview').innerHTML='';
+  document.getElementById('punishPanel').classList.remove('open');
+  document.getElementById('empName').focus();
+}
+
+function recruitDesc(emp){
+  const ph=phaseForDate(emp.join);
+  const d=GP_DATA[emp.recruitGP]||GP_DATA['2400-9'];
+  if(ph==='fourth'){const p=POLICE_POSTS[emp.postKey];return `4th: ₹${p.fourthScale} प्रा. ₹${p.initialPay4}`;}
+  if(ph==='fifth')return `5th: PB ₹${d.pb5}+GP ₹${d.gp5}=₹${d.pb5+d.gp5}`;
+  if(ph==='sixth')return `6th: ₹${d.min6}+GP ₹${d.gp6}=₹${d.min6+d.gp6}`;
+  return `7th: Level-${d.level} ₹${firstCell(d.level).toLocaleString('en-IN')}`;
+}
+
+function renderSheet(){
+  const wrap=document.getElementById('sheetWrap');
+  if(employees.length===0){
+    wrap.innerHTML=`<p class="empty-msg">अभी कोई कर्मचारी नहीं जोड़ा गया।</p>`;
+    document.getElementById('countBadge').textContent='कुल कर्मचारी: 0';
+    return;
+  }
+  let html=`<table class="vsheet"><thead><tr>
+    <th style="width:26px;">क्र.</th>
+    <th style="width:95px;">नाम</th>
+    <th style="width:85px;">पद</th>
+    <th style="width:75px;">जॉइनिंग</th>
+    <th style="width:130px;">भर्ती वेतनमान</th>
+    <th style="width:90px;">वर्तमान मूल वेतन</th>
+    <th style="width:200px;">पनिशमेंट (सजा) विवरण</th>
+    <th>टाइमलाइन (01-07-2026 तक)</th>
+  </tr></thead><tbody>`;
+
+  employees.forEach((emp,i)=>{
+    const isSpecial=emp.join.getDate()===12&&emp.join.getMonth()===11&&emp.join.getFullYear()===1991;
+    let tl;
+    if(isSpecial){
+      tl=buildSpecialModelTimeline(emp.punishments||[]);
+      const lv=emp.curLevel,m=getMatrix(lv);const idx=findCellGE(lv,emp.curBasic);
+      if(tl.length>0){const last=tl[tl.length-1];last.basic=m[idx];last.level=lv;last.cell=idx+1;last.override=true;}
+    }else{
+      const{events}=buildEvents(emp.join);
+      tl=computeForwardTimeline(emp.join,emp.recruitGP,emp.postKey,events,emp.curLevel,emp.curBasic,emp.punishments||[]);
+    }
+
+    let punHtml='';
+    if(emp.punishments && emp.punishments.length>0){
+      const items=emp.punishments.map((p,pidx)=>{
+        const typ=PUNISH_TYPES.find(t=>t.key===p.type)?.label||p.type;
+        let dur='';
+        if(p.type==='censure') dur='(केवल दर्ज)';
+        else if(p.type==='future_hold') dur=`${fmt(p.start)} से — उस वर्ष बंद, अगली वृद्धि पिछले मूल वेतन से आधार`;
+        else if(p.type==='period_hold') dur=`${p.years||1} वर्ष — restore: ${fmt(p.restore)}`;
+        else if(p.end) dur=`${fmt(p.start)} से ${fmt(p.end)} तक`;
+        else dur=`${fmt(p.start)} से`;
+        const nc = p.nocash && p.type!=='censure' ? ' — बिना नगद लाभ' : '';
+        const acp = p.acpEffect && p.type!=='censure' ? ' — ACP भी बंद' : ' — ACP सामान्य';
+        return `<div class="p-item"><span class="penalty-tag">${pidx+1}. ${typ}</span> ${dur}${nc}${acp}</div>`;
+      }).join('');
+      punHtml=`<div class="penalty-cell"><div class="p-title">⚖ कुल सजाएँ: ${emp.punishments.length}</div>${items}</div>`;
+    }else{
+      punHtml=`<div style="font-size:.6rem;color:#64748b;text-align:center;">कोई सजा नहीं</div>`;
+    }
+
+    let list='';
+    tl.forEach(ev=>{
+      const pay=ev.basic?`₹${ev.basic.toLocaleString('en-IN')}`:'—';
+      const lvl=ev.level?`Level-${ev.level}${ev.cell?' / Cell-'+ev.cell:''}`:'';
+      const ncTag=ev.nocash?`<span class="nocash-tag">बिना नगद लाभ</span>`:'';
+      const yrRemark = ev.year ? `<span class="year-tag">${ev.year} की</span>` : '';
+
+      if(ev.kind==='penalty'){
+        list+=`<li style="background:#fff5f5;border-left:3px solid #dc2626;padding-left:6px;"><span class="inc-date">${fmt(ev.date)}</span><span class="penalty-tag">🚫 ${ev.label}</span>${ev.nocash?ncTag:''}</li>`;
+      }else if(ev.kind==='restore'){
+        list+=`<li style="background:#eff6ff;border-left:3px solid #2563eb;padding-left:6px;"><span class="inc-date">${fmt(ev.date)}</span><span class="restore-tag">↩ ${ev.label}</span><span class="pay-inline">${pay}</span>${lvl?`<span class="lvl-inline">${lvl}</span>`:''}${ncTag}</li>`;
+      }else if(ev.kind==='acp'){
+        list+=`<li class="acp-line"><span class="inc-date">${fmt(ev.date)}</span><span class="acp-line-badge">⚡ ${ev.label||'ACP'}</span><span class="pay-inline">${pay}</span>${lvl?`<span class="lvl-inline">${lvl}</span>`:''}${yrRemark}${ncTag}${ev.override?`<span class="acp-line-badge">✔ वर्तमान सेट</span>`:''}</li>`;
+      }else if(ev.kind==='fitment'){
+        list+=`<li class="acp-line"><span class="inc-date">${fmt(ev.date)}</span><span class="fitment-tag">🔄 ${ev.label||'Fitment'}</span><span class="pay-inline">${pay}</span>${lvl?`<span class="lvl-inline">${lvl}</span>`:''}${ev.override?`<span class="acp-line-badge">✔ वर्तमान सेट</span>`:''}</li>`;
+      }else if(ev.kind==='anomaly'){
+        list+=`<li class="acp-line" style="border-left-color:#d97706;background:#fffbeb;"><span class="inc-date">${fmt(ev.date)}</span><span class="anomaly-tag">⚠ ${ev.label}</span><span class="pay-inline">${pay}</span></li>`;
+      }else{
+        const phaseTag=ev.phase==='fourth'?`<span class="phase-tag phase-fourth">4th • वर्षगाँठ (1 वर्ष)</span>`:ev.phase==='fifth'?`<span class="phase-tag phase-fifth">5th • 1 मार्च</span>`:ev.phase==='sixth'?`<span class="phase-tag phase-six">6th • 1 मार्च</span>`:`<span class="phase-tag phase-sev">7th • 1 जुलाई</span>`;
+        list+=`<li><span class="inc-date">${fmt(ev.date)}</span>${phaseTag}<span class="pay-inline">${pay}</span>${lvl?`<span class="lvl-inline">${lvl}</span>`:''}${ev.cell?`<span class="cell-inline">Cell ${ev.cell}</span>`:''}${yrRemark}${ncTag}${ev.override?`<span class="acp-line-badge">✔ वर्तमान सेट</span>`:''}</li>`;
+      }
+    });
+
+    const probText=isProbationApplicable(emp.join)?`प्रोबेशन (2 वर्ष): <b>${fmt(getFirstIncrementDate(emp.join))}</b> को कन्फर्मेशन`:`4th Pay — 1 वर्ष पर वृद्धि: <b>${fmt(getFirstIncrementDate(emp.join))}</b>`;
+
+    html+=`<tr>
+      <td style="text-align:center;">${i+1}</td>
+      <td class="emp-block-head">${escapeHtml(emp.name)}</td>
+      <td style="text-align:center;">${POLICE_POSTS[emp.postKey]?.label||''}</td>
+      <td style="text-align:center;">${fmt(emp.join)}</td>
+      <td style="text-align:center;">${recruitDesc(emp)}</td>
+      <td style="text-align:center;font-weight:700;">₹${emp.curBasic.toLocaleString('en-IN')}<br><span style="font-size:.56rem;color:#64748b;">Level-${emp.curLevel}</span></td>
+      <td>${punHtml}</td>
+      <td><div style="font-size:.56rem;color:#64748b;margin-bottom:5px;">${probText}</div><ul class="inc-list">${list}</ul></td>
+    </tr>`;
+  });
+  html+='</tbody></table>';
+  wrap.innerHTML=html;
+  document.getElementById('countBadge').textContent='कुल कर्मचारी: '+employees.length;
+}
+
+function exportCSV(){
+  if(!employees.length)return alert('डेटा नहीं');
+  let rows=[['क्र.','नाम','पद','जॉइनिंग','वर्तमान लेवल','वर्तमान वेतन','पनिशमेंट विवरण','टाइमलाइन']];
+  employees.forEach((emp,i)=>{
+    const isSpecial=emp.join.getDate()===12&&emp.join.getMonth()===11&&emp.join.getFullYear()===1991;
+    let tl=isSpecial?buildSpecialModelTimeline(emp.punishments||[]):computeForwardTimeline(emp.join,emp.recruitGP,emp.postKey,buildEvents(emp.join).events,emp.curLevel,emp.curBasic,emp.punishments||[]);
+    const pText=(emp.punishments||[]).map((p,pi)=>{
+      const typ=PUNISH_TYPES.find(t=>t.key===p.type)?.label||p.type;
+      let dur='';
+      if(p.type==='censure') dur='(केवल दर्ज)';
+      else if(p.type==='future_hold') dur=`${fmt(p.start)} से — उस वर्ष बंद, अगली वृद्धि पिछले मूल वेतन से आधार`;
+      else if(p.type==='period_hold') dur=`${p.years||1} वर्ष — restore: ${fmt(p.restore)}`;
+      else if(p.end) dur=`${fmt(p.start)} से ${fmt(p.end)} तक`;
+      else dur=`${fmt(p.start)} से`;
+      return `${pi+1}. ${typ} — ${dur}${p.nocash?' (बिना नगद)':''}${p.acpEffect?' [ACP भी बंद]':' [ACP सामान्य]'}`;
+    }).join(' | ')||'—';
+    const text=tl.map(ev=>{
+      const nc=ev.nocash?' [बिना नगद लाभ]':'';
+      const yr=ev.year?` [${ev.year} की]`:'';
+      return `${fmt(ev.date)} — ${ev.label||'वृद्धि'} — ₹${ev.basic||'—'} ${ev.level?'L'+ev.level:''}${ev.cell?' C'+ev.cell:''}${yr}${nc}`;
+    }).join('\n');
+    rows.push([i+1,emp.name,POLICE_POSTS[emp.postKey]?.label||'',fmt(emp.join),'L'+emp.curLevel,'₹'+emp.curBasic,pText,text]);
+  });
+  const csv='\uFEFF'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='final_future_hold_timed_increment.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function clearAll(){if(!employees.length)return;if(confirm('सभी हटाएँ?')){employees=[];renderSheet();}}
+
+/* ============ INIT ============ */
+populateCurLevels();
+document.getElementById('curBasic').addEventListener('input',onCurLevelChange);
+document.getElementById('empName').addEventListener('keypress',e=>{if(e.key==='Enter')document.getElementById('policePost').focus();});
+document.getElementById('policePost').addEventListener('keypress',e=>{if(e.key==='Enter')document.getElementById('joinDate').focus();});
+document.getElementById('joinDate').addEventListener('keypress',e=>{if(e.key==='Enter')document.getElementById('curLevel').focus();});
+document.getElementById('curLevel').addEventListener('keypress',e=>{if(e.key==='Enter')document.getElementById('curBasic').focus();});
+document.getElementById('curBasic').addEventListener('keypress',e=>{if(e.key==='Enter')togglePunishPanel();});
+document.addEventListener('change',e=>{if(e.target.closest('#punishRows')) renderPunishPreview();});
+document.addEventListener('input',e=>{if(e.target.closest('#punishRows')) renderPunishPreview();});
+</script>
+</body>
+</html>
