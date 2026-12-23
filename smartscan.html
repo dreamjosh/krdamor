@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1b3446">
 <title>Dream Josh – Smart Scan Pro</title>
 <meta name="description" content="Dream Josh Smart Scan Pro – Live Camera Scanner, Auto Clean, OCR, ID Card, PDF Tools, PWA.">
-<link rel=<link rel="manifest" href="./manifest.json">
+<link rel="manifest" href="./manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -220,7 +220,7 @@
   .menu-sub.open{display:block;}
   .menu-sub button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);padding:8px 11px;border-radius:8px;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;}
 
-  /* ================= SETTINGS PAGE (NEW FULL SCREEN) ================= */
+  /* ================= SETTINGS PAGE ================= */
   .settings-screen{position:fixed;inset:0;background:var(--bg);z-index:700;display:none;flex-direction:column;}
   .settings-screen.open{display:flex;}
   .settings-topbar{background:var(--navy);color:#fff;height:58px;padding:0 10px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
@@ -354,7 +354,6 @@
     </div>
   </div>
 
-  <!-- Optional Shortcuts Row (Tools Shortcut setting) -->
   <div id="homeToolsShortcut" style="display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;">
     <button class="chip active" onclick="openLiveCamera()">📷 Camera</button>
     <button class="chip" onclick="openScanner()">📄 Scan</button>
@@ -571,9 +570,7 @@
     <h2>Settings</h2>
     <button class="icon-btn" onclick="filterSettings()">🔍</button>
   </div>
-  <div class="settings-body" id="settingsBody">
-    <!-- Dynamically built from all screenshot options -->
-  </div>
+  <div class="settings-body" id="settingsBody"></div>
 </div>
 
 <!-- ================= GENERAL MODAL ================= -->
@@ -644,7 +641,6 @@ let appState = {
   lang: 'en',
   watermarkText: '',
   addPageNumbers: true,
-  // New Screenshot Settings
   dateFormat: 'DD/MM/YYYY',
   toolsShortcut: true,
   showTags: true,
@@ -883,7 +879,6 @@ function renderHomeDocs(){
   else if(appState.sort === 'name') docs.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   else if(appState.sort === 'size') docs.sort((a,b)=>calcDocSizeKB(b)-calcDocSizeKB(a));
 
-  // Limit recent documents count (setting: Recent Document on Home: 50)
   if(appState.filterMode === 'all' && docs.length > appState.recentDocCount){
     docs = docs.slice(0, appState.recentDocCount);
   }
@@ -906,7 +901,6 @@ function renderHomeDocs(){
   }
 
   list.innerHTML = docs.map((doc)=>{
-    const realIdx = savedDocs.findIndex(x=>x.id === doc.id);
     const firstThumb = doc.pages[0] || '';
     const thumbHtml = firstThumb ? `<img src="${firstThumb}">` : `<div class="placeholder">📄</div>`;
     const sizeKB = calcDocSizeKB(doc);
@@ -973,7 +967,6 @@ let camFlashOn = false;
 let camGridOn = false;
 let camAutoOn = true;
 let camMode = 'document';
-let captureSoundAudio = null;
 
 function playCaptureSound(){
   if(!appState.captureSound) return;
@@ -1062,7 +1055,6 @@ function setCamMode(mode, btn){
   btn.classList.add('active');
 }
 
-// Volume button capture support (keydown)
 document.addEventListener('keydown', e=>{
   if(!$('#cameraUI').classList.contains('open')) return;
   if(appState.volumeCapture && (e.key === 'VolumeUp' || e.key === 'VolumeDown' || e.key === 'AudioVolumeUp' || e.key === 'AudioVolumeDown')){
@@ -1798,7 +1790,6 @@ function compressCurrentDoc(){
   const doc = savedDocs.find(x=>x.id===viewedDocId);
   if(!doc) return;
   const before = calcDocSizeKB(doc);
-  // Real compression via canvas
   doc.pages = doc.pages.map(p=>{
     const img = new Image(); img.src = p;
     const c = document.createElement('canvas');
@@ -2343,7 +2334,7 @@ function setSetting(key, val){
   applyHomeSettings();
   toast('✅ Saved');
 }
-
+function filterSettings(){ toast('🔍 Search settings (demo)'); }
 function promptDateFormat(){
   const val = prompt('Enter Date Format:\nDD/MM/YYYY\nMM/DD/YYYY\nYYYY-MM-DD', appState.dateFormat);
   if(val && ['DD/MM/YYYY','MM/DD/YYYY','YYYY-MM-DD'].includes(val.trim())){
@@ -2505,7 +2496,7 @@ function installPWA(){
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   }
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(()=>{});
   }
   if(appState.pin){
     setTimeout(()=>{
