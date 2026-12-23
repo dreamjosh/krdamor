@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#1b3446">
-<title>Doc Scanner – Dream Josh Smart Scan</title>
+<title>Dream Josh Smart Scan</title>
 <meta name="description" content="Dream Josh Smart Scan – Offline Doc Scanner, Auto Save PDF/JPG/PNG, ID Card, OCR, Folders.">
 <link rel="manifest" href="./manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -26,18 +26,21 @@
   body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;overflow-x:hidden;transition:background .2s;}
   button{font-family:inherit;}
 
+  /* ================= TOP APP BAR ================= */
   .appbar{position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;height:58px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.18);}
   .appbar-left{display:flex;align-items:center;gap:10px;}
   .icon-btn{background:none;border:none;color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;}
   .icon-btn:active{background:rgba(255,255,255,.15);}
-  .app-title{font-size:19px;font-weight:800;letter-spacing:-.2px;}
+  .app-title{font-size:18px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;}
   .appbar-right{display:flex;align-items:center;gap:2px;}
   .crown-btn{color:#fbbf24;}
 
+  /* ================= TOP TABS ================= */
   .top-tabs{background:var(--card);display:flex;border-bottom:1px solid var(--border);overflow-x:auto;position:sticky;top:58px;z-index:95;}
   .top-tab{flex:1;min-width:90px;padding:11px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;}
   .top-tab.active{color:var(--brand);border-bottom-color:var(--brand);}
 
+  /* ================= HOME CONTENT ================= */
   .home-content{padding:10px 12px 110px;max-width:860px;margin:0 auto;}
   .filter-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;}
   .f-chip{border:1px solid var(--border);background:var(--card);color:var(--muted);padding:7px 13px;border-radius:20px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:5px;}
@@ -48,6 +51,7 @@
   .section-head h3{font-size:15px;font-weight:700;color:var(--muted);}
   .add-folder-btn{background:var(--navy);color:#fff;border:none;width:34px;height:34px;border-radius:9px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 
+  /* Folders */
   .folder-list{display:flex;flex-direction:column;gap:9px;margin-bottom:14px;}
   .folder-card{background:var(--card);border-radius:13px;padding:12px 14px;display:flex;align-items:center;gap:13px;border:1px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,.04);cursor:pointer;}
   .folder-icon{width:46px;height:38px;background:var(--navy);border-radius:6px;position:relative;flex-shrink:0;}
@@ -56,7 +60,9 @@
   .folder-name{font-size:15px;font-weight:600;}
   .folder-meta{font-size:12px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px;}
   .pill{display:inline-flex;align-items:center;justify-content:center;padding:1px 6px;border-radius:5px;font-size:11px;font-weight:800;border:1.5px solid #9ca3af;color:var(--text);background:var(--card);}
+  .pill.red{border-color:#ef4444;color:#ef4444;} .pill.blue{border-color:#3b82f6;color:#3b82f6;}
 
+  /* Document Grid & List */
   .doc-grid{display:grid;grid-template-columns:1fr;gap:10px;}
   .doc-grid.grid-view{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
   .doc-card{background:var(--card);border-radius:13px;padding:11px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,.04);border:1px solid var(--border);cursor:pointer;position:relative;}
@@ -72,19 +78,23 @@
   .doc-more{background:none;border:none;color:var(--muted);font-size:20px;font-weight:800;padding:4px 6px;cursor:pointer;}
   .fav-star{position:absolute;top:8px;right:8px;font-size:15px;}
 
+  /* Big Floating Camera + Button */
   .fab-pill{position:fixed;bottom:18px;right:16px;z-index:90;background:#0284c7;color:#fff;border-radius:30px;height:62px;display:flex;align-items:center;box-shadow:0 8px 24px rgba(2,132,199,.5);overflow:hidden;}
   .fab-half{padding:0 24px;height:100%;display:flex;align-items:center;justify-content:center;border:none;background:none;color:#fff;cursor:pointer;font-size:26px;font-weight:700;}
   .fab-divider{width:1px;height:28px;background:rgba(255,255,255,.4);}
 
+  /* ================= LIVE CAMERA UI ================= */
   .camera-ui{position:fixed;inset:0;background:#000;z-index:550;display:none;flex-direction:column;color:#fff;user-select:none;}
   .camera-ui.open{display:flex;}
   .cam-top{height:56px;background:#050505;display:flex;align-items:center;justify-content:space-between;padding:0 10px;flex-shrink:0;}
   .cam-top-btn{background:none;border:none;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;}
   .cam-top-btn.active{color:#fbbf24;}
+
   .cam-viewport{flex:1;position:relative;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;}
   #camVideo{width:100%;height:100%;object-fit:cover;display:block;}
   .cam-grid-overlay{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px);background-size:33.33% 33.33%;display:none;}
   .cam-grid-overlay.show{display:block;}
+
   .scan-frame{position:absolute;width:240px;height:240px;pointer-events:none;display:flex;align-items:center;justify-content:center;}
   .corner{position:absolute;width:36px;height:36px;border:4px solid #9ca3af;}
   .corner.tl{top:0;left:0;border-right:none;border-bottom:none;border-radius:8px 0 0 0;}
@@ -93,10 +103,12 @@
   .corner.br{bottom:0;right:0;border-left:none;border-top:none;border-radius:0 0 8px 0;}
   .focus-ring{width:64px;height:64px;border-radius:50%;border:6px solid #9ca3af;opacity:.85;animation:pulseRing 2s infinite ease-in-out;}
   @keyframes pulseRing{0%,100%{transform:scale(1);opacity:.85;}50%{transform:scale(1.06);opacity:.55;}}
+
   .cam-modes{background:#050505;display:flex;justify-content:space-around;align-items:center;padding:9px 0 7px;flex-shrink:0;overflow-x:auto;gap:4px;}
   .cam-mode{background:none;border:none;color:#9ca3af;font-size:13.5px;font-weight:600;padding:6px 10px;cursor:pointer;position:relative;white-space:nowrap;}
   .cam-mode.active{color:#0b8ce8;font-weight:800;}
   .cam-mode.active::before{content:"";position:absolute;top:-9px;left:12%;right:12%;height:3.5px;background:#0b8ce8;border-radius:3px;}
+
   .cam-bottom{background:#050505;padding:12px 20px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
   .cam-auto-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;width:80px;color:#fff;}
   .cam-auto-circle{width:36px;height:36px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
@@ -107,6 +119,7 @@
   .cam-gallery-wrap{width:80px;display:flex;justify-content:flex-end;}
   .cam-gallery-btn{width:52px;height:52px;border-radius:14px;background:#1f2937;border:1.5px solid #4b5563;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;}
 
+  /* ================= SCANNER EDITOR ================= */
   .scanner{position:fixed;inset:0;background:#0f172a;z-index:500;display:none;flex-direction:column;color:#fff;}
   .scanner.open{display:flex;}
   .scan-top{background:#111827;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
@@ -114,18 +127,19 @@
   .scan-top .actions{display:flex;gap:6px;}
   .scan-top button{background:rgba(255,255,255,.14);border:none;color:#fff;padding:7px 11px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;}
   .scan-top button.primary{background:var(--brand);}
+
   .scan-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden;position:relative;min-height:0;}
   .scan-stage canvas{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 10px 36px rgba(0,0,0,.55);display:block;background:#fff;}
   .scan-empty{text-align:center;color:#9ca3af;padding:20px;}
   .scan-empty input{display:none;}
   .scan-empty .upload-btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;padding:13px 24px;border-radius:12px;font-size:14.5px;font-weight:800;cursor:pointer;margin-top:14px;border:none;}
   .scan-empty h4{font-size:18px;color:#fff;margin-bottom:6px;}
-  .crop-overlay{position:absolute;pointer-events:none;z-index:10;}
-  .crop-handle{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--brand);border:3px solid #fff;cursor:grab;box-shadow:0 2px 10px rgba(0,0,0,.6);transform:translate(-50%,-50%);pointer-events:all;touch-action:none;}
+
   .scan-filters{background:#111827;padding:8px 6px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;flex-shrink:0;border-top:1px solid #1f2937;}
   .filter-btn{background:#1f2937;border:2px solid transparent;color:#9ca3af;padding:6px 9px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;}
   .filter-btn.active{background:var(--brand);color:#fff;border-color:var(--brand);}
   .filter-btn .f-emoji{font-size:14px;}
+
   .scan-pages{background:#111827;padding:8px 12px;display:flex;gap:9px;overflow-x:auto;flex-shrink:0;border-top:1px solid #1f2937;min-height:78px;align-items:center;}
   .page-thumb{position:relative;flex-shrink:0;width:52px;height:66px;border-radius:7px;overflow:hidden;border:2px solid #374151;cursor:pointer;background:#1f2937;}
   .page-thumb.active{border-color:var(--brand);}
@@ -133,11 +147,13 @@
   .page-thumb .del{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.75);color:#fff;border:none;width:17px;height:17px;border-radius:50%;font-size:11px;cursor:pointer;line-height:1;}
   .page-thumb .num{position:absolute;bottom:2px;left:2px;background:rgba(0,0,0,.75);color:#fff;font-size:10px;padding:1px 4px;border-radius:4px;font-weight:700;}
   .page-add{flex-shrink:0;width:52px;height:66px;border-radius:7px;border:2px dashed #4b5563;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:21px;cursor:pointer;background:#1f2937;font-weight:700;}
+
   .scan-bottom{background:#111827;padding:10px 6px;display:flex;gap:5px;justify-content:space-around;flex-shrink:0;border-top:1px solid #1f2937;}
   .scan-bottom button{background:#1f2937;border:none;color:#fff;padding:8px 6px;border-radius:9px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;max-width:100px;}
   .scan-bottom button.primary{background:var(--brand);}
   .scan-bottom button .b-emoji{font-size:15px;}
 
+  /* ================= VIEWER + BOTTOM SHEET ================= */
   .viewer{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(2px);z-index:600;display:none;flex-direction:column;}
   .viewer.open{display:flex;}
   .viewer-topbar{background:var(--navy);color:#fff;height:54px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
@@ -147,10 +163,12 @@
   .viewer-backdrop-area{flex:1;position:relative;display:flex;flex-direction:column;overflow:hidden;}
   .viewer-pages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;align-items:center;}
   .viewer-pages canvas{max-width:100%;border-radius:8px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);border:1px solid #d1d5db;}
+
   .sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:620;}
   .sheet-backdrop.open{display:flex;}
   .sheet{background:var(--card);color:var(--text);width:100%;max-width:720px;max-height:86vh;border-radius:22px 22px 0 0;overflow-y:auto;box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:slideUp .25s ease;}
   @keyframes slideUp{from{transform:translateY(40px);opacity:.6;}to{transform:translateY(0);opacity:1;}}
+
   .sheet-header{padding:14px 16px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);}
   .sheet-thumb{width:52px;height:52px;border-radius:50%;overflow:hidden;background:#eef2f6;border:1.5px solid #cbd5e1;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
   .sheet-thumb img{width:100%;height:100%;object-fit:cover;}
@@ -159,10 +177,12 @@
   .sheet-title-row h3{font-size:16.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .edit-pen-btn{background:none;border:none;color:#0284c7;font-size:17px;cursor:pointer;padding:2px 5px;}
   .sheet-meta{font-size:12.5px;color:var(--muted);margin-top:2px;}
+
   .sheet-actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;padding:16px 12px 14px;border-bottom:1px solid var(--border);}
   .sheet-act{background:none;border:none;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:4px;}
   .act-circle{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--card);}
   .sheet-act span{font-size:12px;color:var(--muted);font-weight:500;}
+
   .sheet-menu{padding:4px 0 18px;}
   .menu-row{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;cursor:pointer;border-bottom:1px solid var(--border);}
   .menu-row-left{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;}
@@ -172,6 +192,7 @@
   .menu-sub.open{display:block;}
   .menu-sub button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);padding:8px 11px;border-radius:8px;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;}
 
+  /* ================= SETTINGS PAGE ================= */
   .settings-screen{position:fixed;inset:0;background:var(--bg);z-index:700;display:none;flex-direction:column;}
   .settings-screen.open{display:flex;}
   .settings-topbar{background:var(--navy);color:#fff;height:58px;padding:0 10px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
@@ -185,6 +206,8 @@
   .settings-row .s-title{font-size:15.5px;font-weight:600;}
   .settings-row .s-sub{font-size:12.5px;color:var(--muted);margin-top:1px;}
   .settings-row .s-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+
+  /* Toggle Switch */
   .switch{position:relative;width:46px;height:26px;flex-shrink:0;}
   .switch input{opacity:0;width:0;height:0;}
   .slider{position:absolute;cursor:pointer;inset:0;background:#cbd5e1;transition:.25s;border-radius:26px;}
@@ -192,6 +215,7 @@
   input:checked + .slider{background:#0b8ce8;}
   input:checked + .slider:before{transform:translateX(20px);}
 
+  /* ================= MODAL ================= */
   .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:800;display:none;align-items:center;justify-content:center;padding:16px;}
   .modal-backdrop.open{display:flex;}
   .modal-box{background:var(--card);color:var(--text);border-radius:18px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.4);}
@@ -201,16 +225,17 @@
   .modal-box .m-btn{width:100%;background:var(--brand);color:#fff;border:none;padding:11px;border-radius:10px;font-weight:800;font-size:14.5px;cursor:pointer;margin-top:14px;}
   .modal-box .m-btn.secondary{background:transparent;color:var(--brand);border:1.5px solid var(--brand);}
   .modal-close{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;}
+
   .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:10px 20px;border-radius:30px;font-weight:700;z-index:950;box-shadow:0 8px 20px rgba(0,0,0,.35);font-size:13px;max-width:90vw;text-align:center;}
 </style>
 </head>
 <body>
 
-<!-- TOP BAR -->
+<!-- ================= TOP APP BAR ================= -->
 <header class="appbar">
   <div class="appbar-left">
     <button class="icon-btn" onclick="openDrawer()">☰</button>
-    <div class="app-title" id="appTitle">Doc Scanner</div>
+    <div class="app-title" id="appTitle">Dream Josh Smart Scan</div>
   </div>
   <div class="appbar-right">
     <button class="icon-btn" onclick="toggleDarkMode()" title="Theme">🌓</button>
@@ -220,7 +245,7 @@
   </div>
 </header>
 
-<!-- TABS -->
+<!-- ================= TOP TABS ================= -->
 <div class="top-tabs">
   <div class="top-tab active" onclick="switchTab('home', this)">🏠 Home</div>
   <div class="top-tab" onclick="switchTab('pdf', this)">🖨 PDF Tools</div>
@@ -228,7 +253,7 @@
   <div class="top-tab" onclick="switchTab('pdf', this)">📄 PDF</div>
 </div>
 
-<!-- HOME -->
+<!-- ================= HOME CONTENT ================= -->
 <main class="home-content" id="homeTab">
   <div class="filter-chips">
     <div class="f-chip active" onclick="setFilter('all', this)">All docs</div>
@@ -250,7 +275,7 @@
   <div class="doc-grid" id="docList"></div>
 </main>
 
-<!-- PDF TOOLS TAB -->
+<!-- ================= PDF TOOLS TAB ================= -->
 <main class="home-content" id="pdfTab" style="display:none;">
   <div class="section-head"><h3>PDF / Image Tools</h3></div>
   <div class="folder-list">
@@ -262,7 +287,7 @@
   </div>
 </main>
 
-<!-- ID TAB -->
+<!-- ================= ID TAB ================= -->
 <main class="home-content" id="idTab" style="display:none;">
   <div class="section-head"><h3>Import ID Photo</h3></div>
   <div class="folder-list">
@@ -270,14 +295,14 @@
   </div>
 </main>
 
-<!-- FLOATING BIG CAMERA + BUTTON -->
+<!-- Floating Camera + Button -->
 <div class="fab-pill" id="fabPill">
   <button class="fab-half" onclick="openLiveCamera()">📷</button>
   <div class="fab-divider"></div>
   <button class="fab-half" onclick="openScanner()">＋</button>
 </div>
 
-<!-- CAMERA UI -->
+<!-- ================= LIVE CAMERA UI ================= -->
 <div class="camera-ui" id="cameraUI">
   <div class="cam-top">
     <button class="cam-top-btn" onclick="closeLiveCamera()">←</button>
@@ -320,7 +345,7 @@
   <input type="file" id="camGalleryInput" accept="image/*" style="display:none;" onchange="handleGalleryFromCamera(event)">
 </div>
 
-<!-- SCANNER EDITOR -->
+<!-- ================= SCAN EDITOR ================= -->
 <div class="scanner" id="scanner">
   <div class="scan-top">
     <h3>✨ Dream Josh Smart Scan</h3>
@@ -367,12 +392,12 @@
   </div>
 </div>
 
-<!-- VIEWER + SHEET -->
+<!-- ================= VIEWER + BOTTOM SHEET ================= -->
 <div class="viewer" id="viewer">
   <div class="viewer-topbar">
     <div class="vt-left">
       <button class="icon-btn" onclick="closeViewer()">←</button>
-      <h3 id="viewerTopTitle">Dream Josh Document</h3>
+      <h3 id="viewerTopTitle">Dream Josh Smart Scan</h3>
     </div>
     <div class="vt-actions">
       <button class="icon-btn" onclick="toggleFavouriteCurrent()" id="viewerFavBtn">☆</button>
@@ -459,7 +484,7 @@
   </div>
 </div>
 
-<!-- SETTINGS SCREEN -->
+<!-- ================= SETTINGS SCREEN ================= -->
 <div class="settings-screen" id="settingsScreen">
   <div class="settings-topbar">
     <button class="icon-btn" onclick="closeSettingsScreen()">←</button>
@@ -469,7 +494,7 @@
   <div class="settings-body" id="settingsBody"></div>
 </div>
 
-<!-- MODAL -->
+<!-- ================= MODAL ================= -->
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
   <div class="modal-box" id="modalBox"></div>
 </div>
@@ -525,44 +550,22 @@ function openDB(){
 let savedDocs = [];
 let folders = ['DreamJosh Smart Scan','Personal','Bank','College','Office'];
 let appState = {
-  filterMode: 'all',
-  tab: 'home',
-  sort: 'new',
-  view: 'list',
-  dark: false,
-  lang: 'en',
-  watermarkText: '',
-  addPageNumbers: true,
-  dateFormat: 'DD/MM/YYYY',
-  toolsShortcut: true,
-  showTags: true,
-  showFavHome: true,
-  showRecentHome: true,
-  recentDocCount: 50,
-  pdfSettings: 'A4 Portrait',
-  newDocNameFormat: 'DreamJosh_{DATE}_{TIME}',
-  scanQuality: 'Medium quality',
-  defaultColorFilter: 'Vivid Light',
-  cloudSync: false,
-  protectDoc: false,
-  autoSaveGallery: true,
-  ocrLang: 'Auto',
-  analytics: true,
-  emailAddress: '',
-  systemGallery: false,
-  cameraAsHome: false, // NEVER auto open camera
-  systemCamera: false,
-  captureSound: true,
-  volumeCapture: false,
-  folderNavPath: true,
-  pin: ''
+  filterMode: 'all', tab: 'home', sort: 'new', view: 'list',
+  dark: false, lang: 'en', watermarkText: '', addPageNumbers: true,
+  dateFormat: 'DD/MM/YYYY', toolsShortcut: true, showTags: true,
+  showFavHome: true, showRecentHome: true, recentDocCount: 50,
+  pdfSettings: 'A4 Portrait', newDocNameFormat: 'DreamJosh_{DATE}_{TIME}',
+  scanQuality: 'Medium quality', defaultColorFilter: 'Vivid Light',
+  cloudSync: false, protectDoc: false, autoSaveGallery: true,
+  ocrLang: 'Auto', analytics: true, emailAddress: '',
+  systemGallery: false, cameraAsHome: false, systemCamera: false,
+  captureSound: true, volumeCapture: false, folderNavPath: true, pin: ''
 };
 
 async function loadAppData(){
   try{
     const st = JSON.parse(localStorage.getItem('dj_state') || '{}');
     Object.assign(appState, st);
-    // Force disable camera auto-open for safety
     appState.cameraAsHome = false;
   }catch(_){}
   try{
@@ -570,14 +573,12 @@ async function loadAppData(){
     if(Array.isArray(fl) && fl.length) folders = fl;
   }catch(_){}
   if(appState.dark) document.body.classList.add('dark');
-  applyHomeSettings();
 
   await openDB();
   if(db){
     savedDocs = await new Promise((resolve)=>{
       const tx = db.transaction(STORE_NAME, 'readonly');
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.getAll();
+      const req = tx.objectStore(STORE_NAME).getAll();
       req.onsuccess = ()=> resolve(req.result || []);
       req.onerror = ()=> resolve([]);
     });
@@ -594,7 +595,6 @@ async function loadAppData(){
   });
   renderHomeDocs();
   renderFolders();
-  // NOTE: No auto camera open here.
 }
 
 async function persistDocs(){
@@ -614,9 +614,7 @@ function saveState(){
   try{ localStorage.setItem('dj_state', JSON.stringify(appState)); }catch(_){}
   try{ localStorage.setItem('dj_folders', JSON.stringify(folders)); }catch(_){}
 }
-function applyHomeSettings(){}
 
-/* TABS */
 function switchTab(name, el){
   appState.tab = name;
   $$('.top-tab').forEach(t=>t.classList.remove('active'));
@@ -625,8 +623,6 @@ function switchTab(name, el){
   $('#pdfTab').style.display = name === 'pdf' ? 'block' : 'none';
   $('#idTab').style.display = name === 'id' ? 'block' : 'none';
 }
-
-/* DRAWER */
 function openDrawer(){ openSettingsScreen(); }
 
 function toggleDarkMode(){
@@ -636,7 +632,6 @@ function toggleDarkMode(){
   toast(appState.dark ? '🌙 Dark Mode ON' : '☀️ Light Mode ON');
 }
 
-/* FILTER / FOLDERS */
 function setFilter(f, el){
   appState.filterMode = f;
   $$('.f-chip').forEach(c=>c.classList.remove('active'));
@@ -681,7 +676,6 @@ function filterByFolder(name){
   toast('📁 ' + name);
 }
 
-/* HOME DOCS */
 function calcDocSizeKB(doc){
   let bytes = 0;
   (doc.pages || []).forEach(p => bytes += (p ? p.length : 0));
@@ -759,13 +753,8 @@ function moveToTrash(id){
   doc.trashed = true; persistDocs(); renderHomeDocs(); renderFolders(); toast('🗑️ Deleted');
 }
 
-/* CAMERA ENGINE */
-let camStream = null;
-let camFacing = 'environment';
-let camFlashOn = false;
-let camGridOn = false;
-let camAutoOn = true;
-let camMode = 'document';
+/* ================= CAMERA ================= */
+let camStream = null, camFacing = 'environment', camFlashOn = false, camGridOn = false, camAutoOn = true, camMode = 'document';
 
 function playCaptureSound(){
   if(!appState.captureSound) return;
@@ -880,7 +869,7 @@ function handleGalleryFromCamera(e){
   handleScanFile({ target:{ files:[file], value:'' } });
 }
 
-/* SCANNER EDITOR */
+/* ================= SCANNER ================= */
 let scan = { originalImg:null, workCanvas:null, pages:[], activeIdx:-1, filter:'autoclean', rotation:0, cropMode:false, corners:[] };
 
 function openScanner(){
@@ -1089,7 +1078,7 @@ function renderPageStrip(){
 }
 function addMorePage(){ $('#scanFile').click(); }
 
-/* OCR */
+/* ================= OCR ================= */
 async function runOCRCurrentPage(){
   if(!scan.workCanvas){ toast('❌ Load a page first'); return; }
   toast('🔤 Recognizing...');
@@ -1113,7 +1102,7 @@ function downloadOCRText(){
 }
 function openOCRModal(){ openModal(`<h3>🔤 OCR <button class="modal-close" onclick="closeModal()">×</button></h3><button class="m-btn" onclick="closeModal();openScanner()">📷 Go to Scanner</button>`); }
 
-/* SAVE ALL */
+/* ================= SAVE ALL ================= */
 function saveAllPages(){
   if(scan.pages.length === 0){ toast('❌ Save at least one page'); return; }
   const now = new Date();
@@ -1137,7 +1126,7 @@ function saveAllPages(){
   setTimeout(()=>{ openDoc(doc.id); toast('📄 Saved to DreamJosh Smart Scan'); }, 300);
 }
 
-/* VIEWER + SHEET */
+/* ================= VIEWER ================= */
 let viewedDocId = null;
 function openDoc(id){
   const doc = savedDocs.find(x=>x.id===id); if(!doc) return;
@@ -1315,7 +1304,7 @@ function toggleMenuSub(id, row){
   const chev = row.querySelector('.mchev'); if(chev) chev.textContent = isOpen ? '⌃' : '⌄';
 }
 
-/* TOOLS */
+/* ================= TOOLS ================= */
 function openIDCardTool(){
   openModal(`<h3>🪪 ID Card (Front + Back) <button class="modal-close" onclick="closeModal()">×</button></h3>
     <label>Front Side</label><input type="file" id="idFront" accept="image/*">
@@ -1429,7 +1418,7 @@ function openImportFilesTool(){
   input.click();
 }
 
-/* SETTINGS */
+/* ================= SETTINGS ================= */
 function openSettingsScreen(){
   buildSettingsScreen();
   $('#settingsScreen').classList.add('open');
@@ -1442,7 +1431,6 @@ function buildSettingsScreen(){
     <div class="settings-row" onclick="toggleDarkMode()"><div class="s-icon">🎨</div><div class="s-text"><div class="s-title">Theme</div><div class="s-sub">Light / Dark</div></div><div class="s-right"><span class="chip">${appState.dark?'Dark':'Light'}</span></div></div>
     <div class="settings-row" onclick="promptDateFormat()"><div class="s-icon">📅</div><div class="s-text"><div class="s-title">Date and Time Display Format</div><div class="s-sub">${appState.dateFormat}</div></div></div>
     <div class="settings-row" onclick="promptRecentCount()"><div class="s-icon">📄</div><div class="s-text"><div class="s-title">Recent Document on Home</div><div class="s-sub">${appState.recentDocCount}</div></div></div>
-
     <div class="settings-section-title">DOCUMENT</div>
     <div class="settings-row" onclick="openImportFilesTool()"><div class="s-icon">⇅</div><div class="s-text"><div class="s-title">Document import and export</div><div class="s-sub">Import/export local storage</div></div></div>
     <div class="settings-row" onclick="promptScanQuality()"><div class="s-icon">HQ</div><div class="s-text"><div class="s-title">Scan Quality</div><div class="s-sub">${appState.scanQuality}</div></div></div>
@@ -1498,7 +1486,6 @@ if('serviceWorker' in navigator){
   if(window.pdfjsLib){
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   }
-  // Ensure home tab shows first, NOT camera
   switchTab('home', document.querySelector('.top-tab'));
 })();
 </script>
