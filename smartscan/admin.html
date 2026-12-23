@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Josh Smart Scan – Admin Panel</title>
+<style>
+  :root{
+    --brand:#0b8ce8; --brand-dark:#026aa7; --navy:#1b3446; --bg:#f5f6f8;
+    --card:#ffffff; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb;
+    --danger:#ef4444; --ok:#16a34a; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:24px;}
+  .wrap{max-width:1100px;margin:0 auto;}
+  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;}
+  .header h1{font-size:24px;font-weight:900;display:flex;align-items:center;gap:10px;}
+  .header .badge{background:var(--brand);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;}
+  .lock-screen{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px 28px;text-align:center;max-width:420px;margin:60px auto;box-shadow:0 20px 60px rgba(0,0,0,.08);}
+  .lock-screen .emoji{font-size:56px;margin-bottom:10px;}
+  .lock-screen h2{font-size:20px;font-weight:800;margin-bottom:6px;}
+  .lock-screen p{font-size:13px;color:var(--muted);margin-bottom:18px;}
+  .lock-screen input{width:100%;padding:13px 15px;border:2px solid var(--border);border-radius:12px;font-size:15px;outline:none;text-align:center;letter-spacing:2px;transition:.2s;}
+  .lock-screen input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(11,140,232,.15);}
+  .lock-screen button{width:100%;margin-top:12px;background:var(--brand);color:#fff;border:none;padding:13px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;transition:.15s;}
+  .lock-screen button:active{transform:scale(.97);}
+  .lock-screen .hint{font-size:11.5px;color:var(--muted);margin-top:14px;}
+  .err{color:var(--danger);font-size:12.5px;margin-top:8px;font-weight:600;display:none;}
+  .err.show{display:block;}
+
+  .panel{display:none;}
+  .panel.show{display:block;}
+
+  .tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;border-bottom:2px solid var(--border);padding-bottom:2px;}
+  .tab{padding:11px 18px;border-radius:10px 10px 0 0;font-weight:700;font-size:13.5px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:.2s;white-space:nowrap;}
+  .tab.active{color:var(--brand);border-bottom-color:var(--brand);background:rgba(11,140,232,.06);}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 14px rgba(0,0,0,.04);}
+  .card h3{font-size:15px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr;}}
+
+  label{display:block;font-weight:700;font-size:12.5px;margin:12px 0 5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;}
+  input[type=text],input[type=number],input[type=password],select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;background:var(--bg);color:var(--text);outline:none;transition:.2s;font-family:inherit;}
+  input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,140,232,.12);}
+  textarea{resize:vertical;min-height:70px;}
+
+  .row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);}
+  .row:last-child{border-bottom:none;}
+  .row .r-label{font-size:14px;font-weight:600;}
+  .row .r-sub{font-size:11.5px;color:var(--muted);margin-top:1px;}
+
+  .switch{position:relative;width:46px;height:26px;flex-shrink:0;}
+  .switch input{opacity:0;width:0;height:0;}
+  .slider{position:absolute;cursor:pointer;inset:0;background:#cbd5e1;transition:.25s;border-radius:26px;}
+  .slider:before{position:absolute;content:"";height:20px;width:20px;left:3px;bottom:3px;background:#fff;transition:.25s;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.3);}
+  input:checked + .slider{background:var(--brand);}
+  input:checked + .slider:before{transform:translateX(20px);}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--brand);color:#fff;border:none;padding:11px 20px;border-radius:11px;font-weight:800;font-size:14px;cursor:pointer;transition:.15s;font-family:inherit;}
+  .btn:active{transform:scale(.97);}
+  .btn.secondary{background:transparent;color:var(--brand);border:1.5px solid var(--brand);}
+  .btn.danger{background:var(--danger);}
+  .btn.ok{background:var(--ok);}
+  .btn.small{padding:7px 13px;font-size:12.5px;border-radius:9px;}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+
+  .tool-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:var(--bg);}
+  .tool-item .t-left{display:flex;align-items:center;gap:11px;}
+  .tool-item .t-icon{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#0b8ce8,#026aa7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;flex-shrink:0;}
+  .tool-item .t-name{font-size:14px;font-weight:700;}
+  .tool-item .t-desc{font-size:11.5px;color:var(--muted);}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:11px 22px;border-radius:30px;font-weight:700;z-index:999;box-shadow:0 8px 22px rgba(0,0,0,.4);font-size:13.5px;animation:pop .25s ease;}
+  @keyframes pop{from{transform:translateX(-50%) translateY(12px);opacity:0;}to{transform:translateX(-50%) translateY(0);opacity:1;}}
+
+  .code-box{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;font-family:'Courier New',monospace;font-size:12.5px;overflow-x:auto;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow-y:auto;}
+  .code-box .k{color:#7dd3fc;} .code-box .s{color:#86efac;} .code-box .n{color:#fca5a5;}
+
+  .warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:11px 14px;border-radius:10px;font-size:12.5px;font-weight:600;margin-bottom:14px;}
+  .ok-box{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:11px 14px;border-radius:10px;font-size:12.5px;font-weight:600;margin-bottom:14px;}
+
+  .logout-row{display:flex;justify-content:flex-end;margin-bottom:16px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== LOCK SCREEN ===== -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="emoji">🔐</div>
+    <h2>Admin Panel</h2>
+    <p>Dream Josh Smart Scan — enter admin password</p>
+    <input type="password" id="adminPass" placeholder="Enter password" autocomplete="off" onkeydown="if(event.key==='Enter')tryLogin()">
+    <button onclick="tryLogin()">Unlock Panel</button>
+    <div class="err" id="lockErr">❌ Wrong password. Try again.</div>
+    <div class="hint">Default password: <b>dreamjosh2025</b> (change it after login)</div>
+  </div>
+
+  <!-- ===== ADMIN PANEL ===== -->
+  <div class="panel" id="panel">
+    <div class="header">
+      <h1>⚙️ Admin Panel <span class="badge">Dream Josh Smart Scan</span></h1>
+      <div class="logout-row"><button class="btn small secondary" onclick="logoutAdmin()">🔒 Lock</button></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchAdminTab('general',this)">🏠 General</div>
+      <div class="tab" onclick="switchAdminTab('branding',this)">🎨 Branding</div>
+      <div class="tab" onclick="switchAdminTab('tools',this)">🛠 Tools</div>
+      <div class="tab" onclick="switchAdminTab('security',this)">🔐 Security</div>
+      <div class="tab" onclick="switchAdminTab('premium',this)">👑 Premium</div>
+      <div class="tab" onclick="switchAdminTab('export',this)">📤 Export</div>
+    </div>
+
+    <!-- GENERAL -->
+    <div class="admin-tab" id="tab-general" style="display:block;">
+      <div class="card">
+        <h3><span class="dot"></span>App Identity</h3>
+        <div class="grid2">
+          <div><label>App Name</label><input type="text" id="cfg_appName"></div>
+          <div><label>Brand Color</label><input type="text" id="cfg_brand" placeholder="#0b8ce8"></div>
+          <div><label>Brand Dark</label><input type="text" id="cfg_brandDark" placeholder="#026aa7"></div>
+          <div><label>Navy</label><input type="text" id="cfg_navy" placeholder="#1b3446"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>PC Blocker Settings</h3>
+        <div class="row">
+          <div><div class="r-label">Block PC / Desktop</div><div class="r-sub">Show "Android Only" screen on desktop</div></div>
+          <label class="switch"><input type="checkbox" id="cfg_blockPC"><span class="slider"></span></label>
+        </div>
+        <label>PC Block Title</label>
+        <input type="text" id="cfg_pcBlockTitle" placeholder="Android Only App">
+        <label>PC Block Message</label>
+        <textarea id="cfg_pcBlockMsg" placeholder="Dream Josh Smart Scan works on Android phones..."></textarea>
+        <label>APK Download Link</label>
+        <input type="text" id="cfg_apkLink" placeholder="https://.../DreamJoshSmartScan.apk">
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Default App State</h3>
+        <div class="grid2">
+          <div><label>Recent Document Count</label><input type="number" id="cfg_recentCount"></div>
+          <div><label>View Mode</label><select id="cfg_view"><option value="list">List</option><option value="grid">Grid</option></select></div>
+          <div><label>Scan Quality</label><select id="cfg_scanQuality"><option>High quality</option><option>Medium quality</option><option>Low quality</option></select></div>
+          <div><label>OCR Language</label><select id="cfg_ocrLang"><option>Auto</option><option>English</option><option>Hindi</option></select></div>
+        </div>
+        <label>New Document Name Format</label>
+        <input type="text" id="cfg_nameFormat" placeholder="DreamJosh_{DATE}_{TIME}">
+        <label>Folders (comma separated)</label>
+        <input type="text" id="cfg_folders" placeholder="DreamJosh Smart Scan, Personal, Bank">
+        <label>Filter Chips (comma separated)</label>
+        <input type="text" id="cfg_filters" placeholder="All, Recent, Favourite, Business">
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Feature Toggles</h3>
+        <div class="row"><div><div class="r-label">Auto Save Gallery</div><div class="r-sub">Save scans to gallery automatically</div></div><label class="switch"><input type="checkbox" id="cfg_autoSave"><span class="slider"></span></label></div>
+        <div class="row"><div><div class="r-label">Capture Sound</div><div class="r-sub">Play shutter sound</div></div><label class="switch"><input type="checkbox" id="cfg_sound"><span class="slider"></span></label></div>
+        <div class="row"><div><div class="r-label">Volume Buttons Capture</div><div class="r-sub">Use volume keys to capture</div></div><label class="switch"><input type="checkbox" id="cfg_volumeCapture"><span class="slider"></span></label></div>
+        <div class="row"><div><div class="r-label">Auto Capture Mode</div><div class="r-sub">Detect document edges automatically</div></div><label class="switch"><input type="checkbox" id="cfg_autoCapture"><span class="slider"></span></label></div>
+      </div>
+      <div class="btn-row"><button class="btn ok" onclick="saveGeneralConfig()">💾 Save General Settings</button></div>
+    </div>
+
+    <!-- BRANDING -->
+    <div class="admin-tab" id="tab-branding" style="display:none;">
+      <div class="card">
+        <h3><span class="dot"></span>Theme Preview</h3>
+        <div class="grid2">
+          <div><label>Background Color</label><input type="text" id="cfg_bg" placeholder="#f5f6f8"></div>
+          <div><label>Card Color</label><input type="text" id="cfg_card" placeholder="#ffffff"></div>
+          <div><label>Text Color</label><input type="text" id="cfg_text" placeholder="#1f2937"></div>
+        </div>
+        <div class="ok-box" style="margin-top:14px;">💡 These colors apply to the app's light theme. Dark mode is handled separately in the app.</div>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Branding Assets</h3>
+        <label>App Icon URL</label>
+        <input type="text" id="cfg_iconUrl" placeholder="https://.../icon.png">
+        <label>Splash Image URL</label>
+        <input type="text" id="cfg_splashUrl" placeholder="https://.../splash.png">
+        <label>Support Email</label>
+        <input type="text" id="cfg_email" placeholder="support@dreamjosh.com">
+        <label>Website</label>
+        <input type="text" id="cfg_website" placeholder="https://dreamjosh.com">
+      </div>
+      <div class="btn-row"><button class="btn ok" onclick="saveBrandingConfig()">💾 Save Branding</button></div>
+    </div>
+
+    <!-- TOOLS -->
+    <div class="admin-tab" id="tab-tools" style="display:none;">
+      <div class="card">
+        <h3><span class="dot"></span>PDF / Image Tools</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Toggle tools on/off. Disabled tools won't appear in the app's Tools tab.</p>
+        <div id="toolsList"></div>
+        <div class="btn-row"><button class="btn ok" onclick="saveToolsConfig()">💾 Save Tools</button></div>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Camera Modes</h3>
+        <div class="row"><div><div class="r-label">Document Mode</div><div class="r-sub">Auto straighten & clean</div></div><label class="switch"><input type="checkbox" id="cam_document" checked><span class="slider"></span></label></div>
+        <div class="row"><div><div class="r-label">Photo Mode</div><div class="r-sub">Normal photo capture</div></div><label class="switch"><input type="checkbox" id="cam_photo" checked><span class="slider"></span></label></div>
+        <div class="row"><div><div class="r-label">ID Card Mode</div><div class="r-sub">Front + back combine</div></div><label class="switch"><input type="checkbox" id="cam_idcard" checked><span class="slider"></span></label></div>
+        <div class="row"><div><div class="r-label">Book Mode</div><div class="r-sub">Book page scanning</div></div><label class="switch"><input type="checkbox" id="cam_book" checked><span class="slider"></span></label></div>
+        <div class="row"><div><div class="r-label">Signature Mode</div><div class="r-sub">Signature capture</div></div><label class="switch"><input type="checkbox" id="cam_signature" checked><span class="slider"></span></label></div>
+        <div class="row"><div><div class="r-label">QR Mode</div><div class="r-sub">QR / barcode scanning</div></div><label class="switch"><input type="checkbox" id="cam_qr" checked><span class="slider"></span></label></div>
+        <div class="btn-row"><button class="btn ok" onclick="saveCameraModes()">💾 Save Camera Modes</button></div>
+      </div>
+    </div>
+
+    <!-- SECURITY -->
+    <div class="admin-tab" id="tab-security" style="display:none;">
+      <div class="card">
+        <h3><span class="dot"></span>Admin Password</h3>
+        <div class="warn">⚠️ Changing the password will require you to use the new password on next login.</div>
+        <label>Current Password</label>
+        <input type="password" id="sec_oldPass" placeholder="Current password">
+        <label>New Password</label>
+        <input type="password" id="sec_newPass" placeholder="New password (min 6 chars)">
+        <label>Confirm New Password</label>
+        <input type="password" id="sec_confirmPass" placeholder="Confirm new password">
+        <div class="btn-row"><button class="btn ok" onclick="changeAdminPassword()">🔐 Change Password</button></div>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>App-level Security</h3>
+        <div class="row"><div><div class="r-label">Require App PIN</div><div class="r-sub">Prompt PIN on app open</div></div><label class="switch"><input type="checkbox" id="sec_appPin"><span class="slider"></span></label></div>
+        <label>App PIN (4–6 digits)</label>
+        <input type="text" id="sec_pinValue" maxlength="6" placeholder="e.g. 1234">
+        <div class="row"><div><div class="r-label">Cloud Sync</div><div class="r-sub">Enable cloud backup</div></div><label class="switch"><input type="checkbox" id="sec_cloudSync"><span class="slider"></span></label></div>
+        <div class="row"><div><div class="r-label">Analytics</div><div class="r-sub">Anonymous usage stats</div></div><label class="switch"><input type="checkbox" id="sec_analytics"><span class="slider"></span></label></div>
+        <div class="btn-row"><button class="btn ok" onclick="saveSecurityConfig()">💾 Save Security</button></div>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Danger Zone</h3>
+        <div class="warn">⚠️ This will reset ALL admin settings to defaults. Cannot be undone.</div>
+        <button class="btn danger" onclick="resetAllAdminConfig()">🗑 Reset All Admin Settings</button>
+      </div>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="admin-tab" id="tab-premium" style="display:none;">
+      <div class="card">
+        <h3><span class="dot"></span>Premium Plan</h3>
+        <div class="grid2">
+          <div><label>Plan Title</label><input type="text" id="prem_title" placeholder="Dream Josh Premium"></div>
+          <div><label>Price (₹)</label><input type="number" id="prem_price" placeholder="99"></div>
+          <div><label>Duration</label><input type="text" id="prem_duration" placeholder="Lifetime"></div>
+          <div><label>Upgrade Link</label><input type="text" id="prem_link" placeholder="https://..."></div>
+        </div>
+        <label>Features (one per line)</label>
+        <textarea id="prem_features" rows="6" placeholder="Unlimited scans&#10;No watermark&#10;Cloud backup&#10;Priority support"></textarea>
+        <div class="btn-row"><button class="btn ok" onclick="savePremiumConfig()">💾 Save Premium</button></div>
+      </div>
+    </div>
+
+    <!-- EXPORT -->
+    <div class="admin-tab" id="tab-export" style="display:none;">
+      <div class="card">
+        <h3><span class="dot"></span>Generated admin-config.js</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Copy this code and save it as <b>admin-config.js</b> in your app folder. The app will load these settings automatically.</p>
+        <div class="code-box" id="configOutput">// Click "Generate Config" to see the output</div>
+        <div class="btn-row">
+          <button class="btn" onclick="generateConfigOutput()">⚙️ Generate Config</button>
+          <button class="btn secondary" onclick="copyConfigOutput()">📋 Copy</button>
+          <button class="btn ok" onclick="downloadConfigFile()">⬇️ Download admin-config.js</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Import Existing Config</h3>
+        <label>Paste admin-config.js content</label>
+        <textarea id="importConfigText" rows="6" placeholder="window.ADMIN_CONFIG = { ... };"></textarea>
+        <div class="btn-row"><button class="btn secondary" onclick="importConfigFromText()">📥 Load Into Panel</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DREAM JOSH SMART SCAN – ADMIN PANEL
+   Password protected, full config control
+   ============================================================ */
+
+const STORAGE_KEY = 'dj_admin_config_v1';
+const PASS_KEY    = 'dj_admin_password_v1';
+const DEFAULT_PASS = 'dreamjosh2025';
+
+/* ---------- Default config (mirrors app's ADMIN_CONFIG) ---------- */
+const DEFAULT_CONFIG = {
+  appName: 'Dream Josh Smart Scan',
+  brand: '#0b8ce8',
+  brandDark: '#026aa7',
+  navy: '#1b3446',
+  bg: '#f5f6f8',
+  card: '#ffffff',
+  text: '#1f2937',
+  blockPC: true,
+  pcBlockTitle: 'Android Only App',
+  pcBlockMsg: 'Dream Josh Smart Scan works on Android phones. Scan the QR code with your Android phone to open & install, or tap below to install on Android.',
+  apkLink: 'https://github.com/dreamjosh/dreamjosh-smart-scan/releases/latest/download/DreamJoshSmartScan.apk',
+  recentCount: 50,
+  view: 'list',
+  scanQuality: 'High quality',
+  ocrLang: 'Auto',
+  nameFormat: 'DreamJosh_{DATE}_{TIME}',
+  folders: 'DreamJosh Smart Scan, Personal, Bank, College, Office',
+  filters: 'All, Recent, Favourite, Business',
+  autoSave: true,
+  sound: true,
+  volumeCapture: false,
+  autoCapture: false,
+  iconUrl: '',
+  splashUrl: '',
+  email: '',
+  website: '',
+  tools: [
+    { icon:'📑', name:'Merge PDFs', desc:'Combine multiple PDFs into one', action:'openMergePdfTool', enabled:true },
+    { icon:'📥', name:'Import Files', desc:'Import photos & PDFs', action:'openImportFilesTool', enabled:true },
+    { icon:'🖼️', name:'Passport Photo', desc:'Resize to passport size', action:'openPassportTool', enabled:true },
+    { icon:'✍️', name:'Signature Resizer', desc:'Resize signature 140×60', action:'openSignatureTool', enabled:true },
+    { icon:'🔤', name:'OCR Text', desc:'Extract text from documents', action:'openOCRModal', enabled:true },
+    { icon:'📊', name:'Excel / CSV Export', desc:'Export OCR data to Excel', action:'openExcelExportTool', enabled:true },
+    { icon:'⬛', name:'Redaction', desc:'Black out sensitive areas', action:'openRedactionTool', enabled:true },
+    { icon:'✂️', name:'Split / Extract', desc:'Split pages from document', action:'openSplitPdfTool', enabled:true }
+  ],
+  cameraModes: { document:true, photo:true, idcard:true, book:true, signature:true, qr:true },
+  security: { appPin:false, pinValue:'', cloudSync:false, analytics:true },
+  premium: {
+    title: 'Dream Josh Premium',
+    price: 99,
+    duration: 'Lifetime',
+    link: '',
+    features: [
+      'Unlimited scans – no daily limit',
+      'No watermark on exports',
+      'Cloud backup & sync',
+      'Priority email support',
+      'All premium tools unlocked',
+      'Ad-free experience'
+    ]
+  }
+};
+
+/* ---------- State ---------- */
+let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+let loggedIn = false;
+
+/* ---------- Storage helpers ---------- */
+function getAdminPass(){
+  try{ return localStorage.getItem(PASS_KEY) || DEFAULT_PASS; }
+  catch(_){ return DEFAULT_PASS; }
+}
+function setAdminPass(p){
+  try{ localStorage.setItem(PASS_KEY, p); }catch(_){}
+}
+function loadConfig(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      config = Object.assign({}, DEFAULT_CONFIG, parsed);
+      // deep merge for nested objects
+      config.tools = parsed.tools || DEFAULT_CONFIG.tools;
+      config.cameraModes = Object.assign({}, DEFAULT_CONFIG.cameraModes, parsed.cameraModes||{});
+      config.security = Object.assign({}, DEFAULT_CONFIG.security, parsed.security||{});
+      config.premium = Object.assign({}, DEFAULT_CONFIG.premium, parsed.premium||{});
+    }
+  }catch(_){}
+}
+function saveConfig(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); }catch(_){}
+  toast('✅ Config saved locally');
+}
+
+/* ---------- UI helpers ---------- */
+function toast(msg){
+  const old = document.querySelector('.toast'); if(old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 2400);
+}
+
+/* ---------- Login ---------- */
+function tryLogin(){
+  const val = document.getElementById('adminPass').value;
+  if(val === getAdminPass()){
+    loggedIn = true;
+    document.getElementById('lockScreen').style.display = 'none';
+    document.getElementById('panel').classList.add('show');
+    loadConfig();
+    fillAllFields();
+    renderToolsList();
+    buildExportSample();
+    toast('🔓 Welcome, Admin!');
+  } else {
+    document.getElementById('lockErr').classList.add('show');
+    document.getElementById('adminPass').value = '';
+    setTimeout(()=>document.getElementById('lockErr').classList.remove('show'), 2500);
+  }
+}
+function logoutAdmin(){
+  loggedIn = false;
+  document.getElementById('panel').classList.remove('show');
+  document.getElementById('lockScreen').style.display = 'block';
+  document.getElementById('adminPass').value = '';
+  toast('🔒 Locked');
+}
+
+/* ---------- Tabs ---------- */
+function switchAdminTab(name, el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.admin-tab').forEach(t=>t.style.display='none');
+  document.getElementById('tab-'+name).style.display = 'block';
+}
+
+/* ---------- Fill fields from config ---------- */
+function fillAllFields(){
+  const set = (id, val) => { const e=document.getElementById(id); if(e) e.value = val; };
+  const chk = (id, val) => { const e=document.getElementById(id); if(e) e.checked = !!val; };
+
+  // General
+  set('cfg_appName', config.appName);
+  set('cfg_brand', config.brand);
+  set('cfg_brandDark', config.brandDark);
+  set('cfg_navy', config.navy);
+  set('cfg_bg', config.bg);
+  set('cfg_card', config.card);
+  set('cfg_text', config.text);
+  chk('cfg_blockPC', config.blockPC);
+  set('cfg_pcBlockTitle', config.pcBlockTitle);
+  set('cfg_pcBlockMsg', config.pcBlockMsg);
+  set('cfg_apkLink', config.apkLink);
+  set('cfg_recentCount', config.recentCount);
+  set('cfg_view', config.view);
+  set('cfg_scanQuality', config.scanQuality);
+  set('cfg_ocrLang', config.ocrLang);
+  set('cfg_nameFormat', config.nameFormat);
+  set('cfg_folders', config.folders);
+  set('cfg_filters', config.filters);
+  chk('cfg_autoSave', config.autoSave);
+  chk('cfg_sound', config.sound);
+  chk('cfg_volumeCapture', config.volumeCapture);
+  chk('cfg_autoCapture', config.autoCapture);
+
+  // Branding
+  set('cfg_iconUrl', config.iconUrl);
+  set('cfg_splashUrl', config.splashUrl);
+  set('cfg_email', config.email);
+  set('cfg_website', config.website);
+
+  // Camera modes
+  chk('cam_document', config.cameraModes.document);
+  chk('cam_photo', config.cameraModes.photo);
+  chk('cam_idcard', config.cameraModes.idcard);
+  chk('cam_book', config.cameraModes.book);
+  chk('cam_signature', config.cameraModes.signature);
+  chk('cam_qr', config.cameraModes.qr);
+
+  // Security
+  chk('sec_appPin', config.security.appPin);
+  set('sec_pinValue', config.security.pinValue);
+  chk('sec_cloudSync', config.security.cloudSync);
+  chk('sec_analytics', config.security.analytics);
+
+  // Premium
+  set('prem_title', config.premium.title);
+  set('prem_price', config.premium.price);
+  set('prem_duration', config.premium.duration);
+  set('prem_link', config.premium.link);
+  set('prem_features', (config.premium.features||[]).join('\n'));
+
+  // Tools rendered separately
+}
+
+/* ---------- Read fields into config ---------- */
+function readGeneralConfig(){
+  const g = id => document.getElementById(id);
+  config.appName = g('cfg_appName').value.trim() || DEFAULT_CONFIG.appName;
+  config.brand = g('cfg_brand').value.trim() || DEFAULT_CONFIG.brand;
+  config.brandDark = g('cfg_brandDark').value.trim() || DEFAULT_CONFIG.brandDark;
+  config.navy = g('cfg_navy').value.trim() || DEFAULT_CONFIG.navy;
+  config.blockPC = g('cfg_blockPC').checked;
+  config.pcBlockTitle = g('cfg_pcBlockTitle').value.trim() || DEFAULT_CONFIG.pcBlockTitle;
+  config.pcBlockMsg = g('cfg_pcBlockMsg').value.trim() || DEFAULT_CONFIG.pcBlockMsg;
+  config.apkLink = g('cfg_apkLink').value.trim() || DEFAULT_CONFIG.apkLink;
+  config.recentCount = parseInt(g('cfg_recentCount').value) || 50;
+  config.view = g('cfg_view').value;
+  config.scanQuality = g('cfg_scanQuality').value;
+  config.ocrLang = g('cfg_ocrLang').value;
+  config.nameFormat = g('cfg_nameFormat').value.trim() || DEFAULT_CONFIG.nameFormat;
+  config.folders = g('cfg_folders').value.trim() || DEFAULT_CONFIG.folders;
+  config.filters = g('cfg_filters').value.trim() || DEFAULT_CONFIG.filters;
+  config.autoSave = g('cfg_autoSave').checked;
+  config.sound = g('cfg_sound').checked;
+  config.volumeCapture = g('cfg_volumeCapture').checked;
+  config.autoCapture = g('cfg_autoCapture').checked;
+}
+function readBrandingConfig(){
+  const g = id => document.getElementById(id);
+  config.bg = g('cfg_bg').value.trim() || DEFAULT_CONFIG.bg;
+  config.card = g('cfg_card').value.trim() || DEFAULT_CONFIG.card;
+  config.text = g('cfg_text').value.trim() || DEFAULT_CONFIG.text;
+  config.iconUrl = g('cfg_iconUrl').value.trim();
+  config.splashUrl = g('cfg_splashUrl').value.trim();
+  config.email = g('cfg_email').value.trim();
+  config.website = g('cfg_website').value.trim();
+}
+function readToolsConfig(){
+  config.tools = [];
+  document.querySelectorAll('.tool-item').forEach(item=>{
+    const idx = parseInt(item.dataset.idx);
+    const t = DEFAULT_CONFIG.tools[idx];
+    if(!t) return;
+    config.tools.push({
+      icon: t.icon, name: t.name, desc: t.desc, action: t.action,
+      enabled: item.querySelector('input[type=checkbox]').checked
+    });
+  });
+}
+function readCameraModes(){
+  const g = id => document.getElementById(id);
+  config.cameraModes = {
+    document: g('cam_document').checked,
+    photo: g('cam_photo').checked,
+    idcard: g('cam_idcard').checked,
+    book: g('cam_book').checked,
+    signature: g('cam_signature').checked,
+    qr: g('cam_qr').checked
+  };
+}
+function readSecurityConfig(){
+  const g = id => document.getElementById(id);
+  config.security = {
+    appPin: g('sec_appPin').checked,
+    pinValue: g('sec_pinValue').value.trim(),
+    cloudSync: g('sec_cloudSync').checked,
+    analytics: g('sec_analytics').checked
+  };
+}
+function readPremiumConfig(){
+  const g = id => document.getElementById(id);
+  config.premium = {
+    title: g('prem_title').value.trim() || DEFAULT_CONFIG.premium.title,
+    price: parseInt(g('prem_price').value) || 0,
+    duration: g('prem_duration').value.trim() || DEFAULT_CONFIG.premium.duration,
+    link: g('prem_link').value.trim(),
+    features: g('prem_features').value.split('\n').map(s=>s.trim()).filter(Boolean)
+  };
+}
+
+/* ---------- Save buttons ---------- */
+function saveGeneralConfig(){ readGeneralConfig(); saveConfig(); toast('✅ General settings saved'); }
+function saveBrandingConfig(){ readBrandingConfig(); saveConfig(); toast('✅ Branding saved'); }
+function saveToolsConfig(){ readToolsConfig(); saveConfig(); toast('✅ Tools saved'); }
+function saveCameraModes(){ readCameraModes(); saveConfig(); toast('✅ Camera modes saved'); }
+function saveSecurityConfig(){ readSecurityConfig(); saveConfig(); toast('✅ Security saved'); }
+function savePremiumConfig(){ readPremiumConfig(); saveConfig(); toast('✅ Premium settings saved'); }
+
+/* ---------- Tools list UI ---------- */
+function renderToolsList(){
+  const box = document.getElementById('toolsList');
+  if(!box) return;
+  box.innerHTML = config.tools.map((t, idx)=>`
+    <div class="tool-item" data-idx="${idx}">
+      <div class="t-left">
+        <div class="t-icon">${t.icon}</div>
+        <div><div class="t-name">${t.name}</div><div class="t-desc">${t.desc}</div></div>
+      </div>
+      <label class="switch"><input type="checkbox" ${t.enabled?'checked':''}><span class="slider"></span></label>
+    </div>
+  `).join('');
+}
+
+/* ---------- Password change ---------- */
+function changeAdminPassword(){
+  const oldP = document.getElementById('sec_oldPass').value;
+  const newP = document.getElementById('sec_newPass').value;
+  const conP = document.getElementById('sec_confirmPass').value;
+  if(oldP !== getAdminPass()){ toast('❌ Current password wrong'); return; }
+  if(newP.length < 6){ toast('❌ New password must be 6+ chars'); return; }
+  if(newP !== conP){ toast('❌ Passwords do not match'); return; }
+  setAdminPass(newP);
+  document.getElementById('sec_oldPass').value = '';
+  document.getElementById('sec_newPass').value = '';
+  document.getElementById('sec_confirmPass').value = '';
+  toast('🔐 Password changed');
+}
+
+/* ---------- Reset ---------- */
+function resetAllAdminConfig(){
+  if(!confirm('Reset ALL admin settings to defaults?')) return;
+  config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+  saveConfig();
+  fillAllFields();
+  renderToolsList();
+  toast('🗑 All settings reset');
+}
+
+/* ---------- Generate admin-config.js output ---------- */
+function generateConfigObject(){
+  const cfg = {
+    appName: config.appName,
+    brand: config.brand,
+    brandDark: config.brandDark,
+    navy: config.navy,
+    bg: config.bg,
+    card: config.card,
+    text: config.text,
+    blockPC: config.blockPC,
+    pcBlockTitle: config.pcBlockTitle,
+    pcBlockMsg: config.pcBlockMsg,
+    apkLink: config.apkLink,
+    recentCount: config.recentCount,
+    view: config.view,
+    scanQuality: config.scanQuality,
+    ocrLang: config.ocrLang,
+    nameFormat: config.nameFormat,
+    folders: config.folders,
+    filters: config.filters,
+    autoSave: config.autoSave,
+    sound: config.sound,
+    volumeCapture: config.volumeCapture,
+    autoCapture: config.autoCapture,
+    tools: config.tools,
+    cameraModes: config.cameraModes,
+    security: config.security,
+    premium: config.premium,
+    features: {
+      appPin: config.security.appPin,
+      cloudSync: config.security.cloudSync,
+      analytics: config.security.analytics
+    }
+  };
+  return cfg;
+}
+function generateConfigOutput(){
+  const obj = generateConfigObject();
+  const js = 'window.ADMIN_CONFIG = ' + JSON.stringify(obj, null, 2) + ';\n';
+  document.getElementById('configOutput').textContent = js;
+  toast('⚙️ Config generated');
+}
+function buildExportSample(){
+  // Auto-generate once panel opens
+  generateConfigOutput();
+}
+function copyConfigOutput(){
+  const txt = document.getElementById('configOutput').textContent;
+  navigator.clipboard.writeText(txt).then(()=>toast('📋 Copied')).catch(()=>toast('❌ Copy failed'));
+}
+function downloadConfigFile(){
+  const txt = document.getElementById('configOutput').textContent;
+  if(!txt || txt.startsWith('//')){ toast('⚠️ Generate config first'); return; }
+  const blob = new Blob([txt], {type:'application/javascript'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'admin-config.js';
+  a.click();
+  toast('⬇️ Downloaded admin-config.js');
+}
+function importConfigFromText(){
+  const txt = document.getElementById('importConfigText').value.trim();
+  if(!txt){ toast('❌ Paste config code first'); return; }
+  try{
+    // Strip window.ADMIN_CONFIG = ... ; safely
+    let js = txt.replace(/^\s*window\.ADMIN_CONFIG\s*=\s*/, '').replace(/;\s*$/, '');
+    const obj = JSON.parse(js);
+    config = Object.assign({}, DEFAULT_CONFIG, obj);
+    config.tools = obj.tools || DEFAULT_CONFIG.tools;
+    config.cameraModes = Object.assign({}, DEFAULT_CONFIG.cameraModes, obj.cameraModes||{});
+    config.security = Object.assign({}, DEFAULT_CONFIG.security, obj.security||{});
+    config.premium = Object.assign({}, DEFAULT_CONFIG.premium, obj.premium||{});
+    saveConfig();
+    fillAllFields();
+    renderToolsList();
+    generateConfigOutput();
+    toast('📥 Config loaded');
+  }catch(e){
+    toast('❌ Invalid config format');
+    console.warn(e);
+  }
+}
+
+/* ---------- Boot ---------- */
+loadConfig();
+// If already logged in within this session? No — always require login for security.
+// (You can remove this block if you want session persistence.)
+document.getElementById('adminPass').focus();
+</script>
+</body>
+</html>
