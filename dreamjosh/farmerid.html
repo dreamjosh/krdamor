@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Josh - Farmer ID Card Print</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.4/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif;
+    background: #f5f7fa; color: #333;
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+  body.dark-mode { background: #1e1e2e; color: #e0e0e0; }
+  body.dark-mode .panel, body.dark-mode .admin-content { background: #2a2a3a; color: #e0e0e0; }
+  body.dark-mode .admin-table th { background: #1a7a4a; color: #fff; }
+  body.dark-mode .admin-table td { border-color: #444; }
+  body.dark-mode input, body.dark-mode textarea, body.dark-mode select { background: #3a3a4a; color: #e0e0e0; border-color: #555; }
+  body.dark-mode .dash-card { background: #2a2a3a; border-color: #444; }
+  body.dark-mode .admin-tab-btn { background: #3a3a4a; color: #ddd; }
+  body.dark-mode .admin-tab-btn.active { background: #1a7a4a; color: #fff; }
+  body.dark-mode .admin-card-preview { background: #3a3a4a; border-color: #555; }
+
+  .dj-header {
+    background: linear-gradient(135deg, #1a5c3a 0%, #2d8a5a 50%, #1a7a4a 100%);
+    color: #fff; padding: 24px 20px 20px; text-align: center;
+    position: sticky; top: 0; z-index: 1000; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15); flex-shrink: 0;
+  }
+  .dj-header::before {
+    content: ''; position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 30px 30px; pointer-events: none;
+  }
+  .dj-header h1 { font-size: 30px; font-weight: 900; letter-spacing: 1px; position: relative; z-index: 1; }
+  .dj-header .tagline { font-size: 14px; margin-top: 5px; opacity: 0.92; font-weight: 500; position: relative; z-index: 1; }
+  .dj-header .subline { font-size: 12px; margin-top: 5px; opacity: 0.85; position: relative; z-index: 1; }
+  .dj-header .sparkle { font-size: 12px; margin-top: 8px; opacity: 0.9; position: relative; z-index: 1; }
+  .dj-admin-btn {
+    position: absolute; top: 18px; right: 18px;
+    background: rgba(255,255,255,0.2); color: #fff;
+    padding: 8px 15px; border-radius: 6px; font-size: 12px;
+    text-decoration: none; font-weight: bold; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.35); z-index: 2;
+  }
+  .dj-admin-btn:hover { background: rgba(255,255,255,0.35); }
+
+  .dj-footer { background: #1a2e24; color: #c8e6d0; padding: 18px 20px 16px; text-align: center; flex-shrink: 0; margin-top: auto; }
+  .dj-footer .footer-brand { font-size: 18px; font-weight: 900; color: #fff; letter-spacing: 1px; }
+  .dj-footer .footer-tagline { font-size: 12px; margin-top: 3px; color: #8fd4a8; font-style: italic; }
+  .dj-footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 10px 0; font-size: 12px; }
+  .dj-footer .footer-links a { color: #c8e6d0; text-decoration: none; }
+  .dj-footer .footer-links a:hover { color: #fff; text-decoration: underline; }
+  .dj-footer .footer-copy { font-size: 10px; margin-top: 10px; color: #6b9a7a; border-top: 1px solid #2a4a38; padding-top: 10px; }
+  .dj-footer .footer-disclaimer { font-size: 9px; margin-top: 4px; color: #5a7a68; }
+
+  .container { max-width: 1000px; margin: 0 auto; padding: 16px; flex: 1; width: 100%; }
+
+  .step1-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; align-items: start; }
+  @media (max-width: 900px) { .step1-row { grid-template-columns: 1fr; } }
+  .step1-row .panel { margin-bottom: 0; }
+  .dj-info-col { display: flex; flex-direction: column; gap: 12px; }
+  .dj-info-box {
+    background: #fff; border: 1px solid #d0e8dc; border-radius: 10px;
+    padding: 12px 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  body.dark-mode .dj-info-box { background: #2a2a3a; border-color: #444; }
+  .dj-info-box .box-title {
+    font-size: 13px; font-weight: 700; color: #1a7a4a;
+    margin-bottom: 8px; padding-bottom: 6px; border-bottom: 2px solid #e0f0e8;
+  }
+  body.dark-mode .dj-info-box .box-title { color: #8fdfb0; border-bottom-color: #444; }
+  .dj-info-box ul { list-style: none; padding: 0; margin: 0; }
+  .dj-info-box li { font-size: 11.5px; line-height: 1.5; padding: 4px 0; border-bottom: 1px dashed #eee; display: flex; gap: 6px; }
+  .dj-info-box li:last-child { border-bottom: none; }
+  .dj-info-box li a { color: #1a7a4a; text-decoration: none; font-weight: 500; }
+  .dj-info-box li .dot { color: #f39c12; font-weight: bold; }
+
+  .panel { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .panel h2 { font-size: 18px; margin-bottom: 15px; color: #1a7a4a; border-bottom: 2px solid #e0f0e8; padding-bottom: 8px; }
+
+  .file-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 15px; }
+  input[type=file] { padding: 8px; border: 1px dashed #1a7a4a; border-radius: 5px; background: #f9fffb; }
+
+  button {
+    background: #1a7a4a; color: #fff; border: none; padding: 10px 18px;
+    border-radius: 5px; font-size: 15px; cursor: pointer;
+  }
+  button:hover { background: #145c37; }
+  button.secondary { background: #4a90c2; }
+  button.secondary:hover { background: #35739c; }
+  button.danger { background: #c94b3f; padding: 5px 10px; font-size: 12px; }
+  button.pvc { background: #6a1b9a; }
+  .back-btn { background: #888; padding: 8px 16px; font-size: 13px; margin-right: 10px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 15px; }
+
+  .status { margin-top: 10px; font-size: 14px; color: #555; }
+  .progress { height: 6px; background: #eee; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .progress > div { height: 100%; width: 0; background: #1a7a4a; transition: width 0.3s; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13px; color: #555; margin-bottom: 5px; font-weight: bold; }
+  .field input, .field textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #ccc;
+    border-radius: 5px; font-size: 14px; background: #fafafa;
+  }
+
+  .crop-wrap { position: relative; display: inline-block; max-width: 100%; margin-top: 10px; }
+  #pdfCanvas { max-width: 100%; display: block; border: 1px solid #ccc; cursor: crosshair; touch-action: none; }
+  #cropOverlay {
+    position: absolute; border: 2px dashed #e0524b; background: rgba(224,82,75,0.15);
+    display: none; pointer-events: none;
+  }
+
+  table.input-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  table.input-table th, table.input-table td { border: 1px solid #ddd; padding: 5px; }
+  table.input-table th { background: #f0f7f4; color: #1a7a4a; font-size: 11px; }
+  table.input-table input { width: 100%; border: none; background: transparent; padding: 4px; }
+
+  #cardArea {
+    display: flex; flex-direction: row; justify-content: space-between;
+    gap: 20px; margin-top: 20px; padding: 0 20px; width: 100%; background: #fff;
+  }
+  .card {
+    width: 85.6mm; height: 54mm; background: #fff; border: 1px solid #1a7a4a;
+    border-radius: 4px; position: relative; overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; flex-direction: column;
+    background-image:
+      radial-gradient(circle at 100% 0%, #e6f5ec 25%, transparent 25%),
+      radial-gradient(circle at 0% 100%, #e6f5ec 25%, transparent 25%);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .card-header { padding: 4px 8px; display: flex; justify-content: space-between; align-items: center; height: 12mm; z-index: 2; }
+  .card-header .logo { font-size: 16px; font-weight: 900; color: #1a7a4a; display: flex; align-items: center; gap: 4px; }
+  .card-header .logo span { color: #f39c12; }
+  .card-header .farmer-id-header { font-size: 10px; font-weight: bold; color: #1a7a4a; }
+
+  .card-body { display: flex; padding: 0 8px; flex: 1; gap: 10px; align-items: flex-start; z-index: 2; }
+  .photo-box {
+    width: 22mm; height: 26mm; border: 2px solid #1a7a4a; border-radius: 3px;
+    background: #f9f9f9; overflow: hidden; display: flex; justify-content: center;
+    align-items: center; position: relative; flex-shrink: 0;
+  }
+  .photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: none; }
+  .photo-box .placeholder { font-size: 8px; color: #999; text-align: center; padding: 5px; }
+
+  .details-box {
+    flex: 1; font-size: 8.5px; line-height: 1.6; color: #000;
+    display: flex; flex-direction: column; justify-content: flex-start; padding-top: 2px;
+  }
+  .details-box p { display: flex; margin-bottom: 2px; align-items: baseline; }
+  .details-box p b { width: 20mm; font-weight: 600; color: #333; flex-shrink: 0; }
+  .details-box p span { flex: 1; font-weight: bold; line-height: 1.2; word-break: break-word; }
+  .name-hindi { font-size: 7.5px; color: #555; font-weight: normal; display: block; margin-left: 2px; }
+
+  .qr-box {
+    width: 15mm; height: 15mm; border: 1px solid #ddd;
+    margin-left: auto; margin-top: auto; margin-bottom: -2px;
+    display: flex; justify-content: center; align-items: center;
+    background: #fff; padding: 1px; flex-shrink: 0; z-index: 2;
+  }
+  .qr-box img { width: 100%; height: 100%; }
+
+  .farmer-id-strip {
+    background: #fff; border-top: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0;
+    padding: 3px 8px; font-size: 11px; font-weight: bold; color: #1a7a4a;
+    text-align: center; margin-bottom: 4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 2;
+  }
+  .card-back-body { padding: 0 8px; flex: 1; display: flex; flex-direction: column; z-index: 2; position: relative; }
+  .address-text { font-size: 8px; margin-bottom: 4px; color: #000; line-height: 1.2; }
+  .address-text b { color: #333; }
+  .land-table { width: 100%; border-collapse: collapse; font-size: 6.5px; text-align: center; background: rgba(255,255,255,0.7); }
+  .land-table th, .land-table td { border: 1px solid #999; padding: 1px 2px; }
+  .land-table th { background: #e6f5ec; color: #000; font-weight: bold; }
+
+  .card-footer {
+    background: #1a7a4a; color: #fff; height: 7mm;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 8px; font-size: 7px; z-index: 2;
+  }
+  .card-footer .disclaimer { opacity: 0.8; font-size: 6px; }
+  .card-footer .title { font-weight: bold; font-size: 10px; letter-spacing: 0.5px; }
+
+  .actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+  @media print {
+    body { background: #fff; padding: 0; margin: 0; display: block; }
+    .dj-header, .dj-footer, .step1-row, .panel h2, .file-row, .status, .progress,
+    .actions, .no-print, .crop-wrap, #detailsPanel, .admin-modal { display: none !important; }
+    .panel { box-shadow: none; padding: 0; margin: 0; }
+    #cardArea { display: flex; flex-direction: row; justify-content: space-between; margin: 0; padding: 0; width: 100%; }
+    .card { box-shadow: none; page-break-inside: avoid; margin: 0; }
+  }
+
+  .admin-modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center;
+  }
+  .admin-content {
+    background: #fff; width: 96%; max-width: 1200px; max-height: 94vh;
+    overflow-y: auto; border-radius: 10px; padding: 20px; position: relative;
+  }
+  .admin-close {
+    position: absolute; top: 10px; right: 15px; font-size: 24px;
+    cursor: pointer; color: #333; border: none; background: none; z-index: 10;
+  }
+  .admin-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+  .admin-table th, .admin-table td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+  .admin-table th { background: #f0f7f4; color: #1a7a4a; }
+  .admin-actions button { margin-right: 4px; padding: 3px 7px; font-size: 10px; }
+  .admin-search-wrap { display: flex; gap: 8px; margin: 8px 0 5px; align-items: center; flex-wrap: wrap; }
+  .admin-search-wrap input { flex: 1; min-width: 150px; padding: 7px 10px; border: 1px solid #ccc; border-radius: 5px; }
+  .admin-search-wrap button { padding: 7px 12px; font-size: 12px; }
+
+  .admin-sections { display: flex; flex-direction: column; gap: 6px; }
+  .admin-section { border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; background: #fafafa; }
+  .admin-section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; cursor: pointer; user-select: none;
+    background: #f0f7f4; font-weight: 600; font-size: 13px; color: #1a7a4a;
+  }
+  .admin-section-header:hover { background: #e0f0e8; }
+  .admin-section-header .arrow { transition: transform 0.25s; font-size: 12px; }
+  .admin-section.open .admin-section-header .arrow { transform: rotate(90deg); }
+  .admin-section-body { display: none; padding: 0 14px 14px 14px; }
+  .admin-section.open .admin-section-body { display: block; }
+
+  .admin-tabs-inner { display: flex; flex-wrap: wrap; gap: 3px; border-bottom: 1px solid #d0e8dc; margin-bottom: 12px; padding-top: 8px; }
+  .admin-tab-btn {
+    background: #f0f0f0; color: #333; border: none; padding: 6px 10px;
+    font-size: 10.5px; cursor: pointer; border-radius: 5px 5px 0 0; font-weight: 600;
+  }
+  .admin-tab-btn.active { background: #1a7a4a; color: #fff; }
+  .admin-tab-content { display: none; }
+  .admin-tab-content.active { display: block; }
+
+  .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 15px; }
+  .dash-card { background: #f8fffb; border: 1px solid #d0e8dc; border-radius: 8px; padding: 12px; text-align: center; }
+  .dash-card .num { font-size: 24px; font-weight: 900; color: #1a7a4a; }
+  .dash-card .lbl { font-size: 11px; color: #666; margin-top: 3px; }
+
+  .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .settings-grid label { font-size: 11px; color: #555; font-weight: bold; display: block; margin-bottom: 3px; }
+  .settings-grid input, .settings-grid select { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 5px; font-size: 12px; }
+
+  .badge { display: inline-block; padding: 2px 6px; border-radius: 10px; font-size: 10px; font-weight: bold; }
+  .badge-pending { background: #fff3cd; color: #856404; }
+  .badge-printed { background: #d4edda; color: #155724; }
+  .badge-error { background: #f8d7da; color: #721c24; }
+
+  .help-box { background: #f0f7f4; padding: 12px; border-radius: 8px; margin: 8px 0; font-size: 12px; line-height: 1.6; }
+  .pagination { display: flex; gap: 4px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+  .pagination button { padding: 4px 10px; font-size: 12px; }
+  .links-manager-table input { width: 100%; padding: 4px 6px; border: 1px solid #ddd; border-radius: 4px; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<header class="dj-header no-print">
+  <button class="dj-admin-btn" id="openAdminBtn">🔒 Admin Panel</button>
+  <h1>🚀 DREAM JOSH</h1>
+  <div class="tagline">"पढ़ेंगे यहाँ, बढ़ेंगे यहाँ"</div>
+  <div class="subline">Motivation • Study • Govt. Jobs • Career Guide</div>
+  <div class="sparkle">🔥 प्रेरणा • 📚 अध्ययन • 🏛️ सरकारी नौकरी • 🎯 करियर मार्गदर्शन</div>
+</header>
+
+<div class="container">
+
+  <div class="step1-row no-print">
+    <div class="panel" id="step1Panel">
+      <h2>Step 1: PDF Upload</h2>
+      <div class="file-row">
+        <input type="file" id="pdfInput" accept="application/pdf">
+        <button id="extractBtn">Extract & Review</button>
+      </div>
+      <div class="status" id="status">कोई फाइल नहीं चुनी गई।</div>
+      <div class="progress"><div id="progressBar"></div></div>
+    </div>
+    <div class="dj-info-col" id="djInfoCol"></div>
+  </div>
+
+  <div class="panel no-print" id="cropPanel" style="display:none;">
+    <h2>Step 2: Photo Crop</h2>
+    <p style="font-size:12px;color:#666;margin-bottom:8px;">PDF पर mouse drag करके photo के चारों ओर box बनाएं।</p>
+    <div class="crop-wrap">
+      <canvas id="pdfCanvas"></canvas>
+      <div id="cropOverlay"></div>
+    </div>
+    <div class="btn-row">
+      <button class="back-btn" id="backToStep1Btn">← Back</button>
+      <button id="skipCropBtn" class="secondary">Skip Photo</button>
+      <button id="generateCardBtn" class="secondary">Continue →</button>
+    </div>
+  </div>
+
+  <div class="panel no-print" id="detailsPanel" style="display:none;">
+    <h2>Step 3: Details Review & Edit</h2>
+    <div class="grid">
+      <div>
+        <div class="field"><label>Name (English)</label><input id="fNameEng"></div>
+        <div class="field"><label>Name (Hindi)</label><input id="fNameHin"></div>
+        <div class="field"><label>Father's Name</label><input id="fFather"></div>
+        <div class="field"><label>DOB</label><input id="fDob"></div>
+        <div class="field"><label>Mobile</label><input id="fMobile"></div>
+        <div class="field"><label>Aadhaar No</label><input id="fAadhaar"></div>
+        <div class="field"><label>Farmer ID</label><input id="fFarmerId"></div>
+        <div class="field"><label>Address</label><textarea id="fAddress" rows="2"></textarea></div>
+      </div>
+      <div>
+        <div class="field"><label>Land Ownership</label>
+          <table class="input-table" id="landTable">
+            <thead><tr><th>District</th><th>Sub Dist</th><th>Village</th><th>Area</th><th>Count</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <button class="secondary" id="addLandRow" style="margin-top:6px; padding:4px 8px; font-size:11px;">+ Row</button>
+        </div>
+        <div class="field" style="margin-top:10px; background:#f0f7f4; padding:8px; border-radius:5px;">
+          <label style="color:#1a7a4a;">Total Area (Hect)</label><input id="fTotalArea">
+          <label style="color:#1a7a4a; margin-top:6px; display:block;">Total Lands</label><input id="fTotalCount">
+        </div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:15px;">
+      <button class="back-btn" id="backToStep2Btn">← Back</button>
+      <button id="finalGenerateBtn">Generate Final Card</button>
+    </div>
+  </div>
+
+  <div class="panel" id="cardPanel" style="display:none;">
+    <div id="cardArea">
+      <div class="card" id="cardFront">
+        <div class="card-header"><div class="logo">🍃 Agri<span>Stack</span></div></div>
+        <div class="card-body" style="flex-direction: column; justify-content: center;">
+          <div style="display: flex; gap: 10px; align-items: flex-start; width: 100%;">
+            <div class="photo-box"><img id="cPhoto" alt="Photo"><span class="placeholder" id="photoPlaceholder">Photo</span></div>
+            <div class="details-box">
+              <p><b>Name:</b> <span id="cNameEng">-</span> <span id="cNameHin" class="name-hindi" style="display:none;"></span></p>
+              <p><b>Father:</b> <span id="cFather">-</span></p>
+              <p><b>DOB:</b> <span id="cDob">-</span></p>
+              <p><b>Mobile:</b> <span id="cMobile">-</span></p>
+              <p><b>Aadhaar No:</b> <span id="cAadhaar">-</span></p>
+            </div>
+            <div class="qr-box" id="qrcodeContainer"></div>
+          </div>
+        </div>
+        <div class="farmer-id-strip">Farmer ID: <span id="cFarmerId">-</span></div>
+        <div class="card-footer">
+          <div class="disclaimer">This card is only for personal use, not a govt. issued card</div>
+          <div class="title">FARMER ID CARD</div>
+        </div>
+      </div>
+      <div class="card" id="cardBack">
+        <div class="card-header">
+          <div class="logo">🍃 Agri<span>Stack</span></div>
+          <div class="farmer-id-header">Farmer ID: <span id="cFarmerIdBack">-</span></div>
+        </div>
+        <div class="card-back-body">
+          <div class="address-text"><b>Address:</b> <span id="cAddress">-</span></div>
+          <div id="cLandTable"></div>
+        </div>
+        <div class="card-footer">
+          <div class="disclaimer">This card is only for personal use, not a govt. issued card</div>
+          <div class="title">FARMER ID CARD</div>
+        </div>
+      </div>
+    </div>
+    <div class="actions no-print" style="margin-top: 25px;">
+      <button class="back-btn" id="backToStep3Btn">← Back</button>
+      <button id="downloadPdfBtn" style="background:#d32f2f;">Download ID Card</button>
+      <button id="printBtn" style="background:#1976d2;">Print ID Card</button>
+      <button id="downloadPvcBtn" class="pvc">PVC ID Card</button>
+    </div>
+  </div>
+
+</div>
+
+<footer class="dj-footer no-print">
+  <div class="footer-brand">🚀 DREAM JOSH</div>
+  <div class="footer-tagline">"पढ़ेंगे यहाँ, बढ़ेंगे यहाँ"</div>
+  <div class="footer-links">
+    <a href="https://dreamjosh.com/">Home</a>
+    <a href="https://dreamjosh.com/">Study Notes</a>
+    <a href="https://dreamjosh.com/">Govt. Jobs</a>
+    <a href="https://dreamjosh.com/">Career Guide</a>
+    <a href="https://dreamjosh.com/">Contact</a>
+  </div>
+  <div class="footer-copy">© 2024 Dream Josh. All rights reserved.</div>
+  <div class="footer-disclaimer">Sahi Jaankari • Sahi Margdarshan • Nirantar Mehnat</div>
+</footer>
+
+<div class="admin-modal" id="adminModal">
+  <div class="admin-content">
+    <button class="admin-close" id="closeAdminBtn">&times;</button>
+    <h2>Admin Panel <span class="notification-badge" id="notifCount" style="display:none;">0</span></h2>
+    <p style="font-size:11px;color:#888;margin-bottom:12px;">सभी features 4 sections में organized हैं।</p>
+
+    <div class="admin-sections">
+      <div class="admin-section open" id="sec-dashboard">
+        <div class="admin-section-header" onclick="toggleSection('sec-dashboard')">
+          <span>📊 Dashboard & Data Management</span><span class="arrow">▶</span>
+        </div>
+        <div class="admin-section-body">
+          <div class="admin-tabs-inner">
+            <button class="admin-tab-btn active" data-tab="dash-tab1">📊 Dashboard</button>
+            <button class="admin-tab-btn" data-tab="dash-tab2">👥 Farmer Data</button>
+            <button class="admin-tab-btn" data-tab="dash-tab3">📦 Bulk</button>
+            <button class="admin-tab-btn" data-tab="dash-tab4">🖨️ Status</button>
+            <button class="admin-tab-btn" data-tab="dash-tab5">⚠️ Duplicates</button>
+            <button class="admin-tab-btn" data-tab="dash-tab6">♻️ Recycle Bin</button>
+            <button class="admin-tab-btn" data-tab="dash-tab7">📝 Activity Log</button>
+          </div>
+          <div class="admin-tab-content active" id="tab-dash-tab1">
+            <div class="dash-grid" id="dashGrid"></div>
+            <h3 style="color:#1a7a4a; margin:8px 0; font-size:14px;">🕒 Recent</h3>
+            <table class="admin-table"><thead><tr><th>Date</th><th>Name</th><th>ID</th><th>Status</th></tr></thead><tbody id="dashRecentBody"></tbody></table>
+          </div>
+          <div class="admin-tab-content" id="tab-dash-tab2">
+            <div class="admin-search-wrap">
+              <input type="text" id="adminSearchInput" placeholder="🔍 Search...">
+              <button id="adminSearchBtn" class="secondary">Search</button>
+              <button id="adminClearSearchBtn" style="background:#888;">Clear</button>
+            </div>
+            <div class="pagination" id="dataPagination"></div>
+            <table class="admin-table"><thead><tr><th>Date</th><th>Name</th><th>ID</th><th>Mobile</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminTableBody"></tbody></table>
+          </div>
+          <div class="admin-tab-content" id="tab-dash-tab3">
+            <div class="admin-search-wrap">
+              <button id="bulkSelectAll" class="secondary">Select All</button>
+              <button id="bulkClearSel" style="background:#888;">Clear</button>
+              <button id="bulkDeleteBtn" class="danger">Delete Selected</button>
+              <button id="bulkExportBtn" style="background:#388e3c;">Export Selected</button>
+            </div>
+            <table class="admin-table"><thead><tr><th><input type="checkbox" id="bulkCheckAll"></th><th>Name</th><th>ID</th><th>Mobile</th></tr></thead><tbody id="bulkTableBody"></tbody></table>
+          </div>
+          <div class="admin-tab-content" id="tab-dash-tab4">
+            <table class="admin-table"><thead><tr><th>Name</th><th>ID</th><th>Status</th><th>Print Count</th><th>Action</th></tr></thead><tbody id="statusTableBody"></tbody></table>
+          </div>
+          <div class="admin-tab-content" id="tab-dash-tab5"><div id="dupResults"></div></div>
+          <div class="admin-tab-content" id="tab-dash-tab6">
+            <button id="emptyBinBtn" class="danger" style="margin-bottom:8px;">Empty Bin</button>
+            <table class="admin-table"><thead><tr><th>Deleted</th><th>Name</th><th>ID</th><th>Action</th></tr></thead><tbody id="recycleBody"></tbody></table>
+          </div>
+          <div class="admin-tab-content" id="tab-dash-tab7">
+            <button id="clearLogBtn" class="danger" style="margin-bottom:8px;">Clear Log</button>
+            <table class="admin-table"><thead><tr><th>Time</th><th>Action</th><th>Details</th></tr></thead><tbody id="activityBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-section" id="sec-settings">
+        <div class="admin-section-header" onclick="toggleSection('sec-settings')">
+          <span>⚙️ Settings & Backup</span><span class="arrow">▶</span>
+        </div>
+        <div class="admin-section-body">
+          <div class="admin-tabs-inner">
+            <button class="admin-tab-btn active" data-tab="set-tab1">⚙️ Defaults</button>
+            <button class="admin-tab-btn" data-tab="set-tab15">💾 Backup</button>
+            <button class="admin-tab-btn" data-tab="set-tab13">🌓 Theme</button>
+            <button class="admin-tab-btn" data-tab="set-tab18">🔗 Links</button>
+          </div>
+          <div class="admin-tab-content active" id="tab-set-tab1">
+            <div class="settings-grid">
+              <div><label>Default Name</label><input id="setDefaultName" placeholder="Naru Meena"></div>
+              <div><label>Default Father</label><input id="setDefaultFather" placeholder="Bhera Meena"></div>
+              <div><label>Default DOB</label><input id="setDefaultDob" placeholder="01/01/1970"></div>
+              <div><label>Default Mobile</label><input id="setDefaultMobile" placeholder="7413056583"></div>
+              <div><label>Default Aadhaar</label><input id="setDefaultAadhaar" placeholder="2989 1987 9096"></div>
+              <div><label>Default Farmer ID</label><input id="setDefaultFarmerId" placeholder="78691920787"></div>
+            </div>
+            <button id="applySettingsBtn" class="secondary" style="margin-top:10px;">Save Settings</button>
+          </div>
+          <div class="admin-tab-content" id="tab-set-tab15">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <button id="exportBackupBtn" style="background:#388e3c;">⬇️ JSON</button>
+              <button id="exportCsvBackupBtn" style="background:#1976d2;">⬇️ CSV</button>
+            </div>
+            <div style="border:2px dashed #ccc;padding:10px;border-radius:6px;">
+              <input type="file" id="importBackupInput" accept=".json">
+              <button id="importBackupBtn" class="secondary" style="margin-top:6px;">Restore</button>
+            </div>
+            <button id="clearAllDataBtn" class="danger" style="margin-top:12px;">🗑️ Clear All</button>
+          </div>
+          <div class="admin-tab-content" id="tab-set-tab13">
+            <div class="settings-grid"><div><label>Mode</label><select id="themeMode"><option value="light">Light</option><option value="dark">Dark</option></select></div></div>
+            <button id="applyThemeBtn" class="secondary" style="margin-top:8px;">Apply</button>
+          </div>
+          <div class="admin-tab-content" id="tab-set-tab18">
+            <div class="help-box" style="margin-bottom:10px;"><b>🔗 Links Manager:</b> होम पेज के तीनों बॉक्स की लिंक्स बदलें।</div>
+            <div id="linksManagerArea"></div>
+            <div style="margin-top:12px; text-align:right;">
+              <button id="saveLinksBtn" class="secondary">💾 Save All Links</button>
+              <button id="resetLinksBtn" class="danger" style="margin-left:6px;">↺ Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= PDF.js WORKER ================= */
+if (typeof pdfjsLib !== 'undefined') {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+
+/* ================= GLOBALS ================= */
+var pdfDoc = null, pdfPageCanvas = null, cropRect = null, croppedPhotoData = null;
+
+/* ================= LINKS ================= */
+var DEFAULT_LINKS = {
+  updates: [
+    { text: 'नई सरकारी नौकरी भर्ती 2024', url: '#', on: true },
+    { text: 'Rajasthan Govt. जॉब अपडेट', url: '#', on: true },
+    { text: 'Central Govt. नोटिफिकेशन', url: '#', on: true },
+    { text: 'Exam Result घोषित', url: '#', on: true }
+  ],
+  forms: [
+    { text: 'Farmer ID Card Form', url: '#', on: true },
+    { text: 'आधार अपडेट फॉर्म', url: '#', on: true },
+    { text: 'जाति प्रमाण पत्र फॉर्म', url: '#', on: true },
+    { text: 'आय प्रमाण पत्र फॉर्म', url: '#', on: true }
+  ],
+  pages: [
+    { text: '🏠 Home', url: 'https://dreamjosh.com/', on: true },
+    { text: '📖 Study Notes', url: 'https://dreamjosh.com/', on: true },
+    { text: '🏛️ Govt. Jobs', url: 'https://dreamjosh.com/', on: true },
+    { text: '🎯 Career Guide', url: 'https://dreamjosh.com/', on: true }
+  ]
+};
+
+function getLinks() {
+  try {
+    var raw = localStorage.getItem('dreamJoshLinks');
+    if (raw) {
+      var p = JSON.parse(raw);
+      if (p && p.updates && p.forms && p.pages) return p;
+    }
+  } catch(e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_LINKS));
+}
+function setLinks(d) { localStorage.setItem('dreamJoshLinks', JSON.stringify(d)); }
+
+function renderLinks() {
+  var links = getLinks();
+  var col = document.getElementById('djInfoCol');
+  if (!col) return;
+  function box(title, items) {
+    var list = items.filter(function(i){ return i.on !== false; }).map(function(i){
+      return '<li><span class="dot">•</span> <a href="' + (i.url || '#') + '" target="_blank" rel="noopener">' + (i.text || 'Untitled') + '</a></li>';
+    }).join('');
+    return '<div class="dj-info-box"><div class="box-title">' + title + '</div><ul>' + (list || '<li style="color:#999;font-size:11px;">कोई लिंक नहीं</li>') + '</ul></div>';
+  }
+  col.innerHTML = box('📢 Latest Updates', links.updates) + box('📋 Important Forms', links.forms) + box('🔗 Other Pages', links.pages);
+}
+
+function renderLinksManager() {
+  var area = document.getElementById('linksManagerArea');
+  if (!area) return;
+  var links = getLinks();
+  function table(title, key) {
+    var rows = links[key].map(function(item, idx){
+      return '<tr>' +
+        '<td>' + (idx + 1) + '</td>' +
+        '<td><input type="text" data-key="' + key + '" data-idx="' + idx + '" data-field="text" value="' + (item.text||'').replace(/"/g,'&quot;') + '"></td>' +
+        '<td><input type="text" data-key="' + key + '" data-idx="' + idx + '" data-field="url" value="' + (item.url||'').replace(/"/g,'&quot;') + '"></td>' +
+        '<td style="text-align:center;"><input type="checkbox" data-key="' + key + '" data-idx="' + idx + '" data-field="on" ' + (item.on !== false ? 'checked' : '') + '></td>' +
+        '<td><button class="danger" onclick="delLink(\'' + key + '\',' + idx + ')">Del</button></td>' +
+      '</tr>';
+    }).join('');
+    return '<div style="margin-bottom:14px;"><h4 style="font-size:13px;color:#1a7a4a;margin-bottom:6px;">' + title + '</h4>' +
+      '<table class="admin-table links-manager-table"><thead><tr><th style="width:30px;">#</th><th>Link Text</th><th>URL</th><th style="width:50px;">Show</th><th style="width:50px;">Del</th></tr></thead>' +
+      '<tbody>' + (rows || '<tr><td colspan="5" style="text-align:center;">कोई लिंक नहीं</td></tr>') + '</tbody></table>' +
+      '<button class="secondary" style="margin-top:6px;padding:4px 10px;font-size:11px;" onclick="addLink(\'' + key + '\')">+ Add Link</button></div>';
+  }
+  area.innerHTML = table('📢 Latest Updates', 'updates') + table('📋 Important Forms', 'forms') + table('🔗 Other Pages', 'pages');
+}
+
+window.addLink = function(key) {
+  var links = getLinks();
+  links[key].push({ text: 'New Link', url: '#', on: true });
+  setLinks(links); renderLinksManager(); showToast('Link added');
+};
+window.delLink = function(key, idx) {
+  if (!confirm('इस link को delete करें?')) return;
+  var links = getLinks(); links[key].splice(idx, 1);
+  setLinks(links); renderLinksManager(); showToast('Link deleted');
+};
+
+/* ================= UTILITIES ================= */
+function getCards() {
+  try { return JSON.parse(localStorage.getItem('dreamJoshFarmerCards') || '[]'); }
+  catch(e) { return []; }
+}
+function setCards(c) {
+  try {
+    localStorage.setItem('dreamJoshFarmerCards', JSON.stringify(c));
+    return true;
+  } catch (e) {
+    var slim = c.map(function(x){ return Object.assign({}, x, { photo: null }); });
+    try {
+      localStorage.setItem('dreamJoshFarmerCards', JSON.stringify(slim));
+      return true;
+    } catch (e2) { return false; }
+  }
+}
+function getTrash() { return JSON.parse(localStorage.getItem('dreamJoshTrash') || '[]'); }
+function setTrash(t) { localStorage.setItem('dreamJoshTrash', JSON.stringify(t)); }
+function getLog() { return JSON.parse(localStorage.getItem('dreamJoshLog') || '[]'); }
+function addLog(action, details) {
+  var log = getLog();
+  log.unshift({ time: new Date().toLocaleString(), action: action, details: details || '' });
+  if (log.length > 200) log.length = 200;
+  localStorage.setItem('dreamJoshLog', JSON.stringify(log));
+}
+function downloadFile(content, filename, mime) {
+  var blob = new Blob([content], { type: mime });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+function showToast(msg) {
+  var t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 20px;border-radius:6px;z-index:99999;font-size:13px;';
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 2500);
+}
+function getSettings() {
+  try { return JSON.parse(localStorage.getItem('dreamJoshSettings') || '{}'); }
+  catch(e) { return {}; }
+}
+
+/* ================= ADMIN ================= */
+window.toggleSection = function(id) { document.getElementById(id).classList.toggle('open'); };
+
+var adminModal = document.getElementById('adminModal');
+document.getElementById('openAdminBtn').addEventListener('click', function() {
+  adminModal.style.display = 'flex';
+  loadDash(); loadData(0, ''); loadBulk(); loadStatus(); loadDuplicates();
+  loadRecycle(); loadActivity(); renderLinksManager(); updateNotifBadge();
+});
+document.getElementById('closeAdminBtn').addEventListener('click', function() {
+  adminModal.style.display = 'none';
+});
+
+/* Tab switching */
+document.querySelectorAll('.admin-tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var tabId = btn.dataset.tab;
+    var parent = btn.closest('.admin-tabs-inner');
+    parent.querySelectorAll('.admin-tab-btn').forEach(function(b) {
+      b.classList.remove('active');
+      var c = document.getElementById('tab-' + b.dataset.tab);
+      if (c) c.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var content = document.getElementById('tab-' + tabId);
+    if (content) content.classList.add('active');
+    try {
+      if (tabId === 'dash-tab1') loadDash();
+      if (tabId === 'dash-tab2') loadData(0, '');
+      if (tabId === 'dash-tab3') loadBulk();
+      if (tabId === 'dash-tab4') loadStatus();
+      if (tabId === 'dash-tab5') loadDuplicates();
+      if (tabId === 'dash-tab6') loadRecycle();
+      if (tabId === 'dash-tab7') loadActivity();
+      if (tabId === 'set-tab18') renderLinksManager();
+    } catch(e) { console.warn('Tab load error:', e); }
+  });
+});
+
+/* ================= DASHBOARD ================= */
+function loadDash() {
+  var cards = getCards();
+  var today = new Date().toDateString();
+  var todayCount = cards.filter(function(c){ return c.date && new Date(c.date).toDateString() === today; }).length;
+  var pending = cards.filter(function(c){ return (c.status || 'Pending') === 'Pending'; }).length;
+  var printed = cards.filter(function(c){ return c.status === 'Printed'; }).length;
+  var grid = document.getElementById('dashGrid');
+  if (!grid) return;
+  grid.innerHTML =
+    '<div class="dash-card"><div class="num">' + cards.length + '</div><div class="lbl">Total Cards</div></div>' +
+    '<div class="dash-card"><div class="num">' + todayCount + '</div><div class="lbl">Today</div></div>' +
+    '<div class="dash-card"><div class="num">' + pending + '</div><div class="lbl">Pending</div></div>' +
+    '<div class="dash-card"><div class="num">' + printed + '</div><div class="lbl">Printed</div></div>';
+  var recent = cards.slice(0, 5);
+  var body = document.getElementById('dashRecentBody');
+  if (body) {
+    body.innerHTML = recent.length === 0
+      ? '<tr><td colspan="4" style="text-align:center;">कोई data नहीं</td></tr>'
+      : recent.map(function(c){ return '<tr><td>' + (c.date||'-') + '</td><td>' + (c.name||'-') + '</td><td>' + (c.farmerId||'-') + '</td><td>' + (c.status||'Pending') + '</td></tr>'; }).join('');
+  }
+}
+
+/* ================= FARMER DATA ================= */
+var currentPage = 0, currentQuery = '';
+var PAGE_SIZE = 20;
+
+function loadData(page, query) {
+  currentPage = page; currentQuery = query;
+  var cards = getCards();
+  if (query) {
+    var q = query.toLowerCase();
+    cards = cards.filter(function(c){
+      return (c.farmerId||'').toLowerCase().indexOf(q) >= 0 ||
+             (c.name||'').toLowerCase().indexOf(q) >= 0 ||
+             (c.mobile||'').indexOf(q) >= 0;
+    });
+  }
+  var total = cards.length, start = page * PAGE_SIZE;
+  var pageCards = cards.slice(start, start + PAGE_SIZE);
+  var tbody = document.getElementById('adminTableBody');
+  if (!tbody) return;
+  if (pageCards.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">कोई data नहीं</td></tr>';
+  } else {
+    tbody.innerHTML = pageCards.map(function(c, i) {
+      var realIdx = start + i;
+      return '<tr><td>' + (c.date||'-') + '</td><td>' + (c.name||'-') + '</td><td>' + (c.farmerId||'-') + '</td><td>' + (c.mobile||'-') + '</td>' +
+        '<td><span class="badge badge-' + ((c.status||'pending').toLowerCase()) + '">' + (c.status||'Pending') + '</span></td>' +
+        '<td class="admin-actions"><button class="secondary" onclick="editCard(' + realIdx + ')">Edit</button>' +
+        '<button class="danger" onclick="delCard(' + realIdx + ')">Del</button></td></tr>';
+    }).join('');
+  }
+  var totalPages = Math.ceil(total / PAGE_SIZE);
+  var pag = document.getElementById('dataPagination');
+  if (!pag) return;
+  if (totalPages <= 1) { pag.innerHTML = ''; return; }
+  var html = '';
+  for (var i = 0; i < totalPages; i++) {
+    html += '<button class="' + (i===page?'secondary':'') + '" onclick="loadData(' + i + ',\'' + query.replace(/'/g,"\\'") + '\')">' + (i+1) + '</button>';
+  }
+  pag.innerHTML = html;
+}
+
+document.getElementById('adminSearchBtn').addEventListener('click', function() {
+  loadData(0, document.getElementById('adminSearchInput').value);
+});
+document.getElementById('adminClearSearchBtn').addEventListener('click', function() {
+  document.getElementById('adminSearchInput').value = ''; loadData(0, '');
+});
+
+window.delCard = function(idx) {
+  if (!confirm('Delete this record?')) return;
+  var cards = getCards(), card = cards[idx], trash = getTrash();
+  trash.unshift(Object.assign({}, card, { deletedAt: new Date().toLocaleString() }));
+  setTrash(trash); cards.splice(idx, 1); setCards(cards);
+  addLog('Card deleted', card.name + ' / ' + card.farmerId);
+  loadData(currentPage, currentQuery); loadDash();
+};
+
+window.editCard = function(idx) {
+  var cards = getCards(), c = cards[idx];
+  if (!c) return;
+  document.getElementById('fNameEng').value = c.name || '';
+  document.getElementById('fFarmerId').value = c.farmerId || '';
+  document.getElementById('fMobile').value = c.mobile || '';
+  document.getElementById('fFather').value = c.father || '';
+  document.getElementById('fDob').value = c.dob || '';
+  document.getElementById('fAadhaar').value = c.aadhaar || '';
+  document.getElementById('fAddress').value = c.address || '';
+  adminModal.style.display = 'none';
+  document.getElementById('step1Panel').style.display = 'none';
+  document.getElementById('cropPanel').style.display = 'none';
+  document.getElementById('detailsPanel').style.display = 'block';
+  document.getElementById('cardPanel').style.display = 'none';
+  showToast('Data loaded into form');
+};
+
+/* ================= BULK ================= */
+function loadBulk() {
+  var cards = getCards();
+  var tbody = document.getElementById('bulkTableBody');
+  if (!tbody) return;
+  if (cards.length === 0) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">कोई data नहीं</td></tr>'; return; }
+  tbody.innerHTML = cards.map(function(c, i){
+    return '<tr><td><input type="checkbox" class="bulk-check" data-idx="' + i + '"></td><td>' + (c.name||'-') + '</td><td>' + (c.farmerId||'-') + '</td><td>' + (c.mobile||'-') + '</td></tr>';
+  }).join('');
+}
+document.getElementById('bulkCheckAll').addEventListener('change', function(e) {
+  document.querySelectorAll('.bulk-check').forEach(function(cb){ cb.checked = e.target.checked; });
+});
+document.getElementById('bulkSelectAll').addEventListener('click', function() {
+  document.querySelectorAll('.bulk-check').forEach(function(cb){ cb.checked = true; });
+});
+document.getElementById('bulkClearSel').addEventListener('click', function() {
+  document.querySelectorAll('.bulk-check').forEach(function(cb){ cb.checked = false; });
+});
+document.getElementById('bulkDeleteBtn').addEventListener('click', function() {
+  var checked = [].slice.call(document.querySelectorAll('.bulk-check:checked')).map(function(cb){ return +cb.dataset.idx; });
+  if (checked.length === 0) { alert('कोई select नहीं'); return; }
+  if (!confirm(checked.length + ' records delete करें?')) return;
+  var cards = getCards(); var trash = getTrash();
+  checked.sort(function(a,b){ return b-a; }).forEach(function(i){
+    trash.unshift(Object.assign({}, cards[i], { deletedAt: new Date().toLocaleString() }));
+    cards.splice(i, 1);
+  });
+  setTrash(trash); setCards(cards);
+  addLog('Bulk delete', checked.length + ' records');
+  loadBulk(); loadDash(); showToast(checked.length + ' deleted');
+});
+document.getElementById('bulkExportBtn').addEventListener('click', function() {
+  var checked = [].slice.call(document.querySelectorAll('.bulk-check:checked')).map(function(cb){ return +cb.dataset.idx; });
+  if (checked.length === 0) { alert('कोई select नहीं'); return; }
+  var cards = getCards();
+  var header = ['Date','Name','Farmer ID','Mobile','Father','DOB','Aadhaar','Address'];
+  var rows = checked.map(function(i){ return cards[i]; }).map(function(c){
+    return [c.date,c.name,c.farmerId,c.mobile,c.father,c.dob,c.aadhaar,c.address].map(function(v){
+      return '"' + (v||'').toString().replace(/"/g,'""') + '"';
+    }).join(',');
+  });
+  downloadFile(header.join(',') + '\n' + rows.join('\n'), 'selected-cards.csv', 'text/csv');
+});
+
+/* ================= STATUS ================= */
+function loadStatus() {
+  var cards = getCards();
+  var tbody = document.getElementById('statusTableBody');
+  if (!tbody) return;
+  if (cards.length === 0) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">कोई data नहीं</td></tr>'; return; }
+  tbody.innerHTML = cards.map(function(c, i){
+    return '<tr><td>' + (c.name||'-') + '</td><td>' + (c.farmerId||'-') + '</td>' +
+      '<td><span class="badge badge-' + ((c.status||'pending').toLowerCase()) + '">' + (c.status||'Pending') + '</span></td>' +
+      '<td>' + (c.printCount||0) + '</td>' +
+      '<td class="admin-actions"><button class="secondary" onclick="markStatus(' + i + ',\'Printed\')">Printed</button>' +
+      '<button class="secondary" onclick="markStatus(' + i + ',\'Pending\')">Pending</button>' +
+      '<button class="danger" onclick="markStatus(' + i + ',\'Error\')">Error</button></td></tr>';
+  }).join('');
+}
+window.markStatus = function(idx, status) {
+  var cards = getCards();
+  cards[idx].status = status;
+  if (status === 'Printed') cards[idx].printCount = (cards[idx].printCount || 0) + 1;
+  cards[idx].lastPrinted = new Date().toLocaleString();
+  setCards(cards); addLog('Status change', cards[idx].name + ' → ' + status);
+  loadStatus(); loadDash();
+};
+
+/* ================= DUPLICATES ================= */
+function loadDuplicates() {
+  var cards = getCards();
+  var idMap = {}, aadMap = {}, mobMap = {};
+  cards.forEach(function(c){
+    if (c.farmerId) idMap[c.farmerId] = (idMap[c.farmerId]||0)+1;
+    if (c.aadhaar) aadMap[c.aadhaar] = (aadMap[c.aadhaar]||0)+1;
+    if (c.mobile) mobMap[c.mobile] = (mobMap[c.mobile]||0)+1;
+  });
+  var dupIds = Object.keys(idMap).filter(function(k){ return idMap[k] > 1; });
+  var dupAads = Object.keys(aadMap).filter(function(k){ return aadMap[k] > 1; });
+  var dupMobs = Object.keys(mobMap).filter(function(k){ return mobMap[k] > 1; });
+  var html = '';
+  if (dupIds.length === 0 && dupAads.length === 0 && dupMobs.length === 0) {
+    html = '<p style="color:#1a7a4a;">✅ कोई duplicate नहीं मिला</p>';
+  } else {
+    if (dupIds.length) html += '<h4 style="font-size:12px;margin-top:8px;">Duplicate Farmer IDs (' + dupIds.length + '):</h4><p style="font-size:11px;">' + dupIds.join(', ') + '</p>';
+    if (dupAads.length) html += '<h4 style="font-size:12px;margin-top:8px;">Duplicate Aadhaar (' + dupAads.length + '):</h4><p style="font-size:11px;">' + dupAads.join(', ') + '</p>';
+    if (dupMobs.length) html += '<h4 style="font-size:12px;margin-top:8px;">Duplicate Mobiles (' + dupMobs.length + '):</h4><p style="font-size:11px;">' + dupMobs.join(', ') + '</p>';
+  }
+  document.getElementById('dupResults').innerHTML = html;
+}
+
+/* ================= RECYCLE ================= */
+function loadRecycle() {
+  var trash = getTrash();
+  var tbody = document.getElementById('recycleBody');
+  if (!tbody) return;
+  if (trash.length === 0) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Bin खाली है</td></tr>'; return; }
+  tbody.innerHTML = trash.map(function(c, i){
+    return '<tr><td>' + (c.deletedAt||'-') + '</td><td>' + (c.name||'-') + '</td><td>' + (c.farmerId||'-') + '</td>' +
+      '<td><button class="secondary" onclick="restoreTrash(' + i + ')">Restore</button></td></tr>';
+  }).join('');
+}
+window.restoreTrash = function(i) {
+  var trash = getTrash(), card = trash[i];
+  trash.splice(i, 1); setTrash(trash);
+  var cards = getCards(); cards.unshift(card); setCards(cards);
+  addLog('Restored from trash', card.name);
+  loadRecycle(); loadDash(); showToast('Restored');
+};
+document.getElementById('emptyBinBtn').addEventListener('click', function() {
+  if (!confirm('Bin खाली करें?')) return;
+  setTrash([]); loadRecycle();
+});
+
+/* ================= ACTIVITY LOG ================= */
+function loadActivity() {
+  var log = getLog();
+  var tbody = document.getElementById('activityBody');
+  if (!tbody) return;
+  if (log.length === 0) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">कोई log नहीं</td></tr>'; return; }
+  tbody.innerHTML = log.slice(0, 50).map(function(l){
+    return '<tr><td>' + l.time + '</td><td>' + l.action + '</td><td>' + l.details + '</td></tr>';
+  }).join('');
+}
+document.getElementById('clearLogBtn').addEventListener('click', function() {
+  if (!confirm('Log clear करें?')) return;
+  localStorage.removeItem('dreamJoshLog'); loadActivity();
+});
+
+/* ================= NOTIF BADGE ================= */
+function updateNotifBadge() {
+  var notifs = JSON.parse(localStorage.getItem('dreamJoshNotifications') || '[]');
+  var el = document.getElementById('notifCount');
+  if (!el) return;
+  if (notifs.length > 0) { el.style.display = 'inline-block'; el.textContent = notifs.length; }
+  else { el.style.display = 'none'; }
+}
+
+/* ================= SETTINGS ================= */
+document.getElementById('applySettingsBtn').addEventListener('click', function() {
+  var s = {
+    defaultName: document.getElementById('setDefaultName').value,
+    defaultFather: document.getElementById('setDefaultFather').value,
+    defaultDob: document.getElementById('setDefaultDob').value,
+    defaultMobile: document.getElementById('setDefaultMobile').value,
+    defaultAadhaar: document.getElementById('setDefaultAadhaar').value,
+    defaultFarmerId: document.getElementById('setDefaultFarmerId').value
+  };
+  localStorage.setItem('dreamJoshSettings', JSON.stringify(s));
+  showToast('Settings saved');
+});
+
+/* ================= BACKUP ================= */
+document.getElementById('exportBackupBtn').addEventListener('click', function() {
+  var data = {
+    cards: getCards(), trash: getTrash(),
+    links: getLinks(), log: getLog(),
+    exportedAt: new Date().toISOString()
+  };
+  downloadFile(JSON.stringify(data, null, 2), 'farmer-backup-' + Date.now() + '.json', 'application/json');
+  addLog('Backup exported');
+});
+document.getElementById('exportCsvBackupBtn').addEventListener('click', function() {
+  var cards = getCards();
+  if (cards.length === 0) { alert('कोई data नहीं'); return; }
+  var header = ['Date','Name','Farmer ID','Mobile','Father','DOB','Aadhaar','Address','Status'];
+  var rows = cards.map(function(c){
+    return [c.date,c.name,c.farmerId,c.mobile,c.father,c.dob,c.aadhaar,c.address,c.status||'Pending'].map(function(v){
+      return '"' + (v||'').toString().replace(/"/g,'""') + '"';
+    }).join(',');
+  });
+  downloadFile(header.join(',') + '\n' + rows.join('\n'), 'farmer-cards.csv', 'text/csv');
+});
+document.getElementById('importBackupBtn').addEventListener('click', function() {
+  var file = document.getElementById('importBackupInput').files[0];
+  if (!file) { alert('File चुनें'); return; }
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var data = JSON.parse(e.target.result);
+      if (data.cards) setCards(data.cards);
+      if (data.trash) setTrash(data.trash);
+      if (data.links) setLinks(data.links);
+      if (data.log) localStorage.setItem('dreamJoshLog', JSON.stringify(data.log));
+      alert('Restored! Reloading...'); location.reload();
+    } catch(err) { alert('Invalid: ' + err.message); }
+  };
+  reader.readAsText(file);
+});
+document.getElementById('clearAllDataBtn').addEventListener('click', function() {
+  if (!confirm('⚠️ सारा data delete?')) return;
+  if (!confirm('पक्का?')) return;
+  ['dreamJoshFarmerCards','dreamJoshTrash','dreamJoshLog','dreamJoshNotifications','dreamJoshLinks']
+    .forEach(function(k){ localStorage.removeItem(k); });
+  alert('All data cleared'); location.reload();
+});
+
+/* ================= THEME ================= */
+function loadTheme() {
+  var mode = localStorage.getItem('dreamJoshTheme') || 'light';
+  var sel = document.getElementById('themeMode');
+  if (sel) sel.value = mode;
+  if (mode === 'dark') document.body.classList.add('dark-mode');
+  else document.body.classList.remove('dark-mode');
+}
+document.getElementById('applyThemeBtn').addEventListener('click', function() {
+  var m = document.getElementById('themeMode').value;
+  localStorage.setItem('dreamJoshTheme', m);
+  if (m === 'dark') document.body.classList.add('dark-mode');
+  else document.body.classList.remove('dark-mode');
+  showToast('Theme: ' + m);
+});
+
+/* ================= LINKS SAVE ================= */
+document.getElementById('saveLinksBtn').addEventListener('click', function() {
+  var links = getLinks();
+  document.querySelectorAll('#linksManagerArea input').forEach(function(inp) {
+    var key = inp.dataset.key, idx = parseInt(inp.dataset.idx), field = inp.dataset.field;
+    if (!links[key] || !links[key][idx]) return;
+    if (field === 'on') links[key][idx].on = inp.checked;
+    else links[key][idx][field] = inp.value.trim();
+  });
+  setLinks(links); renderLinks(); renderLinksManager();
+  showToast('✅ Links saved!');
+});
+document.getElementById('resetLinksBtn').addEventListener('click', function() {
+  if (!confirm('सभी links डिफ़ॉल्ट पर रीसेट करें?')) return;
+  localStorage.removeItem('dreamJoshLinks'); renderLinks(); renderLinksManager();
+  showToast('Links reset');
+});
+
+/* ================= MAIN FLOW ================= */
+document.getElementById('backToStep1Btn').onclick = function() {
+  document.getElementById('cropPanel').style.display = 'none';
+  document.getElementById('step1Panel').style.display = 'block';
+};
+document.getElementById('backToStep2Btn').onclick = function() {
+  document.getElementById('detailsPanel').style.display = 'none';
+  document.getElementById('cropPanel').style.display = 'block';
+};
+document.getElementById('backToStep3Btn').onclick = function() {
+  document.getElementById('cardPanel').style.display = 'none';
+  document.getElementById('detailsPanel').style.display = 'block';
+};
+
+document.getElementById('pdfInput').addEventListener('change', async function(e) {
+  var file = e.target.files[0];
+  if (!file) return;
+  var statusEl = document.getElementById('status');
+  var progressBar = document.getElementById('progressBar');
+  statusEl.textContent = 'PDF load हो रहा है...'; progressBar.style.width = '10%';
+  try {
+    var buf = await file.arrayBuffer();
+    pdfDoc = await pdfjsLib.getDocument({ data: buf }).promise;
+    statusEl.textContent = '✅ PDF load (' + pdfDoc.numPages + ' pages)';
+    progressBar.style.width = '20%';
+  } catch(err) {
+    statusEl.textContent = '❌ Error: ' + err.message;
+    progressBar.style.width = '0%';
+  }
+});
+
+document.getElementById('extractBtn').addEventListener('click', async function() {
+  if (!pdfDoc) { alert('पहले PDF upload करें'); return; }
+  document.getElementById('step1Panel').style.display = 'none';
+  document.getElementById('cropPanel').style.display = 'block';
+  var statusEl = document.getElementById('status');
+  var progressBar = document.getElementById('progressBar');
+  statusEl.textContent = 'Page render हो रहा है...';
+  progressBar.style.width = '30%';
+
+  try {
+    var page = await pdfDoc.getPage(1);
+    var viewport = page.getViewport({ scale: 2 });
+    var canvas = document.createElement('canvas');
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise;
+    pdfPageCanvas = canvas;
+
+    var dc = document.getElementById('pdfCanvas');
+    dc.width = canvas.width;
+    dc.height = canvas.height;
+    dc.getContext('2d').drawImage(canvas, 0, 0);
+    progressBar.style.width = '60%';
+
+    try {
+      statusEl.textContent = 'OCR चल रहा है...';
+      var result = await Tesseract.recognize(canvas, 'eng+hin');
+      autoFill(result.data.text);
+      statusEl.textContent = '✅ OCR पूरा। अब photo crop करें।';
+    } catch(ocrErr) {
+      statusEl.textContent = '⚠️ OCR skip — manually details भरें।';
+    }
+    progressBar.style.width = '100%';
+  } catch(renderErr) {
+    alert('PDF render fail: ' + renderErr.message);
+    progressBar.style.width = '0%';
+  }
+});
+
+function autoFill(text) {
+  var t = text.replace(/\s+/g, ' ').trim();
+  var nm = t.match(/(?:name|नाम)\s*[:\-]\s*([A-Za-z]+(?:\s+[A-Za-z]+)*)/i);
+  if (nm) document.getElementById('fNameEng').value = nm[1].trim();
+  var f = t.match(/(?:father|पिता)\s*(?:name|नाम)?\s*[:\-]\s*([A-Za-z\u0900-\u097F]+(?:\s+[A-Za-z\u0900-\u097F]+)*)/i);
+  if (f) document.getElementById('fFather').value = f[1].trim();
+  var d = t.match(/(?:dob|जन्म)\s*[:\-]?\s*(\d{1,2}[\/\.-]\d{1,2}[\/\.-]\d{2,4})/i);
+  if (d) document.getElementById('fDob').value = d[1].trim();
+  var m = t.match(/(?:mobile|मोबाइल|phone)\s*[:\-]?\s*(\d{10})/i);
+  if (m) document.getElementById('fMobile').value = m[1].trim();
+  var a = t.match(/(?:aadhaar|आधार)\s*[:\-]?\s*(\d{4}\s?\d{4}\s?\d{4})/i);
+  if (a) document.getElementById('fAadhaar').value = a[1].trim();
+  var fi = t.match(/(?:farmer\s*id|किसान\s*आईडी)\s*[:\-]?\s*([A-Z0-9_]{5,25})/i);
+  if (fi) document.getElementById('fFarmerId').value = fi[1].trim().replace(/[^A-Z0-9_]/gi,'');
+  var ad = t.match(/(?:address|पता)\s*[:\-]?\s*([A-Za-z0-9\u0900-\u097F\s,\-\.]{5,150})/i);
+  if (ad) document.getElementById('fAddress').value = ad[1].trim();
+}
+
+/* ================= CROP LOGIC ================= */
+(function() {
+  var pdfCanvas = document.getElementById('pdfCanvas');
+  var cropOverlay = document.getElementById('cropOverlay');
+  var drag = false, sx = 0, sy = 0;
+
+  function pos(e) {
+    var r = pdfCanvas.getBoundingClientRect();
+    var cx = e.touches ? e.touches[0].clientX : e.clientX;
+    var cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      dx: cx - r.left, dy: cy - r.top,
+      x: (cx - r.left) * (pdfCanvas.width / r.width),
+      y: (cy - r.top) * (pdfCanvas.height / r.height)
+    };
+  }
+  function start(e) {
+    e.preventDefault(); drag = true;
+    var p = pos(e);
+    sx = p.dx; sy = p.dy;
+    cropOverlay.style.display = 'block';
+    cropOverlay.style.left = sx + 'px';
+    cropOverlay.style.top = sy + 'px';
+    cropOverlay.style.width = '0';
+    cropOverlay.style.height = '0';
+  }
+  function move(e) {
+    if (!drag) return; e.preventDefault();
+    var p = pos(e);
+    var x = Math.min(p.dx, sx), y = Math.min(p.dy, sy);
+    var w = Math.abs(p.dx - sx), h = Math.abs(p.dy - sy);
+    cropOverlay.style.left = x + 'px';
+    cropOverlay.style.top = y + 'px';
+    cropOverlay.style.width = w + 'px';
+    cropOverlay.style.height = h + 'px';
+  }
+  function end() {
+    if (!drag) return; drag = false;
+    var r = pdfCanvas.getBoundingClientRect();
+    var sxk = pdfCanvas.width / r.width, syk = pdfCanvas.height / r.height;
+    var l = parseFloat(cropOverlay.style.left);
+    var t = parseFloat(cropOverlay.style.top);
+    var w = parseFloat(cropOverlay.style.width);
+    var h = parseFloat(cropOverlay.style.height);
+    if (w < 10 || h < 10) { cropOverlay.style.display = 'none'; cropRect = null; return; }
+    cropRect = { x: l * sxk, y: t * syk, w: w * sxk, h: h * syk };
+  }
+  pdfCanvas.addEventListener('mousedown', start);
+  pdfCanvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  pdfCanvas.addEventListener('touchstart', start, { passive: false });
+  pdfCanvas.addEventListener('touchmove', move, { passive: false });
+  pdfCanvas.addEventListener('touchend', end);
+})();
+
+document.getElementById('generateCardBtn').addEventListener('click', function() {
+  if (!pdfPageCanvas) { alert('पहले PDF render होने दें'); return; }
+  if (!cropRect) {
+    if (!confirm('Photo select नहीं किया। बिना photo के आगे बढ़ें?')) return;
+    croppedPhotoData = null;
+  } else {
+    var out = document.createElement('canvas');
+    out.width = 600; out.height = 720;
+    out.getContext('2d').drawImage(
+      pdfPageCanvas,
+      cropRect.x, cropRect.y, cropRect.w, cropRect.h,
+      0, 0, 600, 720
+    );
+    croppedPhotoData = out.toDataURL('image/jpeg', 0.85);
+  }
+  document.getElementById('cropPanel').style.display = 'none';
+  document.getElementById('detailsPanel').style.display = 'block';
+  console.log('✅ Step 3 खुला');
+});
+
+document.getElementById('skipCropBtn').addEventListener('click', function() {
+  croppedPhotoData = null;
+  document.getElementById('cropPanel').style.display = 'none';
+  document.getElementById('detailsPanel').style.display = 'block';
+  console.log('✅ Step 3 खुला (skip photo)');
+});
+
+/* ================= LAND ROWS ================= */
+function addLandRow(data) {
+  data = data || {};
+  var tb = document.querySelector('#landTable tbody');
+  var tr = document.createElement('tr');
+  ['district','subDistrict','village','area','count'].forEach(function(k){
+    var td = document.createElement('td');
+    var inp = document.createElement('input');
+    inp.dataset.key = k;
+    inp.value = data[k] || '';
+    td.appendChild(inp); tr.appendChild(td);
+  });
+  var tdD = document.createElement('td');
+  var btn = document.createElement('button');
+  btn.textContent = '✕'; btn.className = 'danger';
+  btn.onclick = function(){ tr.remove(); };
+  tdD.appendChild(btn); tr.appendChild(tdD);
+  tb.appendChild(tr);
+}
+document.getElementById('addLandRow').addEventListener('click', function() { addLandRow(); });
+
+/* ================= GUARANTEED FINAL GENERATE ================= */
+function wireFinalGenerate() {
+  var btn = document.getElementById('finalGenerateBtn');
+  if (!btn) { console.error('finalGenerateBtn नहीं मिला'); return; }
+
+  // पुराने listener हटाने के लिए clone
+  var fresh = btn.cloneNode(true);
+  btn.parentNode.replaceChild(fresh, btn);
+
+  fresh.addEventListener('click', function() {
+    console.log('👉 Generate Final Card दबा');
+    try {
+      var g = function(id) {
+        var el = document.getElementById(id);
+        return el ? (el.value || '').trim() : '';
+      };
+      var s = getSettings();
+      var engName = g('fNameEng') || s.defaultName || 'Naru Meena';
+      var hinName = g('fNameHin');
+      var father  = g('fFather')  || s.defaultFather || 'Bhera Meena';
+      var dob     = g('fDob')     || s.defaultDob || '01/01/1970';
+      var mobile  = g('fMobile')  || s.defaultMobile || '7413056583';
+      var aadhaar = g('fAadhaar') || s.defaultAadhaar || '2989 1987 9096';
+      var fId     = (g('fFarmerId').replace(/[^A-Z0-9_]/gi,'')) || s.defaultFarmerId || '78691920787';
+      var address = g('fAddress') || 'ward no- village - samli pathar';
+
+      // Fill card
+      document.getElementById('cNameEng').textContent = engName;
+      var elHin = document.getElementById('cNameHin');
+      if (hinName) { elHin.textContent = '(' + hinName + ')'; elHin.style.display = 'block'; }
+      else elHin.style.display = 'none';
+
+      document.getElementById('cFather').textContent  = father;
+      document.getElementById('cDob').textContent     = dob;
+      document.getElementById('cMobile').textContent  = mobile;
+      document.getElementById('cAadhaar').textContent = aadhaar;
+      document.getElementById('cFarmerId').textContent     = fId;
+      document.getElementById('cFarmerIdBack').textContent = fId;
+      document.getElementById('cAddress').textContent      = address;
+
+      // Photo
+      var cPhoto = document.getElementById('cPhoto');
+      var ph     = document.getElementById('photoPlaceholder');
+      if (croppedPhotoData) {
+        cPhoto.src = croppedPhotoData;
+        cPhoto.style.display = 'block';
+        ph.style.display = 'none';
+      } else {
+        cPhoto.removeAttribute('src');
+        cPhoto.style.display = 'none';
+        ph.style.display = 'block';
+      }
+
+      // Land table
+      var rows = [].slice.call(document.querySelectorAll('#landTable tbody tr')).filter(function(tr){
+        return [].slice.call(tr.querySelectorAll('input')).some(function(i){ return (i.value || '').trim() !== ''; });
+      });
+      var gA = g('fTotalArea'), gC = g('fTotalCount');
+      var landHtml = '<table class="land-table"><thead><tr>' +
+        '<th>District</th><th>Sub District</th><th>Village</th>' +
+        '<th>Total Land Area (Hect.)</th><th>No. of Lands</th></tr></thead><tbody>';
+      if (rows.length === 0) {
+        landHtml += '<tr><td>PRATAPGARH</td><td>PRATAPGARH</td><td>Pratapgarh</td><td>' + (gA || '0.003571') + '</td><td>' + (gC || '1') + '</td></tr>';
+      } else {
+        rows.forEach(function(tr) {
+          var inps = tr.querySelectorAll('input');
+          landHtml += '<tr>';
+          [].slice.call(inps).forEach(function(i, ci) {
+            if ((ci === 3 || ci === 4) && gA && gC) landHtml += '<td>' + (ci === 3 ? gA : gC) + '</td>';
+            else landHtml += '<td>' + (i.value || '-') + '</td>';
+          });
+          landHtml += '</tr>';
+        });
+      }
+      landHtml += '</tbody></table>';
+      document.getElementById('cLandTable').innerHTML = landHtml;
+
+      // QR (safe)
+      var qrBox = document.getElementById('qrcodeContainer');
+      qrBox.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(qrBox, {
+            text: 'ID:' + fId + '|Name:' + engName + '|Mob:' + mobile,
+            width: 150, height: 150,
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } catch(qrErr) {
+          qrBox.innerHTML = '<span style="font-size:7px;color:#999;">QR</span>';
+        }
+      } else {
+        qrBox.innerHTML = '<span style="font-size:7px;color:#999;">QR</span>';
+      }
+
+      // Save (safe)
+      try {
+        var cards = getCards();
+        cards.unshift({
+          date: new Date().toLocaleString(),
+          name: engName, farmerId: fId, mobile: mobile, father: father,
+          dob: dob, aadhaar: aadhaar, address: address,
+          status: 'Pending', printCount: 0,
+          photo: croppedPhotoData || null
+        });
+        setCards(cards);
+        addLog('Card generated', engName + ' / ' + fId);
+      } catch(saveErr) {
+        console.warn('Save fail:', saveErr);
+      }
+
+      // SHOW CARD (always)
+      document.getElementById('detailsPanel').style.display = 'none';
+      document.getElementById('cardPanel').style.display = 'block';
+      try { document.getElementById('cardPanel').scrollIntoView({ behavior: 'smooth' }); } catch(e) {}
+
+      console.log('✅ Card दिखाया गया');
+      showToast('✅ Card तैयार!');
+
+    } catch (err) {
+      console.error('❌ FINAL ERROR:', err);
+      alert('Card generate error:\n' + err.message + '\n\nF12 Console देखें।');
+    }
+  });
+  console.log('✅ finalGenerateBtn listener attached');
+}
+
+/* ================= DOWNLOAD / PRINT ================= */
+function createA4Clone() {
+  var w = document.createElement('div');
+  w.style.cssText = 'width:210mm;min-height:297mm;background:#fff;padding:10mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;';
+  var clone = document.getElementById('cardArea').cloneNode(true);
+  clone.style.cssText = 'padding:0;margin:0;width:100%;display:flex;flex-direction:row;justify-content:space-between;';
+  clone.querySelectorAll('[id]').forEach(function(e){ e.removeAttribute('id'); });
+  w.appendChild(clone);
+  return w;
+}
+document.getElementById('downloadPdfBtn').onclick = function() {
+  var clone = createA4Clone();
+  clone.style.position = 'fixed';
+  clone.style.left = '-9999px';
+  document.body.appendChild(clone);
+  html2pdf().set({
+    margin: 0,
+    filename: 'farmer-card.pdf',
+    image: { type: 'jpeg', quality: 1 },
+    html2canvas: { scale: 4, useCORS: true, backgroundColor: '#fff' },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  }).from(clone).save().then(function(){ clone.remove(); });
+};
+document.getElementById('printBtn').onclick = function() { window.print(); };
+document.getElementById('downloadPvcBtn').onclick = function() {
+  showToast('PVC print के लिए "Print ID Card" दबाएं और PVC card printer चुनें');
+};
+
+/* ================= INIT ================= */
+renderLinks();
+loadTheme();
+wireFinalGenerate();
+</script>
+</body>
+</html>
